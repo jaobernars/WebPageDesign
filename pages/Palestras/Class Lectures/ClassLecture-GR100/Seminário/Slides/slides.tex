@@ -1,0 +1,808 @@
+% Slides do seminário "Formalismo Canônico da Relatividade Geral" (GR100).
+% Fonte do conteúdo: Seminário/[01] - Formalismo Canônico da Relatividade Geral.html
+% Compilar: tectonic slides.tex
+\documentclass[aspectratio=169,11pt,handout]{beamer}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{booktabs}
+\usepackage{appendixnumberbeamer}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usefonttheme{serif}
+
+% ---------- cores ----------
+\definecolor{tinta}{HTML}{0F172A}
+\definecolor{acc}{HTML}{45503B}    % cor de destaque do site
+\definecolor{cinza}{HTML}{64748B}
+\definecolor{claro}{HTML}{F1F5F9}
+\definecolor{borda}{HTML}{CBD5E1}
+\definecolor{lapso}{HTML}{9A4A2F}  % lapso N
+\definecolor{desl}{HTML}{3B5B7A}   % deslocamento N^i
+
+% ---------- tema ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=1.1cm, text margin right=1.1cm}
+\setbeamercolor{normal text}{fg=tinta}
+\setbeamercolor{alerted text}{fg=lapso}
+\setbeamercolor{structure}{fg=acc}
+\setbeamertemplate{itemize item}{\color{acc}\raisebox{0.15ex}{\scriptsize$\blacktriangleright$}}
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.4cm}%
+  {\color{acc}\Large\bfseries\insertframetitle}\par
+  \vspace{0.12cm}{\color{acc}\rule{1.6cm}{0.8pt}}\par}
+\setbeamertemplate{footline}{%
+  \hspace*{1.1cm}{\color{cinza}\scriptsize\insertsectionhead}\hfill
+  {\color{cinza}\scriptsize\insertframenumber\,/\,\inserttotalframenumber}\hspace*{1.1cm}%
+  \vspace*{0.35cm}}
+\setbeamertemplate{title page}{%
+  \vfill
+  {\color{acc}\rule{3cm}{1.2pt}}\par\vspace{0.7cm}
+  {\color{tinta}\huge\bfseries\inserttitle\par}
+  \vspace{0.9cm}
+  {\Large\insertauthor\par}
+  \vspace{0.25cm}
+  {\large\color{cinza}\insertinstitute\par}
+  \vfill}
+
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{5pt plus 2pt}\setlength\belowdisplayskip{5pt plus 2pt}%
+  \setlength\abovedisplayshortskip{3pt plus 2pt}\setlength\belowdisplayshortskip{3pt plus 2pt}}
+\makeatother
+% fórmulas dentro de caixas TikZ sem espaços esticados
+\tikzset{every node/.append style={execute at begin node={\thickmuskip=5mu\medmuskip=4mu}}}
+
+% ---------- atalhos ----------
+\newcommand{\stp}[2]{\uncover<#1->{#2}}             % passo de uma conta
+\newcommand{\ttag}[2]{\tag*{\uncover<#1->{(#2)}}}   % número que surge com a linha
+\newcommand{\nota}[1]{\relax\ifmmode\text{\small\color{cinza}#1}\else{\small\color{cinza}#1}\fi}       % comentário curto
+\newcommand{\destaque}[1]{\fcolorbox{acc}{white}{\ensuremath{\displaystyle #1}}}
+\newcommand{\Rt}{{}^{(3)}\!R}
+\newcommand{\Rq}{{}^{(4)}\!R}
+\newcommand{\Hh}{\mathcal{H}}
+
+\title[Formalismo Canônico da Relatividade Geral]{Formalismo Canônico da\\ Relatividade Geral}
+\author{João Henrique C. B. Miranda}
+\institute{Seminário — GR100}
+\date{}
+
+% ---------- figuras ----------
+% Cadeias de vínculos: #1 = 0 só Maxwell; #1 = 1 Maxwell e gravidade.
+\newcommand{\cadeias}[1]{%
+\begin{tikzpicture}[
+  cx/.style={draw=acc, fill=claro, rounded corners=3pt, text width=3.1cm, minimum height=1.15cm, align=center, inner sep=3pt},
+  seta/.style={-{Stealth[length=2.2mm]}, thick, color=acc},
+  rot/.style={font=\small, anchor=west}]
+  \node[rot] at (-1.65,0.95) {\textbf{\color{acc}Maxwell} \quad {\color{cinza}1ª classe $\Rightarrow$ calibre $U(1)$}};
+  \node[cx] (m1) at (0,0) {$\pi^0 \approx 0$\\[-1pt]{\scriptsize\color{cinza}primário}};
+  \node[cx] (m2) at (4.5,0) {$\mathcal{G} = \partial_i\pi^i \approx 0$\\[-1pt]{\scriptsize\color{cinza}secundário: Gauss}};
+  \node[cx] (m3) at (9.0,0) {$\dot{\mathcal{G}} = 0$\\[-1pt]{\scriptsize\color{cinza}nada novo: fim}};
+  \draw[seta] (m1) -- node[above, font=\scriptsize] {$\{\cdot, H_T\}$} (m2);
+  \draw[seta] (m2) -- node[above, font=\scriptsize] {$\{\cdot, H_T\}$} (m3);
+  \ifnum#1>0
+  \node[rot] at (-1.65,-1.25) {\textbf{\color{acc}Gravidade} \quad {\color{cinza}1ª classe $\Rightarrow$ difeomorfismos}};
+  \node[cx] (g1) at (0,-2.2) {\mbox{$\pi_N \approx 0,\ \pi_{N^i} \approx 0$}\\[-1pt]{\scriptsize\color{cinza}primários (25)}};
+  \node[cx] (g2) at (4.5,-2.2) {$\Hh \approx 0,\ \Hh_i \approx 0$\\[-1pt]{\scriptsize\color{cinza}secundários (28)}};
+  \node[cx] (g3) at (9.0,-2.2) {fecham entre si\\[-1pt]{\scriptsize\color{cinza}nada novo: fim}};
+  \draw[seta] (g1) -- node[above, font=\scriptsize] {$\{\cdot, H_T\}$} (g2);
+  \draw[seta] (g2) -- node[above, font=\scriptsize] {$\{\cdot, H_T\}$} (g3);
+  \fi
+\end{tikzpicture}}
+
+\begin{document}
+
+% =====================================================================
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% =====================================================================
+\begin{frame}{O caminho}
+\centering
+\begin{tikzpicture}[
+  cx/.style={draw=borda, fill=claro, rounded corners=3pt, text width=1.95cm, minimum height=1.3cm, align=center, inner sep=3pt, font=\small},
+  num/.style={font=\scriptsize\bfseries\color{acc}},
+  seta/.style={-{Stealth[length=2mm]}, thick, color=acc}]
+  \node[cx] (s1) at (0,1.4) {$L(q,\dot q)$\\$\downarrow$\\$H(q,p)$};
+  \node[cx, right=0.4cm of s1] (s2) {$\det W = 0$\\[2pt]$\varphi_m \approx 0$};
+  \node[cx, right=0.4cm of s2] (s3) {consistência\\[2pt]classes};
+  \node[font=\small\color{cinza}, anchor=west] at ($(s3.east)+(0.5,0)$) {mecânica: 12 min};
+  \node[cx] (s4) at (0,-1.4) {folheação\\[2pt]$N,\ N^i,\ K_{ij}$};
+  \node[cx, right=0.35cm of s4] (s5) {Maxwell\\[2pt]$\pi^0 \approx 0$};
+  \node[cx, right=0.35cm of s5] (s6) {$S_{EH}$};
+  \node[cx, right=0.35cm of s6] (s7) {$S_{ADM}$};
+  \node[cx, right=0.35cm of s7, draw=acc, very thick, fill=white, text width=3.3cm] (s8)
+    {\mbox{$H = \int\big(N\Hh + N^i\Hh_i\big)$}\\[2pt]$\approx 0$};
+  \node[font=\small\color{cinza}] at ($(s4.south)!0.5!(s8.south)+(0,-0.45)$) {gravidade: 26 min};
+  \foreach \k in {1,...,8} {\node[num, anchor=south west] at (s\k.north west) {§\k};}
+  \draw[seta] (s1) -- (s2);
+  \draw[seta] (s2) -- (s3);
+  \draw[seta] (s3.south) to[out=-90, in=90] (s4.north);
+  \draw[seta] (s4) -- (s5);
+  \draw[seta] (s5) -- (s6);
+  \draw[seta] (s6) -- (s7);
+  \draw[seta] (s7) -- (s8);
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+\section[§1 · Mecânica hamiltoniana]{§1 Mecânica hamiltoniana}
+
+\begin{frame}{Ação e Euler–Lagrange}
+\nota{$q^i(t)$, $i = 1, \dots, n$: coordenadas no espaço de configuração $\mathcal{Q}$}
+\begin{equation*}
+  S[q] = \int_{t_1}^{t_2} L(q^i, \dot q^i)\,dt
+\end{equation*}
+\begin{align*}
+  \stp{2}{\delta S} &\stp{2}{= \int_{t_1}^{t_2}\left(\frac{\partial L}{\partial q^i}\,\delta q^i + \frac{\partial L}{\partial\dot q^i}\,\delta\dot q^i\right)dt} \\
+  &\stp{3}{= \int_{t_1}^{t_2}\left(\frac{\partial L}{\partial q^i} - \frac{d}{dt}\frac{\partial L}{\partial\dot q^i}\right)\delta q^i\,dt
+     + \underbrace{\left[\frac{\partial L}{\partial\dot q^i}\,\delta q^i\right]_{t_1}^{t_2}}_{=\,0}}
+\end{align*}
+\vspace{-0.2cm}
+\stp{4}{\begin{equation*}
+  \destaque{\frac{\partial L}{\partial q^i} - \frac{d}{dt}\left(\frac{\partial L}{\partial\dot q^i}\right) = 0}
+\end{equation*}}
+\end{frame}
+
+\begin{frame}{A transformação de Legendre}
+\begin{equation*}
+  p_i \equiv \frac{\partial L}{\partial\dot q^i}
+  \qquad\qquad
+  T\mathcal{Q} \ni (q, \dot q) \;\longmapsto\; (q, p) \in T^*\mathcal{Q}
+\end{equation*}
+\pause
+\nota{inverter $\dot q = \dot q(q, p)$ exige}
+\begin{equation*}
+  \det\left(\frac{\partial^2 L}{\partial\dot q^i\,\partial\dot q^j}\right) \neq 0 \tag{1}
+\end{equation*}
+\pause
+\nota{exemplo:}
+\begin{equation*}
+  L = \tfrac12\,m(q)\,\dot q^2
+  \;\Longrightarrow\; p = m(q)\,\dot q
+  \;\Longrightarrow\; \dot q = \frac{p}{m(q)}
+\end{equation*}
+\pause
+\begin{center}
+  \alert{é a condição (1) que vai falhar}
+\end{center}
+\end{frame}
+
+\begin{frame}{As equações de Hamilton}
+\begin{equation*}
+  H(q, p) = p_i\,\dot q^i(q, p) - L\big(q, \dot q(q, p)\big) \tag{2}
+\end{equation*}
+\begin{align*}
+  \stp{2}{dH} &\stp{2}{= \dot q^i\,dp_i + p_i\,d\dot q^i - \frac{\partial L}{\partial q^i}\,dq^i - \frac{\partial L}{\partial\dot q^i}\,d\dot q^i} \\
+  &\stp{3}{= \dot q^i\,dp_i - \frac{\partial L}{\partial q^i}\,dq^i} && \stp{3}{\nota{$p_i = \partial L/\partial\dot q^i$}} \\
+  &\stp{4}{= \dot q^i\,dp_i - \dot p_i\,dq^i} && \stp{4}{\nota{Euler–Lagrange}}
+\end{align*}
+\stp{5}{\begin{equation*}
+  \destaque{\dot q^i = \frac{\partial H}{\partial p_i}} \qquad
+  \destaque{\dot p_i = -\frac{\partial H}{\partial q^i}} \tag{3}
+\end{equation*}}
+\end{frame}
+
+\begin{frame}{Parênteses de Poisson}
+\begin{equation*}
+  \{F, G\} \equiv \sum_{k=1}^{n}\left(\frac{\partial F}{\partial q^k}\frac{\partial G}{\partial p_k}
+    - \frac{\partial F}{\partial p_k}\frac{\partial G}{\partial q^k}\right) \tag{4}
+\end{equation*}
+\begin{align*}
+  \stp{2}{\dot F} &\stp{2}{= \frac{\partial F}{\partial q^k}\,\dot q^k + \frac{\partial F}{\partial p_k}\,\dot p_k} \\
+  &\stp{3}{= \frac{\partial F}{\partial q^k}\frac{\partial H}{\partial p_k} - \frac{\partial F}{\partial p_k}\frac{\partial H}{\partial q^k}
+     = \{F, H\}}
+\end{align*}
+\stp{4}{\begin{equation*}
+  \dot q^i = \{q^i, H\} = \frac{\partial H}{\partial p_i}, \qquad
+  \dot p_i = \{p_i, H\} = -\frac{\partial H}{\partial q^i}
+\end{equation*}}
+\stp{4}{\begin{center}\nota{$H$ gera a evolução temporal}\end{center}}
+\end{frame}
+
+% =====================================================================
+\section[§2 · Vínculos primários]{§2 Sistemas singulares e vínculos primários}
+
+\begin{frame}{Lagrangianas singulares}
+\begin{equation*}
+  W_{ij} \equiv \frac{\partial^2 L}{\partial\dot q^i\,\partial\dot q^j}, \qquad
+  \det W = 0 \;\Longrightarrow\; \operatorname{posto} W = r < n
+\end{equation*}
+\pause
+\nota{com $q$ fixo:}
+\begin{equation*}
+  \delta p_i = W_{ij}\,\delta\dot q^j, \qquad
+  W_{ij}\,v^j = 0 \;\Longrightarrow\; \delta\dot q \propto v \text{ não muda } p
+\end{equation*}
+\pause
+\nota{os momentos não cobrem $T^*\mathcal{Q}$: sobram $M = n - r$ relações sem velocidades}
+\begin{equation*}
+  \destaque{\varphi_m(q, p) \approx 0, \qquad m = 1, \dots, M} \tag{5}
+\end{equation*}
+\pause
+\begin{center}
+  \nota{a dinâmica fica na superfície de vínculo $\Gamma_c \subset T^*\mathcal{Q}$, de dimensão $2n - M$}
+\end{center}
+\end{frame}
+
+\begin{frame}{Igualdade fraca}
+\begin{center}
+  $\varphi \approx 0$: vale em $\Gamma_c$ \\[4pt]
+  \alert{derivar no espaço de fase inteiro; só depois restringir a $\Gamma_c$}
+\end{center}
+\pause
+\nota{exemplo: $\varphi = p_1$}
+\begin{align*}
+  \varphi\big|_{\Gamma_c} &= 0 \\
+  \stp{3}{\{q^1, \varphi\}} &\stp{3}{= \frac{\partial q^1}{\partial q^k}\frac{\partial p_1}{\partial p_k} - \frac{\partial q^1}{\partial p_k}\frac{\partial p_1}{\partial q^k} = 1 \neq 0}
+\end{align*}
+\stp{4}{\begin{center}\nota{impor $p_1 = 0$ antes de derivar daria, errado, zero}\end{center}}
+\end{frame}
+
+\begin{frame}{A hamiltoniana total}
+\begin{equation*}
+  H_c = p_i\,\dot q^i - L, \qquad
+  \stp{2}{\frac{\partial H_c}{\partial\dot q^j}\bigg|_{q,p} = p_j - \frac{\partial L}{\partial\dot q^j} = 0}
+\end{equation*}
+\stp{2}{\begin{center}\nota{$H_c$ não depende das velocidades indeterminadas: é função em $\Gamma_c$, mas não é única}\end{center}}
+\stp{3}{\begin{equation*}
+  \destaque{H_T = H_c + \lambda^m\,\varphi_m} \tag{6}
+\end{equation*}}
+\stp{4}{\begin{equation*}
+  \dot F \approx \{F, H_T\} = \underbrace{\{F, H_c\}}_{\text{determinada}}
+    + \underbrace{\lambda^m\{F, \varphi_m\}}_{\text{arbitrária: calibre}} \tag{7}
+\end{equation*}}
+\end{frame}
+
+% =====================================================================
+\section[§3 · Consistência e classes]{§3 Condições de consistência e vínculos secundários}
+
+\begin{frame}{Condição de consistência}
+\nota{a evolução não pode tirar o sistema de $\Gamma_c$:}
+\begin{align*}
+  \dot\varphi_m &\approx \{\varphi_m, H_T\} \approx 0 \\
+  \stp{2}{\Longrightarrow\quad} &\stp{2}{\{\varphi_m, H_c\} + \lambda^k\{\varphi_m, \varphi_k\} \approx 0} \ttag{2}{8}
+\end{align*}
+\vspace{0.2cm}
+\begin{itemize}
+  \item<3-> (i) $0 = 0$: nada a fazer
+  \item<4-> (ii) fixa parte dos $\lambda^k$
+  \item<5-> (iii) $\chi(q, p) \approx 0$: \alert{vínculo secundário} $\to$ repetir o teste com $\chi$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{O algoritmo de Dirac}
+\centering
+\begin{tikzpicture}[
+  cx/.style={draw=borda, fill=claro, rounded corners=3pt, align=center, inner sep=4pt, font=\small, minimum height=0.8cm},
+  seta/.style={-{Stealth[length=2mm]}, thick, color=acc},
+  tr/.style={seta, dashed}]
+  \node[cx, draw=acc] (p) at (0,0) {vínculos primários $\varphi_m \approx 0$};
+  \node[cx] (c) at (0,-1.05) {consistência (8): $\{\varphi, H_c\} + \lambda^k\{\varphi, \varphi_k\} \approx 0$};
+  \node[cx, text width=3.0cm] (i) at (-4.2,-2.3) {(i) $0 = 0$};
+  \node[cx, text width=3.0cm] (ii) at (0,-2.3) {(ii) fixa parte dos $\lambda^k$};
+  \node[cx, text width=3.0cm] (iii) at (4.2,-2.3) {(iii) $\chi \approx 0$: secundário};
+  \node[cx] (f) at (0,-3.5) {nenhum vínculo novo: classificar todos os $\Phi_j$};
+  \node[cx, draw=acc, text width=5.4cm] (c1) at (-3.2,-4.75) {1ª classe: $\{\Phi_i, \Phi_j\} \approx 0\ \forall j$\\{\scriptsize geram calibre}};
+  \node[cx, text width=5.4cm] (c2) at (3.2,-4.75) {2ª classe: algum $\{\Phi_i, \Phi_j\} \not\approx 0$\\{\scriptsize parênteses de Dirac}};
+  \draw[seta] (p) -- (c);
+  \draw[seta] (c.south) -- ++(0,-0.25) -| (i.north);
+  \draw[seta] (c.south) -- (ii.north);
+  \draw[seta] (c.south) -- ++(0,-0.25) -| (iii.north);
+  \draw[tr] (iii.east) -- ++(0.35,0) |- node[pos=0.75, above, font=\scriptsize\color{cinza}] {repetir com $\chi$} (c.east);
+  \draw[seta] (i.south) |- ($(f.north west)!0.15!(f.north east) + (0,0.25)$) -- ($(f.north west)!0.15!(f.north east)$);
+  \draw[seta] (ii.south) -- (f.north);
+  \draw[tr] (iii.south) |- ($(f.north west)!0.85!(f.north east) + (0,0.25)$) -- ($(f.north west)!0.85!(f.north east)$);
+  \draw[seta] (f.south) -- ++(0,-0.25) -| (c1.north);
+  \draw[seta] (f.south) -- ++(0,-0.25) -| (c2.north);
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Primeira e segunda classe}
+\nota{$\Phi_j$: todos os vínculos, primários e secundários}
+\begin{equation*}
+  \destaque{\{\Phi_i, \Phi_j\} \approx 0 \quad \text{para todo } j} \tag{9}
+\end{equation*}
+\begin{center}
+  $\Phi_i$ é de \textbf{primeira classe}; caso contrário, de \textbf{segunda classe}
+\end{center}
+\vspace{0.3cm}
+\begin{itemize}
+  \item<2-> 1ª classe: geram as transformações de calibre \\
+    \nota{em (7): $\lambda^m\{F, \varphi_m\}$ move o estado com $\lambda^m$ arbitrário}
+  \item<3-> todos os de 1ª classe geram calibre? \alert{conjectura de Dirac} \\
+    \nota{vale no eletromagnetismo e na RG; há contraexemplos}
+  \item<4-> 2ª classe: eliminam pares $(q, p)$ $\to$ parênteses de Dirac
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\section[§4 · Geometria ADM]{§4 O formalismo ADM: a geometria da folheação}
+
+\begin{frame}{A folheação do espaço-tempo}
+\begin{center}
+  \nota{a partir daqui: $c = 1$, $G$ explícito}
+\end{center}
+\begin{equation*}
+  (\mathcal{M}, g_{\mu\nu}) \text{ globalmente hiperbólica} \;\Longrightarrow\; \mathcal{M} \cong \mathbb{R}\times\Sigma,
+  \qquad \Sigma_t = \{t = \text{const}\}
+\end{equation*}
+\pause
+\begin{equation*}
+  n_\mu = -N\,\nabla_\mu t, \qquad n_\mu n^\mu = -1
+\end{equation*}
+\pause
+\begin{align*}
+  h_{\mu\nu} &= g_{\mu\nu} + n_\mu n_\nu \\
+  \stp{4}{h_{\mu\nu}\,n^\nu} &\stp{4}{= n_\mu + n_\mu\,(n_\nu n^\nu) = 0}
+\end{align*}
+\stp{5}{\begin{center}
+  $h = \iota^* g$: a 3-métrica é o \emph{pullback} pela inclusão $\iota: \Sigma_t \hookrightarrow \mathcal{M}$
+\end{center}}
+\end{frame}
+
+\begin{frame}{Lapso e deslocamento}
+\begin{columns}[c]
+\begin{column}{0.56\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.82,
+  seta/.style={-{Stealth[length=2.4mm]}, very thick}]
+  % fatias
+  \filldraw[draw=borda, fill=claro] (0,0) -- (6.6,0) -- (7.8,1.3) -- (1.2,1.3) -- cycle;
+  \filldraw[draw=borda, fill=claro, fill opacity=0.85] (0,2.9) -- (6.6,2.9) -- (7.8,4.2) -- (1.2,4.2) -- cycle;
+  \node[font=\small, anchor=west] at (7.25,0.35) {$\Sigma_t$};
+  \node[font=\small, anchor=west] at (7.25,3.25) {$\Sigma_{t+dt}$};
+  % pontos
+  \coordinate (P) at (2.4,0.6);
+  \coordinate (R) at (2.4,3.5);
+  \coordinate (Q) at (5.0,3.5);
+  \draw[seta, color=lapso] (P) -- (R);
+  \draw[seta, color=desl] (R) -- (Q);
+  \draw[seta, color=acc] (P) -- (Q);
+  \draw[cinza] ($(R)+(0,-0.3)$) -- ++(0.3,0) -- ++(0,0.3);
+  \fill (P) circle (1.6pt) node[below left, font=\small] {$P$};
+  \fill (Q) circle (1.6pt) node[above right, font=\small] {$Q$};
+  \node[font=\small, color=lapso, left] at (2.4,2.05) {$N\,dt$};
+  \node[font=\small, color=desl, above] at (3.7,3.5) {$N^i\,dt$};
+  \node[font=\small, color=acc, right] at (3.85,1.95) {$t^\mu\,dt$};
+  \node[font=\scriptsize, color=cinza, below] at (2.4,0.42) {$x^i$};
+  \node[font=\scriptsize, color=cinza, right] at (5.05,3.25) {$x^i$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{equation*}
+  \destaque{t^\mu = N\,n^\mu + N^\mu} \tag{12}
+\end{equation*}
+\vspace{0.2cm}
+\uncover<2->{
+\begin{itemize}
+  \item {\color{lapso}lapso} $N = -t^\mu n_\mu$ \\
+    \nota{tempo próprio: $d\tau = N\,dt$}
+  \item {\color{desl}deslocamento} $N^\mu$ \\
+    \nota{as coordenadas escorregam}
+\end{itemize}}
+\vspace{0.2cm}
+\uncover<3->{\nota{$N$, $N^i$: não dinâmicos (§8)}}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{A métrica ADM}
+\nota{de $(t, x^i)$ a $(t + dt,\, x^i + dx^i)$, pela figura:}
+\begin{align*}
+  \text{ao longo da normal:} &\quad {\color{lapso}N\,dt} \\
+  \stp{2}{\text{ao longo da fatia:}} &\quad \stp{2}{dx^i + {\color{desl}N^i\,dt}}
+\end{align*}
+\stp{3}{\nota{Pitágoras lorentziano:}}
+\stp{3}{\begin{equation*}
+  \destaque{ds^2 = -{\color{lapso}N}^2\,dt^2 + {\color{acc}h_{ij}}\left(dx^i + {\color{desl}N^i}\,dt\right)\left(dx^j + {\color{desl}N^j}\,dt\right)} \tag{13}
+\end{equation*}}
+\stp{4}{\begin{center}\nota{10 componentes de $g_{\mu\nu}$ $=$ 1 lapso $+$ 3 deslocamento $+$ 6 da 3-métrica}\end{center}}
+\end{frame}
+
+\begin{frame}{A curvatura extrínseca}
+\begin{columns}[c]
+\begin{column}{0.47\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8,
+  nn/.style={-{Stealth[length=2mm]}, thick, color=acc}]
+  % (a) fatia plana
+  \draw[very thick] (0,0) -- (3,0);
+  \foreach \x in {0.5,1.5,2.5} {\draw[nn] (\x,0) -- (\x,1.1);}
+  \node[font=\small] at (1.5,-0.45) {(a) $K_{ij} = 0$};
+  \node[font=\scriptsize, color=cinza] at (1.5,-0.9) {normais paralelas};
+  % (b) fatia curva
+  \begin{scope}[xshift=5.2cm, yshift=-2.6cm]
+    \draw[very thick] (60:2.6) arc (60:120:2.6);
+    \foreach \a in {70,90,110} {\draw[nn] (\a:2.6) -- (\a:3.7);}
+    \node[font=\small] at (0,2.15) {(b) $K > 0$};
+    \node[font=\scriptsize, color=cinza] at (0,1.7) {normais que se abrem};
+  \end{scope}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.51\textwidth}
+\begin{equation*}
+  K_{ij} = \tfrac12\,\mathcal{L}_n h_{ij} \tag{14}
+\end{equation*}
+\uncover<2->{\nota{sinal de Wald: positivo quando as normais se abrem}
+\begin{equation*}
+  K = h^{ij}K_{ij} = \nabla_\mu n^\mu
+\end{equation*}}
+\uncover<3->{\nota{$h_{ij}$ e $K_{ij}$ são dados independentes: um cilindro é plano por dentro, ${}^{(3)}R = 0$, e curvo por fora, $K \neq 0$}}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{De $\mathcal{L}_n h$ à Equação (14)}
+\begin{equation*}
+  (\mathcal{L}_V T)_{\mu\nu} = V^\lambda\partial_\lambda T_{\mu\nu} + T_{\lambda\nu}\,\partial_\mu V^\lambda + T_{\mu\lambda}\,\partial_\nu V^\lambda
+\end{equation*}
+\begin{align*}
+  \stp{2}{\mathcal{L}_{Nn}h} &\stp{2}{= N\,\mathcal{L}_n h} && \stp{2}{\nota{$\partial N$ vem com $h_{\lambda\nu}n^\lambda = 0$}} \\
+  \stp{3}{K_{ij}} &\stp{3}{= \frac{1}{2N}\left(\mathcal{L}_t h - \mathcal{L}_{\vec N} h\right)_{ij}} && \stp{3}{\nota{(12): $t = Nn + \vec N$}} \\
+  \stp{4}{(\mathcal{L}_t h)_{ij}} &\stp{4}{= \partial_t h_{ij} = \dot h_{ij}} && \stp{4}{\nota{$t^\mu = \delta^\mu_t$}} \\
+  \stp{5}{(\mathcal{L}_{\vec N} h)_{ij}} &\stp{5}{= N^k\partial_k h_{ij} + h_{kj}\,\partial_i N^k + h_{ik}\,\partial_j N^k = D_iN_j + D_jN_i}
+\end{align*}
+\stp{6}{\begin{equation*}
+  \destaque{K_{ij} = \frac{1}{2N}\left(\dot h_{ij} - D_iN_j - D_jN_i\right)} \tag{14}
+\end{equation*}}
+\stp{6}{\centering\nota{$D_i$: Levi-Civita de $h_{ij}$; os termos $D_iN_j$ descontam o arrasto das coordenadas}\par}
+\end{frame}
+
+\begin{frame}{A equação de Gauss–Codazzi}
+\nota{separa as derivadas temporais (em $K_{ij}$) das espaciais (em ${}^{(3)}R$):}
+\begin{equation*}
+  \destaque{\Rq = \Rt + K_{ij}K^{ij} - K^2 - 2\nabla_\mu\left(n^\nu\nabla_\nu n^\mu - n^\mu\nabla_\nu n^\nu\right)} \tag{15}
+\end{equation*}
+\vspace{0.2cm}
+\begin{itemize}
+  \item<2-> ${}^{(3)}R$: curvatura intrínseca de $h$ \quad $K_{ij}$: extrínseca
+  \item<3-> $\nabla_\mu(\dots)$: divergência total $\to$ termo de bordo, cancelado pelo termo de Gibbons–Hawking–York
+  \item<4-> sobra uma lagrangiana com derivadas primeiras da métrica
+\end{itemize}
+\vfill
+\uncover<4->{\begin{flushright}\nota{conta completa: slide de reserva}\end{flushright}}
+\end{frame}
+
+% =====================================================================
+\section[§5 · Maxwell]{§5 Teoria hamiltoniana: o aquecimento eletromagnético}
+
+\begin{frame}{Maxwell: a ação}
+\begin{center}\nota{de volta ao SI do curso; espaço-tempo de Minkowski}\end{center}
+\begin{equation*}
+  A_\mu = (-\phi/c,\ \mathbf{A}), \qquad
+  F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu, \qquad
+  F_{i0} = \frac{E_i}{c}
+\end{equation*}
+\pause
+\begin{equation*}
+  A_\mu \mapsto A_\mu + \partial_\mu\Lambda \;\Longrightarrow\; F_{\mu\nu} \mapsto F_{\mu\nu}
+\end{equation*}
+\pause
+\begin{equation*}
+  \mathcal{L}_M = -\frac{1}{4\mu_0}F_{\mu\nu}F^{\mu\nu} = \frac{\varepsilon_0}{2}E^2 - \frac{B^2}{2\mu_0}
+\end{equation*}
+\pause
+\begin{equation*}
+  \delta S = 0 \;\Longrightarrow\; \partial_\mu F^{\mu\nu} = 0
+\end{equation*}
+\end{frame}
+
+\begin{frame}{Maxwell: os momentos}
+\nota{$x^0 = ct$; \quad $E_i = cF_{i0} = c\,\partial_i A_0 - \dot A_i$; \quad $\mathbf{B} = \nabla\times\mathbf{A}$ não tem velocidades}
+\begin{align*}
+  \stp{2}{\pi^0} &\stp{2}{= \frac{\partial\mathcal{L}_M}{\partial\dot A_0} = 0} && \stp{2}{\nota{$F_{00} = 0$: $\dot A_0$ não aparece}} \ttag{2}{16} \\
+  \stp{3}{\pi^i} &\stp{3}{= \frac{\partial\mathcal{L}_M}{\partial\dot A_i} = \varepsilon_0 E_j\,\frac{\partial E_j}{\partial\dot A_i} = -\varepsilon_0 E_i} \notag
+\end{align*}
+\stp{4}{\begin{center}
+  \alert{$\pi^0 \approx 0$: vínculo primário} \quad \nota{(como em (5))}
+\end{center}}
+\stp{5}{\begin{equation*}
+  \dot A_i = c\,\partial_i A_0 + \frac{\pi^i}{\varepsilon_0}
+\end{equation*}}
+\stp{5}{\begin{center}\nota{nos $A_i$, a transformação de Legendre se inverte}\end{center}}
+\end{frame}
+
+\begin{frame}{Maxwell: a hamiltoniana canônica}
+\nota{com $\mathcal{L}_M = \pi^i\pi^i/2\varepsilon_0 - B^2/2\mu_0$:}
+\begin{align*}
+  \pi^i\dot A_i - \mathcal{L}_M
+  &\stp{2}{= \frac{\pi^i\pi^i}{\varepsilon_0} + c\,\pi^i\partial_i A_0 - \frac{\pi^i\pi^i}{2\varepsilon_0} + \frac{B^2}{2\mu_0}} \\
+  &\stp{3}{= \frac{\pi^i\pi^i}{2\varepsilon_0} + \frac{B^2}{2\mu_0} + c\,\pi^i\partial_i A_0} \\
+  \stp{4}{c\,\pi^i\partial_i A_0} &\stp{4}{= \partial_i\left(cA_0\pi^i\right) - cA_0\,\partial_i\pi^i}
+    && \stp{4}{\nota{divergência integra a zero}}
+\end{align*}
+\stp{5}{\begin{equation*}
+  \destaque{H_c = \int d^3x\left[\frac{\pi^i\pi^i}{2\varepsilon_0} + \frac{B^2}{2\mu_0} - cA_0\,\partial_i\pi^i\right]}
+  \qquad \uncover<6->{H_T = H_c + \int d^3x\,\lambda\,\pi^0} \tag{17}
+\end{equation*}}
+\end{frame}
+
+\begin{frame}{Maxwell: consistência e a lei de Gauss}
+\nota{$\{A_i(\mathbf{x}), \pi^j(\mathbf{y})\} = \delta_i^j\,\delta^3(\mathbf{x} - \mathbf{y})$, e o mesmo para $A_0$, $\pi^0$}
+\begin{align*}
+  \stp{2}{\dot\pi^0} &\stp{2}{= \{\pi^0, H_T\} = -\frac{\delta H_c}{\delta A_0} = c\,\partial_i\pi^i \approx 0} \ttag{2}{18} \\
+  \stp{3}{\mathcal{G}} &\stp{3}{\equiv \partial_i\pi^i = -\varepsilon_0\,\nabla\cdot\mathbf{E} \approx 0}
+    && \stp{3}{\nota{secundário: a lei de Gauss}} \notag \\
+  \stp{4}{\dot\pi^i} &\stp{4}{= -\frac{\delta H_c}{\delta A_i} = -\frac{1}{\mu_0}(\nabla\times\mathbf{B})_i} \notag \\
+  \stp{5}{\dot{\mathcal{G}}} &\stp{5}{= -\frac{1}{\mu_0}\,\nabla\cdot(\nabla\times\mathbf{B}) = 0}
+    && \stp{5}{\nota{identidade: o algoritmo para}} \notag
+\end{align*}
+\stp{6}{\begin{center}
+  $\dot A_0 = \{A_0, H_T\} = \lambda$ arbitrário: \alert{$A_0$ é um multiplicador}
+\end{center}}
+\end{frame}
+
+\begin{frame}{A cadeia de vínculos de Maxwell}
+\centering
+\vspace{0.3cm}
+\cadeias{0}
+\vspace{0.6cm}
+
+\begin{itemize}
+  \item $\pi^0$ e $\mathcal{G}$ só dependem dos momentos: todos os parênteses entre eles se anulam
+  \item juntos geram $A_\mu \mapsto A_\mu + \partial_\mu\Lambda$
+  \item \nota{com fontes, a consistência de Gauss exige $\partial_\mu J^\mu = 0$}
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\section[§6 · Einstein–Hilbert]{§6 A ação de Einstein–Hilbert}
+
+\begin{frame}{A ação de Einstein–Hilbert}
+\begin{center}
+  \nota{$c = 1$} \qquad campo: $g_{\mu\nu}(x)$ \qquad simetria: difeomorfismos $x^\mu \to x'^\mu(x)$
+\end{center}
+\pause
+\begin{align*}
+  R^\rho{}_{\sigma\mu\nu} &= \partial_\mu\Gamma^\rho{}_{\nu\sigma} - \partial_\nu\Gamma^\rho{}_{\mu\sigma}
+    + \Gamma^\rho{}_{\mu\lambda}\Gamma^\lambda{}_{\nu\sigma} - \Gamma^\rho{}_{\nu\lambda}\Gamma^\lambda{}_{\mu\sigma} \\
+  R_{\mu\nu} &= R^\lambda{}_{\mu\lambda\nu}, \qquad R = g^{\mu\nu}R_{\mu\nu}
+\end{align*}
+\pause
+\nota{volume invariante $\sqrt{-g}\,d^4x$, \ $g = \det g_{\mu\nu}$:}
+\begin{equation*}
+  \destaque{S_{EH}[g_{\mu\nu}] = \frac{1}{16\pi G}\int_{\mathcal{M}} d^4x\,\sqrt{-g}\,R} \tag{19}
+\end{equation*}
+\end{frame}
+
+\begin{frame}{As equações de Einstein}
+\begin{equation*}
+  \delta S_{EH} = \frac{1}{16\pi G}\int d^4x\,\Big[\delta\big(\sqrt{-g}\big)\,R + \sqrt{-g}\,g^{\mu\nu}\,\delta R_{\mu\nu} + \sqrt{-g}\,R_{\mu\nu}\,\delta g^{\mu\nu}\Big]
+\end{equation*}
+\begin{align*}
+  \stp{2}{\delta\sqrt{-g}} &\stp{2}{= -\tfrac12\sqrt{-g}\,g_{\mu\nu}\,\delta g^{\mu\nu}} \\
+  \stp{3}{g^{\mu\nu}\,\delta R_{\mu\nu}} &\stp{3}{= \nabla_\lambda V^\lambda} && \stp{3}{\nota{Palatini: termo de bordo (+ GHY)}}
+\end{align*}
+\stp{4}{\begin{equation*}
+  \delta S_{EH} = \frac{1}{16\pi G}\int d^4x\,\sqrt{-g}\left(R_{\mu\nu} - \tfrac12 R\,g_{\mu\nu}\right)\delta g^{\mu\nu}
+  \quad\uncover<5->{\Longrightarrow\quad \destaque{G_{\mu\nu} = 0}}
+  \ttag{5}{20}
+\end{equation*}}
+\stp{6}{\begin{center}\alert{para uma teoria hamiltoniana, é preciso escolher um tempo}\end{center}}
+\end{frame}
+
+% =====================================================================
+\section[§7 · Ação ADM]{§7 A decomposição 3+1 e a ação ADM}
+
+\begin{frame}{A métrica em blocos}
+\nota{coordenadas adaptadas $(t, x^i)$, \ $N_i = h_{ij}N^j$:}
+\begin{equation*}
+  g_{\mu\nu} = \begin{pmatrix}
+    -{\color{lapso}N^2} + {\color{desl}N_kN^k} & {\color{desl}N_j} \\[4pt]
+    {\color{desl}N_i} & {\color{acc}h_{ij}}
+  \end{pmatrix} \tag{21}
+\end{equation*}
+\vspace{0.3cm}
+\begin{center}
+  {\color{lapso}lapso: 1} \quad $+$ \quad {\color{desl}deslocamento: 3} \quad $+$ \quad {\color{acc}3-métrica: 6} \quad $=$ \quad 10
+\end{center}
+\pause
+\begin{center}
+  \nota{é a métrica ADM (13) escrita em blocos}
+\end{center}
+\end{frame}
+
+\begin{frame}{Determinante e inversa}
+\nota{bloco $h_{ij}$ inversível, \ $h \equiv \det h_{ij}$: complemento de Schur do canto}
+\begin{align*}
+  \stp{2}{g} &\stp{2}{= h\left(-N^2 + N_kN^k - N_i\,h^{ij}N_j\right)} \\
+  &\stp{3}{= -N^2 h} && \stp{3}{\nota{$h^{ij}N_j = N^i$}}
+\end{align*}
+\stp{4}{\begin{equation*}
+  \destaque{\sqrt{-g} = N\sqrt h} \tag{22}
+\end{equation*}}
+\stp{5}{\begin{equation*}
+  g^{\mu\nu} = \begin{pmatrix}
+    -1/N^2 & N^j/N^2 \\
+    N^i/N^2 & h^{ij} - N^iN^j/N^2
+  \end{pmatrix}, \qquad
+  n^\mu = \left(\frac1N,\ -\frac{N^i}{N}\right)
+\end{equation*}}
+\stp{5}{\begin{center}\nota{o bloco espacial $g^{ij}$ não é $h^{ij}$}\end{center}}
+\end{frame}
+
+\begin{frame}{A ação ADM}
+\nota{(15) e (22) em (19):}
+\begin{align*}
+  \sqrt{-g}\,\Rq &\stp{2}{= N\sqrt h\left(\Rt + K_{ij}K^{ij} - K^2\right) - 2\sqrt{-g}\,\nabla_\mu V^\mu} \\
+  \stp{3}{\sqrt{-g}\,\nabla_\mu V^\mu} &\stp{3}{= \partial_\mu\big(\sqrt{-g}\,V^\mu\big)}
+    && \stp{3}{\nota{$\Sigma$ fechada + GHY}}
+\end{align*}
+\stp{4}{\begin{equation*}
+  \destaque{S_{ADM} = \frac{1}{16\pi G}\int dt\,d^3x\;N\sqrt h\,\Big(\underbrace{K_{ij}K^{ij} - K^2}_{\text{cinético: }\sim\,\dot h^2} + \underbrace{\Rt}_{\text{potencial}}\Big)} \tag{23}
+\end{equation*}}
+\stp{5}{\begin{center}
+  \alert{nem $\dot N$ nem $\dot N^i$ aparecem} \quad \nota{assim como $\dot A_0$ em Maxwell}
+\end{center}}
+\end{frame}
+
+% =====================================================================
+\section[§8 · Hamiltoniana da RG]{§8 A teoria hamiltoniana da gravidade}
+
+\begin{frame}{O momento conjugado a $h_{ij}$}
+\nota{a lagrangiana depende de $\dot h_{ij}$ só por $K_{ij} = (\dot h_{ij} - D_iN_j - D_jN_i)/2N$:}
+\begin{align*}
+  \stp{2}{\frac{\partial}{\partial\dot h_{ij}}\left(K_{kl}K^{kl} - K^2\right)} &\stp{2}{= \frac1N\left(K^{ij} - h^{ij}K\right)} \\
+  \stp{3}{\pi^{ij} \equiv \frac{\delta S_{ADM}}{\delta\dot h_{ij}}} &\stp{3}{= \frac{\sqrt h}{16\pi G}\left(K^{ij} - h^{ij}K\right)} \ttag{3}{24} \\
+  \stp{4}{\pi \equiv h_{ij}\pi^{ij}} &\stp{4}{= -\frac{\sqrt h\,K}{8\pi G}} \notag \\
+  \stp{5}{K_{ij}} &\stp{5}{= \frac{16\pi G}{\sqrt h}\left(\pi_{ij} - \tfrac12 h_{ij}\,\pi\right)} \notag
+\end{align*}
+\stp{5}{\begin{center}\nota{no setor de $h_{ij}$ a transformação de Legendre é invertível}\end{center}}
+\end{frame}
+
+\begin{frame}{Vínculos primários e $\pi^{ij}\dot h_{ij} - \mathcal{L}$}
+\begin{equation*}
+  \destaque{\pi_N \approx 0, \qquad \pi_{N^i} \approx 0} \quad \nota{como $\pi^0 \approx 0$ em Maxwell; \ $\kappa \equiv 16\pi G$} \tag{25}
+\end{equation*}
+\begin{align*}
+  \stp{2}{\pi^{ij}\dot h_{ij}} &\stp{2}{= 2N\pi^{ij}K_{ij} + 2\pi^{ij}D_iN_j, \qquad \pi^{ij}K_{ij} = \frac{\sqrt h}{\kappa}\left(K_{ij}K^{ij} - K^2\right)} \\
+  \stp{3}{\pi^{ij}\dot h_{ij} - \mathcal{L}} &\stp{3}{= N\,\frac{\sqrt h}{\kappa}\left(K_{ij}K^{ij} - K^2 - \Rt\right) + 2\pi^{ij}D_iN_j} \\
+  \stp{4}{\frac{\sqrt h}{\kappa}\left(K_{ij}K^{ij} - K^2\right)} &\stp{4}{= \frac{\kappa}{\sqrt h}\left(\pi_{ij}\pi^{ij} - \tfrac12\pi^2\right)}
+\end{align*}
+\stp{5}{\begin{equation*}
+  \pi^{ij}\dot h_{ij} - \mathcal{L} = N\,\Hh + 2\pi^{ij}D_iN_j, \qquad
+  \Hh = \frac{\kappa}{\sqrt h}\left(\pi_{ij}\pi^{ij} - \tfrac12\pi^2\right) - \frac{\sqrt h}{\kappa}\,\Rt
+\end{equation*}}
+\end{frame}
+
+\begin{frame}{A integração por partes}
+\nota{$\pi^{ij}$ carrega $\sqrt h$: densidade de peso 1, \ $D_i\pi^{ij} = \partial_i\pi^{ij} + \Gamma^j{}_{ik}\pi^{ik}$}
+\begin{align*}
+  \stp{2}{2\pi^{ij}D_iN_j} &\stp{2}{= 2\,\partial_i\big(\pi^{ij}N_j\big) - 2N_j\,D_i\pi^{ij}} \\
+  &\stp{3}{\simeq N^i\big(-2h_{ik}D_j\pi^{jk}\big) \equiv N^i\Hh_i}
+    && \stp{3}{\nota{$\Sigma$ sem bordo}}
+\end{align*}
+\stp{4}{\begin{equation*}
+  \destaque{H_{GR} = \int d^3x\,\big(N\Hh + N^i\Hh_i\big)} \tag{26}
+\end{equation*}}
+\stp{5}{\begin{center}\alert{a hamiltoniana canônica é só lapso $\times$ vínculo $+$ deslocamento $\times$ vínculo}\end{center}}
+\end{frame}
+
+\begin{frame}{Consistência: os vínculos secundários}
+\begin{equation*}
+  H_T = \int d^3x\,\big(N\Hh + N^i\Hh_i + \lambda\,\pi_N + \lambda^i\pi_{N^i}\big) \tag{27}
+\end{equation*}
+\nota{$\Hh$ e $\Hh_i$ não dependem de $N$ nem de $N^i$:}
+\begin{align*}
+  \stp{2}{\dot\pi_N} &\stp{2}{= \{\pi_N, H_T\} = -\frac{\delta H_T}{\delta N} = -\Hh \approx 0} \ttag{2}{28} \\
+  \stp{2}{\dot\pi_{N^i}} &\stp{2}{= \{\pi_{N^i}, H_T\} = -\frac{\delta H_T}{\delta N^i} = -\Hh_i \approx 0} \notag
+\end{align*}
+\begin{itemize}
+  \item<3-> os parênteses de $\Hh$ e $\Hh_i$ fecham entre si: \alert{todos de 1ª classe}
+  \item<4-> $\dot N = \lambda$, \ $\dot N^i = \lambda^i$: multiplicadores, como $A_0$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{As duas cadeias}
+\centering
+\vspace{0.2cm}
+\cadeias{1}
+\vspace{0.4cm}
+
+\nota{o mesmo desenho: o campo sem velocidade multiplica um vínculo}
+\end{frame}
+
+\begin{frame}{As equações de vínculo}
+\nota{vínculo hamiltoniano: deformações normais da fatia}
+\begin{equation*}
+  \destaque{\Hh = \frac{16\pi G}{\sqrt h}\left(h_{ik}h_{jl} - \tfrac12 h_{ij}h_{kl}\right)\pi^{ij}\pi^{kl} - \frac{\sqrt h}{16\pi G}\,\Rt \approx 0} \tag{29}
+\end{equation*}
+\uncover<2->{\nota{supermétrica de DeWitt, não positiva definida (o modo do traço entra com sinal $-$):}
+\begin{equation*}
+  G_{ijkl} = \frac{1}{2\sqrt h}\left(h_{ik}h_{jl} + h_{il}h_{jk} - h_{ij}h_{kl}\right)
+\end{equation*}}
+\uncover<3->{\nota{vínculo de difeomorfismo: translações espaciais}
+\begin{equation*}
+  \destaque{\Hh_i = -2D_j\pi^j{}_i = -2h_{ik}D_j\pi^{jk} \approx 0} \tag{30}
+\end{equation*}}
+\uncover<4->{\begin{center}\nota{$H[\xi] = \int d^3x\,\xi^i\Hh_i$: \ $\{h_{ij}, H[\xi]\} = D_i\xi_j + D_j\xi_i = (\mathcal{L}_\xi h)_{ij}$}\end{center}}
+\end{frame}
+
+\begin{frame}{A hamiltoniana da Relatividade Geral}
+\begin{equation*}
+  \destaque{\;H = \int d^3x\,\big(N\Hh + N^i\Hh_i\big) \approx 0\;}
+\end{equation*}
+\begin{center}
+\small
+\begin{tabular}{lll}
+  \toprule
+  & Maxwell & Gravidade \\
+  \midrule
+  variável dinâmica & $A_i$ & $h_{ij}$ \\
+  multiplicadores & $A_0$ & $N$, $N^i$ \\
+  vínculos primários & $\pi^0 \approx 0$ & $\pi_N \approx 0$, $\pi_{N^i} \approx 0$ \\
+  vínculos secundários & $\mathcal{G} \approx 0$ & $\Hh \approx 0$, $\Hh_i \approx 0$ \\
+  simetria & $U(1)$ & difeomorfismos \\
+  hamiltoniana & energia $+\int\phi\,\mathcal{G}$ & só vínculos \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+% =====================================================================
+\section[Referências]{Referências}
+
+\begin{frame}{Referências}
+\footnotesize
+\begin{itemize}
+  \item R. Arnowitt, S. Deser e C. W. Misner, “The Dynamics of General Relativity”, cap. 7 de L. Witten (ed.),
+    \emph{Gravitation: an introduction to current research} (1962); arXiv:gr-qc/0405109.
+  \item P. A. M. Dirac, \emph{Lectures on Quantum Mechanics}.
+  \item E. Gourgoulhon, “3+1 Formalism and Bases of Numerical Relativity”, arXiv:gr-qc/0703035.
+  \item M. Henneaux e C. Teitelboim, \emph{Quantization of Gauge Systems}, cap. 1.
+  \item C. W. Misner, K. S. Thorne e J. A. Wheeler, \emph{Gravitation}, cap. 21 (sinal oposto de $K_{ij}$).
+  \item E. Poisson, \emph{A Relativist’s Toolkit}, cap. 4.
+  \item R. M. Wald, \emph{General Relativity}, cap. 10 e ap. E (o sinal de $K_{ij}$ usado aqui).
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\appendix
+\section[Reserva]{Reserva}
+
+\begin{frame}{Reserva: de Gauss à Equação (15)}
+\small
+\nota{equação de Gauss duplamente contraída (Wald, ap. E):}
+\begin{equation*}
+  2\,G_{\mu\nu}n^\mu n^\nu = \Rt - K_{ij}K^{ij} + K^2
+\end{equation*}
+\nota{definição de Ricci, $[\nabla_\rho, \nabla_\nu]n^\rho = R_{\sigma\nu}n^\sigma$:}
+\begin{equation*}
+  R_{\mu\nu}n^\mu n^\nu = n^\nu\nabla_\rho\nabla_\nu n^\rho - n^\nu\nabla_\nu\nabla_\rho n^\rho
+\end{equation*}
+\nota{por partes, com $a^\mu = n^\nu\nabla_\nu n^\mu$, \ $\nabla_\mu n_\nu = K_{\mu\nu} - n_\mu a_\nu$, \ $(\nabla_\rho n^\nu)(\nabla_\nu n^\rho) = K_{ij}K^{ij}$, \ $\nabla_\rho n^\rho = K$:}
+\begin{equation*}
+  R_{\mu\nu}n^\mu n^\nu = K^2 - K_{ij}K^{ij} - \nabla_\mu\left(n^\mu\nabla_\nu n^\nu\right) + \nabla_\mu\left(n^\nu\nabla_\nu n^\mu\right)
+\end{equation*}
+\nota{como $G_{\mu\nu}n^\mu n^\nu = R_{\mu\nu}n^\mu n^\nu + \tfrac12 R$:}
+\begin{equation*}
+  R = 2\left(G_{\mu\nu} - R_{\mu\nu}\right)n^\mu n^\nu
+  = \Rt + K_{ij}K^{ij} - K^2 - 2\nabla_\mu\left(n^\nu\nabla_\nu n^\mu - n^\mu\nabla_\nu n^\nu\right) \tag{15}
+\end{equation*}
+\end{frame}
+
+\begin{frame}{Reserva: a variação de $S_{EH}$}
+\small
+\nota{Jacobi: $\delta g = g\,g^{\mu\nu}\delta g_{\mu\nu}$; \ de $g^{\mu\alpha}g_{\alpha\nu} = \delta^\mu_\nu$: $\delta g_{\mu\nu} = -g_{\mu\alpha}g_{\nu\beta}\,\delta g^{\alpha\beta}$}
+\begin{equation*}
+  \delta g = -g\,g_{\mu\nu}\,\delta g^{\mu\nu}
+  \;\Longrightarrow\;
+  \delta\sqrt{-g} = -\frac{\delta g}{2\sqrt{-g}} = -\frac12\sqrt{-g}\,g_{\mu\nu}\,\delta g^{\mu\nu}
+\end{equation*}
+\nota{Palatini: $\delta\Gamma$ é tensor; num ponto com $\Gamma = 0$, e depois em qualquer coordenada:}
+\begin{equation*}
+  \delta R_{\mu\nu} = \nabla_\lambda\,\delta\Gamma^\lambda{}_{\mu\nu} - \nabla_\nu\,\delta\Gamma^\lambda{}_{\mu\lambda}
+  \;\Longrightarrow\;
+  g^{\mu\nu}\delta R_{\mu\nu} = \nabla_\lambda V^\lambda, \quad
+  V^\lambda = g^{\mu\nu}\delta\Gamma^\lambda{}_{\mu\nu} - g^{\lambda\mu}\delta\Gamma^\sigma{}_{\mu\sigma}
+\end{equation*}
+\nota{$\sqrt{-g}\,\nabla_\lambda V^\lambda = \partial_\lambda(\sqrt{-g}\,V^\lambda)$: Stokes leva ao bordo; o termo de GHY cancela as derivadas normais de $\delta g$}
+\begin{equation*}
+  \delta S_{EH} = \frac{1}{16\pi G}\int d^4x\,\sqrt{-g}\left(R_{\mu\nu} - \frac12 R\,g_{\mu\nu}\right)\delta g^{\mu\nu}
+  \;\Longrightarrow\; G_{\mu\nu} = 0 \tag{20}
+\end{equation*}
+\end{frame}
+
+\end{document}

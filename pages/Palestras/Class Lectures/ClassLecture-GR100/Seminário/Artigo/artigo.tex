@@ -1,0 +1,1079 @@
+% Artigo a partir do seminário "Formalismo Canônico da Relatividade Geral" (GR100),
+% reescrito no estilo e no layout de "A Física como Alicerce do Aprendizado de Máquina".
+% A versão anterior (estilo RBEF, uma coluna) está em versao-RBEF/.
+% Compilar: tectonic -X compile artigo.tex
+\documentclass[12pt,letterpaper,twocolumn]{article}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\setmainfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic, Ligatures=TeX]
+\usepackage[brazilian]{babel}
+\usepackage[letterpaper,left=1in,right=0.95in,top=0.9in,bottom=1in,columnsep=0.22in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{titlesec}
+\usepackage[labelsep=colon,font=normalsize]{caption}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}[hang]{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{1.4ex plus 0.6ex}{0.9ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus 0.5ex}{0.6ex}
+
+\definecolor{acc}{HTML}{45503B}
+\definecolor{cinza}{HTML}{64748B}
+\definecolor{claro}{HTML}{F1F5F9}
+\definecolor{borda}{HTML}{CBD5E1}
+\definecolor{lapso}{HTML}{9A4A2F}
+\definecolor{desl}{HTML}{3B5B7A}
+
+\newcommand{\Rt}{{}^{(3)}\!R}
+\newcommand{\Rq}{{}^{(4)}\!R}
+\newcommand{\Hh}{\mathcal{H}}
+
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+
+\begin{document}
+
+\twocolumn[{
+\begin{center}
+  {\LARGE\bfseries O Formalismo Canônico da Relatividade Geral\par}
+  \vspace{0.55em}
+  {João Henrique Camargo Bernardi Miranda\textsuperscript{1}\par}
+  {\textsuperscript{1}\emph{Departamento de Física, Universidade Estadual de Londrina, Londrina, PR, Brasil}\par}
+  \vspace{1.2em}
+  {\small\bfseries Resumo\par}
+  \vspace{0.4em}
+\end{center}
+\begin{list}{}{\leftmargin=0.55in\rightmargin=0.55in}\item[]\small
+\hspace*{1.5em}Em 1958, Paul Dirac mostrou como escrever a Relatividade Geral em forma hamiltoniana, embora a teoria
+não privilegie nenhuma coordenada temporal. Este artigo apresenta essa construção. Primeiro, desenvolve-se a mecânica de
+sistemas com vínculos e o algoritmo de Dirac, com a partícula relativística livre como exemplo. Em seguida, usa-se a
+decomposição 3+1 do espaço-tempo e aplica-se o mesmo algoritmo ao eletromagnetismo e à ação de Einstein–Hilbert,
+chegando à hamiltoniana de Arnowitt, Deser e Misner, $H = \int d^3x\,(N\Hh + N^i\Hh_i)$. Conclui-se que, para seções
+espaciais fechadas, essa hamiltoniana é uma combinação de vínculos de primeira classe e se anula sobre as soluções.
+
+\medskip
+\noindent\textbf{Palavras-chave}: Relatividade Geral; Formalismo ADM; Vínculos de Dirac; Mecânica hamiltoniana;
+Decomposição 3+1.
+\end{list}
+\vspace{1.4em}
+}]
+
+% =====================================================================
+\section{Introdução}
+
+Em 1958, Paul Dirac publicou nos \emph{Proceedings of the Royal Society} um artigo intitulado ``The theory of gravitation
+in Hamiltonian form''~\cite{dirac58}. A mecânica hamiltoniana descreve como um sistema evolui no tempo: ela exige um
+parâmetro de evolução $t$ e uma função, a hamiltoniana, que gera a evolução do estado em $t$. Na Relatividade Geral, por
+outro lado, o tempo não é um parâmetro externo: as equações de campo têm a mesma forma para qualquer escolha de
+coordenada temporal. Como escrever em forma hamiltoniana uma teoria que não tem um tempo privilegiado?
+
+A resposta de Dirac usava um método que ele mesmo havia desenvolvido alguns anos antes, a dinâmica hamiltoniana
+generalizada, válida para teorias em que a passagem da lagrangiana à hamiltoniana não é inversível~\cite{dirac50}; Anderson
+e Bergmann desenvolveram, de forma independente, um formalismo análogo~\cite{ab51}. Entre 1959 e 1962, Richard Arnowitt,
+Stanley Deser e Charles Misner deram ao problema a forma geométrica que hoje leva os seus nomes, a formulação
+ADM~\cite{adm}: o espaço-tempo é ``fatiado'' em hipersuperfícies espaciais, e a geometria de cada fatia passa a ser a
+variável que evolui. A decomposição 3+1 em que essa formulação se apoia é a linguagem usual do problema de valor inicial
+da Relatividade Geral e da relatividade numérica~\cite{gourgoulhon}, e a forma hamiltoniana é o ponto de partida da
+quantização canônica da gravitação~\cite{dewitt67}.
+
+O tema exige dois conjuntos de ferramentas que costumam ser ensinados separadamente: a mecânica de sistemas com vínculos,
+de Dirac~\cite{dirac64,ht}, e a geometria das hipersuperfícies mergulhadas num espaço-tempo, com a métrica induzida, a
+curvatura extrínseca e as equações de Gauss–Codazzi~\cite{wald,poisson}. Neste artigo, apresentamos como essas
+ferramentas se combinam na formulação hamiltoniana da Relatividade Geral e por que a hamiltoniana obtida é uma
+combinação de vínculos, que se anula sobre as soluções.
+
+O trabalho está organizado da seguinte forma. A Seção~\ref{sec:mecanica} constrói a mecânica de sistemas com vínculos:
+parte da transformação de Legendre, mostra onde ela falha e acompanha o algoritmo de Dirac até a classificação dos
+vínculos, usando a partícula relativística livre como exemplo. A Seção~\ref{sec:gravitacao} aplica o mesmo roteiro à
+gravitação: fatia o espaço-tempo, faz um ensaio com o campo eletromagnético e chega, pela ação de Einstein–Hilbert e pela
+ação ADM, à hamiltoniana da Relatividade Geral. A Seção~\ref{sec:conclusao} resume os resultados. A
+Figura~\ref{fig:mapa} mostra a sequência das seções, e os apêndices trazem as duas contas mais longas.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  cx/.style={draw=borda, fill=claro, rounded corners=3pt, text width=2.25cm, minimum height=1.35cm, align=center, inner sep=3pt, font=\small},
+  num/.style={font=\scriptsize\bfseries\color{acc}},
+  seta/.style={-{Stealth[length=2mm]}, thick, color=acc}]
+  \node[cx] (a1) at (0,1.55) {$L(q,\dot q)$\\$\downarrow$\\$H(q,p)$};
+  \node[cx, right=0.5cm of a1] (a2) {$\det W = 0$\\[2pt]$\varphi_m \approx 0$};
+  \node[cx, right=0.5cm of a2] (a3) {consistência,\\classes,\\partícula};
+  \node[font=\small\color{cinza}, anchor=west] at ($(a3.east)+(0.5,0)$) {mecânica (Seção~\ref{sec:mecanica})};
+  \node[cx] (b1) at (0,-1.55) {folheação\\[2pt]$N,\ N^i,\ K_{ij}$};
+  \node[cx, right=0.35cm of b1] (b2) {Maxwell\\[2pt]$\pi^0 \approx 0$};
+  \node[cx, right=0.35cm of b2] (b3) {$S_{EH}$};
+  \node[cx, right=0.35cm of b3] (b4) {$S_{ADM}$};
+  \node[cx, right=0.35cm of b4, draw=acc, very thick, fill=white, text width=3.8cm] (b5)
+    {\mbox{$H = \int\big(N\Hh + N^i\Hh_i\big)$}\\[2pt]$\approx 0$};
+  \node[font=\small\color{cinza}] at ($(b1.south)!0.5!(b5.south)+(0,-0.42)$) {gravitação (Seção~\ref{sec:gravitacao})};
+  \node[num, anchor=south west] at (a1.north west) {2.1};
+  \node[num, anchor=south west] at (a2.north west) {2.2};
+  \node[num, anchor=south west] at (a3.north west) {2.3--2.4};
+  \node[num, anchor=south west] at (b1.north west) {3.1--3.3};
+  \node[num, anchor=south west] at (b2.north west) {3.4};
+  \node[num, anchor=south west] at (b3.north west) {3.5};
+  \node[num, anchor=south west] at (b4.north west) {3.6};
+  \node[num, anchor=south west] at (b5.north west) {3.7--3.9};
+  \draw[seta] (a1) -- (a2);
+  \draw[seta] (a2) -- (a3);
+  \draw[seta] (a3.south) to[out=-90, in=90] ($(b1.north east)+(-0.4,0)$);
+  \draw[seta] (b1) -- (b2);
+  \draw[seta] (b2) -- (b3);
+  \draw[seta] (b3) -- (b4);
+  \draw[seta] (b4) -- (b5);
+\end{tikzpicture}
+\caption{O caminho do artigo. A primeira linha monta a mecânica de sistemas com vínculos; a segunda aplica o mesmo roteiro
+à gravitação, com o eletromagnetismo como ensaio.}\label{fig:mapa}
+\end{figure*}
+
+\paragraph{Convenções.} A assinatura é $(-,+,+,+)$. Índices gregos vão de 0 a 3 e índices latinos de 1 a 3, exceto na
+Seção~\ref{sec:mecanica}, em que $i, j, k$ numeram as $n$ coordenadas generalizadas. O tensor de Riemann é
+$R^\rho{}_{\sigma\mu\nu} = \partial_\mu\Gamma^\rho{}_{\nu\sigma} - \partial_\nu\Gamma^\rho{}_{\mu\sigma} + \Gamma^\rho{}_{\mu\lambda}\Gamma^\lambda{}_{\nu\sigma}
+- \Gamma^\rho{}_{\nu\lambda}\Gamma^\lambda{}_{\mu\sigma}$, com $R_{\mu\nu} = R^\lambda{}_{\mu\lambda\nu}$. Para a curvatura
+extrínseca usamos o sinal de Wald~\cite{wald}, oposto ao de Misner, Thorne e Wheeler~\cite{mtw}. Nas seções de gravitação
+usamos $c = 1$ e mantemos $G$; na Seção~\ref{sec:maxwell}, sobre o eletromagnetismo, usamos o SI. O símbolo
+$\mathcal{L}$ com um campo vetorial no índice ($\mathcal{L}_n$, $\mathcal{L}_t$, $\mathcal{L}_{\vec N}$,
+$\mathcal{L}_\xi$) é a derivada de Lie; nos demais casos ($\mathcal{L}_M$, $\mathcal{L}_{EM}$, $\mathcal{L}_{ADM}$), é
+uma densidade lagrangiana.
+
+% =====================================================================
+\section{A Mecânica dos Sistemas com Vínculos}\label{sec:mecanica}
+
+Esta seção reúne a mecânica de sistemas com vínculos que será aplicada à gravitação. A ideia central é a seguinte:
+quando uma teoria usa mais variáveis do que os seus graus de liberdade físicos, a transformação de Legendre deixa de ser
+inversível, e surgem relações entre coordenadas e momentos, os vínculos. O algoritmo de Dirac determina todos os vínculos
+e identifica quais variáveis podem ser alteradas por uma transformação de calibre sem mudar o estado físico.
+
+\subsection{O ponto de partida: lagrangiana e hamiltoniana}
+
+Considere um sistema mecânico qualquer: um pêndulo, uma partícula num campo externo, um conjunto de osciladores. Em cada
+instante, a sua configuração é um ponto de um espaço de configuração $\mathcal{Q}$ de dimensão $n$, descrito por
+coordenadas generalizadas $q^i(t)$, $i = 1, \dots, n$. A dinâmica está codificada numa função, a lagrangiana
+$L(q^i, \dot q^i)$, e a trajetória física entre os instantes $t_1$ e $t_2$ é aquela que torna estacionária a ação
+\[
+  S[q] = \int_{t_1}^{t_2} L(q^i, \dot q^i)\,dt .
+\]
+
+Para encontrar essa trajetória, perturbamos o caminho, $q^i \to q^i + \delta q^i$, mantendo as extremidades fixas,
+$\delta q^i(t_1) = \delta q^i(t_2) = 0$. O termo que contém $\delta\dot q^i$ é integrado por partes, e a variação da ação
+fica
+\begin{multline*}
+  \delta S = \int_{t_1}^{t_2}\left(\frac{\partial L}{\partial q^i} - \frac{d}{dt}\frac{\partial L}{\partial\dot q^i}\right)\delta q^i\,dt\\
+  + \left[\frac{\partial L}{\partial\dot q^i}\,\delta q^i\right]_{t_1}^{t_2}.
+\end{multline*}
+O termo de bordo se anula pelas condições nas extremidades e, como $\delta q^i$ é arbitrário no interior, exigir
+$\delta S = 0$ é exigir que o parêntese se anule. Ou seja, obtemos as equações de Euler–Lagrange,
+\[
+  \frac{\partial L}{\partial q^i} - \frac{d}{dt}\left(\frac{\partial L}{\partial\dot q^i}\right) = 0 .
+\]
+
+A descrição hamiltoniana troca as velocidades pelos momentos. Definimos os momentos canonicamente conjugados como
+\[
+  p_i \equiv \frac{\partial L}{\partial\dot q^i},
+\]
+o que leva o par $(q, \dot q)$, um ponto do fibrado tangente $T\mathcal{Q}$, ao par $(q, p)$, um ponto do fibrado
+cotangente $T^*\mathcal{Q}$: o espaço de fase, de dimensão $2n$. Essa troca, a transformação de Legendre, só leva a uma
+descrição equivalente se for possível escrever as velocidades em função dos momentos. Pelo teorema da função implícita,
+isso é possível, localmente, quando a matriz hessiana da lagrangiana é inversível:
+\[
+  \det W \neq 0, \qquad W_{ij} \equiv \frac{\partial^2 L}{\partial\dot q^i\,\partial\dot q^j}.
+\]
+Por exemplo, para $n = 1$ e $L = \tfrac12 m(q)\,\dot q^2 - V(q)$, com $m(q) > 0$, temos $p = m(q)\,\dot q$, e a inversão
+é imediata: $\dot q = p/m(q)$.
+
+Quando a hessiana é inversível, definimos a hamiltoniana
+\[
+  H(q, p) = p_i\,\dot q^i(q, p) - L\big(q, \dot q(q, p)\big).
+\]
+De onde vêm as equações de Hamilton? Da diferencial de $H$. Os termos em $d\dot q^i$ se cancelam pela própria definição
+de $p_i$:
+\begin{align*}
+  dH &= \dot q^i\,dp_i + p_i\,d\dot q^i - \frac{\partial L}{\partial q^i}\,dq^i - \frac{\partial L}{\partial\dot q^i}\,d\dot q^i\\
+     &= \dot q^i\,dp_i - \frac{\partial L}{\partial q^i}\,dq^i .
+\end{align*}
+Comparando com $dH = (\partial H/\partial p_i)\,dp_i + (\partial H/\partial q^i)\,dq^i$, lemos
+$\partial H/\partial p_i = \dot q^i$ e $\partial H/\partial q^i = -\partial L/\partial q^i$. Até aqui, nenhuma equação de
+movimento foi usada. A equação de Euler–Lagrange, escrita como $\dot p_i = \partial L/\partial q^i$, completa o par:
+\[
+  \dot q^i = \frac{\partial H}{\partial p_i}, \qquad \dot p_i = -\frac{\partial H}{\partial q^i}.
+\]
+São $2n$ equações de primeira ordem, equivalentes às equações de Euler–Lagrange sempre que a hessiana é inversível.
+
+O espaço de fase carrega ainda uma estrutura própria, expressa pelos parênteses de Poisson,
+\[
+  \{F, G\} \equiv \sum_{k=1}^{n}\left(\frac{\partial F}{\partial q^k}\frac{\partial G}{\partial p_k}
+    - \frac{\partial F}{\partial p_k}\frac{\partial G}{\partial q^k}\right).
+\]
+Pela regra da cadeia e pelas equações de Hamilton, qualquer função $F(q, p)$ sem dependência explícita no tempo
+evolui como
+\[
+  \dot F = \frac{\partial F}{\partial q^k}\,\dot q^k + \frac{\partial F}{\partial p_k}\,\dot p_k = \{F, H\},
+\]
+e, aplicada às próprias coordenadas, essa regra devolve $\dot q^i = \{q^i, H\}$ e $\dot p_i = \{p_i, H\}$. Por meio dos
+parênteses de Poisson, a hamiltoniana gera a evolução temporal de qualquer função do espaço de fase.
+
+Tudo o que foi feito até aqui supõe que a hessiana seja inversível. O que acontece quando ela não é?
+
+\subsection{Quando a transformação de Legendre falha}\label{sec:legendre}
+
+Em teorias com invariância de calibre, como o eletromagnetismo e a própria Relatividade Geral, a hipótese falha:
+$\det W = 0$, e a hessiana tem posto $r < n$. A consequência aparece já na forma como os momentos respondem a uma mudança
+das velocidades com as coordenadas fixas,
+\[
+  \delta p_i = W_{ij}\,\delta\dot q^j .
+\]
+Se $v \neq 0$ pertence ao núcleo da hessiana, $W_{ij}v^j = 0$, então mudar as velocidades na direção de $v$ não muda os
+momentos. Essas componentes da velocidade não podem ser recuperadas a partir de $p$, e a imagem da transformação de
+Legendre deixa de cobrir o espaço de fase: ela fica restrita a uma subvariedade de dimensão $n + r$.
+
+Supondo o posto constante, essa superfície é descrita por $M = n - r$ relações independentes entre coordenadas e
+momentos, sem nenhuma derivada temporal. São os chamados \emph{vínculos primários}:
+\[
+  \varphi_m(q, p) \approx 0, \qquad m = 1, \dots, M .
+\]
+A dinâmica fica restrita à superfície de vínculo $\Gamma_c$, de dimensão $2n - M = n + r$. Os vínculos secundários,
+que aparecerão na Seção~\ref{sec:dirac}, podem restringi-la ainda mais; usaremos o mesmo símbolo $\Gamma_c$ para a
+superfície definida por todos os vínculos.
+
+O símbolo $\approx$ merece atenção. Ele é a ``igualdade fraca'' de Dirac: a equação vale sobre $\Gamma_c$, mas os
+parênteses de Poisson devem ser calculados no espaço de fase inteiro e só depois restringidos à superfície. Um exemplo
+mostra por que a ordem importa. Com o vínculo $\varphi = p_1$, a função $\varphi$ se anula em $\Gamma_c$, mas
+\[
+  \{q^1, \varphi\} = \frac{\partial q^1}{\partial q^k}\frac{\partial p_1}{\partial p_k}
+  - \frac{\partial q^1}{\partial p_k}\frac{\partial p_1}{\partial q^k} = 1 \neq 0 .
+\]
+Se tivéssemos imposto $p_1 = 0$ antes de derivar, teríamos obtido, erradamente, zero.
+
+A hamiltoniana canônica $H_c = p_i\dot q^i - L$ continua bem definida sobre $\Gamma_c$, porque não depende das velocidades
+que ficaram indeterminadas. De fato, tratando $p_i$ como variável independente, a derivada em relação às velocidades é
+\[
+  \frac{\partial H_c}{\partial\dot q^j}\bigg|_{q,p} = p_j - \frac{\partial L}{\partial\dot q^j},
+\]
+que se anula sobre a imagem da transformação de Legendre. O que não é única é a extensão de $H_c$ para fora de
+$\Gamma_c$: como os vínculos se anulam sobre $\Gamma_c$, podemos somar a $H_c$ qualquer combinação deles sem alterar o
+seu valor sobre a superfície. A dinâmica mais geral compatível com as equações de Euler–Lagrange é gerada pela
+\emph{hamiltoniana total}
+\[
+  H_T = H_c + \lambda^m\,\varphi_m ,
+\]
+em que os multiplicadores $\lambda^m(t)$ fazem as vezes das velocidades que não puderam ser escritas em termos dos
+momentos. A evolução de uma função de fase passa a ser
+\[
+  \dot F \approx \{F, H_T\} = \{F, H_c\} + \lambda^m\{F, \varphi_m\}.
+\]
+Há, portanto, uma parte determinada, gerada por $H_c$, e uma parte que depende dos multiplicadores, gerada pelos próprios
+vínculos. Alguns desses multiplicadores ainda podem ser fixados, como veremos a seguir; os que permanecerem arbitrários
+descrevem a liberdade de calibre. Essa evolução mantém o sistema sobre a superfície de vínculo?
+
+\subsection{O algoritmo de Dirac: consistência e classes}\label{sec:dirac}
+
+Não necessariamente, e por isso essa condição precisa ser imposta. Um sistema que começa sobre $\Gamma_c$ precisa
+permanecer nela, o que exige que os vínculos primários sejam preservados pela evolução, $\dot\varphi_m \approx \{\varphi_m, H_T\} \approx 0$. Usando a
+hamiltoniana total, obtemos as \emph{condições de consistência}
+\[
+  \{\varphi_m, H_c\} + \lambda^k\{\varphi_m, \varphi_k\} \approx 0 .
+\]
+Cada uma dessas condições leva a um de três resultados: (i) é satisfeita identicamente sobre $\Gamma_c$, sem dar
+informação nova; (ii) fixa parte dos multiplicadores $\lambda^k$; ou (iii) produz uma relação nova, $\chi(q, p) \approx 0$,
+que não envolve os multiplicadores. Excluímos o caso em que a condição é inconsistente (do tipo $1 = 0$), que indica uma
+lagrangiana sem soluções. No caso (iii), temos um \emph{vínculo secundário}, que precisa passar pelo mesmo teste. O
+algoritmo de Dirac repete esse processo até que nenhum vínculo novo apareça, como mostra a Figura~\ref{fig:dirac}. Os
+multiplicadores que permanecem arbitrários no final correspondem à liberdade de calibre da teoria.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  cx/.style={draw=borda, fill=claro, rounded corners=3pt, align=center, inner sep=4pt, font=\small, minimum height=0.8cm},
+  seta/.style={-{Stealth[length=2mm]}, thick, color=acc},
+  tr/.style={seta, dashed}]
+  \node[cx, draw=acc] (p) at (0,0) {vínculos primários $\varphi_m \approx 0$};
+  \node[cx] (c) at (0,-1.05) {consistência: $\{\varphi, H_c\} + \lambda^k\{\varphi, \varphi_k\} \approx 0$};
+  \node[cx, text width=3.0cm] (i) at (-4.2,-2.3) {(i) $0 = 0$};
+  \node[cx, text width=3.0cm] (ii) at (0,-2.3) {(ii) fixa parte dos $\lambda^k$};
+  \node[cx, text width=3.0cm] (iii) at (4.2,-2.3) {(iii) $\chi \approx 0$: secundário};
+  \node[cx] (f) at (0,-3.5) {nenhum vínculo novo: classificar todos os $\Phi_j$};
+  \node[cx, draw=acc, text width=5.4cm] (c1) at (-3.2,-4.75) {1ª classe: $\{\Phi_i, \Phi_j\} \approx 0\ \forall j$\\{\scriptsize geram calibre}};
+  \node[cx, text width=5.4cm] (c2) at (3.2,-4.75) {2ª classe: algum $\{\Phi_i, \Phi_j\} \not\approx 0$\\{\scriptsize parênteses de Dirac}};
+  \draw[seta] (p) -- (c);
+  \draw[seta] (c.south) -- ++(0,-0.25) -| (i.north);
+  \draw[seta] (c.south) -- (ii.north);
+  \draw[seta] (c.south) -- ++(0,-0.25) -| (iii.north);
+  \draw[tr] (iii.east) -- ++(0.35,0) |- node[pos=0.75, above, font=\scriptsize\color{cinza}] {repetir com $\chi$} (c.east);
+  \draw[seta] (i.south) |- ($(f.north west)!0.15!(f.north east) + (0,0.25)$) -- ($(f.north west)!0.15!(f.north east)$);
+  \draw[seta] (ii.south) -- (f.north);
+  \draw[tr] (iii.south) |- ($(f.north west)!0.85!(f.north east) + (0,0.25)$) -- ($(f.north west)!0.85!(f.north east)$);
+  \draw[seta] (f.south) -- ++(0,-0.25) -| (c1.north);
+  \draw[seta] (f.south) -- ++(0,-0.25) -| (c2.north);
+\end{tikzpicture}
+\caption{O algoritmo de Dirac. Cada vínculo passa pela condição de consistência; um vínculo secundário volta ao teste até
+que nada novo apareça. No fim, os vínculos são separados em primeira e segunda classe.}\label{fig:dirac}
+\end{figure*}
+
+Quando o algoritmo termina, Dirac classifica o conjunto final de vínculos $\Phi_j$, primários e secundários, pela sua
+álgebra de Poisson. Um vínculo $\Phi_i$ é de \emph{primeira classe} se o seu parêntese com todos os outros se anula
+fracamente,
+\[
+  \{\Phi_i, \Phi_j\} \approx 0 \quad\text{para todo } j,
+\]
+e de \emph{segunda classe} caso contrário (mais precisamente, escolhe-se uma base de vínculos com o maior número possível
+de combinações de primeira classe). Os vínculos primários de primeira classe geram transformações de calibre, e isso se lê
+diretamente na evolução: os seus multiplicadores não são fixados pela consistência, e o termo correspondente em
+$\{F, H_T\}$ altera $F$ de um modo que nenhuma condição física determina. A afirmação de que \emph{todos} os vínculos de
+primeira classe, inclusive os secundários, geram transformações de calibre é a chamada conjectura de Dirac. Ela vale nos
+casos tratados aqui, o eletromagnetismo e a Relatividade Geral, mas admite contraexemplos~\cite{ht}. Os vínculos de
+segunda classe, por sua vez, não geram calibre: aparecem em número par, eliminam pares de variáveis canônicas e são
+tratados com os parênteses de Dirac~\cite{dirac64,ht}.
+
+Qual é o sistema mais simples em que todas essas etapas aparecem e cuja hamiltoniana tem a mesma estrutura que a da
+gravitação?
+
+\subsection{Um exemplo: a partícula relativística reparametrizada}
+
+É a partícula relativística livre. Em vez de descrevê-la pelo tempo $t$ de um observador, descrevemos a sua linha de
+mundo por um parâmetro qualquer $\sigma$, e a ação é proporcional ao tempo próprio ao longo dessa linha,
+\[
+  S = -mc\int\sqrt{-\eta_{\mu\nu}\dot x^\mu\dot x^\nu}\,d\sigma, \qquad \dot x^\mu = \frac{dx^\mu}{d\sigma}.
+\]
+A ação não depende do parâmetro escolhido. Sob uma troca $\sigma \mapsto \tilde\sigma(\sigma)$, com
+$d\tilde\sigma/d\sigma > 0$, vale
+$\sqrt{-\dot x\cdot\dot x}\,d\sigma = \sqrt{-x'\cdot x'}\,d\tilde\sigma$, com $x' = dx/d\tilde\sigma$. Essa invariância por
+reparametrização é uma simetria de calibre e, pelo que vimos na Seção~\ref{sec:legendre}, deve tornar a hessiana
+singular.
+
+Escrevendo $s = \sqrt{-\dot x\cdot\dot x}$ e $\dot x_\mu = \eta_{\mu\nu}\dot x^\nu$, temos
+$\partial s/\partial\dot x^\mu = -\dot x_\mu/s$. Daí saem os momentos e a hessiana:
+\begin{align*}
+  p_\mu &= \frac{\partial L}{\partial\dot x^\mu} = \frac{mc\,\dot x_\mu}{s},\\
+  W_{\mu\nu} &= \frac{\partial p_\mu}{\partial\dot x^\nu} = \frac{mc}{s}\left(\eta_{\mu\nu} + \frac{\dot x_\mu\dot x_\nu}{s^2}\right).
+\end{align*}
+Como $\dot x\cdot\dot x = -s^2$, a hessiana aplicada à própria velocidade dá
+\[
+  W_{\mu\nu}\dot x^\nu = \frac{mc}{s}\left(\dot x_\mu - \dot x_\mu\right) = 0 .
+\]
+Ou seja, a velocidade está no núcleo da hessiana: é a direção em que uma reparametrização altera $\dot x^\mu$. Como
+$\dot x$ é tipo tempo, o subespaço ortogonal a ele tem dimensão 3 e é complementar a $\dot x$; nele, a matriz age como
+$(mc/s)\,\eta$, que é injetiva. O posto é, portanto, 3, e há $M = 4 - 3 = 1$ vínculo primário.
+
+A mesma identidade $\dot x\cdot\dot x = -s^2$ fornece esse vínculo e a hamiltoniana canônica:
+\begin{align*}
+  \eta^{\mu\nu}p_\mu p_\nu &= \frac{m^2c^2\,(\dot x\cdot\dot x)}{s^2} = -m^2c^2,\\
+  p_\mu\dot x^\mu - L &= \frac{mc\,(\dot x\cdot\dot x)}{s} + mc\,s = 0 .
+\end{align*}
+A primeira linha é a condição de camada de massa, que se torna o vínculo
+$\varphi = \eta^{\mu\nu}p_\mu p_\nu + m^2c^2 \approx 0$. A segunda mostra que a hamiltoniana canônica se anula
+identicamente, $H_c \equiv 0$, de modo que a hamiltoniana total é apenas o vínculo multiplicado por um coeficiente
+arbitrário,
+\[
+  H_T = \lambda\,\varphi .
+\]
+A consistência é imediata, $\{\varphi, \lambda\varphi\} = 0$: não há vínculo secundário, e $\varphi$ é de primeira
+classe. A evolução gerada por $H_T$ é
+\[
+  \dot x^\mu = \{x^\mu, H_T\} = \lambda\,\frac{\partial\varphi}{\partial p_\mu} = 2\lambda\,p^\mu .
+\]
+Como $p^\mu \propto \dot x^\mu$, o vínculo desloca o ponto ao longo da própria linha de mundo, e o multiplicador
+$\lambda$ determina apenas a taxa com que $\sigma$ a percorre. A transformação de calibre gerada por $\varphi$ é,
+portanto, a reparametrização.
+
+Com $H_c = 0$, a energia da partícula aparece quando fixamos o calibre. Escolhendo $x^0 = c\sigma$, isto é, $\sigma = t$,
+o vínculo vira uma equação para $p_0$: com $\eta^{00} = -1$, a condição $-p_0^2 + |\mathbf{p}|^2 + m^2c^2 = 0$ dá, para
+$\dot x^0 > 0$,
+\[
+  -c\,p_0 = \sqrt{|\mathbf{p}|^2c^2 + m^2c^4}.
+\]
+Na ação canônica $\int p_\mu\,dx^\mu$, o termo $p_0\,dx^0 = c\,p_0\,dt$ faz o papel de $-H\,dt$. Assim, depois de fixado
+o calibre, $H = -c\,p_0$ é a hamiltoniana que gera a evolução de $(x^i, p_i)$ em $t$, e ela é a energia relativística
+usual.
+
+Em resumo: quando a ação é invariante por reparametrizações do parâmetro de evolução, a hamiltoniana canônica é uma
+combinação de vínculos, e uma hamiltoniana no sentido usual só aparece depois que se escolhe um parâmetro de tempo. A
+Relatividade Geral é invariante por difeomorfismos, que incluem as reparametrizações do tempo. A sua hamiltoniana tem a
+mesma estrutura?
+
+% =====================================================================
+\section{A Gravitação em Forma Hamiltoniana}\label{sec:gravitacao}
+
+Para escrever a Relatividade Geral em forma hamiltoniana, é preciso escolher um parâmetro de evolução. A estratégia de
+ADM é folhear o espaço-tempo por hipersuperfícies espaciais e tomar a geometria de cada uma delas como o estado do
+sistema~\cite{adm}.
+
+\subsection{Fatiando o espaço-tempo: lapso e deslocamento}
+
+Imagine o espaço-tempo como um bloco quadridimensional cortado, como um pão de forma, em fatias espaciais. Para que isso
+seja possível, supomos que $(\mathcal{M}, g_{\mu\nu})$ seja globalmente hiperbólico, o que implica que $\mathcal{M}$ é
+difeomorfo a $\mathbb{R}\times\Sigma$, com $\Sigma$ uma variedade tridimensional que tomamos compacta, orientável e sem
+bordo (isto é, fechada). Uma função de tempo global $t$, cujas superfícies de nível $\Sigma_t = \{t = \text{const}\}$
+são hipersuperfícies de Cauchy tipo espaço, define uma \emph{folheação}. A normal unitária às fatias, orientada para o
+futuro, é proporcional ao gradiente de $t$:
+\begin{gather*}
+  n_\mu = -N\,\nabla_\mu t, \qquad n_\mu n^\mu = -1,\\
+  N = \left(-g^{\mu\nu}\nabla_\mu t\,\nabla_\nu t\right)^{-1/2} > 0,
+\end{gather*}
+em que o valor de $N$ é fixado pela normalização. A métrica que cada fatia herda do espaço-tempo é
+\[
+  h_{\mu\nu} = g_{\mu\nu} + n_\mu n_\nu ,
+\]
+e ela é puramente espacial, porque $h_{\mu\nu}n^\nu = n_\mu + n_\mu(n_\nu n^\nu) = 0$. Em linguagem geométrica, o
+\emph{pullback} de $g$ pela inclusão $\Sigma_t \hookrightarrow \mathcal{M}$ é a métrica induzida na fatia, e $h_{\mu\nu}$
+é a sua extensão ao espaço-tempo que se anula ao longo de $n$. A 3-métrica $h_{ij}$ será a variável de configuração da
+teoria.
+
+Como passamos de uma fatia para a seguinte? O vetor de evolução temporal $t^\mu = (\partial/\partial t)^\mu$, que
+satisfaz $t^\mu\nabla_\mu t = 1$, decompõe-se numa parte normal e numa parte tangente às fatias:
+\[
+  t^\mu = N\,n^\mu + N^\mu .
+\]
+O \emph{lapso} $N = -t^\mu n_\mu$ mede o tempo próprio entre duas fatias ao longo da normal, $d\tau = N\,dt$. O
+\emph{deslocamento} $N^\mu$, tangente às fatias, mede quanto a curva de coordenadas espaciais constantes se afasta da
+normal ao passar de uma fatia para a seguinte. A Figura~\ref{fig:folheacao} mostra o triângulo formado por esses dois
+passos. Como eles são ortogonais, o intervalo é dado por um ``teorema de Pitágoras'' com o sinal lorentziano no passo
+temporal, o que leva à forma ADM do elemento de linha:
+\begin{multline*}
+  ds^2 = -N^2\,dt^2\\
+  + h_{ij}\left(dx^i + N^i\,dt\right)\left(dx^j + N^j\,dt\right).
+\end{multline*}
+As dez componentes de $g_{\mu\nu}$ se repartem em um lapso, três componentes do deslocamento e seis da 3-métrica.
+Veremos na Seção~\ref{sec:vinculos} que, ao contrário de $h_{ij}$, o lapso e o deslocamento não têm dinâmica própria:
+são multiplicadores de Lagrange.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.72, seta/.style={-{Stealth[length=2.2mm]}, very thick}]
+  \filldraw[draw=borda, fill=claro] (0,0) -- (6.6,0) -- (7.8,1.3) -- (1.2,1.3) -- cycle;
+  \filldraw[draw=borda, fill=claro, fill opacity=0.85] (0,2.9) -- (6.6,2.9) -- (7.8,4.2) -- (1.2,4.2) -- cycle;
+  \node[font=\small, anchor=west] at (7.25,0.35) {$\Sigma_t$};
+  \node[font=\small, anchor=west] at (7.25,3.25) {$\Sigma_{t+dt}$};
+  \coordinate (P) at (2.4,0.6);
+  \coordinate (R) at (2.4,3.5);
+  \coordinate (Q) at (5.0,3.5);
+  \draw[seta, color=lapso] (P) -- (R);
+  \draw[seta, color=desl] (R) -- (Q);
+  \draw[seta, color=acc] (P) -- (Q);
+  \draw[cinza] ($(R)+(0,-0.3)$) -- ++(0.3,0) -- ++(0,0.3);
+  \fill (P) circle (1.6pt) node[below left, font=\small] {$P$};
+  \fill (Q) circle (1.6pt) node[above right, font=\small] {$Q$};
+  \node[font=\small, color=lapso, left] at (2.4,2.05) {$N\,dt$};
+  \node[font=\small, color=desl, above] at (3.7,3.5) {$N^i\,dt$};
+  \node[font=\small, color=acc, right] at (3.85,1.95) {$t^\mu\,dt$};
+\end{tikzpicture}
+\caption{A folheação. O ponto $P$ em $\Sigma_t$ e o ponto $Q$, com as mesmas coordenadas espaciais em $\Sigma_{t+dt}$,
+estão ligados por $t^\mu\,dt$, que se decompõe num passo $N\,dt$ ao longo da normal e num passo $N^i\,dt$ ao longo da
+fatia. Adaptada de~\cite{mtw}.}\label{fig:folheacao}
+\end{figure}
+
+A 3-métrica determina as distâncias medidas \emph{dentro} da fatia, mas não diz como a fatia está curvada dentro do
+espaço-tempo. Que grandeza descreve essa segunda informação?
+
+\subsection{A curvatura extrínseca}
+
+Pense numa folha de papel enrolada na forma de um cilindro. Uma formiga que caminha sobre ela não percebe curvatura
+alguma, e de fato o cilindro é plano por dentro: a sua curvatura intrínseca se anula. Mas, vista de fora, a folha está
+claramente curvada. Essa curvatura ``de fora'' é medida pela \emph{curvatura extrínseca}, que descreve como a normal
+varia quando nos deslocamos ao longo da fatia, isto é, se normais vizinhas se abrem ou se fecham (Figura~\ref{fig:K}).
+Matematicamente, ela é metade da derivada de Lie da 3-métrica ao longo da normal,
+\[
+  K_{ij} = \tfrac12\,\mathcal{L}_n h_{ij} = \frac{1}{2N}\left(\dot h_{ij} - D_iN_j - D_jN_i\right),
+\]
+em que $\dot h_{ij} = \partial_t h_{ij}$, $N_i = h_{ij}N^j$ e $D_i$ é a derivada covariante de Levi-Civita de $h_{ij}$.
+Com o sinal que adotamos, o traço $K = h^{ij}K_{ij} = \nabla_\mu n^\mu$ é positivo quando as normais se abrem.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.78, nn/.style={-{Stealth[length=2mm]}, thick, color=acc}]
+  \draw[very thick] (0,0) -- (3,0);
+  \foreach \x in {0.5,1.5,2.5} {\draw[nn] (\x,0) -- (\x,1.1);}
+  \node[font=\small] at (1.5,-0.45) {(a) $K_{ij} = 0$};
+  \node[font=\scriptsize, color=cinza] at (1.5,-0.9) {normais paralelas};
+  \begin{scope}[xshift=5.6cm, yshift=-2.6cm]
+    \draw[very thick] (60:2.6) arc (60:120:2.6);
+    \foreach \a in {70,90,110} {\draw[nn] (\a:2.6) -- (\a:3.7);}
+    \node[font=\small] at (0,2.15) {(b) $K > 0$};
+    \node[font=\scriptsize, color=cinza] at (0,1.7) {normais que se abrem};
+  \end{scope}
+\end{tikzpicture}
+\caption{A curvatura extrínseca. (a) Numa fatia plana, as normais são paralelas e $K_{ij} = 0$. (b) Numa fatia curva, as
+normais se abrem, e andar ao longo de $n$ estica a métrica da fatia: $K > 0$.}\label{fig:K}
+\end{figure}
+
+De onde vem a segunda forma dessa expressão? Em coordenadas, a derivada de Lie de um tensor covariante é
+$(\mathcal{L}_V T)_{\mu\nu} = V^\lambda\partial_\lambda T_{\mu\nu} + T_{\lambda\nu}\,\partial_\mu V^\lambda
++ T_{\mu\lambda}\,\partial_\nu V^\lambda$. Com $V = Nn$ e $T = h$, as derivadas de $N$ aparecem sempre multiplicadas por
+$h_{\lambda\nu}n^\lambda = 0$ e somem, de modo que $\mathcal{L}_{Nn}h = N\,\mathcal{L}_n h$. Como
+$t^\mu = Nn^\mu + N^\mu$, a derivada de Lie ao longo de $t$ se separa em $\mathcal{L}_t h = \mathcal{L}_{Nn}h + \mathcal{L}_{\vec N}h$,
+e portanto
+\[
+  K_{ij} = \frac{1}{2N}\left(\mathcal{L}_t h - \mathcal{L}_{\vec N} h\right)_{ij}.
+\]
+Nas coordenadas adaptadas $(t, x^i)$, $t^\mu = \delta^\mu_t$ e $(\mathcal{L}_t h)_{ij} = \dot h_{ij}$. Já o deslocamento
+é tangente às fatias, e a sua derivada de Lie pode ser escrita com a derivada covariante de $h$:
+\begin{align*}
+  (\mathcal{L}_{\vec N} h)_{ij} &= N^k\partial_k h_{ij} + h_{kj}\,\partial_i N^k + h_{ik}\,\partial_j N^k\\
+  &= D_iN_j + D_jN_i ,
+\end{align*}
+porque $D$ não tem torção e é compatível com $h$: ao trocar as derivadas parciais por covariantes, os símbolos de
+Christoffel se cancelam. Os termos $D_iN_j$ subtraem de $\dot h_{ij}$ a variação que se deve apenas ao deslocamento das
+coordenadas espaciais de uma fatia para a seguinte; o que resta mede a variação de $h_{ij}$ ao longo da normal.
+
+Temos, assim, as duas grandezas que descrevem cada fatia: $h_{ij}$, que fará o papel de coordenada, e $K_{ij}$, que
+contém a sua derivada temporal. A curvatura escalar $\Rq$, que aparece na ação de Einstein–Hilbert, pode ser escrita
+apenas com essas grandezas e com as suas derivadas espaciais?
+
+\subsection{A equação de Gauss–Codazzi}
+
+Pode, a menos de uma divergência total. A contração dupla da equação de Gauss, somada a uma identidade que usa apenas a
+definição do tensor de Ricci, reescreve a curvatura escalar quadridimensional em termos de quantidades da fatia (a conta
+completa está no Apêndice~\ref{ap:gauss}):
+\begin{multline*}
+  \Rq = \Rt + K_{ij}K^{ij} - K^2\\
+  - 2\nabla_\mu\left(n^\nu\nabla_\nu n^\mu - n^\mu\nabla_\nu n^\nu\right).
+\end{multline*}
+Chamamos essa relação de equação de Gauss–Codazzi, como é comum nos textos sobre o formalismo ADM, embora ela use apenas
+a equação de Gauss; a equação de Codazzi propriamente dita relaciona a projeção mista do tensor de Ricci,
+$h_\mu{}^\alpha R_{\alpha\nu}n^\nu$, às derivadas espaciais de $K_{ij}$. Fora do último termo, as derivadas temporais de
+$h_{ij}$ aparecem apenas em $K_{ij}$, e só em primeira ordem; $\Rt$, a curvatura escalar da 3-métrica, contém apenas
+derivadas espaciais. O último termo é uma divergência total. Integrado na ação, ele vira um termo de bordo, cancelado
+pelo termo de Gibbons–Hawking–York~\cite{gh,york}. Com isso, a lagrangiana passa a conter apenas derivadas temporais
+primeiras da métrica, que é o que a transformação de Legendre exige.
+
+Antes de aplicar essa decomposição à ação de Einstein–Hilbert, aplicamos o algoritmo de Dirac a uma teoria de campo mais
+simples, o eletromagnetismo, que também tem uma componente do campo sem dinâmica própria.
+
+\subsection{Um ensaio: o campo eletromagnético}\label{sec:maxwell}
+
+Considere o campo eletromagnético livre no espaço-tempo de Minkowski, em unidades SI. A variável de configuração é o quadripotencial $A_\mu = (-\phi/c, \mathbf{A})$, e a teoria deve ser invariante pela
+transformação de calibre $A_\mu \mapsto A_\mu + \partial_\mu\Lambda$. O tensor de campo
+$F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ é invariante, com $F_{i0} = E_i/c$, e a densidade lagrangiana é
+\[
+  \mathcal{L}_M = -\frac{1}{4\mu_0}F_{\mu\nu}F^{\mu\nu} = \frac{\varepsilon_0}{2}E^2 - \frac{B^2}{2\mu_0}.
+\]
+As suas equações de Euler–Lagrange são as equações de Maxwell no vácuo, $\partial_\mu F^{\mu\nu} = 0$. O que nos
+interessa, porém, é a estrutura hamiltoniana.
+
+Comecemos pelos momentos. Com $x^0 = ct$, o campo elétrico é $E_i = cF_{i0} = c\,\partial_i A_0 - \dot A_i$, e
+$\mathbf{B} = \nabla\times\mathbf{A}$ não contém velocidades. Como $F_{\mu\nu}$ é antissimétrico, a derivada
+$\partial_0 A_0$ não aparece em nenhuma de suas componentes, e a velocidade $\dot A_0$ não aparece na lagrangiana:
+\begin{align*}
+  \pi^0 &= \frac{\partial\mathcal{L}_M}{\partial\dot A_0} = 0,\\
+  \pi^i &= \frac{\partial\mathcal{L}_M}{\partial\dot A_i} = \varepsilon_0 E_j\,\frac{\partial E_j}{\partial\dot A_i} = -\varepsilon_0 E_i .
+\end{align*}
+A relação $\pi^0 \approx 0$ é um vínculo primário, do tipo discutido na Seção~\ref{sec:legendre}. Para os $A_i$, ao
+contrário, a transformação de Legendre pode ser invertida: $\dot A_i = c\,\partial_i A_0 + \pi^i/\varepsilon_0$.
+
+Passemos à hamiltoniana canônica. Escrevendo $\mathcal{L}_M = \pi^i\pi^i/2\varepsilon_0 - B^2/2\mu_0$,
+\begin{align*}
+  \pi^i\dot A_i - \mathcal{L}_M
+  &= \frac{\pi^i\pi^i}{\varepsilon_0} + c\,\pi^i\partial_i A_0 - \frac{\pi^i\pi^i}{2\varepsilon_0} + \frac{B^2}{2\mu_0}\\
+  &= \frac{\pi^i\pi^i}{2\varepsilon_0} + \frac{B^2}{2\mu_0} + c\,\pi^i\partial_i A_0 .
+\end{align*}
+O último termo pode ser reescrito como $\partial_i(cA_0\pi^i) - cA_0\,\partial_i\pi^i$; para campos que se anulam no
+infinito, a divergência integra a zero, e ficamos com
+\begin{align*}
+  H_c &= \int d^3x\left[\frac{\pi^i\pi^i}{2\varepsilon_0} + \frac{B^2}{2\mu_0} - cA_0\,\partial_i\pi^i\right],\\
+  H_T &= H_c + \int d^3x\,\lambda\,\pi^0 .
+\end{align*}
+Os dois primeiros termos formam a energia do campo. O último, com $A_0 = -\phi/c$, é $\phi\,\partial_i\pi^i$: o potencial
+escalar aparece multiplicando $\partial_i\pi^i$, como um multiplicador de Lagrange. Como se trata de um campo, há um
+vínculo $\pi^0(\mathbf{x})$ e um multiplicador $\lambda(\mathbf{x})$ em cada ponto do espaço.
+
+Resta a consistência. Para campos, os parênteses de Poisson viram integrais de derivadas funcionais, e basta a regra
+$\{A_i(\mathbf{x}), \pi^j(\mathbf{y})\} = \delta_i^j\,\delta^3(\mathbf{x} - \mathbf{y})$, e a mesma para $A_0$ e $\pi^0$.
+A consistência do vínculo primário dá
+\[
+  \dot\pi^0 = \{\pi^0, H_T\} = -\frac{\delta H_c}{\delta A_0} = c\,\partial_i\pi^i \approx 0 ,
+\]
+um vínculo secundário, $\mathcal{G} \equiv \partial_i\pi^i = -\varepsilon_0\nabla\cdot\mathbf{E} \approx 0$. Ou seja, a
+lei de Gauss não é uma equação de evolução, e sim um vínculo. Para verificar se ela é preservada, precisamos de
+$\dot\pi^i$, e para isso só o termo magnético de $H_c$ contribui, porque é o único que depende de $A_i$. Com $\mathbf{B} = \nabla\times\mathbf{A}$ e a identidade
+$\mathbf{B}\cdot(\nabla\times\delta\mathbf{A}) = \delta\mathbf{A}\cdot(\nabla\times\mathbf{B}) + \nabla\cdot(\delta\mathbf{A}\times\mathbf{B})$,
+\begin{align*}
+  \delta\int d^3x\,\frac{B^2}{2\mu_0} &= \frac{1}{\mu_0}\int d^3x\,\mathbf{B}\cdot(\nabla\times\delta\mathbf{A})\\
+  &= \frac{1}{\mu_0}\int d^3x\,\delta\mathbf{A}\cdot(\nabla\times\mathbf{B}),
+\end{align*}
+e, portanto,
+\[
+  \dot\pi^i = -\frac{\delta H_c}{\delta A_i} = -\frac{1}{\mu_0}(\nabla\times\mathbf{B})_i .
+\]
+Como $\pi^i = -\varepsilon_0E_i$, isso é $\dot{\mathbf{E}} = (\varepsilon_0\mu_0)^{-1}\nabla\times\mathbf{B} = c^2\,\nabla\times\mathbf{B}$,
+a lei de Ampère–Maxwell no vácuo. Daí
+$\dot{\mathcal{G}} = \partial_i\dot\pi^i = -\mu_0^{-1}\nabla\cdot(\nabla\times\mathbf{B}) = 0$ identicamente, e o algoritmo
+para.
+
+Os dois vínculos dependem apenas dos momentos, de modo que todos os parênteses entre eles se anulam: ambos são de
+primeira classe. Juntos, eles geram as transformações de calibre. O funcional
+\[
+  G[\Lambda] = \int d^3x\,\big(\partial_0\Lambda\,\pi^0 - \Lambda\,\mathcal{G}\big)
+\]
+dá $\{A_0, G[\Lambda]\} = \partial_0\Lambda$ e, depois de integrar $-\Lambda\,\partial_j\pi^j$ por partes,
+$\{A_i, G[\Lambda]\} = \partial_i\Lambda$. Por fim,
+$\dot A_0 = \{A_0, H_T\} = \lambda$ é arbitrário: $A_0$ não tem dinâmica própria e é um multiplicador de Lagrange.
+
+Se houver fontes, $\mathcal{L}_{EM} = \mathcal{L}_M + A_\mu J^\mu$, com $J^\mu = (c\rho, \mathbf{J})$. A consistência passa a
+dar $\nabla\cdot\mathbf{E} = \rho/\varepsilon_0$, e a preservação dessa lei exige
+$\partial_t\rho + \nabla\cdot\mathbf{J} = \partial_\mu J^\mu = 0$. A conservação da carga aparece, assim, como uma condição
+de consistência.
+
+Em resumo, o eletromagnetismo tem um campo sem velocidade ($A_0$), um vínculo primário ($\pi^0 \approx 0$), um vínculo
+secundário com significado físico (a lei de Gauss) e transformações de calibre geradas pelos dois (primeira linha da
+Figura~\ref{fig:cadeias}). A gravitação tem a mesma estrutura?
+
+\subsection{A ação de Einstein–Hilbert}
+
+Na Relatividade Geral, o campo dinâmico deixa de ser uma 1-forma sobre um espaço-tempo fixo e passa a ser a própria
+métrica $g_{\mu\nu}$; a simetria deixa de ser o calibre $U(1)$ e passa a ser o grupo dos difeomorfismos. Deixando de lado
+a constante cosmológica, o escalar mais simples que contém derivadas da métrica, até a segunda ordem, é a curvatura
+escalar $R$, e o elemento de volume invariante é $\sqrt{-g}\,d^4x$, com $g = \det g_{\mu\nu}$. Juntando as duas peças, obtemos a ação de Einstein–Hilbert,
+\[
+  S_{EH}[g_{\mu\nu}] = \frac{1}{16\pi G}\int_{\mathcal{M}} d^4x\,\sqrt{-g}\,R .
+\]
+Variando em relação a $g^{\mu\nu}$, aparecem três termos,
+\begin{multline*}
+  \delta S_{EH} = \frac{1}{16\pi G}\int d^4x\,\Big[\delta\big(\sqrt{-g}\big)\,R\\
+  + \sqrt{-g}\,g^{\mu\nu}\,\delta R_{\mu\nu} + \sqrt{-g}\,R_{\mu\nu}\,\delta g^{\mu\nu}\Big].
+\end{multline*}
+O primeiro vem da variação do determinante, $\delta\sqrt{-g} = -\tfrac12\sqrt{-g}\,g_{\mu\nu}\,\delta g^{\mu\nu}$, e o
+segundo é uma divergência total, pela identidade de Palatini (ambos estão no Apêndice~\ref{ap:variacao}). Sobra
+\begin{multline*}
+  \delta S_{EH} = \frac{1}{16\pi G}\int d^4x\,\sqrt{-g}\\
+  \times\left(R_{\mu\nu} - \tfrac12 R\,g_{\mu\nu}\right)\delta g^{\mu\nu},
+\end{multline*}
+em que omitimos o termo de bordo, discutido no Apêndice~\ref{ap:variacao}. Como $\delta g^{\mu\nu}$ é arbitrário no
+interior, obtemos as equações de Einstein no vácuo, $G_{\mu\nu} \equiv R_{\mu\nu} - \tfrac12 R\,g_{\mu\nu} = 0$.
+
+Essa formulação é manifestamente covariante: nenhuma direção do espaço-tempo é privilegiada. A formulação hamiltoniana,
+ao contrário, exige escolher uma folheação, isto é, separar o tempo do espaço. Como fica a ação de Einstein–Hilbert
+escrita nas variáveis da folheação?
+
+\subsection{A ação ADM}
+
+Nas coordenadas adaptadas $(t, x^i)$, o elemento de linha ADM corresponde à matriz
+\[
+  g_{\mu\nu} = \begin{pmatrix}
+    -N^2 + N_kN^k & N_j \\
+    N_i & h_{ij}
+  \end{pmatrix}.
+\]
+A componente $g_{00}$ contém o lapso, as componentes $g_{0i} = N_i$ contêm o deslocamento, e o bloco espacial
+$g_{ij} = h_{ij}$ é a 3-métrica. Para a ação, falta o elemento de volume. Com o bloco $h_{ij}$ inversível e
+$h \equiv \det h_{ij}$, o determinante da matriz em blocos é $h$ vezes o complemento de Schur de $h_{ij}$, que é o
+número $g_{00} - g_{0i}h^{ij}g_{j0}$:
+\[
+  g = h\left(-N^2 + N_kN^k - N_i\,h^{ij}N_j\right) = -N^2 h,
+\]
+porque $h^{ij}N_j = N^i$ e os dois últimos termos se cancelam. Como $N > 0$,
+\[
+  \sqrt{-g} = N\sqrt h .
+\]
+Pela mesma divisão em blocos, a inversa e a normal são
+\begin{align*}
+  g^{\mu\nu} &= \begin{pmatrix}
+    -1/N^2 & N^j/N^2 \\
+    N^i/N^2 & h^{ij} - N^iN^j/N^2
+  \end{pmatrix},\\
+  n^\mu &= g^{\mu\nu}n_\nu = \left(\frac1N,\ -\frac{N^i}{N}\right),
+\end{align*}
+em que usamos $n_\mu = -N\nabla_\mu t = (-N, 0, 0, 0)$. Para conferir a inversa, multiplicamos bloco por bloco, usando
+$h_{ik}h^{kj} = \delta_i^j$ e $h_{ik}N^k = N_i$:
+\begin{align*}
+  g_{0\alpha}g^{\alpha0} &= \left(-N^2 + N_kN^k\right)\left(-\frac{1}{N^2}\right)\\
+  &\quad + \frac{N_jN^j}{N^2} = 1,\\
+  g_{i\alpha}g^{\alpha0} &= -\frac{N_i}{N^2} + h_{ij}\,\frac{N^j}{N^2} = 0,\\
+  g_{0\alpha}g^{\alpha j} &= \left(-N^2 + N_kN^k\right)\frac{N^j}{N^2}\\
+  &\quad + N_k\left(h^{kj} - \frac{N^kN^j}{N^2}\right) = 0,\\
+  g_{i\alpha}g^{\alpha j} &= \frac{N_iN^j}{N^2} + h_{ik}\left(h^{kj} - \frac{N^kN^j}{N^2}\right)\\
+  &= \delta_i^j .
+\end{align*}
+Note que o bloco espacial $g^{ij}$ não é $h^{ij}$: a inversa da 3-métrica é $h^{ij}$, mas a parte espacial da inversa da
+4-métrica carrega uma correção do deslocamento. Confundir os dois é um erro comum ao subir e baixar índices na
+decomposição 3+1.
+
+Agora basta substituir. Com a equação de Gauss–Codazzi e $\sqrt{-g} = N\sqrt h$, o integrando da ação fica
+\begin{multline*}
+  \sqrt{-g}\,\Rq = N\sqrt h\left(\Rt + K_{ij}K^{ij} - K^2\right)\\
+  - 2\,\partial_\mu\big(\sqrt{-g}\,V^\mu\big),
+\end{multline*}
+com $V^\mu = n^\nu\nabla_\nu n^\mu - n^\mu\nabla_\nu n^\nu$, já que
+$\sqrt{-g}\,\nabla_\mu V^\mu = \partial_\mu(\sqrt{-g}\,V^\mu)$. Como $\Sigma$ é fechada, a divergência só
+contribui nas fatias inicial e final, onde é cancelada pelo termo de Gibbons–Hawking–York. Chegamos, assim, à
+\emph{ação ADM},
+\begin{multline*}
+  S_{ADM} = \frac{1}{16\pi G}\int dt\,d^3x\\
+  \times N\sqrt h\left(K_{ij}K^{ij} - K^2 + \Rt\right).
+\end{multline*}
+
+A ação tem a forma da ação de um sistema mecânico. Há um termo ``cinético'', quadrático em $K_{ij}$ e, portanto, de
+segundo grau nas velocidades $\dot h_{ij}$, e um termo ``potencial'', $\Rt$, que depende apenas de $h_{ij}$ e das suas
+derivadas espaciais. Além disso, nem $\dot N$ nem $\dot N^i$ aparecem na ação, assim como $\dot A_0$ não aparecia no
+eletromagnetismo. Quais são, então, os momentos dessa teoria?
+
+\subsection{Os momentos da geometria}
+
+Chamamos de $\mathcal{L}_{ADM}$ o integrando da ação ADM, isto é, a densidade lagrangiana definida por
+$S_{ADM} = \int dt\,d^3x\,\mathcal{L}_{ADM}$. Ela depende de $\dot h_{ij}$ apenas através de $K_{ij}$. Como $K = h^{ij}K_{ij}$ e
+$\partial K_{kl}/\partial\dot h_{ij} = \delta^{(i}_k\delta^{j)}_l/2N$, a derivada do termo cinético é
+\[
+  \frac{\partial}{\partial\dot h_{ij}}\left(K_{kl}K^{kl} - K^2\right) = \frac1N\left(K^{ij} - h^{ij}K\right),
+\]
+e o momento conjugado à 3-métrica fica
+\[
+  \pi^{ij} \equiv \frac{\partial\mathcal{L}_{ADM}}{\partial\dot h_{ij}} = \frac{\sqrt h}{16\pi G}\left(K^{ij} - h^{ij}K\right).
+\]
+
+Nesse setor, a transformação de Legendre é inversível. Para ver isso, tomamos o traço. Como $h_{ij}h^{ij} = 3$,
+\[
+  \pi \equiv h_{ij}\pi^{ij} = \frac{\sqrt h}{16\pi G}\left(K - 3K\right) = -\frac{\sqrt h}{8\pi G}\,K ,
+\]
+de modo que $K = -8\pi G\,\pi/\sqrt h$. Isolando $K^{ij}$ na definição do momento e substituindo esse $K$, obtemos
+$K^{ij} = (16\pi G/\sqrt h)\,\pi^{ij} + h^{ij}K = (16\pi G/\sqrt h)(\pi^{ij} - \tfrac12 h^{ij}\pi)$. Baixando os índices,
+\[
+  K_{ij} = \frac{16\pi G}{\sqrt h}\left(\pi_{ij} - \tfrac12 h_{ij}\,\pi\right),
+\]
+e a velocidade $\dot h_{ij} = 2NK_{ij} + D_iN_j + D_jN_i$ fica escrita em termos de $\pi^{ij}$.
+
+O lapso e o deslocamento, por outro lado, não têm velocidades na ação, e os seus momentos conjugados se anulam:
+\[
+  \pi_N \approx 0, \qquad \pi_{N^i} \approx 0 .
+\]
+São os vínculos primários da gravitação, análogos a $\pi^0 \approx 0$. Resta calcular a hamiltoniana canônica e ver se,
+como no eletromagnetismo, ela contém um termo de energia além dos termos de vínculo.
+
+\subsection{Uma hamiltoniana feita só de vínculos}
+
+Escrevendo $\kappa = 16\pi G$ para simplificar a notação, calculamos agora a densidade
+$\pi^{ij}\dot h_{ij} - \mathcal{L}_{ADM}$. Como $\pi^{ij}$ é simétrico, $\pi^{ij}\dot h_{ij} = 2N\pi^{ij}K_{ij} + 2\pi^{ij}D_iN_j$, e, pela definição do
+momento, $\pi^{ij}K_{ij} = (\sqrt h/\kappa)(K_{ij}K^{ij} - K^2)$. Subtraindo $\mathcal{L}_{ADM}$, o sinal relativo entre
+o termo cinético e o potencial se inverte:
+\begin{multline*}
+  \pi^{ij}\dot h_{ij} - \mathcal{L}_{ADM}\\
+  = N\,\frac{\sqrt h}{\kappa}\left(K_{ij}K^{ij} - K^2 - \Rt\right)\\
+  + 2\pi^{ij}D_iN_j .
+\end{multline*}
+
+Falta escrever o termo cinético nos momentos. Usando a expressão de $K_{ij}$ em termos de $\pi^{ij}$ e, de novo,
+$h_{ij}h^{ij} = 3$,
+\begin{align*}
+  K_{ij}K^{ij} &= \frac{\kappa^2}{h}\left(\pi_{ij} - \tfrac12 h_{ij}\pi\right)\left(\pi^{ij} - \tfrac12 h^{ij}\pi\right)\\
+    &= \frac{\kappa^2}{h}\left(\pi_{ij}\pi^{ij} - \pi^2 + \tfrac34\pi^2\right)\\
+    &= \frac{\kappa^2}{h}\left(\pi_{ij}\pi^{ij} - \tfrac14\pi^2\right),
+\end{align*}
+enquanto o traço dá $K = (\kappa/\sqrt h)(\pi - \tfrac32\pi) = -\kappa\pi/2\sqrt h$, isto é,
+$K^2 = (\kappa^2/h)\,\tfrac14\pi^2$. Subtraindo,
+\[
+  \frac{\sqrt h}{\kappa}\left(K_{ij}K^{ij} - K^2\right) = \frac{\kappa}{\sqrt h}\left(\pi_{ij}\pi^{ij} - \tfrac12\pi^2\right).
+\]
+
+Resta o termo do deslocamento, $2\pi^{ij}D_iN_j$. O momento $\pi^{ij}$ contém o fator $\sqrt h$, o que faz dele uma densidade tensorial de peso 1, cuja divergência é $D_i\pi^{ij} = \partial_i\pi^{ij} + \Gamma^j{}_{ik}\pi^{ik}$.
+Então
+\[
+  2\pi^{ij}D_iN_j = 2\,\partial_i\big(\pi^{ij}N_j\big) - 2N_j\,D_i\pi^{ij},
+\]
+e o primeiro termo, a divergência de uma densidade vetorial, integra a zero porque $\Sigma$ não tem bordo. Juntando
+todas as peças, a hamiltoniana canônica da Relatividade Geral, para $\Sigma$ fechada, é
+\[
+  H_{GR} = \int d^3x\,\big(N\Hh + N^i\Hh_i\big),
+\]
+com
+\begin{align*}
+  \Hh &= \frac{16\pi G}{\sqrt h}\left(h_{ik}h_{jl} - \tfrac12 h_{ij}h_{kl}\right)\pi^{ij}\pi^{kl}\\
+  &\quad - \frac{\sqrt h}{16\pi G}\,\Rt ,\\
+  \Hh_i &= -2D_j\pi^j{}_i = -2h_{ik}D_j\pi^{jk}.
+\end{align*}
+Os termos $\pi_N\dot N$ e $\pi_{N^i}\dot N^i$ não contribuem, porque os momentos $\pi_N$ e $\pi_{N^i}$ se anulam
+fracamente.
+
+Ao contrário do caso do eletromagnetismo, não há um termo de energia separado: a hamiltoniana canônica é linear no lapso
+e no deslocamento, sem nenhum termo independente deles. O que são, então, $\Hh$ e $\Hh_i$?
+
+\subsection{\texorpdfstring{Vínculos secundários e o significado de $H \approx 0$}{Vínculos secundários e o significado de H ≈ 0}}\label{sec:vinculos}
+
+O algoritmo de Dirac responde. A hamiltoniana total soma aos primários multiplicadores arbitrários,
+\[
+  H_T = \int d^3x\,\big(N\Hh + N^i\Hh_i + \lambda\,\pi_N + \lambda^i\pi_{N^i}\big).
+\]
+Como $\Hh$ e $\Hh_i$ não dependem de $N$ nem de $N^i$, a consistência dos primários é imediata:
+\begin{align*}
+  \dot\pi_N &= \{\pi_N, H_T\} = -\frac{\delta H_T}{\delta N} = -\Hh \approx 0,\\
+  \dot\pi_{N^i} &= \{\pi_{N^i}, H_T\} = -\frac{\delta H_T}{\delta N^i} = -\Hh_i \approx 0 .
+\end{align*}
+Esses são os vínculos secundários: o \emph{vínculo hamiltoniano} $\Hh \approx 0$ e o \emph{vínculo de difeomorfismo}
+$\Hh_i \approx 0$. A sua preservação não gera vínculos novos, porque os parênteses entre eles são combinações dos
+próprios vínculos~\cite{dirac58,dewitt67}; ao contrário do que ocorre numa álgebra de Lie, os coeficientes dessas
+combinações dependem da 3-métrica (são funções de estrutura, e não constantes de estrutura). O algoritmo termina, e
+todos os vínculos são de primeira classe. Como $\dot N = \lambda$ e $\dot N^i = \lambda^i$ são arbitrários, o lapso e o
+deslocamento são multiplicadores de Lagrange, como $A_0$.
+A Figura~\ref{fig:cadeias} mostra as duas cadeias de vínculos lado a lado.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  cx/.style={draw=acc, fill=claro, rounded corners=3pt, text width=3.3cm, minimum height=1.15cm, align=center, inner sep=3pt},
+  seta/.style={-{Stealth[length=2.2mm]}, thick, color=acc},
+  rot/.style={font=\small, anchor=west}]
+  \node[rot] at (-1.75,0.95) {\textbf{\color{acc}Maxwell} \quad {\color{cinza}1ª classe $\Rightarrow$ calibre $U(1)$}};
+  \node[cx] (m1) at (0,0) {$\pi^0 \approx 0$\\[-1pt]{\scriptsize\color{cinza}primário}};
+  \node[cx] (m2) at (4.8,0) {$\mathcal{G} = \partial_i\pi^i \approx 0$\\[-1pt]{\scriptsize\color{cinza}secundário: Gauss}};
+  \node[cx] (m3) at (9.6,0) {$\dot{\mathcal{G}} = 0$\\[-1pt]{\scriptsize\color{cinza}nada novo: fim}};
+  \draw[seta] (m1) -- node[above, font=\scriptsize] {$\{\cdot, H_T\}$} (m2);
+  \draw[seta] (m2) -- node[above, font=\scriptsize] {$\{\cdot, H_T\}$} (m3);
+  \node[rot] at (-1.75,-1.25) {\textbf{\color{acc}Gravitação} \quad {\color{cinza}1ª classe $\Rightarrow$ difeomorfismos}};
+  \node[cx] (g1) at (0,-2.2) {\mbox{$\pi_N \approx 0,\ \pi_{N^i} \approx 0$}\\[-1pt]{\scriptsize\color{cinza}primários}};
+  \node[cx] (g2) at (4.8,-2.2) {$\Hh \approx 0,\ \Hh_i \approx 0$\\[-1pt]{\scriptsize\color{cinza}secundários}};
+  \node[cx] (g3) at (9.6,-2.2) {fecham entre si\\[-1pt]{\scriptsize\color{cinza}nada novo: fim}};
+  \draw[seta] (g1) -- node[above, font=\scriptsize] {$\{\cdot, H_T\}$} (g2);
+  \draw[seta] (g2) -- node[above, font=\scriptsize] {$\{\cdot, H_T\}$} (g3);
+\end{tikzpicture}
+\caption{As cadeias de vínculos do eletromagnetismo e da gravitação. Em ambas, a condição de consistência dos vínculos
+primários produz os secundários, cuja preservação não gera vínculos novos. Todos são de primeira classe; o calibre que geram é $U(1)$ num caso e o
+grupo dos difeomorfismos no outro.}\label{fig:cadeias}
+\end{figure*}
+
+Olhemos mais de perto o vínculo hamiltoniano. Simetrizando em $(i,j)$ e em $(k,l)$ o coeficiente de
+$\pi^{ij}\pi^{kl}$ em $\Hh$, obtemos a supermétrica de DeWitt~\cite{dewitt67},
+\[
+  G_{ijkl} = \frac{1}{2\sqrt h}\left(h_{ik}h_{jl} + h_{il}h_{jk} - h_{ij}h_{kl}\right),
+\]
+com a qual o vínculo fica
+\[
+  \Hh = 16\pi G\,G_{ijkl}\,\pi^{ij}\pi^{kl} - \frac{\sqrt h}{16\pi G}\,\Rt .
+\]
+Alguns autores dão esse nome à inversa, $G^{ijkl}$, que age sobre as velocidades. A expressão tem a forma de uma energia
+cinética somada a uma energia potencial, mas a supermétrica não é positiva definida. Separando $\pi^{ij}$ numa
+parte sem traço e no traço, $\pi^{ij} = \bar\pi^{ij} + \tfrac13 h^{ij}\pi$ com $h_{ij}\bar\pi^{ij} = 0$, vale
+\begin{align*}
+  \pi_{ij}\pi^{ij} - \tfrac12\pi^2 &= \bar\pi_{ij}\bar\pi^{ij} + \tfrac13\pi^2 - \tfrac12\pi^2\\
+  &= \bar\pi_{ij}\bar\pi^{ij} - \tfrac16\pi^2 .
+\end{align*}
+O modo do traço, $\pi^{ij} \propto h^{ij}$, entra com sinal negativo; no espaço de 6 dimensões dos tensores simétricos,
+a supermétrica tem assinatura $(-,+,+,+,+,+)$. Assim, o termo cinético de $\Hh$ não tem sinal definido, e a equação
+$\Hh \approx 0$ não expressa a conservação de uma energia positiva: é uma relação, em cada ponto de $\Sigma$, entre os
+momentos e a curvatura $\Rt$ da fatia.
+
+O vínculo $\Hh$, integrado contra o lapso, gera sobre as soluções as deformações da fatia ao longo da normal, isto é, a
+evolução temporal. O vínculo $\Hh_i$ gera os difeomorfismos espaciais, o que pode ser verificado diretamente. Suavizamos o vínculo com um campo vetorial $\xi^i$ e
+integramos por partes, de novo sem termo de bordo:
+\begin{align*}
+  H[\xi] &= \int d^3x\,\xi^i\Hh_i = -2\int d^3x\,\xi_k\,D_j\pi^{jk}\\
+  &= \int d^3x\,\pi^{jk}\left(D_j\xi_k + D_k\xi_j\right),
+\end{align*}
+em que, no último passo, usamos a simetria de $\pi^{jk}$. Como $H[\xi]$ é linear em $\pi^{ij}$ e o parêntese canônico é
+$\{h_{ij}(\mathbf{x}), \pi^{kl}(\mathbf{y})\} = \delta^{(k}_i\delta^{l)}_j\,\delta^3(\mathbf{x} - \mathbf{y})$,
+\[
+  \{h_{ij}, H[\xi]\} = \frac{\delta H[\xi]}{\delta\pi^{ij}} = D_i\xi_j + D_j\xi_i = (\mathcal{L}_\xi h)_{ij}.
+\]
+É a derivada de Lie da 3-métrica ao longo de $\xi$, a mesma combinação que apareceu na curvatura extrínseca. Um cálculo
+análogo dá $\{\pi^{ij}, H[\xi]\} = (\mathcal{L}_\xi\pi)^{ij}$, com $\pi^{ij}$ tratado como densidade. Ou seja, $H[\xi]$
+transforma $(h_{ij}, \pi^{ij})$ por um difeomorfismo infinitesimal de $\Sigma$, e dados relacionados por essa
+transformação descrevem o mesmo estado físico.
+
+\begin{table}[t]
+\centering
+\caption{Maxwell e gravitação lado a lado.}\label{tab:dicionario}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lll}
+  \toprule
+  & Maxwell & Gravitação \\
+  \midrule
+  variável & $A_i$ & $h_{ij}$ \\
+  multiplicadores & $A_0$ & $N$, $N^i$ \\
+  primários & $\pi^0 \approx 0$ & $\pi_N \approx 0$, $\pi_{N^i} \approx 0$ \\
+  secundários & $\mathcal{G} \approx 0$ & $\Hh \approx 0$, $\Hh_i \approx 0$ \\
+  simetria & $U(1)$ & difeomorfismos \\
+  hamiltoniana & energia $+\int\phi\,\mathcal{G}$ & $\int(N\Hh + N^i\Hh_i)$ \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+A Tabela~\ref{tab:dicionario} resume o paralelo. Nos dois casos, o campo sem velocidade aparece na hamiltoniana
+multiplicando um vínculo. A diferença é que, no eletromagnetismo, a hamiltoniana contém também a energia do campo; na
+gravitação, ela é apenas uma combinação de vínculos. Sobre as soluções, $\Hh \approx 0$ e $\Hh_i \approx 0$, e portanto
+\[
+  H = \int d^3x\,\big(N\Hh + N^i\Hh_i\big) \approx 0 .
+\]
+É a mesma situação da partícula reparametrizada, agora para um campo. Lá, $H_c \equiv 0$ porque a ação é invariante por
+reparametrizações da linha de mundo; aqui, $H \approx 0$ porque a ação é invariante por difeomorfismos e nenhuma
+folheação do espaço-tempo é privilegiada. O lapso faz o papel de $\lambda$: a sua escolha determina o tempo próprio entre
+fatias sucessivas, isto é, qual folheação da mesma solução é usada, e não altera a solução.
+
+Esse resultado depende de $\Sigma$ ser fechada. Se $\Sigma$ for assintoticamente plana, as integrações por partes deixam
+termos no infinito, e a hamiltoniana só gera as equações de Einstein depois que se soma a ela um termo de superfície.
+Com o lapso tendendo a 1 no infinito, o valor desse termo sobre as soluções é a energia ADM~\cite{rt74}, e a
+hamiltoniana deixa de se anular.
+
+% =====================================================================
+\section{Conclusão}\label{sec:conclusao}
+
+A Relatividade Geral pode ser escrita em forma hamiltoniana. Para seções espaciais fechadas, a hamiltoniana obtida é
+$H = \int d^3x\,(N\Hh + N^i\Hh_i)$, uma combinação de vínculos de primeira classe que se anula sobre as soluções. O lapso
+e o deslocamento são multiplicadores de Lagrange; o vínculo $\Hh_i$ gera os difeomorfismos espaciais, e o vínculo $\Hh$
+gera as deformações das fatias ao longo da normal. É dessa forma que a ausência de um tempo privilegiado aparece na
+formulação canônica: a evolução de uma fatia para a seguinte é gerada pelos próprios vínculos, e a escolha do lapso,
+que é arbitrária, fixa apenas qual folheação da solução é usada.
+
+O mesmo algoritmo foi aplicado a três sistemas. Na partícula reparametrizada, o vínculo é a condição de camada de massa
+e o calibre é a reparametrização da linha de mundo. No eletromagnetismo, o potencial escalar é um multiplicador, o
+vínculo secundário é a lei de Gauss e o calibre é $U(1)$. Na gravitação, o lapso e o deslocamento ocupam o lugar de
+$\lambda$ e de $A_0$, os vínculos $\Hh$ e $\Hh_i$ são de primeira classe e o calibre é o grupo dos difeomorfismos. Nos
+três casos, a hessiana singular é consequência da invariância de calibre da ação.
+
+Quando $\Sigma$ é assintoticamente plana, a hamiltoniana inclui um termo de superfície, cujo valor sobre as soluções é a
+energia ADM. Na quantização canônica, os vínculos passam a ser condições impostas ao estado quântico, e a condição
+associada a $\Hh$, a equação de Wheeler–DeWitt~\cite{dewitt67}, não contém um parâmetro de tempo externo. Como descrever
+a evolução nessa situação é uma questão ainda em discussão, conhecida como o problema do tempo.
+
+% =====================================================================
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\section{\texorpdfstring{Da equação de Gauss à equação de Gauss–Codazzi}{Da equação de Gauss à equação de Gauss–Codazzi}}\label{ap:gauss}
+
+\paragraph{A derivada da normal.} Seja $a^\mu = n^\nu\nabla_\nu n^\mu$ a aceleração das normais. Ela é ortogonal a $n$,
+porque $n_\mu a^\mu = \tfrac12 n^\nu\nabla_\nu(n_\mu n^\mu) = 0$. Decompondo $\nabla_\mu n_\nu$ com o projetor
+$h^\mu{}_\nu = \delta^\mu_\nu + n^\mu n_\nu$ nos dois índices, a componente normal no segundo índice se anula,
+porque $n^\nu\nabla_\mu n_\nu = \tfrac12\nabla_\mu(n\cdot n) = 0$; a componente normal no primeiro índice é
+$-n_\mu a_\nu$; e a parte puramente espacial é a curvatura extrínseca, $K_{\mu\nu} = h_\mu{}^\alpha h_\nu{}^\beta\nabla_\alpha n_\beta$, simétrica
+porque $n$ é ortogonal a uma família de hipersuperfícies, e igual a $\tfrac12\mathcal{L}_n h_{\mu\nu}$. Ou seja,
+\[
+  \nabla_\mu n_\nu = K_{\mu\nu} - n_\mu a_\nu .
+\]
+Daí $\nabla_\mu n^\mu = K$ e, como $K_{\mu\nu}n^\nu = 0$ e $a_\nu n^\nu = 0$,
+\begin{align*}
+  (\nabla_\rho n^\nu)(\nabla_\nu n^\rho) &= \left(K_\rho{}^\nu - n_\rho a^\nu\right)\left(K_\nu{}^\rho - n_\nu a^\rho\right)\\
+  &= K_{ij}K^{ij} .
+\end{align*}
+
+\paragraph{A equação de Gauss.} Projetando o tensor de Riemann de $g$ nos quatro índices, obtém-se o de $h$ corrigido por
+produtos de curvaturas extrínsecas~\cite{wald,gourgoulhon}:
+\begin{multline*}
+  h_\alpha{}^\rho h_\beta{}^\sigma h_\gamma{}^\mu h_\delta{}^\nu\,{}^{(4)}\!R_{\rho\sigma\mu\nu}\\
+  = {}^{(3)}\!R_{\alpha\beta\gamma\delta} + K_{\alpha\gamma}K_{\beta\delta} - K_{\alpha\delta}K_{\beta\gamma}.
+\end{multline*}
+Contraindo com $h^{\alpha\gamma}h^{\beta\delta}$, o lado direito dá $\Rt + K^2 - K_{ij}K^{ij}$. No lado esquerdo,
+\begin{multline*}
+  (g^{\rho\mu} + n^\rho n^\mu)(g^{\sigma\nu} + n^\sigma n^\nu)R_{\rho\sigma\mu\nu}\\
+  = R + 2R_{\mu\nu}n^\mu n^\nu ,
+\end{multline*}
+já que o termo com quatro normais se anula pela antissimetria do Riemann. Como $R + 2R_{\mu\nu}n^\mu n^\nu =
+2G_{\mu\nu}n^\mu n^\nu$, chegamos à equação de Gauss duplamente contraída:
+\[
+  2\,G_{\mu\nu}n^\mu n^\nu = \Rt - K_{ij}K^{ij} + K^2 .
+\]
+
+\paragraph{A identidade de Ricci.} A outra metade usa só a definição do tensor de Ricci,
+$[\nabla_\rho, \nabla_\nu]n^\rho = R^\rho{}_{\sigma\rho\nu}n^\sigma = R_{\sigma\nu}n^\sigma$. Contraindo com $n^\nu$,
+\[
+  R_{\mu\nu}n^\mu n^\nu = n^\nu\nabla_\rho\nabla_\nu n^\rho - n^\nu\nabla_\nu\nabla_\rho n^\rho .
+\]
+Pela regra de Leibniz, cada termo é uma divergência menos um produto de derivadas primeiras:
+\begin{align*}
+  n^\nu\nabla_\rho\nabla_\nu n^\rho &= \nabla_\mu\left(n^\nu\nabla_\nu n^\mu\right) - K_{ij}K^{ij},\\
+  n^\nu\nabla_\nu\nabla_\rho n^\rho &= \nabla_\mu\left(n^\mu\nabla_\nu n^\nu\right) - K^2 .
+\end{align*}
+Subtraindo,
+\begin{multline*}
+  R_{\mu\nu}n^\mu n^\nu = K^2 - K_{ij}K^{ij}\\
+  + \nabla_\mu\left(n^\nu\nabla_\nu n^\mu - n^\mu\nabla_\nu n^\nu\right).
+\end{multline*}
+
+\paragraph{A soma.} Como $G_{\mu\nu}n^\mu n^\nu = R_{\mu\nu}n^\mu n^\nu + \tfrac12 R$, a curvatura escalar é
+$R = 2G_{\mu\nu}n^\mu n^\nu - 2R_{\mu\nu}n^\mu n^\nu$. Substituindo as duas expressões,
+\begin{align*}
+  \Rq &= \left(\Rt - K_{ij}K^{ij} + K^2\right)\\
+  &\quad - 2\left(K^2 - K_{ij}K^{ij}\right)\\
+  &\quad - 2\nabla_\mu\left(n^\nu\nabla_\nu n^\mu - n^\mu\nabla_\nu n^\nu\right),
+\end{align*}
+que é a equação de Gauss–Codazzi usada no texto. O sinal do termo de divergência importa, porque é esse termo que dá o
+termo de bordo da ação.
+
+\section{A variação da ação de Einstein–Hilbert}\label{ap:variacao}
+
+\paragraph{O determinante.} Pela fórmula de Jacobi, $\delta g = g\,g^{\mu\nu}\delta g_{\mu\nu}$. Derivando
+$g^{\mu\alpha}g_{\alpha\nu} = \delta^\mu_\nu$, obtemos $\delta g_{\mu\nu} = -g_{\mu\alpha}g_{\nu\beta}\,\delta g^{\alpha\beta}$,
+logo $\delta g = -g\,g_{\mu\nu}\,\delta g^{\mu\nu}$ e
+\[
+  \delta\sqrt{-g} = -\frac{\delta g}{2\sqrt{-g}} = -\frac12\sqrt{-g}\,g_{\mu\nu}\,\delta g^{\mu\nu}.
+\]
+
+\paragraph{A identidade de Palatini.} A diferença entre duas conexões é um tensor, logo $\delta\Gamma^\lambda{}_{\mu\nu}$
+também é. Em coordenadas em que $\Gamma = 0$ num ponto, a definição de $R_{\mu\nu}$ dá, nesse ponto,
+$\delta R_{\mu\nu} = \partial_\lambda\delta\Gamma^\lambda{}_{\mu\nu} - \partial_\nu\delta\Gamma^\lambda{}_{\mu\lambda}$.
+Trocando $\partial$ por $\nabla$, obtemos uma igualdade entre tensores, válida em qualquer sistema de coordenadas:
+\[
+  \delta R_{\mu\nu} = \nabla_\lambda\,\delta\Gamma^\lambda{}_{\mu\nu} - \nabla_\nu\,\delta\Gamma^\lambda{}_{\mu\lambda}.
+\]
+Como $\nabla g = 0$, o segundo termo de $\delta S_{EH}$ é uma divergência,
+\begin{gather*}
+  g^{\mu\nu}\delta R_{\mu\nu} = \nabla_\lambda V^\lambda,\\
+  V^\lambda = g^{\mu\nu}\delta\Gamma^\lambda{}_{\mu\nu} - g^{\lambda\mu}\delta\Gamma^\sigma{}_{\mu\sigma}.
+\end{gather*}
+Para ver o que $V^\lambda$ contém, variamos os símbolos de Christoffel. Num ponto em que $\Gamma = 0$, a variação de
+$\Gamma^\lambda{}_{\mu\nu} = \tfrac12 g^{\lambda\sigma}(\partial_\mu g_{\nu\sigma} + \partial_\nu g_{\mu\sigma} - \partial_\sigma g_{\mu\nu})$
+só atinge as derivadas, e a forma covariante vale em geral. Escrevendo $\psi_{\mu\nu} \equiv \delta g_{\mu\nu}$, com índices
+movidos por $g$, e $\psi \equiv g^{\mu\nu}\psi_{\mu\nu}$,
+\[
+  \delta\Gamma^\lambda{}_{\mu\nu} = \tfrac12 g^{\lambda\sigma}\left(\nabla_\mu\psi_{\nu\sigma}
+  + \nabla_\nu\psi_{\mu\sigma} - \nabla_\sigma\psi_{\mu\nu}\right).
+\]
+O primeiro traço que entra em $V^\lambda$ é
+$g^{\mu\nu}\delta\Gamma^\lambda{}_{\mu\nu} = \nabla_\mu\psi^{\mu\lambda} - \tfrac12\nabla^\lambda\psi$. O segundo é
+\begin{align*}
+  \delta\Gamma^\sigma{}_{\mu\sigma} &= \tfrac12 g^{\sigma\rho}\left(\nabla_\mu\psi_{\sigma\rho}
+  + \nabla_\sigma\psi_{\mu\rho} - \nabla_\rho\psi_{\mu\sigma}\right)\\
+  &= \tfrac12\nabla_\mu\psi ,
+\end{align*}
+porque os dois últimos termos são iguais: trocar os nomes dos índices mudos $\sigma$ e $\rho$ leva um no outro, já que
+$g^{\sigma\rho}$ é simétrico. Logo
+\begin{align*}
+  V^\lambda &= \nabla_\mu\psi^{\mu\lambda} - \nabla^\lambda\psi,\\
+  g^{\mu\nu}\delta R_{\mu\nu} &= \nabla_\mu\nabla_\nu\psi^{\mu\nu} - \Box\,\psi ,
+\end{align*}
+e $\sqrt{-g}\,\nabla_\lambda V^\lambda = \partial_\lambda(\sqrt{-g}\,V^\lambda)$ integra, pelo teorema de Stokes, a um termo
+de bordo. Esse termo contém derivadas normais de $\delta g_{\mu\nu}$, que não se anulam quando só a métrica é fixada no
+bordo; o termo de Gibbons–Hawking–York, $\frac{1}{8\pi G}\oint d^3y\,\varepsilon\sqrt{|h|}\,K$, com
+$\varepsilon = n_\mu n^\mu = \pm1$ para a normal ao bordo, é somado à ação para cancelá-las~\cite{gh,york}.
+
+\paragraph{A soma.} Com o primeiro e o terceiro termos de $\delta S_{EH}$,
+\begin{multline*}
+  \delta S_{EH} = \frac{1}{16\pi G}\int d^4x\,\sqrt{-g}\\
+  \times\left(-\tfrac12 g_{\mu\nu}R + R_{\mu\nu}\right)\delta g^{\mu\nu} + \text{(bordo)},
+\end{multline*}
+e, como $\delta g^{\mu\nu}$ é arbitrário no interior, obtemos as equações de Einstein.
+
+% =====================================================================
+\renewcommand{\refname}{Referências}
+\begin{thebibliography}{99}\small
+\bibitem{dirac58} DIRAC, P. A. M. The theory of gravitation in Hamiltonian form. \textbf{Proceedings of the Royal
+  Society of London A}, [s. l.], v. 246, n. 1246, p. 333-343, 1958. DOI: 10.1098/rspa.1958.0142.
+\bibitem{dirac50} DIRAC, P. A. M. Generalized Hamiltonian dynamics. \textbf{Canadian Journal of Mathematics}, [s. l.],
+  v. 2, p. 129-148, 1950. DOI: 10.4153/CJM-1950-012-1.
+\bibitem{ab51} ANDERSON, J. L.; BERGMANN, P. G. Constraints in covariant field theories. \textbf{Physical Review},
+  [s. l.], v. 83, n. 5, p. 1018-1025, 1951. DOI: 10.1103/PhysRev.83.1018.
+\bibitem{adm} ARNOWITT, R.; DESER, S.; MISNER, C. W. The dynamics of general relativity. In: WITTEN, L. (ed.).
+  \textbf{Gravitation: an introduction to current research}. Nova York: Wiley, 1962. cap. 7, p. 227-264. Republicado em:
+  \textbf{General Relativity and Gravitation}, [s. l.], v. 40, n. 9, p. 1997-2027, 2008. DOI: 10.1007/s10714-008-0661-1.
+\bibitem{gourgoulhon} GOURGOULHON, E. \textbf{3+1 formalism and bases of numerical relativity}. [S. l.], 2007.
+  arXiv: gr-qc/0703035.
+\bibitem{dewitt67} DEWITT, B. S. Quantum theory of gravity. I. The canonical theory. \textbf{Physical Review}, [s. l.],
+  v. 160, n. 5, p. 1113-1148, 1967. DOI: 10.1103/PhysRev.160.1113.
+\bibitem{dirac64} DIRAC, P. A. M. \textbf{Lectures on quantum mechanics}. Nova York: Belfer Graduate School of Science,
+  Yeshiva University, 1964.
+\bibitem{ht} HENNEAUX, M.; TEITELBOIM, C. \textbf{Quantization of gauge systems}. Princeton: Princeton University
+  Press, 1992.
+\bibitem{wald} WALD, R. M. \textbf{General relativity}. Chicago: University of Chicago Press, 1984.
+\bibitem{poisson} POISSON, E. \textbf{A relativist's toolkit: the mathematics of black-hole mechanics}. Cambridge:
+  Cambridge University Press, 2004.
+\bibitem{mtw} MISNER, C. W.; THORNE, K. S.; WHEELER, J. A. \textbf{Gravitation}. São Francisco: W. H. Freeman, 1973.
+\bibitem{gh} GIBBONS, G. W.; HAWKING, S. W. Action integrals and partition functions in quantum gravity.
+  \textbf{Physical Review D}, [s. l.], v. 15, n. 10, p. 2752-2756, 1977. DOI: 10.1103/PhysRevD.15.2752.
+\bibitem{york} YORK, J. W. Role of conformal three-geometry in the dynamics of gravitation. \textbf{Physical Review
+  Letters}, [s. l.], v. 28, n. 16, p. 1082-1085, 1972. DOI: 10.1103/PhysRevLett.28.1082.
+\bibitem{rt74} REGGE, T.; TEITELBOIM, C. Role of surface integrals in the Hamiltonian formulation of general
+  relativity. \textbf{Annals of Physics}, [s. l.], v. 88, n. 1, p. 286-318, 1974. DOI: 10.1016/0003-4916(74)90404-7.
+\end{thebibliography}
+
+\end{document}
