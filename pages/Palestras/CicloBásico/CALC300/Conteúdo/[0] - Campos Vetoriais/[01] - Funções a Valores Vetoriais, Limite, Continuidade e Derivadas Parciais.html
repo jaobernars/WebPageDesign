@@ -92,17 +92,24 @@
                     <h3>Início</h3>
                     <ul>
                         <li><a href="../../index.html">Overview</a></li>
-                        <li><a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html">1ª Lista de Exercícios</a></li>
-                        <li><a href="../../Listas de Exercícios/[02] - 2ª Lista de Exercícios.html">2ª Lista de Exercícios</a></li>
-                        <li><a href="../../Listas de Exercícios/[03] - 3ª Lista de Exercícios.html">3ª Lista de Exercícios</a></li>
-                        <li><a href="../../Listas de Exercícios/[04] - 4ª Lista de Exercícios.html">4ª Lista de Exercícios</a></li>
-                        <li><a href="../../Listas de Exercícios/[05] - 5ª Lista de Exercícios.html">5ª Lista de Exercícios</a></li>
-                        <li><a href="../../Listas de Exercícios/[06] - 6ª Lista de Exercícios.html">6ª Lista de Exercícios</a></li>
-                        <li><a href="../../Listas de Exercícios/[07] - 7ª Lista de Exercícios.html">7ª Lista de Exercícios</a></li>
-                        <li><a href="../../Listas de Exercícios/[08] - 8ª Lista de Exercícios.html">8ª Lista de Exercícios</a></li>
-                        <li><a href="../../Listas de Exercícios/[09] - 9ª Lista de Exercícios.html">9ª Lista de Exercícios</a></li>
-                        <li><a href="../../Listas de Exercícios/[10] - 10ª Lista de Exercícios.html">10ª Lista de Exercícios</a></li>
-                        <li><a href="../../Listas de Exercícios/[11] - 11ª Lista de Exercícios.html">11ª Lista de Exercícios</a></li>
+                        <li>
+                            <details class="sidebar-collapse">
+                                <summary>Listas de Exercícios</summary>
+                                <ul>
+                                    <li><a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html">1ª Lista de Exercícios</a></li>
+                                    <li><a href="../../Listas de Exercícios/[02] - 2ª Lista de Exercícios.html">2ª Lista de Exercícios</a></li>
+                                    <li><a href="../../Listas de Exercícios/[03] - 3ª Lista de Exercícios.html">3ª Lista de Exercícios</a></li>
+                                    <li><a href="../../Listas de Exercícios/[04] - 4ª Lista de Exercícios.html">4ª Lista de Exercícios</a></li>
+                                    <li><a href="../../Listas de Exercícios/[05] - 5ª Lista de Exercícios.html">5ª Lista de Exercícios</a></li>
+                                    <li><a href="../../Listas de Exercícios/[06] - 6ª Lista de Exercícios.html">6ª Lista de Exercícios</a></li>
+                                    <li><a href="../../Listas de Exercícios/[07] - 7ª Lista de Exercícios.html">7ª Lista de Exercícios</a></li>
+                                    <li><a href="../../Listas de Exercícios/[08] - 8ª Lista de Exercícios.html">8ª Lista de Exercícios</a></li>
+                                    <li><a href="../../Listas de Exercícios/[09] - 9ª Lista de Exercícios.html">9ª Lista de Exercícios</a></li>
+                                    <li><a href="../../Listas de Exercícios/[10] - 10ª Lista de Exercícios.html">10ª Lista de Exercícios</a></li>
+                                    <li><a href="../../Listas de Exercícios/[11] - 11ª Lista de Exercícios.html">11ª Lista de Exercícios</a></li>
+                                </ul>
+                            </details>
+                        </li>
                     </ul>
                 </div>
 
@@ -225,10 +232,398 @@
                 <h1 id="funcoes-a-valores-vetoriais">1.1 Funções a Valores Vetoriais, Limite, Continuidade e Derivadas Parciais</h1>
                 <p class="lead">Funções que levam pontos do plano ou do espaço em vetores: como somá-las, multiplicá-las e quando são contínuas e deriváveis.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No <a href="../../../CALC200/index.html">Cálculo II</a>, as funções de várias variáveis tinham valores
+                    reais: a cada ponto $(x, y)$ ou $(x, y, z)$ correspondia um número, como uma temperatura ou uma
+                    altura. Muitas grandezas, porém, associam a cada ponto um vetor: a velocidade de um fluido em cada
+                    ponto de um cano, a força gravitacional em cada ponto do espaço. Também é vetorial a regra que leva
+                    as coordenadas polares $(\theta, \rho)$ ao ponto $(x, y)$ do plano, ou a que leva dois parâmetros
+                    $(u, v)$ a um ponto de uma superfície no espaço. Todas são funções de várias variáveis a valores
+                    vetoriais.</p>
+                <p>Este tópico mostra que, para estudar essas funções, não é preciso teoria nova: o limite, a
+                    continuidade e as derivadas parciais de uma função a valores vetoriais se calculam componente a
+                    componente, com o que se viu no Cálculo II. A novidade é geométrica. Uma função do plano no plano
+                    transforma retas em curvas e retângulos em regiões curvilíneas, e as suas derivadas parciais passam
+                    a ser vetores tangentes a essas curvas. É essa leitura que será usada no jacobiano e nas superfícies
+                    parametrizadas, mais adiante no curso.</p>
+
+                <h2 id="funcoes-vetoriais">Funções a valores vetoriais</h2>
+
+                <div class="definition-box" id="def-1-1-1">
+                    <p><strong>Definição 1.1.1 (Função de várias variáveis a valores vetoriais).</strong> Sejam $n$ e
+                        $m$ inteiros positivos e $A \subset \mathbb{R}^n$ um conjunto não vazio. Uma <em>função de $n$
+                        variáveis reais a valores em $\mathbb{R}^m$</em> é uma função $F : A \to \mathbb{R}^m$, que
+                        associa a cada $X = (x_1, \ldots, x_n) \in A$ um único vetor $F(X) \in \mathbb{R}^m$. O conjunto
+                        $A$ é o <em>domínio</em> de $F$ e a <em>imagem</em> de $F$ é
+                        $\operatorname{Im} F = \{F(X) \mid X \in A\}$. Se $B \subset A$, o conjunto
+                        $F(B) = \{F(X) \mid X \in B\}$ é a imagem de $B$, e dizemos que $F$ <em>transforma</em> $B$ em
+                        $F(B)$. As palavras <em>transformação</em> e <em>aplicação</em> são usadas como sinônimos de
+                        função.</p>
+                </div>
+
+                <p>Escrevendo $F(X)$ pelas suas coordenadas, $F(X) = (F_1(X), F_2(X), \ldots, F_m(X))$, obtemos $m$
+                    funções reais $F_j : A \to \mathbb{R}$, as <em>componentes</em> de $F$. Uma função a valores em
+                    $\mathbb{R}^m$ guarda, portanto, a mesma informação que $m$ funções reais com o mesmo domínio,
+                    organizadas num vetor. No plano e no espaço também se usa a base canônica: em $\mathbb{R}^3$,
+                    $F = F_1\,\vec i + F_2\,\vec j + F_3\,\vec k$.</p>
+                <p>Quando $m = n$, a mesma função admite duas leituras. Pode-se pensar em $F(X)$ como um vetor preso
+                    ao ponto $X$, que é o ponto de vista dos campos vetoriais do próximo tópico, ou como um ponto de
+                    $\mathbb{R}^n$, e então $F$ leva pontos em pontos e deforma regiões. Os exemplos desta página usam a
+                    segunda leitura.</p>
+
+                <h3 id="operacoes">Operações</h3>
+                <p>Sejam $F, G : A \to \mathbb{R}^m$ e $f : A \to \mathbb{R}$. A soma, o produto por uma função real
+                    e o produto escalar são definidos ponto a ponto:</p>
+                <p>$$ \begin{aligned} (F + G)(X) &= F(X) + G(X), \\ (fF)(X) &= f(X)\,F(X), \\
+                    (F \cdot G)(X) &= F(X) \cdot G(X). \end{aligned} $$</p>
+                <p>Se $m = 3$, define-se também o produto vetorial, $(F \times G)(X) = F(X) \times G(X)$. As funções
+                    $F + G$, $fF$ e $F \times G$ têm valores vetoriais; $F \cdot G$ tem valores reais e, em
+                    componentes, é $F_1 G_1 + F_2 G_2 + \cdots + F_m G_m$.</p>
+
+                <h3 id="curvas-coordenadas">Transformações do plano e curvas coordenadas</h3>
+                <p>Seja $\varphi : \Omega \subset \mathbb{R}^2 \to \mathbb{R}^2$, $(x, y) = \varphi(u, v)$. Para
+                    entender como $\varphi$ deforma o plano, olha-se para a imagem das retas horizontais e verticais do
+                    plano $uv$. Fixado $v_0$, a curva de parâmetro $u$</p>
+                <p>$$ u \mapsto \varphi(u, v_0) $$</p>
+                <p>é a <em>curva $v_0$-constante</em>; fixado $u_0$, a curva $v \mapsto \varphi(u_0, v)$ é a
+                    <em>curva $u_0$-constante</em>. Juntas, as curvas coordenadas formam no plano $xy$ uma malha que é
+                    a imagem da malha retangular do plano $uv$. Em particular, a imagem de um retângulo de lados
+                    paralelos aos eixos é limitada por quatro arcos de curvas coordenadas.</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-2">
+                    <p><strong>Exemplo 1.1.2 (Imagem de uma reta e de um retângulo).</strong> Seja
+                        $\varphi : \mathbb{R}^2 \to \mathbb{R}^2$ dada por $\varphi(u, v) = (u^2 - v^2,\ 2uv)$.</p>
+                    <p>(a) Determine a imagem da reta $v = 1$.</p>
+                    <p>(b) Determine a imagem do retângulo $B = \{(u, v) \mid 1 \le u \le 2,\ 0 \le v \le 1\}$.</p>
+                    <p><em>Solução.</em> (a) Na reta $v = 1$, $\varphi(u, 1) = (u^2 - 1,\ 2u)$. Pondo $y = 2u$, vem
+                        $u = y/2$ e $x = u^2 - 1 = y^2/4 - 1$. Quando $u$ percorre $\mathbb{R}$, $y = 2u$ também percorre
+                        $\mathbb{R}$; a imagem da reta é a parábola inteira $x = y^2/4 - 1$, de vértice $(-1, 0)$, com a
+                        concavidade voltada para o sentido positivo do eixo $x$.</p>
+                    <p>(b) Os vértices de $B$ vão em $\varphi(1, 0) = (1, 0)$, $\varphi(2, 0) = (4, 0)$,
+                        $\varphi(2, 1) = (3, 4)$ e $\varphi(1, 1) = (0, 2)$. Os lados vão em:</p>
+                    <ul>
+                        <li>$v = 0$, $1 \le u \le 2$: $\varphi(u, 0) = (u^2, 0)$, o segmento $1 \le x \le 4$ do eixo $x$;
+                        </li>
+                        <li>$u = 2$, $0 \le v \le 1$: $\varphi(2, v) = (4 - v^2,\ 4v)$; com $y = 4v$, é o arco
+                            $x = 4 - y^2/16$, $0 \le y \le 4$, de $(4, 0)$ a $(3, 4)$;</li>
+                        <li>$v = 1$, $1 \le u \le 2$: o arco $x = y^2/4 - 1$, $2 \le y \le 4$, da parábola do item (a),
+                            de $(0, 2)$ a $(3, 4)$;</li>
+                        <li>$u = 1$, $0 \le v \le 1$: $\varphi(1, v) = (1 - v^2,\ 2v)$; com $y = 2v$, é o arco
+                            $x = 1 - y^2/4$, $0 \le y \le 2$, de $(1, 0)$ a $(0, 2)$.</li>
+                    </ul>
+                    <p>O interior é varrido pelas curvas intermediárias. Para $0 \lt c \le 1$, o segmento $v = c$,
+                        $1 \le u \le 2$, vai em $(u^2 - c^2,\ 2uc)$; com $y = 2uc$, é o arco
+                        $x = y^2/(4c^2) - c^2$, $2c \le y \le 4c$, que liga um ponto do lado $u = 1$ a um ponto do lado
+                        $u = 2$. Assim, $\varphi(B)$ é a região limitada pelos quatro arcos acima
+                        (<a href="#fig-1-1-1">Figura 1.1.1</a>). Retas viram parábolas: uma transformação que não é
+                        linear leva o retângulo numa região curvilínea, e não num paralelogramo.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-1-1-3">
+                    <p><strong>Exemplo 1.1.3 (Coordenadas polares).</strong> Seja
+                        $\varphi : \mathbb{R}^2 \to \mathbb{R}^2$ dada por
+                        $\varphi(\theta, \rho) = (\rho\cos\theta,\ \rho\,\operatorname{sen}\theta)$.</p>
+                    <p>(a) Determine as imagens das retas $\theta = \pi/3$ e $\rho = 3$.</p>
+                    <p>(b) Determine a imagem do retângulo
+                        $B = \{(\theta, \rho) \mid 0 \le \theta \le \pi/2,\ 1 \le \rho \le 3\}$.</p>
+                    <p><em>Solução.</em> (a) Na reta $\theta = \pi/3$,
+                        $\varphi(\pi/3, \rho) = \left(\rho/2,\ \rho\sqrt{3}/2\right)$, de modo que $y = \sqrt{3}\,x$.
+                        Como $\rho$ percorre $\mathbb{R}$, $x = \rho/2$ também percorre $\mathbb{R}$, e a imagem é a
+                        reta inteira $y = \sqrt{3}\,x$, que passa pela origem. Os valores $\rho \gt 0$ dão os pontos do
+                        primeiro quadrante e os valores $\rho \lt 0$ os do terceiro: $\rho = -2$, por exemplo, dá
+                        $(-1, -\sqrt{3})$. Se o domínio for restrito a $\rho \ge 0$, como é usual em coordenadas
+                        polares, a imagem é só a semirreta que sai da origem fazendo o ângulo $\pi/3$ com o semieixo
+                        positivo $Ox$.</p>
+                    <p>Na reta $\rho = 3$, $\varphi(\theta, 3) = (3\cos\theta,\ 3\operatorname{sen}\theta)$ e
+                        $x^2 + y^2 = 9$: a imagem é a circunferência de centro na origem e raio $3$. Como $\theta$ e
+                        $\theta + 2\pi$ dão o mesmo ponto, a circunferência é percorrida infinitas vezes; $\varphi$ não é
+                        injetora sobre essa reta.</p>
+                    <p>(b) Fixado $\rho \in [1, 3]$, o segmento $0 \le \theta \le \pi/2$ vai no arco da circunferência
+                        de raio $\rho$ contido no primeiro quadrante, de $(\rho, 0)$ a $(0, \rho)$. Variando $\rho$ de
+                        $1$ a $3$, esses arcos preenchem o quarto de coroa</p>
+                    <p>$$ \varphi(B) = \{(x, y) \mid x \ge 0,\ y \ge 0,\ 1 \le x^2 + y^2 \le 9\}. $$</p>
+                    <p>As retas $\theta$-constantes viram raios que saem da origem e as retas $\rho$-constantes viram
+                        circunferências: a malha retangular do plano $\theta\rho$ vira a malha de raios e
+                        circunferências das coordenadas polares.</p>
+                </div>
+
+                <h2 id="limite-continuidade">Limite e continuidade</h2>
+                <p>A definição de limite do Cálculo II usa só a distância entre pontos, e por isso continua valendo
+                    quando os valores são vetores: basta medir a distância entre $F(X)$ e $L$ com a norma de
+                    $\mathbb{R}^m$, $\|w\| = \sqrt{w_1^2 + \cdots + w_m^2}$.</p>
+
+                <div class="definition-box" id="def-1-1-4">
+                    <p><strong>Definição 1.1.4 (Limite).</strong> Sejam $F : A \subset \mathbb{R}^n \to \mathbb{R}^m$,
+                        $P$ um ponto de acumulação de $A$ e $L \in \mathbb{R}^m$. Dizemos que $F(X)$ tende a $L$ quando
+                        $X$ tende a $P$, e escrevemos $\displaystyle\lim_{X \to P} F(X) = L$, se para todo
+                        $\varepsilon \gt 0$ existir $\delta \gt 0$ tal que, para todo $X \in A$,</p>
+                    <p>$$ 0 \lt \|X - P\| \lt \delta \ \Longrightarrow\ \|F(X) - L\| \lt \varepsilon. $$</p>
+                </div>
+
+                <div class="definition-box" id="def-1-1-5">
+                    <p><strong>Definição 1.1.5 (Continuidade).</strong> Seja $P \in A$ um ponto de acumulação de $A$.
+                        A função $F : A \subset \mathbb{R}^n \to \mathbb{R}^m$ é <em>contínua em</em> $P$ se
+                        $\displaystyle\lim_{X \to P} F(X) = F(P)$, e é contínua em $A$ se for contínua em todo ponto
+                        de $A$.</p>
+                </div>
+
+                <p>Ninguém verifica essa definição com $\varepsilon$ e $\delta$ para cada função vetorial que
+                    aparece. O teorema seguinte reduz o limite de $F$ aos limites das suas componentes, que são funções
+                    reais.</p>
+
+                <div class="definition-box teorema" id="teo-1-1-6">
+                    <p><strong>Teorema 1.1.6 (Limite por componentes).</strong> Sejam
+                        $F = (F_1, \ldots, F_m) : A \subset \mathbb{R}^n \to \mathbb{R}^m$, $P$ um ponto de acumulação
+                        de $A$ e $L = (L_1, \ldots, L_m) \in \mathbb{R}^m$. Então</p>
+                    <p>$$ \lim_{X \to P} F(X) = L \iff \lim_{X \to P} F_j(X) = L_j \ \text{ para } j = 1, \ldots, m.
+                        $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> A prova usa só uma desigualdade entre a norma de um vetor
+                    $w = (w_1, \ldots, w_m)$ e os módulos das suas coordenadas:</p>
+                <p>$$ |w_j| \le \|w\| \le |w_1| + \cdots + |w_m| \quad (j = 1, \ldots, m). \tag{1.1.1} $$</p>
+                <p>A primeira vem de $w_j^2 \le w_1^2 + \cdots + w_m^2$, tirando a raiz quadrada. A segunda vem de
+                    elevar ao quadrado: $(|w_1| + \cdots + |w_m|)^2$ é a soma dos $w_j^2$ mais os produtos
+                    $2|w_i|\,|w_k|$ com $i \lt k$, que são maiores ou iguais a zero; logo
+                    $(|w_1| + \cdots + |w_m|)^2 \ge \|w\|^2$.</p>
+                <p>($\Rightarrow$) Suponha $\lim_{X \to P} F(X) = L$ e seja $\varepsilon \gt 0$. Existe $\delta \gt 0$
+                    tal que $\|F(X) - L\| \lt \varepsilon$ sempre que $X \in A$ e $0 \lt \|X - P\| \lt \delta$. Para
+                    esses $X$, a primeira desigualdade de (1.1.1), com $w = F(X) - L$, dá
+                    $|F_j(X) - L_j| \le \|F(X) - L\| \lt \varepsilon$. O mesmo $\delta$ serve para todas as
+                    componentes, e então $\lim_{X \to P} F_j(X) = L_j$ para cada $j$.</p>
+                <p>($\Leftarrow$) Suponha $\lim_{X \to P} F_j(X) = L_j$ para cada $j$ e seja $\varepsilon \gt 0$.
+                    Para cada $j$ existe $\delta_j \gt 0$ tal que $|F_j(X) - L_j| \lt \varepsilon/m$ sempre que
+                    $X \in A$ e $0 \lt \|X - P\| \lt \delta_j$. Tome $\delta = \min\{\delta_1, \ldots, \delta_m\}$,
+                    que é positivo. Se $X \in A$ e $0 \lt \|X - P\| \lt \delta$, as $m$ desigualdades valem ao mesmo
+                    tempo e, pela segunda desigualdade de (1.1.1),</p>
+                <p>$$ \|F(X) - L\| \le \sum_{j=1}^{m} |F_j(X) - L_j| \lt m \cdot \frac{\varepsilon}{m} = \varepsilon.
+                    $$</p>
+                <p>Logo $\lim_{X \to P} F(X) = L$. $\blacksquare$</p>
+
+                <div class="definition-box teorema" id="cor-1-1-7">
+                    <p><strong>Corolário 1.1.7 (Continuidade por componentes).</strong> Seja $P \in A$ um ponto de
+                        acumulação de $A$. A função $F = (F_1, \ldots, F_m)$ é contínua em $P$ se e somente se cada
+                        componente $F_j$ é contínua em $P$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> As coordenadas de $F(P)$ são $F_1(P), \ldots, F_m(P)$. Pelo Teorema 1.1.6
+                    com $L = F(P)$, $\lim_{X \to P} F(X) = F(P)$ se e somente se $\lim_{X \to P} F_j(X) = F_j(P)$ para
+                    todo $j$, que é a continuidade de cada componente em $P$. $\blacksquare$</p>
+
+                <div class="definition-box teorema" id="teo-1-1-8">
+                    <p><strong>Teorema 1.1.8 (Propriedades operatórias do limite).</strong> Sejam
+                        $F, G : A \subset \mathbb{R}^n \to \mathbb{R}^m$, $f : A \to \mathbb{R}$ e $P$ um ponto de
+                        acumulação de $A$, com $\lim_{X \to P} F(X) = L$, $\lim_{X \to P} G(X) = M$ e
+                        $\lim_{X \to P} f(X) = c$. Então</p>
+                    <p>$$ \begin{aligned} \lim_{X \to P} (F + G)(X) &= L + M, \\ \lim_{X \to P} (fF)(X) &= cL, \\
+                        \lim_{X \to P} (F \cdot G)(X) &= L \cdot M, \end{aligned} $$</p>
+                    <p>e, se $m = 3$, $\lim_{X \to P} (F \times G)(X) = L \times M$. Em particular, somas, produtos por
+                        funções reais, produtos escalares e produtos vetoriais de funções contínuas em $P$ são contínuos
+                        em $P$.</p>
+                </div>
+
+                <p><em>Ideia.</em> Pelo Teorema 1.1.6, cada afirmação se reduz a funções reais. A componente $j$ de
+                    $fF$ é $f F_j$, que tende a $c L_j$ pela regra do produto do Cálculo II; logo $fF$ tende a $cL$. O
+                    produto escalar $F \cdot G = F_1 G_1 + \cdots + F_m G_m$ é uma soma de produtos de funções reais e
+                    tende a $L_1 M_1 + \cdots + L_m M_m = L \cdot M$. Cada componente de $F \times G$ é uma diferença de
+                    produtos, como $F_2 G_3 - F_3 G_2$, e o argumento é o mesmo. O G3 deixa essas verificações ao
+                    leitor (seção 1.5).</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-9">
+                    <p><strong>Exemplo 1.1.9 (Uma componente racional).</strong> Sejam
+                        $F, G : \mathbb{R}^2 \to \mathbb{R}^2$ dadas, para $(x, y) \ne (0, 0)$, por</p>
+                    <p>$$ F(x, y) = \left( \frac{x^2 y}{x^2 + y^2},\ e^{xy} \right), \qquad
+                        G(x, y) = \left( \frac{xy}{x^2 + y^2},\ e^{xy} \right), $$</p>
+                    <p>e por $F(0, 0) = G(0, 0) = (0, 1)$. Decida se $F$ e $G$ são contínuas em $(0, 0)$.</p>
+                    <p><em>Solução.</em> Pelo Corolário 1.1.7, basta olhar as componentes. A segunda componente das duas
+                        funções é $e^{xy}$, composta da exponencial com o polinômio $xy$, contínua no plano todo; em
+                        $(0, 0)$ ela vale $e^0 = 1$, que é a segunda coordenada de $F(0, 0)$ e de $G(0, 0)$. Tudo se
+                        decide na primeira componente.</p>
+                    <p>Para $F$: se $(x, y) \ne (0, 0)$, então $x^2 \le x^2 + y^2$ e</p>
+                    <p>$$ \left| \frac{x^2 y}{x^2 + y^2} \right| = |y|\,\frac{x^2}{x^2 + y^2} \le |y| \le \|(x, y)\|.
+                        $$</p>
+                    <p>Dado $\varepsilon \gt 0$, a escolha $\delta = \varepsilon$ serve: $0 \lt \|(x, y)\| \lt \delta$
+                        implica $|F_1(x, y) - 0| \lt \varepsilon$. Logo $F_1$ tende a $0 = F_1(0, 0)$, $F_1$ é contínua
+                        na origem e, pelo corolário, $F$ é contínua em $(0, 0)$.</p>
+                    <p>Para $G$: sobre a reta $y = x$, com $x \ne 0$, $G_1(x, x) = x^2/(2x^2) = 1/2$; sobre o eixo
+                        $y = 0$, com $x \ne 0$, $G_1(x, 0) = 0$. Há pontos arbitrariamente próximos da origem em que
+                        $G_1$ vale $1/2$ e outros em que vale $0$, e então $G_1$ não tem limite em $(0, 0)$. Pelo
+                        Teorema 1.1.6, $G$ também não tem limite na origem, e $G$ não é contínua em $(0, 0)$, embora a
+                        sua segunda componente seja. Uma única componente descontínua torna a função descontínua.</p>
+                </div>
+
+                <h2 id="derivadas-parciais">Derivadas parciais</h2>
+
+                <div class="definition-box" id="def-1-1-10">
+                    <p><strong>Definição 1.1.10 (Derivada parcial).</strong> Sejam
+                        $F : \Omega \subset \mathbb{R}^2 \to \mathbb{R}^m$, com $\Omega$ aberto, e
+                        $(x_0, y_0) \in \Omega$. A <em>derivada parcial de $F$ em relação a $x$</em> no ponto
+                        $(x_0, y_0)$ é o limite</p>
+                    <p>$$ \frac{\partial F}{\partial x}(x_0, y_0) = \lim_{h \to 0} \frac{F(x_0 + h,\ y_0) - F(x_0,\ y_0)}{h},
+                        \tag{1.1.2} $$</p>
+                    <p>quando ele existe. A derivada parcial em relação a $y$ se define do mesmo modo, com o incremento
+                        $h$ na segunda variável. Para $F : \Omega \subset \mathbb{R}^n \to \mathbb{R}^m$, a derivada
+                        $\partial F/\partial x_i$ incrementa só a variável $x_i$.</p>
+                </div>
+
+                <p>O quociente em (1.1.2) é uma função de $h$ a valores em $\mathbb{R}^m$, cuja componente $j$ é o
+                    quociente que define $\partial F_j/\partial x$. O Teorema 1.1.6, aplicado a esse quociente, dá
+                    então a regra prática.</p>
+
+                <div class="definition-box observacao" id="obs-1-1-11">
+                    <p><strong>Observação 1.1.11 (Derivada parcial por componentes).</strong> A derivada
+                        $\dfrac{\partial F}{\partial x}(x_0, y_0)$ existe se e somente se existem as derivadas
+                        $\dfrac{\partial F_j}{\partial x}(x_0, y_0)$, $j = 1, \ldots, m$, e nesse caso</p>
+                    <p>$$ \frac{\partial F}{\partial x}(x_0, y_0) = \left( \frac{\partial F_1}{\partial x}(x_0, y_0),\
+                        \ldots,\ \frac{\partial F_m}{\partial x}(x_0, y_0) \right). \tag{1.1.3} $$</p>
+                    <p>Por exemplo, para $F(x, y) = \left( x e^{y},\ x^2 + y^3,\ \operatorname{sen}(xy) \right)$,</p>
+                    <p>$$ \frac{\partial F}{\partial x} = \left( e^{y},\ 2x,\ y\cos(xy) \right), \qquad
+                        \frac{\partial F}{\partial y} = \left( x e^{y},\ 3y^2,\ x\cos(xy) \right). $$</p>
+                </div>
+
+                <div class="definition-box" id="def-1-1-12">
+                    <p><strong>Definição 1.1.12 (Classe $C^r$).</strong> Seja $\Omega \subset \mathbb{R}^n$ aberto. Uma
+                        função $F : \Omega \to \mathbb{R}^m$ é <em>de classe $C^r$</em> em $\Omega$ se todas as suas
+                        derivadas parciais até a ordem $r$ existem e são contínuas em $\Omega$. Se $A \subset \mathbb{R}^n$
+                        é um conjunto qualquer, não necessariamente aberto, $F : A \to \mathbb{R}^m$ é de classe $C^r$
+                        em $A$ se existir $G : \Omega \to \mathbb{R}^m$ de classe $C^r$, com $\Omega$ aberto contendo
+                        $A$, tal que $F(X) = G(X)$ para todo $X \in A$; diz-se que $F$ é a <em>restrição</em> de $G$ a
+                        $A$.</p>
+                </div>
+
+                <p>Pelo Corolário 1.1.7 e pela Observação 1.1.11, $F$ é de classe $C^r$ se e somente se cada
+                    componente $F_j$ é. A segunda parte da definição serve para os domínios fechados que aparecem no
+                    resto do curso, como os retângulos $[a, b] \times [c, d]$: num ponto da borda, o limite (1.1.2) não
+                    pode ser tomado com $h$ dos dois lados, e por isso se pede que $F$ seja a restrição de uma função
+                    de classe $C^r$ definida num aberto maior.</p>
+
+                <h3 id="interpretacao-geometrica">Interpretação geométrica</h3>
+                <p>Seja $\varphi : \Omega \subset \mathbb{R}^2 \to \mathbb{R}^2$ e fixe $(u_0, v_0) \in \Omega$. A
+                    curva $v_0$-constante $\gamma(u) = \varphi(u, v_0)$ é uma curva de parâmetro $u$, e a definição
+                    (1.1.2) diz exatamente que</p>
+                <p>$$ \frac{\partial \varphi}{\partial u}(u_0, v_0) = \gamma'(u_0). $$</p>
+                <p>A derivada parcial em relação a $u$ é o vetor velocidade da curva $v_0$-constante e, quando não é
+                    nulo, é tangente a ela no ponto $\varphi(u_0, v_0)$. Do mesmo modo,
+                    $\partial \varphi/\partial v\,(u_0, v_0)$ é tangente à curva $u_0$-constante. O mesmo vale, sem
+                    mudança, para uma função $\sigma : \Omega \subset \mathbb{R}^2 \to \mathbb{R}^3$: as derivadas
+                    parciais são tangentes às curvas coordenadas desenhadas sobre a superfície $\sigma(\Omega)$.</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-13">
+                    <p><strong>Exemplo 1.1.13 (Vetores tangentes às curvas coordenadas).</strong> Para a
+                        transformação $\varphi(u, v) = (u^2 - v^2,\ 2uv)$ do Exemplo 1.1.2, calcule
+                        $\partial \varphi/\partial u$ e $\partial \varphi/\partial v$ no ponto $(3/2, 1/2)$ e verifique
+                        que são tangentes às curvas coordenadas que passam por $\varphi(3/2, 1/2)$.</p>
+                    <p><em>Solução.</em> Por (1.1.3), derivando cada componente,</p>
+                    <p>$$ \begin{aligned} \frac{\partial \varphi}{\partial u}(u, v) &= (2u,\ 2v), \\
+                        \frac{\partial \varphi}{\partial v}(u, v) &= (-2v,\ 2u). \end{aligned} $$</p>
+                    <p>No ponto $(3/2, 1/2)$: $\varphi(3/2, 1/2) = (9/4 - 1/4,\ 3/2) = (2,\ 3/2)$,
+                        $\dfrac{\partial \varphi}{\partial u} = (3, 1)$ e $\dfrac{\partial \varphi}{\partial v} = (-1, 3)$.
+                    </p>
+                    <p>A curva $1/2$-constante é $\varphi(u, 1/2) = (u^2 - 1/4,\ u)$; com $y = u$, é a parábola
+                        $x = y^2 - 1/4$. No ponto $(2, 3/2)$, $dx/dy = 2y = 3$: quando $y$ aumenta $1$, $x$ aumenta $3$,
+                        e a direção tangente é $(3, 1)$, a de $\partial \varphi/\partial u$.</p>
+                    <p>A curva $3/2$-constante é $\varphi(3/2, v) = (9/4 - v^2,\ 3v)$; com $y = 3v$, é a parábola
+                        $x = 9/4 - y^2/9$. No ponto $(2, 3/2)$, $dx/dy = -2y/9 = -1/3$, e a direção tangente é
+                        $(-1/3, 1)$, paralela a $(-1, 3) = \partial \varphi/\partial v$.</p>
+                    <p>Note ainda que $(2u, 2v) \cdot (-2v, 2u) = -4uv + 4uv = 0$ e que os dois vetores têm o mesmo
+                        comprimento, $2\sqrt{u^2 + v^2}$. Fora da origem, as curvas coordenadas de $\varphi$ se cortam
+                        sempre em ângulo reto, o que se vê na malha da <a href="#fig-1-1-1">Figura 1.1.1</a>.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-1-1-1">
+                    <svg viewBox="0 0 640 300" role="img" aria-label="Figura 1.1.1: o retângulo B no plano uv e a sua imagem curvilínea φ(B) no plano xy, com as curvas coordenadas pelo ponto e os vetores ∂φ/∂u e ∂φ/∂v">
+<defs><marker id="seta-1-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="34" y1="235" x2="258" y2="235" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<line x1="50" y1="251" x2="50" y2="95" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<text x="254" y="255" class="fig-label fig-it">u</text>
+<text x="34" y="101" class="fig-label fig-it">v</text>
+<path d="M130,235 L210,235 L210,155 L130,155 Z" class="fig-band"/>
+<path d="M130,235 L210,235 L210,155 L130,155 Z" class="fig-curve"/>
+<line x1="170" y1="235" x2="170" y2="155" class="fig-guide"/>
+<line x1="130" y1="195" x2="210" y2="195" class="fig-guide"/>
+<text x="130" y="253" text-anchor="middle" class="fig-label fig-small">1</text>
+<text x="210" y="253" text-anchor="middle" class="fig-label fig-small">2</text>
+<text x="42" y="159" text-anchor="end" class="fig-label fig-small">1</text>
+<line x1="46" y1="155" x2="54" y2="155" class="fig-axis"/>
+<text x="216" y="147" class="fig-label fig-it">B</text>
+<line x1="170" y1="195" x2="210" y2="195" class="fig-curve" marker-end="url(#seta-1-1-1)"/>
+<line x1="170" y1="195" x2="170" y2="155" class="fig-curve" marker-end="url(#seta-1-1-1)"/>
+<circle cx="170" cy="195" r="3.5" class="fig-arrowhead"/>
+<text x="208" y="188" text-anchor="end" class="fig-label fig-small">e₁</text>
+<text x="164" y="169" text-anchor="end" class="fig-label fig-small">e₂</text>
+<text x="164" y="211" text-anchor="end" class="fig-label fig-small">(3/2, 1/2)</text>
+<line x1="282" y1="150" x2="342" y2="150" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<text x="312" y="140" text-anchor="middle" class="fig-label fig-it">φ</text>
+<line x1="378.2" y1="262" x2="608.2" y2="262" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<line x1="392" y1="275.8" x2="392" y2="36.6" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<text x="604.2" y="282" class="fig-label fig-it">x</text>
+<text x="376" y="42.6" class="fig-label fig-it">y</text>
+<path d="M438,262 L439.5,262 L441.1,262 L442.7,262 L444.3,262 L446,262 L447.7,262 L449.4,262 L451.1,262 L452.8,262 L454.6,262 L456.4,262 L458.2,262 L460.1,262 L462,262 L463.9,262 L465.8,262 L467.8,262 L469.7,262 L471.7,262 L473.8,262 L475.8,262 L477.9,262 L480,262 L482.2,262 L484.3,262 L486.5,262 L488.7,262 L491,262 L493.2,262 L495.5,262 L497.8,262 L500.2,262 L502.5,262 L504.9,262 L507.3,262 L509.8,262 L512.2,262 L514.7,262 L517.2,262 L519.8,262 L522.3,262 L524.9,262 L527.6,262 L530.2,262 L532.9,262 L535.6,262 L538.3,262 L541,262 L543.8,262 L546.6,262 L549.4,262 L552.3,262 L555.2,262 L558.1,262 L561,262 L563.9,262 L566.9,262 L569.9,262 L572.9,262 L576,262 L576,258.9 L575.9,255.9 L575.9,252.8 L575.8,249.7 L575.7,246.7 L575.5,243.6 L575.4,240.5 L575.2,237.5 L575,234.4 L574.7,231.3 L574.5,228.3 L574.2,225.2 L573.8,222.1 L573.5,219.1 L573.1,216 L572.7,212.9 L572.3,209.9 L571.9,206.8 L571.4,203.7 L570.9,200.7 L570.4,197.6 L569.8,194.5 L569.2,191.5 L568.6,188.4 L568,185.3 L567.4,182.3 L566.7,179.2 L566,176.1 L565.3,173.1 L564.5,170 L563.7,166.9 L562.9,163.9 L562.1,160.8 L561.2,157.7 L560.3,154.7 L559.4,151.6 L558.5,148.5 L557.5,145.5 L556.6,142.4 L555.6,139.3 L554.5,136.3 L553.5,133.2 L552.4,130.1 L551.3,127.1 L550.1,124 L549,120.9 L547.8,117.9 L546.6,114.8 L545.3,111.7 L544.1,108.7 L542.8,105.6 L541.4,102.5 L540.1,99.5 L538.7,96.4 L537.3,93.3 L535.9,90.3 L534.5,87.2 L533,84.1 L531.5,81.1 L530,78 L526.9,79.5 L523.9,81.1 L520.9,82.6 L517.9,84.1 L515,85.7 L512.1,87.2 L509.2,88.7 L506.3,90.3 L503.4,91.8 L500.6,93.3 L497.8,94.9 L495,96.4 L492.3,97.9 L489.6,99.5 L486.9,101 L484.2,102.5 L481.6,104.1 L478.9,105.6 L476.3,107.1 L473.8,108.7 L471.2,110.2 L468.7,111.7 L466.2,113.3 L463.8,114.8 L461.3,116.3 L458.9,117.9 L456.5,119.4 L454.2,120.9 L451.8,122.5 L449.5,124 L447.2,125.5 L445,127.1 L442.7,128.6 L440.5,130.1 L438.3,131.7 L436.2,133.2 L434,134.7 L431.9,136.3 L429.8,137.8 L427.8,139.3 L425.7,140.9 L423.7,142.4 L421.8,143.9 L419.8,145.5 L417.9,147 L416,148.5 L414.1,150.1 L412.2,151.6 L410.4,153.1 L408.6,154.7 L406.8,156.2 L405.1,157.7 L403.4,159.3 L401.7,160.8 L400,162.3 L398.3,163.9 L396.7,165.4 L395.1,166.9 L393.5,168.5 L392,170 L393.5,171.5 L395,173.1 L396.5,174.6 L397.9,176.1 L399.3,177.7 L400.7,179.2 L402.1,180.7 L403.4,182.3 L404.8,183.8 L406.1,185.3 L407.3,186.9 L408.6,188.4 L409.8,189.9 L411,191.5 L412.1,193 L413.3,194.5 L414.4,196.1 L415.5,197.6 L416.5,199.1 L417.6,200.7 L418.6,202.2 L419.5,203.7 L420.5,205.3 L421.4,206.8 L422.3,208.3 L423.2,209.9 L424.1,211.4 L424.9,212.9 L425.7,214.5 L426.5,216 L427.3,217.5 L428,219.1 L428.7,220.6 L429.4,222.1 L430,223.7 L430.6,225.2 L431.2,226.7 L431.8,228.3 L432.4,229.8 L432.9,231.3 L433.4,232.9 L433.9,234.4 L434.3,235.9 L434.7,237.5 L435.1,239 L435.5,240.5 L435.8,242.1 L436.2,243.6 L436.5,245.1 L436.7,246.7 L437,248.2 L437.2,249.7 L437.4,251.3 L437.5,252.8 L437.7,254.3 L437.8,255.9 L437.9,257.4 L437.9,258.9 L438,260.5 L438,262 Z" class="fig-band"/>
+<path d="M438,262 L439.5,262 L441.1,262 L442.7,262 L444.3,262 L446,262 L447.7,262 L449.4,262 L451.1,262 L452.8,262 L454.6,262 L456.4,262 L458.2,262 L460.1,262 L462,262 L463.9,262 L465.8,262 L467.8,262 L469.7,262 L471.7,262 L473.8,262 L475.8,262 L477.9,262 L480,262 L482.2,262 L484.3,262 L486.5,262 L488.7,262 L491,262 L493.2,262 L495.5,262 L497.8,262 L500.2,262 L502.5,262 L504.9,262 L507.3,262 L509.8,262 L512.2,262 L514.7,262 L517.2,262 L519.8,262 L522.3,262 L524.9,262 L527.6,262 L530.2,262 L532.9,262 L535.6,262 L538.3,262 L541,262 L543.8,262 L546.6,262 L549.4,262 L552.3,262 L555.2,262 L558.1,262 L561,262 L563.9,262 L566.9,262 L569.9,262 L572.9,262 L576,262 L576,258.9 L575.9,255.9 L575.9,252.8 L575.8,249.7 L575.7,246.7 L575.5,243.6 L575.4,240.5 L575.2,237.5 L575,234.4 L574.7,231.3 L574.5,228.3 L574.2,225.2 L573.8,222.1 L573.5,219.1 L573.1,216 L572.7,212.9 L572.3,209.9 L571.9,206.8 L571.4,203.7 L570.9,200.7 L570.4,197.6 L569.8,194.5 L569.2,191.5 L568.6,188.4 L568,185.3 L567.4,182.3 L566.7,179.2 L566,176.1 L565.3,173.1 L564.5,170 L563.7,166.9 L562.9,163.9 L562.1,160.8 L561.2,157.7 L560.3,154.7 L559.4,151.6 L558.5,148.5 L557.5,145.5 L556.6,142.4 L555.6,139.3 L554.5,136.3 L553.5,133.2 L552.4,130.1 L551.3,127.1 L550.1,124 L549,120.9 L547.8,117.9 L546.6,114.8 L545.3,111.7 L544.1,108.7 L542.8,105.6 L541.4,102.5 L540.1,99.5 L538.7,96.4 L537.3,93.3 L535.9,90.3 L534.5,87.2 L533,84.1 L531.5,81.1 L530,78 L526.9,79.5 L523.9,81.1 L520.9,82.6 L517.9,84.1 L515,85.7 L512.1,87.2 L509.2,88.7 L506.3,90.3 L503.4,91.8 L500.6,93.3 L497.8,94.9 L495,96.4 L492.3,97.9 L489.6,99.5 L486.9,101 L484.2,102.5 L481.6,104.1 L478.9,105.6 L476.3,107.1 L473.8,108.7 L471.2,110.2 L468.7,111.7 L466.2,113.3 L463.8,114.8 L461.3,116.3 L458.9,117.9 L456.5,119.4 L454.2,120.9 L451.8,122.5 L449.5,124 L447.2,125.5 L445,127.1 L442.7,128.6 L440.5,130.1 L438.3,131.7 L436.2,133.2 L434,134.7 L431.9,136.3 L429.8,137.8 L427.8,139.3 L425.7,140.9 L423.7,142.4 L421.8,143.9 L419.8,145.5 L417.9,147 L416,148.5 L414.1,150.1 L412.2,151.6 L410.4,153.1 L408.6,154.7 L406.8,156.2 L405.1,157.7 L403.4,159.3 L401.7,160.8 L400,162.3 L398.3,163.9 L396.7,165.4 L395.1,166.9 L393.5,168.5 L392,170 L393.5,171.5 L395,173.1 L396.5,174.6 L397.9,176.1 L399.3,177.7 L400.7,179.2 L402.1,180.7 L403.4,182.3 L404.8,183.8 L406.1,185.3 L407.3,186.9 L408.6,188.4 L409.8,189.9 L411,191.5 L412.1,193 L413.3,194.5 L414.4,196.1 L415.5,197.6 L416.5,199.1 L417.6,200.7 L418.6,202.2 L419.5,203.7 L420.5,205.3 L421.4,206.8 L422.3,208.3 L423.2,209.9 L424.1,211.4 L424.9,212.9 L425.7,214.5 L426.5,216 L427.3,217.5 L428,219.1 L428.7,220.6 L429.4,222.1 L430,223.7 L430.6,225.2 L431.2,226.7 L431.8,228.3 L432.4,229.8 L432.9,231.3 L433.4,232.9 L433.9,234.4 L434.3,235.9 L434.7,237.5 L435.1,239 L435.5,240.5 L435.8,242.1 L436.2,243.6 L436.5,245.1 L436.7,246.7 L437,248.2 L437.2,249.7 L437.4,251.3 L437.5,252.8 L437.7,254.3 L437.8,255.9 L437.9,257.4 L437.9,258.9 L438,260.5 L438,262 Z" class="fig-curve"/>
+<path d="M426.5,216 L428,215.2 L429.6,214.5 L431.2,213.7 L432.8,212.9 L434.5,212.2 L436.2,211.4 L437.9,210.6 L439.6,209.9 L441.3,209.1 L443.1,208.3 L444.9,207.6 L446.7,206.8 L448.6,206 L450.5,205.3 L452.4,204.5 L454.3,203.7 L456.3,203 L458.2,202.2 L460.2,201.4 L462.3,200.7 L464.3,199.9 L466.4,199.1 L468.5,198.4 L470.7,197.6 L472.8,196.8 L475,196.1 L477.2,195.3 L479.5,194.5 L481.7,193.8 L484,193 L486.3,192.2 L488.7,191.5 L491,190.7 L493.4,189.9 L495.8,189.2 L498.3,188.4 L500.7,187.6 L503.2,186.9 L505.7,186.1 L508.3,185.3 L510.8,184.6 L513.4,183.8 L516.1,183 L518.7,182.3 L521.4,181.5 L524.1,180.7 L526.8,180 L529.5,179.2 L532.3,178.4 L535.1,177.7 L537.9,176.9 L540.8,176.1 L543.7,175.4 L546.6,174.6 L549.5,173.8 L552.4,173.1 L555.4,172.3 L558.4,171.5 L561.4,170.8 L564.5,170" class="fig-guide"/>
+<path d="M495.5,262 L495.5,259.7 L495.4,257.4 L495.4,255.1 L495.3,252.8 L495.2,250.5 L495,248.2 L494.9,245.9 L494.7,243.6 L494.5,241.3 L494.2,239 L494,236.7 L493.7,234.4 L493.3,232.1 L493,229.8 L492.6,227.5 L492.2,225.2 L491.8,222.9 L491.4,220.6 L490.9,218.3 L490.4,216 L489.9,213.7 L489.3,211.4 L488.7,209.1 L488.1,206.8 L487.5,204.5 L486.9,202.2 L486.2,199.9 L485.5,197.6 L484.8,195.3 L484,193 L483.2,190.7 L482.4,188.4 L481.6,186.1 L480.7,183.8 L479.8,181.5 L478.9,179.2 L478,176.9 L477,174.6 L476.1,172.3 L475.1,170 L474,167.7 L473,165.4 L471.9,163.1 L470.8,160.8 L469.6,158.5 L468.5,156.2 L467.3,153.9 L466.1,151.6 L464.8,149.3 L463.6,147 L462.3,144.7 L460.9,142.4 L459.6,140.1 L458.2,137.8 L456.8,135.5 L455.4,133.2 L454,130.9 L452.5,128.6 L451,126.3 L449.5,124" class="fig-guide"/>
+<line x1="438" y1="259" x2="438" y2="265" class="fig-axis"/>
+<text x="438" y="280" text-anchor="middle" class="fig-label fig-small">1</text>
+<line x1="484" y1="259" x2="484" y2="265" class="fig-axis"/>
+<text x="484" y="280" text-anchor="middle" class="fig-label fig-small">2</text>
+<line x1="530" y1="259" x2="530" y2="265" class="fig-axis"/>
+<text x="530" y="280" text-anchor="middle" class="fig-label fig-small">3</text>
+<line x1="576" y1="259" x2="576" y2="265" class="fig-axis"/>
+<text x="576" y="280" text-anchor="middle" class="fig-label fig-small">4</text>
+<line x1="389" y1="170" x2="395" y2="170" class="fig-axis"/>
+<text x="384" y="174" text-anchor="end" class="fig-label fig-small">2</text>
+<line x1="389" y1="78" x2="395" y2="78" class="fig-axis"/>
+<text x="384" y="82" text-anchor="end" class="fig-label fig-small">4</text>
+<text x="565.6" y="116.8" class="fig-label fig-it">φ(B)</text>
+<line x1="484" y1="193" x2="553" y2="170" class="fig-curve" marker-end="url(#seta-1-1-1)"/>
+<line x1="484" y1="193" x2="461" y2="124" class="fig-curve" marker-end="url(#seta-1-1-1)"/>
+<circle cx="484" cy="193" r="3.5" class="fig-arrowhead"/>
+<text x="518.5" y="165.4" class="fig-label fig-small">∂φ/∂u</text>
+<text x="456.4" y="117.1" text-anchor="end" class="fig-label fig-small">∂φ/∂v</text>
+<text x="492" y="209" class="fig-label fig-small">(2, 3/2)</text>
+</svg>
+                    <figcaption><strong>Figura 1.1.1.</strong> À esquerda, o retângulo
+                        $B = [1, 2] \times [0, 1]$ do plano $uv$, com as retas $u = 3/2$ e $v = 1/2$ (tracejadas) e os
+                        vetores $e_1$ e $e_2$ da base canônica no ponto $(3/2, 1/2)$. À direita, a imagem $\varphi(B)$
+                        pela transformação $\varphi(u, v) = (u^2 - v^2,\ 2uv)$ dos Exemplos 1.1.2 e 1.1.13: os lados do
+                        retângulo viram arcos de parábola, as retas tracejadas viram as curvas coordenadas pelo ponto
+                        $(2, 3/2)$, e os vetores $\partial \varphi/\partial u = (3, 1)$ e
+                        $\partial \varphi/\partial v = (-1, 3)$, desenhados com metade do comprimento, são tangentes a
+                        elas.</figcaption>
+                </figure>
+
+                <div class="definition-box observacao" id="obs-1-1-14">
+                    <p><strong>Observação 1.1.14 (O que vem depois).</strong> Os vetores
+                        $\partial \varphi/\partial u$ e $\partial \varphi/\partial v$ descrevem como $\varphi$ deforma
+                        retângulos pequenos: o retângulo de lados $\Delta u$ e $\Delta v$ com um vértice em
+                        $(u_0, v_0)$ vai, aproximadamente, no paralelogramo gerado por
+                        $\frac{\partial \varphi}{\partial u}(u_0, v_0)\,\Delta u$ e
+                        $\frac{\partial \varphi}{\partial v}(u_0, v_0)\,\Delta v$. A área desse paralelogramo leva ao
+                        jacobiano, no tópico <a
+                            href="../[3] - Mudança de Variáveis na Integral Dupla/[01] - Transformações do Plano e o Jacobiano.html">4.1
+                            Transformações do Plano e o Jacobiano</a>, ponto de partida da mudança de variáveis na
+                        integral dupla. Para $\sigma : \Omega \subset \mathbb{R}^2 \to \mathbb{R}^3$, os mesmos vetores
+                        geram o plano tangente à superfície $\sigma(\Omega)$, no tópico <a
+                            href="../[8] - Área e Integral de Superfície/[01] - Superfícies Parametrizadas e Plano Tangente.html">9.1
+                            Superfícies Parametrizadas e Plano Tangente</a>.</p>
+                </div>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seções
+                        1.1, 1.5 e 1.6.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Campos Vetoriais.html">1.2 Campos Vetoriais</a>.</p>
 
+                <nav class="page-nav" aria-label="Navegação entre os conteúdos">
+                    <a href="../../index.html" class="page-nav__btn page-nav__btn--prev" title="Overview">
+                        <span class="page-nav__shade" aria-hidden="true"></span>
+                        <span class="page-nav__content"><span class="page-nav__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M6.13 12.76a.34.34 0 0 1-.49 0l-.4-.4a.34.34 0 0 1 0-.49l3.34-3.34a.75.75 0 0 0 0-1.06L5.24 4.13a.34.34 0 0 1 0-.49l.4-.4a.34.34 0 0 1 .49 0l4.23 4.23a.75.75 0 0 1 0 1.06l-4.23 4.23Z" fill="currentColor"/></svg></span><span class="page-nav__label">Voltar</span></span>
+                    </a>
+                    <a href="[02] - Campos Vetoriais.html" class="page-nav__btn page-nav__btn--next" title="1.2 Campos Vetoriais">
+                        <span class="page-nav__shade" aria-hidden="true"></span>
+                        <span class="page-nav__content"><span class="page-nav__label">Avançar</span><span class="page-nav__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M6.13 12.76a.34.34 0 0 1-.49 0l-.4-.4a.34.34 0 0 1 0-.49l3.34-3.34a.75.75 0 0 0 0-1.06L5.24 4.13a.34.34 0 0 1 0-.49l.4-.4a.34.34 0 0 1 .49 0l4.23 4.23a.75.75 0 0 1 0 1.06l-4.23 4.23Z" fill="currentColor"/></svg></span></span>
+                    </a>
+                </nav>
             </div>
         </main>
 
@@ -237,6 +632,20 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#funcoes-a-valores-vetoriais">Funções a Valores Vetoriais, Limite, Continuidade e Derivadas Parciais</a></li>
+                    <li>
+                        <a href="#funcoes-vetoriais">Funções a valores vetoriais</a>
+                        <ul>
+                            <li><a href="#operacoes">Operações</a></li>
+                            <li><a href="#curvas-coordenadas">Transformações do plano e curvas coordenadas</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#limite-continuidade">Limite e continuidade</a></li>
+                    <li>
+                        <a href="#derivadas-parciais">Derivadas parciais</a>
+                        <ul>
+                            <li><a href="#interpretacao-geometrica">Interpretação geométrica</a></li>
+                        </ul>
+                    </li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
