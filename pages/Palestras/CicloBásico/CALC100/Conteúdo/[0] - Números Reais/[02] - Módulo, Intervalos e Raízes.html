@@ -264,9 +264,327 @@
                 <h1 id="modulo-intervalos-e-raizes">1.2 Módulo, Intervalos e Raízes</h1>
                 <p class="lead">Desigualdades, módulo e distância na reta, intervalos e a raiz n-ésima de um número real positivo.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No <a href="[01] - Números Racionais e Reais.html">tópico 1.1</a> vimos que $\mathbb{R}$ é um corpo
+                    ordenado e que cada real é a abscissa de um ponto da reta. Este tópico mede distâncias nessa reta.
+                    A ferramenta é o módulo: $|x - a|$ é a distância entre $x$ e $a$, e uma desigualdade como
+                    $|x - a| \lt r$ descreve todos os pontos a menos de $r$ de $a$. As definições de limite e de
+                    continuidade, no capítulo 3, são escritas exatamente nessa linguagem.</p>
+                <p>Em seguida vêm os intervalos, que dão nome aos conjuntos de soluções das inequações, e duas
+                    propriedades dos reais que os racionais não têm: a dos intervalos encaixantes e a de Arquimedes.
+                    Com a primeira se prova que todo real positivo tem raiz $n$-ésima, o que permite definir as
+                    potências de expoente racional, como $a^{2/3}$.</p>
+
+                <h2 id="modulo">Módulo e distância</h2>
+
+                <div class="definition-box" id="def-1-2-1">
+                    <p><strong>Definição 1.2.1 (Módulo).</strong> O <em>módulo</em> (ou <em>valor absoluto</em>) do
+                        número real $x$ é</p>
+                    <p>$$ |x| = \begin{cases} x, & \text{se } x \ge 0, \\ -x, & \text{se } x \lt 0. \end{cases} $$</p>
+                </div>
+
+                <p>Assim, $|7| = 7$, $|-7| = -(-7) = 7$ e $|0| = 0$. O módulo nunca é negativo: se $x \ge 0$, então
+                    $|x| = x \ge 0$; se $x \lt 0$, então $|x| = -x \gt 0$. Pelo mesmo raciocínio por casos,
+                    $|-x| = |x|$, $|x|^2 = x^2$ e</p>
+                <p>$$ -|x| \le x \le |x| \quad \text{para todo } x \in \mathbb{R}, $$</p>
+                <p>porque $x$ é igual a $|x|$ ou a $-|x|$.</p>
+
+                <div class="definition-box" id="def-1-2-2">
+                    <p><strong>Definição 1.2.2 (Distância).</strong> A <em>distância</em> entre os reais $x$ e $y$ é
+                        $|x - y|$.</p>
+                </div>
+
+                <p>Na reta, $|x - y|$ é o comprimento do segmento de extremidades $x$ e $y$, medido com a unidade
+                    escolhida: se $y \le x$, é $x - y$; se $x \lt y$, é $y - x$. Em particular, $|x| = |x - 0|$ é a
+                    distância de $x$ à origem, e $|x - y| = |y - x|$. Por exemplo, a distância entre $-2$ e $3$ é
+                    $|-2 - 3| = 5$.</p>
+                <p>A propriedade mais usada do módulo é a que troca uma desigualdade com módulo por desigualdades
+                    sem ele.</p>
+
+                <div class="definition-box teorema" id="teo-1-2-3">
+                    <p><strong>Teorema 1.2.3 (Módulo e desigualdades).</strong> Sejam $x$ e $p$ reais.</p>
+                    <p>(a) Se $r \ge 0$, então $|x| \le r \iff -r \le x \le r$.</p>
+                    <p>(b) Se $r \gt 0$, então $|x| \lt r \iff -r \lt x \lt r$.</p>
+                    <p>(c) Se $r \ge 0$, então $|x| \gt r \iff x \lt -r$ ou $x \gt r$.</p>
+                    <p>(d) Se $r \gt 0$, então $|x - p| \lt r \iff p - r \lt x \lt p + r$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> (b) Separamos dois casos. Se $x \ge 0$, então $|x| = x$, e $|x| \lt r$
+                    equivale a $x \lt r$. Como $-r \lt 0 \le x$, a condição $-r \lt x$ vale automaticamente, e
+                    $x \lt r$ equivale a $-r \lt x \lt r$. Se $x \lt 0$, então $|x| = -x$, e $|x| \lt r$ equivale a
+                    $-x \lt r$, isto é, $x \gt -r$ (multiplicando por $-1$, item (c) do
+                    <a href="[01] - Números Racionais e Reais.html#teo-1-1-9">Teorema 1.1.9</a>). Como
+                    $x \lt 0 \lt r$, a condição $x \lt r$ vale automaticamente, e $x \gt -r$ equivale a
+                    $-r \lt x \lt r$. Nos dois casos, $|x| \lt r \iff -r \lt x \lt r$.</p>
+                <p>(a) É o mesmo argumento com $\le$ no lugar de $\lt$.</p>
+                <p>(c) Pela tricotomia, $|x| \gt r$ é o mesmo que "não vale $|x| \le r$". Por (a), isso é
+                    "não vale $-r \le x \le r$", ou seja, $x \lt -r$ ou $x \gt r$.</p>
+                <p>(d) Aplicando (b) ao número $x - p$: $|x - p| \lt r \iff -r \lt x - p \lt r$. Somando $p$ aos três
+                    membros, $p - r \lt x \lt p + r$. $\blacksquare$</p>
+                <p>Lido como distância, o item (d) diz que os pontos a menos de $r$ de $p$ são os que estão entre
+                    $p - r$ e $p + r$ (Figura 1.2.1).</p>
+
+                <figure class="lecture-figure" id="fig-1-2-1">
+                    <svg viewBox="0 0 640 230" role="img" aria-label="Figura 1.2.1: na reta, o intervalo aberto de a − r a a + r, centrado em a, formado pelos pontos x cuja distância a a, |x − a|, é menor que r">
+<defs><marker id="seta-1-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="30" y1="120" x2="615" y2="120" class="fig-axis" marker-end="url(#seta-1-2-1)"/>
+<line x1="30" y1="120" x2="615" y2="120" class="fig-axis"/>
+<line x1="140" y1="120" x2="500" y2="120" class="fig-curve"/>
+<circle cx="140" cy="120" r="5.5" class="fig-shape"/>
+<circle cx="500" cy="120" r="5.5" class="fig-shape"/>
+<line x1="320" y1="114" x2="320" y2="126" class="fig-axis"/>
+<text x="320" y="146" text-anchor="middle" class="fig-label fig-it">a</text>
+<text x="140" y="146" text-anchor="middle" class="fig-label fig-it">a − r</text>
+<text x="500" y="146" text-anchor="middle" class="fig-label fig-it">a + r</text>
+<line x1="320" y1="82" x2="148" y2="82" class="fig-axis" marker-end="url(#seta-1-2-1)"/>
+<line x1="320" y1="82" x2="492" y2="82" class="fig-axis" marker-end="url(#seta-1-2-1)"/>
+<line x1="320" y1="72" x2="320" y2="92" class="fig-guide"/>
+<text x="230" y="72" text-anchor="middle" class="fig-label fig-it">r</text>
+<text x="410" y="72" text-anchor="middle" class="fig-label fig-it">r</text>
+<circle cx="430" cy="120" r="4.5" class="fig-arrowhead"/>
+<text x="430" y="146" text-anchor="middle" class="fig-label fig-it">x</text>
+<line x1="320" y1="158" x2="320" y2="182" class="fig-guide"/>
+<line x1="430" y1="158" x2="430" y2="182" class="fig-guide"/>
+<line x1="324" y1="172" x2="426" y2="172" class="fig-axis" marker-end="url(#seta-1-2-1)"/>
+<line x1="426" y1="172" x2="324" y2="172" class="fig-axis" marker-end="url(#seta-1-2-1)"/>
+<text x="375" y="200" text-anchor="middle" class="fig-label fig-it">|x − a| &lt; r</text>
+</svg>
+                    <figcaption><strong>Figura 1.2.1.</strong> Os pontos $x$ cuja distância a $a$ é menor que $r$
+                        formam o segmento de $a - r$ a $a + r$, sem os extremos (círculos vazios). O ponto $a$ fica no
+                        meio, a uma distância $r$ de cada extremo.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-1-2-4">
+                    <p><strong>Exemplo 1.2.4 (Distância menor que 0,1).</strong> Descreva, sem módulo, os reais $x$
+                        que satisfazem cada uma das condições
+                        $$ |x - 4| \lt 0{,}1, \qquad |x - 4| \le 0{,}1, \qquad 0 \lt |x - 4| \lt 0{,}1. $$</p>
+                    <p><em>Solução.</em> $|x - 4| \lt 0{,}1$ diz que a distância de $x$ a $4$ é menor que $0{,}1$. Pelo
+                        item (d) do Teorema 1.2.3, com $p = 4$ e $r = 0{,}1$, isso equivale a
+                        $3{,}9 \lt x \lt 4{,}1$: é a Figura 1.2.1 com $a = 4$ e $r = 0{,}1$. Por exemplo, $x = 4{,}05$
+                        serve ($|4{,}05 - 4| = 0{,}05$) e $x = 4{,}2$ não serve ($|4{,}2 - 4| = 0{,}2$).</p>
+                    <p>Com $\le$, o item (a) aplicado a $x - 4$ inclui os extremos: $3{,}9 \le x \le 4{,}1$.</p>
+                    <p>A condição $0 \lt |x - 4|$ só exclui $x = 4$, pois $|x - 4| = 0$ exatamente quando $x = 4$.
+                        Logo $0 \lt |x - 4| \lt 0{,}1$ descreve os $x$ com $3{,}9 \lt x \lt 4{,}1$ e $x \neq 4$. É
+                        nessa forma, com $0{,}1$ trocado por um número $\delta \gt 0$ qualquer, que a desigualdade
+                        aparece na <a href="../[2] - Limite e Continuidade/[02] - Definição de Limite.html">definição de
+                        limite</a> (tópico 3.2): ali interessa o que acontece perto de $4$, e não em $4$.</p>
+                </div>
+
+                <h3 id="desigualdade-triangular">Produto, soma e a desigualdade triangular</h3>
+
+                <div class="definition-box teorema" id="teo-1-2-5">
+                    <p><strong>Teorema 1.2.5 (Propriedades do módulo).</strong> Quaisquer que sejam os reais $x$ e
+                        $y$:</p>
+                    <p>(a) $|xy| = |x|\,|y|$;</p>
+                    <p>(b) (desigualdade triangular) $|x + y| \le |x| + |y|$.</p>
+                </div>
+
+                <p><em>Ideia de (a).</em> Os dois membros são positivos e têm o mesmo quadrado,
+                    $|xy|^2 = x^2 y^2 = |x|^2 |y|^2$; pelo item (h) do
+                    <a href="[01] - Números Racionais e Reais.html#teo-1-1-9">Teorema 1.1.9</a>, são iguais.</p>
+                <p><em>Demonstração de (b).</em> Das desigualdades $-|x| \le x \le |x|$ e $-|y| \le y \le |y|$,
+                    somando membro a membro (item (d) do
+                    <a href="[01] - Números Racionais e Reais.html#teo-1-1-9">Teorema 1.1.9</a>), obtemos</p>
+                <p>$$ -\bigl(|x| + |y|\bigr) \le x + y \le |x| + |y|. $$</p>
+                <p>Como $|x| + |y| \ge 0$, o item (a) do Teorema 1.2.3, com $r = |x| + |y|$, transforma essas duas
+                    desigualdades em $|x + y| \le |x| + |y|$. $\blacksquare$</p>
+                <p>A desigualdade pode ser estrita: com $x = 3$ e $y = -5$, $|x + y| = 2$ e $|x| + |y| = 8$. Há
+                    igualdade quando $x$ e $y$ têm o mesmo sinal (ou um deles é zero), e só nesse caso. O nome vem da
+                    leitura com distâncias: escrevendo $x - z = (x - y) + (y - z)$, obtém-se
+                    $|x - z| \le |x - y| + |y - z|$, ou seja, ir de $x$ a $z$ passando por $y$ nunca é mais curto que
+                    ir direto.</p>
+
+                <div class="definition-box teorema" id="cor-1-2-6">
+                    <p><strong>Corolário 1.2.6.</strong> Quaisquer que sejam os reais $x$ e $y$,</p>
+                    <p>$$ \bigl|\,|x| - |y|\,\bigr| \le |x - y|. $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Escrevendo $x = (x - y) + y$, a desigualdade triangular dá
+                    $|x| \le |x - y| + |y|$, isto é, $|x| - |y| \le |x - y|$. Trocando os papéis de $x$ e $y$,
+                    $|y| - |x| \le |y - x| = |x - y|$, ou seja, $-|x - y| \le |x| - |y|$. As duas desigualdades juntas
+                    são $-|x - y| \le |x| - |y| \le |x - y|$, e o item (a) do Teorema 1.2.3 conclui. $\blacksquare$</p>
+
+                <h2 id="intervalos">Intervalos</h2>
+
+                <div class="definition-box" id="def-1-2-7">
+                    <p><strong>Definição 1.2.7 (Intervalos).</strong> Sejam $a$ e $b$ reais, com $a \lt b$. Os
+                        <em>intervalos</em> de extremidades $a$ e $b$ são</p>
+                    <ul>
+                        <li>$[a, b] = \{x \in \mathbb{R} \mid a \le x \le b\}$;</li>
+                        <li>$\mathopen{]}a, b\mathclose{[} = \{x \in \mathbb{R} \mid a \lt x \lt b\}$;</li>
+                        <li>$[a, b\mathclose{[} = \{x \in \mathbb{R} \mid a \le x \lt b\}$;</li>
+                        <li>$\mathopen{]}a, b] = \{x \in \mathbb{R} \mid a \lt x \le b\}$.</li>
+                    </ul>
+                    <p>Os intervalos ilimitados são</p>
+                    <ul>
+                        <li>$\mathopen{]}a, +\infty\mathclose{[} = \{x \in \mathbb{R} \mid x \gt a\}$ e
+                            $[a, +\infty\mathclose{[} = \{x \in \mathbb{R} \mid x \ge a\}$;</li>
+                        <li>$\mathopen{]}-\infty, a\mathclose{[} = \{x \in \mathbb{R} \mid x \lt a\}$ e
+                            $\mathopen{]}-\infty, a] = \{x \in \mathbb{R} \mid x \le a\}$;</li>
+                        <li>$\mathopen{]}-\infty, +\infty\mathclose{[} = \mathbb{R}$.</li>
+                    </ul>
+                    <p>O intervalo $[a, b]$ é <em>fechado</em>; $\mathopen{]}a, b\mathclose{[}$,
+                        $\mathopen{]}a, +\infty\mathclose{[}$, $\mathopen{]}-\infty, a\mathclose{[}$ e $\mathbb{R}$ são
+                        <em>abertos</em>.</p>
+                </div>
+
+                <p>Os símbolos $+\infty$ e $-\infty$ não são números; indicam apenas que o intervalo não tem
+                    extremidade daquele lado. O colchete virado para fora, como em $\mathopen{]}a, b\mathclose{[}$, diz
+                    que a extremidade não pertence ao intervalo. Com essa notação, o item (d) do Teorema 1.2.3 se
+                    escreve $\{x \mid |x - p| \lt r\} = \mathopen{]}p - r, p + r\mathclose{[}$, e as soluções do
+                    Exemplo 1.2.4 são $\mathopen{]}3{,}9;\, 4{,}1\mathclose{[}$ e $[3{,}9;\, 4{,}1]$. Quando as
+                    extremidades têm vírgula decimal, usa-se ponto e vírgula para separá-las.</p>
+
+                <div class="definition-box exemplo" id="ex-1-2-8">
+                    <p><strong>Exemplo 1.2.8 (Inequações com módulo).</strong> Resolva e escreva as soluções como
+                        intervalos: (a) $|2x - 3| \lt 5$; (b) $|x - 1| \ge |x + 2|$.</p>
+                    <p><em>Solução.</em> (a) Pelo item (b) do Teorema 1.2.3, $|2x - 3| \lt 5$ equivale a
+                        $-5 \lt 2x - 3 \lt 5$. Somando $3$ aos três membros, $-2 \lt 2x \lt 8$; multiplicando por
+                        $\tfrac{1}{2} \gt 0$, $-1 \lt x \lt 4$. O conjunto das soluções é $\mathopen{]}-1, 4\mathclose{[}$. Outra leitura:
+                        $|2x - 3| = 2\,|x - \tfrac{3}{2}|$, de modo que a inequação diz
+                        $|x - \tfrac{3}{2}| \lt \tfrac{5}{2}$, a distância de $x$ a $\tfrac{3}{2}$ é menor que
+                        $\tfrac{5}{2}$; o intervalo $\mathopen{]}-1, 4\mathclose{[}$ tem, de fato, centro $\tfrac{3}{2}$ e raio
+                        $\tfrac{5}{2}$.</p>
+                    <p>(b) Os dois membros são positivos, e para números positivos $u$ e $v$ o item (h) do
+                        <a href="[01] - Números Racionais e Reais.html#teo-1-1-9">Teorema 1.1.9</a> dá
+                        $u \lt v \iff u^2 \lt v^2$; negando os dois lados, $u \ge v \iff u^2 \ge v^2$. Como
+                        $|x - 1|^2 = (x - 1)^2$ e $|x + 2|^2 = (x + 2)^2$,</p>
+                    <p>$$ \begin{aligned} |x - 1| \ge |x + 2| &\iff (x - 1)^2 \ge (x + 2)^2 \\
+                        &\iff x^2 - 2x + 1 \ge x^2 + 4x + 4 \\ &\iff -6x \ge 3 \iff x \le -\tfrac{1}{2}. \end{aligned} $$</p>
+                    <p>O conjunto das soluções é $\mathopen{]}-\infty, -\tfrac{1}{2}]$. Como distância, a inequação pede os
+                        pontos que estão pelo menos tão longe de $1$ quanto de $-2$; são os pontos à esquerda do ponto
+                        médio $\tfrac{-2 + 1}{2} = -\tfrac{1}{2}$, incluindo ele. Conferindo: em $x = -3$,
+                        $|-4| = 4 \ge 1 = |-1|$; em $x = 0$, $|-1| = 1 \lt 2 = |2|$, e $0$ fica de fora.</p>
+                </div>
+
+                <h2 id="encaixantes">Intervalos encaixantes e propriedade de Arquimedes</h2>
+                <p>As duas propriedades a seguir são consequências da propriedade do supremo
+                    (<a href="[01] - Números Racionais e Reais.html#teo-1-1-15">Teorema 1.1.15</a>) e serão usadas sem prova; as demonstrações estão no Apêndice 1 do Guidorizzi
+                    (G1).</p>
+
+                <div class="definition-box teorema" id="teo-1-2-9">
+                    <p><strong>Teorema 1.2.9 (Intervalos encaixantes).</strong> Seja
+                        $[a_0, b_0], [a_1, b_1], [a_2, b_2], \ldots$ uma sequência de intervalos fechados tal que</p>
+                    <p>(i) cada intervalo contém o seguinte: $[a_0, b_0] \supset [a_1, b_1] \supset [a_2, b_2] \supset \cdots$;</p>
+                    <p>(ii) os comprimentos ficam tão pequenos quanto se queira: para todo $r \gt 0$ existe $n$ com
+                        $b_n - a_n \lt r$.</p>
+                    <p>Então existe um único real $\alpha$ que pertence a todos eles, isto é, $a_n \le \alpha \le b_n$
+                        para todo $n$.</p>
+                </div>
+
+                <p><em>Ideia.</em> As extremidades esquerdas $a_n$ crescem e nunca passam de nenhum $b_m$; pela
+                    propriedade do supremo, o conjunto dos $a_n$ tem supremo $\alpha$, que fica entre todos os $a_n$ e
+                    todos os $b_n$. Se houvesse dois números nessa situação, a distância entre eles seria menor que
+                    todo comprimento $b_n - a_n$, logo menor que qualquer $r \gt 0$, e teria de ser zero. Em
+                    $\mathbb{Q}$ a propriedade falha: os intervalos $[1; 2]$, $[1{,}4;\, 1{,}5]$, $[1{,}41;\, 1{,}42]$,
+                    $\ldots$, formados pelas aproximações decimais de $\sqrt{2}$, têm extremidades racionais, mas o
+                    único número comum a todos eles é $\sqrt{2}$, que não é racional.</p>
+
+                <div class="definition-box teorema" id="teo-1-2-10">
+                    <p><strong>Teorema 1.2.10 (Propriedade de Arquimedes).</strong> Se $x \gt 0$ e $y$ são reais,
+                        existe um natural $n$ com $nx \gt y$.</p>
+                </div>
+
+                <p><em>Ideia.</em> Por menor que seja o passo $x$ e por maior que seja a distância $y$, um número
+                    suficiente de passos ultrapassa $y$. Se não fosse assim, o conjunto dos múltiplos
+                    $x, 2x, 3x, \ldots$ seria limitado por $y$ e teria um supremo $s$; mas então $s - x$ não seria cota
+                    superior, haveria $nx \gt s - x$, e o múltiplo $(n + 1)x \gt s$ contrariaria a escolha de $s$. Duas
+                    consequências usadas com frequência: tomando $y = 1$, para todo $x \gt 0$ existe $n \ge 1$ com
+                    $\tfrac{1}{n} \lt x$; tomando $x = 1$, para todo real $y$ existe um natural $n \gt y$. Por exemplo,
+                    para $x = 0{,}001$ basta $n = 1001$.</p>
+
+                <h2 id="raizes">Existência de raízes</h2>
+
+                <div class="definition-box teorema" id="teo-1-2-11">
+                    <p><strong>Teorema 1.2.11 (Raiz $n$-ésima).</strong> Sejam $a \gt 0$ real e $n \ge 2$ natural.
+                        Existe um único real $\alpha \gt 0$ com $\alpha^n = a$.</p>
+                </div>
+
+                <p><em>Ideia.</em> A existência sai dos intervalos encaixantes, construídos casa decimal por casa
+                    decimal, como no Exemplo 1.2.12: em cada etapa, toma-se o maior algarismo que mantém a potência
+                    $n$-ésima da extremidade esquerda abaixo de $a$. Os intervalos obtidos satisfazem (i) e (ii) do
+                    Teorema 1.2.9, e o número $\alpha$ comum a todos eles tem $\alpha^n = a$. A unicidade é mais
+                    simples: se $0 \lt \alpha \lt \beta$, multiplicando a desigualdade por si mesma $n$ vezes (item (b)
+                    do <a href="[01] - Números Racionais e Reais.html#teo-1-1-9">Teorema 1.1.9</a>), vem
+                    $\alpha^n \lt \beta^n$, e dois positivos distintos não podem ter a mesma potência $n$-ésima.</p>
+                <p>O número $\alpha$ do Teorema 1.2.11 chama-se <em>raiz $n$-ésima</em> de $a$ e se indica por
+                    $\sqrt[n]{a}$; para $n = 2$ escreve-se $\sqrt{a}$. Põe-se também $\sqrt[n]{0} = 0$. Se $n$ é ímpar,
+                    um número negativo também tem raiz $n$-ésima, e uma só: $\sqrt[n]{a} = -\sqrt[n]{-a}$ para
+                    $a \lt 0$, porque $(-\beta)^n = -\beta^n$ quando $n$ é ímpar. Assim $\sqrt[3]{-8} = -2$. Se $n$ é
+                    par, um negativo não tem raiz $n$-ésima real, pois toda potência par é positiva.</p>
+                <p>Como $\sqrt{a}$ é, por definição, a raiz <em>positiva</em>, vale $\sqrt{x^2} = |x|$ para todo
+                    real $x$, e não $\sqrt{x^2} = x$: por exemplo, $\sqrt{(-3)^2} = \sqrt{9} = 3 = |-3|$. Com $a, b \gt 0$,
+                    $m, n \ge 1$ naturais e $p$ inteiro, valem as regras $\sqrt[n]{ab} = \sqrt[n]{a}\,\sqrt[n]{b}$,
+                    $\sqrt[n]{a^p} = \bigl(\sqrt[n]{a}\bigr)^p$ e $\sqrt[mn]{a^{mp}} = \sqrt[n]{a^p}$; cada uma sai da
+                    unicidade, conferindo que os dois membros são positivos e têm a mesma potência adequada.</p>
+
+                <div class="definition-box exemplo" id="ex-1-2-12">
+                    <p><strong>Exemplo 1.2.12 (Aproximação de $\sqrt[3]{5}$).</strong> Use intervalos encaixantes para
+                        achar $\sqrt[3]{5}$ com duas casas decimais exatas.</p>
+                    <p><em>Solução.</em> Procuramos $\alpha \gt 0$ com $\alpha^3 = 5$. Como os cubos crescem com a
+                        base (Ideia do Teorema 1.2.11), basta comparar cubos com $5$.</p>
+                    <p><strong>Parte inteira.</strong> $1^3 = 1 \lt 5 \lt 8 = 2^3$, logo $\alpha \in [1, 2]$.</p>
+                    <p><strong>Primeira casa.</strong> Testamos $1{,}1;\, 1{,}2;\, \ldots$ até o cubo passar de $5$:
+                        $1{,}7^3 = 4{,}913 \lt 5$ e $1{,}8^3 = 5{,}832 \gt 5$. Logo $\alpha \in [1{,}7;\, 1{,}8]$.</p>
+                    <p><strong>Segunda casa.</strong> Já $1{,}71^3 = 5{,}000211 \gt 5$, enquanto
+                        $1{,}70^3 = 4{,}913 \lt 5$. Logo $\alpha \in [1{,}70;\, 1{,}71]$.</p>
+                    <p>Assim, $\sqrt[3]{5} = 1{,}70\ldots$, com duas casas exatas; a aproximação por falta é $1{,}70$
+                        e a por excesso, $1{,}71$. Continuando o processo obtêm-se os intervalos $[1{,}709;\, 1{,}710]$,
+                        e assim por diante, cada um dez vezes menor que o anterior: são os intervalos encaixantes do
+                        Teorema 1.2.9, e $\sqrt[3]{5} = 1{,}70997\ldots$ é o único número comum a todos eles.</p>
+                </div>
+
+                <h2 id="expoente-racional">Potência com expoente racional</h2>
+                <p>Para $a \gt 0$, as potências $a^n$ com $n$ inteiro já são conhecidas: $a^0 = 1$,
+                    $a^{n} = a \cdot a \cdots a$ ($n$ fatores) e $a^{-n} = 1/a^n$. As raízes permitem estender a
+                    definição a expoentes racionais.</p>
+
+                <div class="definition-box" id="def-1-2-13">
+                    <p><strong>Definição 1.2.13 (Potência com expoente racional).</strong> Sejam $a \gt 0$ real e
+                        $r = \dfrac{m}{n}$ racional, com $m$ inteiro e $n \ge 1$ natural. Define-se</p>
+                    <p>$$ a^{m/n} = \sqrt[n]{a^m}. $$</p>
+                </div>
+
+                <p>A definição não depende da fração escolhida para representar $r$. Se $\tfrac{m}{n} = \tfrac{mk}{nk}$,
+                    a regra $\sqrt[nk]{a^{mk}} = \sqrt[n]{a^m}$ dá o mesmo valor; por exemplo,
+                    $8^{4/6} = \sqrt[6]{8^4} = 4$ e $8^{2/3} = \sqrt[3]{8^2} = 4$. Com $m = 1$, $a^{1/n} = \sqrt[n]{a}$.</p>
+
+                <div class="definition-box teorema" id="teo-1-2-14">
+                    <p><strong>Teorema 1.2.14 (Propriedades das potências).</strong> Sejam $a, b \gt 0$ reais e $r, s$
+                        racionais. Então:</p>
+                    <p>(a) $a^r a^s = a^{r + s}$; (b) $(a^r)^s = a^{rs}$; (c) $(ab)^r = a^r b^r$;</p>
+                    <p>(d) se $a \gt 1$ e $r \lt s$, então $a^r \lt a^s$; (e) se $0 \lt a \lt 1$ e $r \lt s$, então
+                        $a^r \gt a^s$.</p>
+                </div>
+
+                <p><em>Ideia.</em> Escrevendo $r$ e $s$ com o mesmo denominador, as regras (a) a (c) voltam às regras
+                    das potências inteiras e das raízes listadas acima. Os itens (d) e (e) dizem que, com base maior
+                    que 1, a potência cresce com o expoente, e com base entre 0 e 1, decresce. O
+                    <a href="../[5] - Exponencial e Logaritmo/[01] - Potência com Expoente Real.html">tópico 6.1</a>
+                    estende tudo isso a expoentes reais, como $2^{\sqrt{2}}$.</p>
+
+                <div class="definition-box exemplo" id="ex-1-2-15">
+                    <p><strong>Exemplo 1.2.15 (Contas com expoentes racionais).</strong> (a) Calcule
+                        $27^{2/3} \cdot 9^{-1/2}$ e $16^{3/4} \cdot 32^{-2/5}$. (b) Qual é maior, $2^{1/2}$ ou
+                        $3^{1/3}$?</p>
+                    <p><em>Solução.</em> (a) Pela definição, $27^{2/3} = \sqrt[3]{27^2} = \bigl(\sqrt[3]{27}\bigr)^2 = 3^2 = 9$
+                        e $9^{-1/2} = \sqrt{9^{-1}} = \tfrac{1}{\sqrt{9}} = \tfrac{1}{3}$; o produto é $9 \cdot \tfrac{1}{3} = 3$.
+                        As propriedades dão o mesmo resultado escrevendo tudo na base $3$:
+                        $27^{2/3} \cdot 9^{-1/2} = (3^3)^{2/3} (3^2)^{-1/2} = 3^{2} \cdot 3^{-1} = 3^{1} = 3$.
+                        Na base $2$, $16^{3/4} \cdot 32^{-2/5} = (2^4)^{3/4} (2^5)^{-2/5} = 2^{3} \cdot 2^{-2} = 2$.</p>
+                    <p>(b) Os dois números são positivos, e $u \lt v \iff u^6 \lt v^6$ para positivos (a potência
+                        sexta cresce com a base, como na Ideia do Teorema 1.2.11). Elevando à sexta potência,
+                        $(2^{1/2})^6 = 2^3 = 8$ e $(3^{1/3})^6 = 3^2 = 9$. Como $8 \lt 9$, vale
+                        $2^{1/2} \lt 3^{1/3}$. O expoente $6$ foi escolhido por ser múltiplo comum dos denominadores
+                        $2$ e $3$, o que torna as duas potências inteiras.</p>
+                </div>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 1. Seções
+                        1.3, 1.4, 1.5, 1.6, 1.7 e A1.</li>
+                </ol>
+                <p>Próximo: <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html">1ª Lista de
+                        Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Números Racionais e Reais.html" class="page-nav__btn page-nav__btn--prev" title="1.1 Números Racionais e Reais">
@@ -286,6 +604,16 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#modulo-intervalos-e-raizes">Módulo, Intervalos e Raízes</a></li>
+                    <li>
+                        <a href="#modulo">Módulo e distância</a>
+                        <ul>
+                            <li><a href="#desigualdade-triangular">Produto, soma e a desigualdade triangular</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#intervalos">Intervalos</a></li>
+                    <li><a href="#encaixantes">Intervalos encaixantes e propriedade de Arquimedes</a></li>
+                    <li><a href="#raizes">Existência de raízes</a></li>
+                    <li><a href="#expoente-racional">Potência com expoente racional</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
