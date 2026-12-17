@@ -1,0 +1,214 @@
+/* EDO100 — Equações Diferenciais I (copiado do calc300.css em 17/12/2026): caixas e figuras próprias do curso (complementa assets/css/class-lecture.css).
+   Definição usa a .definition-box padrão; as outras caixas mudam só a cor da borda. */
+
+.definition-box.teorema {
+    border-left-color: #60a5fa;
+}
+
+.definition-box.exemplo {
+    border-left-color: #34d399;
+}
+
+.definition-box.observacao {
+    border-left-color: #a1a1aa;
+}
+
+.definition-box.aplicacao {
+    border-left-color: #fbbf24;
+}
+
+[data-theme="light"] .definition-box.teorema {
+    border-left-color: #2563eb;
+}
+
+[data-theme="light"] .definition-box.exemplo {
+    border-left-color: #059669;
+}
+
+[data-theme="light"] .definition-box.observacao {
+    border-left-color: #71717a;
+}
+
+[data-theme="light"] .definition-box.aplicacao {
+    border-left-color: #d97706;
+}
+
+/* Visualização 3D (Plotly): ocupa a largura da figura; o SVG equivalente fica na mesma <figure>. */
+.lecture-figure .plot3d {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+
+/* Referências de cores: estado de revisão de cada texto (legenda no index, como na SR) */
+.cor-vermelho, .prose .cor-vermelho { color: #f87171; }
+.cor-laranja, .prose .cor-laranja  { color: #fb923c; }
+.cor-amarelo, .prose .cor-amarelo  { color: #facc15; }
+.cor-verde, .prose .cor-verde    { color: #4ade80; }
+.cor-cinza, .prose .cor-cinza    { color: #a1a1aa; }
+[data-theme="light"] .cor-vermelho, [data-theme="light"] .prose .cor-vermelho { color: #dc2626; }
+[data-theme="light"] .cor-laranja, [data-theme="light"] .prose .cor-laranja  { color: #ea580c; }
+[data-theme="light"] .cor-amarelo, [data-theme="light"] .prose .cor-amarelo  { color: #a16207; }
+[data-theme="light"] .cor-verde, [data-theme="light"] .prose .cor-verde    { color: #16a34a; }
+[data-theme="light"] .cor-cinza, [data-theme="light"] .prose .cor-cinza    { color: #71717a; }
+
+/* Botões Voltar/Avançar no fim de cada tópico e lista: o mesmo botão da página principal
+   (.cta-button em assets/css/style.css), sem a animação de entrada e sem o trilho da seta. */
+.page-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+}
+
+.page-nav__btn {
+    --cta-azul: #ffffff;   /* fundo do botão */
+    --cta-ink: var(--bg-background);   /* texto e seta: o tom escuro da própria página */
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    height: 2.75rem;
+    overflow: hidden;
+    border-radius: 6px;
+    background-color: var(--cta-azul);
+    color: var(--cta-ink);
+    text-decoration: none;
+}
+
+.page-nav__btn--next {
+    margin-left: auto;     /* fica à direita mesmo quando não há Voltar ao lado */
+}
+
+.page-nav__btn:focus-visible {
+    outline: 2px solid var(--text-primary, #f8fafc);
+    outline-offset: 3px;
+}
+
+.page-nav__shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: #000;
+    opacity: 0;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    transition: opacity 0.3s ease-out;
+}
+
+.page-nav__content {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.375rem 0.5rem 0.375rem 1.5rem;
+}
+
+.page-nav__btn--prev .page-nav__content {
+    padding: 0.375rem 1.5rem 0.375rem 0.5rem;
+}
+
+.page-nav__label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.page-nav__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 6px;
+}
+
+.page-nav__btn--prev .page-nav__icon svg {
+    transform: scaleX(-1);
+}
+
+@media (hover: hover) {
+    .page-nav__btn:hover .page-nav__shade { opacity: 0.18; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-nav__shade { transition: none; }
+}
+
+/* Tema claro: o botão branco sumiria no fundo branco; inverte as cores. */
+[data-theme="light"] .page-nav {
+    border-top-color: var(--border-color, rgba(15, 23, 42, 0.12));
+}
+
+[data-theme="light"] .page-nav__btn {
+    --cta-azul: var(--text-primary);   /* tom do texto da página */
+    --cta-ink: var(--bg-background);
+}
+
+[data-theme="light"] .page-nav__shade {
+    background: #fff;
+    mix-blend-mode: normal;
+}
+
+[data-theme="light"] .page-nav__btn:hover .page-nav__shade { opacity: 0.12; }
+
+/* Menu lateral: as listas de exercícios ficam recolhidas e abrem ao clicar em "Listas de Exercícios"
+   (já abertas quando a página atual é uma lista). */
+.sidebar-collapse > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.375rem 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    border-radius: 0.375rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: all 0.2s;
+}
+
+.sidebar-collapse > summary::-webkit-details-marker {
+    display: none;
+}
+
+.sidebar-collapse > summary::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-right: 0.15rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.2s;
+}
+
+.sidebar-collapse[open] > summary::after {
+    transform: rotate(45deg);
+}
+
+.sidebar-collapse > summary:hover,
+.sidebar-collapse[open] > summary {
+    background-color: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+.sidebar-collapse > summary:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+.sidebar-collapse > ul {
+    margin: 0.125rem 0 0.25rem 0.75rem;
+    padding-left: 0.25rem;
+    border-left: 1px solid var(--border-color);
+}
