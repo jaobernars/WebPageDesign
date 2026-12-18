@@ -23,14 +23,16 @@
     var PALETTES = {
         'class-lecture': [['#3b5b7a', '#7fa6c9'], ['#2f4a63', '#5b86ad'], ['#4a6f8f', '#a9c4dc'], ['#26394d', '#6d98bf']],
         'lecture': [['#55663a', '#93a86a'], ['#3f4f2c', '#7d9356'], ['#6b7a4a', '#b3c48a'], ['#4a5a33', '#8fa565']],
-        'tec-lecture': [['#7a5a33', '#c9a06a'], ['#634a2a', '#ad8656'], ['#8f6f45', '#dcc09a'], ['#4d3a22', '#bf9a6d']]
+        'tec-lecture': [['#7a5a33', '#c9a06a'], ['#634a2a', '#ad8656'], ['#8f6f45', '#dcc09a'], ['#4d3a22', '#bf9a6d']],
+        'classical-lecture': [['#8a6d3f', '#b08d57'], ['#6e5532', '#a3824f'], ['#9c7c4a', '#d1b07c'], ['#5a4529', '#b8955f']]
     };
 
     function normalize(s) {
         return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     }
 
-    rows.forEach(function (row) {
+    rows.forEach(function (row, i) {
+        row._ordem = i; /* ordem em que as linhas estão no HTML (a ordem dos cursos) */
         row._search = normalize(row.textContent);
         row._title = row.querySelector('.lc-row__title').textContent.trim();
     });
@@ -42,6 +44,7 @@
         var sort = sortEl.value;
 
         var sorted = rows.slice().sort(function (a, b) {
+            if (sort === 'ordem') return a._ordem - b._ordem;
             if (sort === 'az') return a._title.localeCompare(b._title, 'pt-BR');
             var da = a.getAttribute('data-date'), db = b.getAttribute('data-date');
             return sort === 'oldest' ? da.localeCompare(db) : db.localeCompare(da);
