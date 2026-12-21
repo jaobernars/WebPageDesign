@@ -2825,6 +2825,136 @@ body.light-theme .globe-place { color: #a21caf; }
     }
 }
 /* =========================================================
+   LECTURES EM DESTAQUE (Página Principal)
+   Fileira de capas 9:16 que desliza para o lado; as setas são
+   controladas por assets/js/lecture-cards.js.
+   ========================================================= */
+.lecture-cards {
+    width: 100%;
+    max-width: 2100px;
+    margin: 3rem auto 2rem;
+    padding: 0 1rem;
+}
+
+.lecture-cards__viewport {
+    position: relative;
+}
+
+.lecture-cards__track {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: -1rem -1rem -2rem;
+    padding: 2rem 1rem 3rem;      /* folga para o card crescer e a sombra não ser cortada */
+    scroll-padding: 0 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+}
+
+.lecture-cards__track::-webkit-scrollbar {
+    display: none;
+}
+
+.lecture-cards__item {
+    flex: 0 0 min(320px, 66vw);   /* no celular sobra um pedaço do próximo card */
+    scroll-snap-align: start;
+}
+
+/* Centraliza a fileira quando todos os cards cabem na tela */
+.lecture-cards__item:first-child { margin-left: auto; }
+.lecture-cards__item:last-child { margin-right: auto; }
+
+.lecture-cards__link {
+    display: block;
+    text-decoration: none;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.lecture-cards__link img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Card sem capa: só o nome, na mesma altura em que ele aparece nas capas */
+.lecture-cards__name {
+    display: block;
+    box-sizing: border-box;
+    aspect-ratio: 9 / 16;
+    padding: 118% 8% 0;
+    background: linear-gradient(#1b1f3b, #000000 72%);
+    color: #ffffff;
+    font: italic 600 1.75rem/1.15 'Lora', Georgia, serif;
+}
+
+.lecture-cards__link:focus-visible,
+.lecture-cards__arrow:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+.lecture-cards__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: none;                /* no toque, desliza com o dedo */
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    padding: 0 0 4px;
+    border: 1px solid #3a3a3a;
+    border-radius: 50%;
+    background: rgba(17, 17, 17, 0.9);
+    color: #e2e8f0;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.lecture-cards__arrow--prev { left: 0.5rem; }
+.lecture-cards__arrow--next { right: 0.5rem; }
+
+.lecture-cards__arrow:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+    .lecture-cards__link:hover {
+        transform: scale(1.04);
+        border-color: #3a3a3a;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .lecture-cards__arrow:not([hidden]) {
+        display: flex;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .lecture-cards__track {
+        scroll-behavior: smooth;
+    }
+}
+
+body.light-theme .lecture-cards__link {
+    border-color: #e5e7eb;
+}
+
+body.light-theme .lecture-cards__arrow {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: #d1d5db;
+    color: #111111;
+}
+
+/* =========================================================
    CATÁLOGO DE LECTURES (Página Principal)
    Tabela no estilo "All news": título, descrição, categoria,
    data e um botão "⋯" que abre as primeiras páginas da lecture.
