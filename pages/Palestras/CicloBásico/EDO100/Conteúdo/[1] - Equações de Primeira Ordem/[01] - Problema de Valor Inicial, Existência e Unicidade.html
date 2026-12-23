@@ -231,9 +231,224 @@
                 <h1 id="existencia-e-unicidade">2.1 Problema de Valor Inicial, Existência e Unicidade</h1>
                 <p class="lead">Quando um problema de valor inicial tem solução e quando essa solução é única: o teorema de Picard e seus limites.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="introducao">Introdução</h2>
+
+                <p>Nos modelos do capítulo 1, a equação diferencial nunca vinha sozinha. A pedra do <a href="../[0] - Introdução às Equações Diferenciais/[02] - Modelos da Mecânica.html#ex-1-2-2">Exemplo 1.2.2</a> tinha altura e velocidade iniciais, e o café do <a href="../[0] - Introdução às Equações Diferenciais/[03] - Modelos de Circuitos, Resfriamento, Escoamento e Crescimento.html#ex-1-3-2">Exemplo 1.3.2</a> estava a $90\ ^\circ\text{C}$ em $t = 0$. A equação diz como o sistema varia, e a condição inicial diz de onde ele parte.</p>
+
+                <p>Esperamos que essas duas informações bastem para determinar o que acontece depois. Mas isso não é automático. Antes de procurar uma fórmula para a solução, convém responder a duas perguntas:</p>
+                <ul>
+                    <li><u>Existência</u>: o problema tem solução?</li>
+                    <li><u>Unicidade</u>: se tem, é uma só?</li>
+                </ul>
+
+                <p>Se não há solução, é perda de tempo procurá-la. Se há mais de uma, a que encontramos pode não ser a que descreve o fenômeno. Este tópico trata das equações de primeira ordem na forma normal, $y' = f(x, y)$, e apresenta um teorema que responde às duas perguntas examinando só a função $f$, sem resolver a equação.</p>
+
+                <h2 id="pvi">O problema de valor inicial</h2>
+
+                <p>Vimos em <a href="../[0] - Introdução às Equações Diferenciais/[01] - Terminologia e Definições Básicas.html#classificacao">1.1</a> que a equação $y' = 2x$ tem uma família de soluções, $y = x^2 + C$, uma parábola para cada $C$. Se exigimos que o gráfico passe pelo ponto $(1, 4)$, a condição $y(1) = 4$ dá $1 + C = 4$. Então $C = 3$, e sobra uma única parábola, $y = x^2 + 3$. É esse tipo de problema que nos interessa.</p>
+
+                <div class="definition-box" id="def-2-1-1">
+                    <p><strong>Definição 2.1.1 (Problema de valor inicial).</strong> Um <em>problema de valor inicial</em> (PVI) de primeira ordem consiste em achar uma solução da equação que satisfaça uma condição dada num ponto:</p>
+                    <p>$$ \frac{dy}{dx} = f(x, y), \qquad y(x_0) = y_0. \tag{2.1.1} $$</p>
+                    <p>A igualdade $y(x_0) = y_0$ é a <em>condição inicial</em>. Uma solução do PVI é uma função que é solução da equação num intervalo aberto $I$ que contém $x_0$ e que vale $y_0$ em $x_0$.</p>
+                </div>
+
+                <p>Geometricamente, procuramos uma curva que passe pelo ponto $(x_0, y_0)$ e que, em cada um dos seus pontos $(x, y)$, tenha a reta tangente com inclinação $f(x, y)$. O nome “inicial” vem dos problemas em que a variável independente é o tempo, mas $x_0$ pode ser qualquer número, e a solução é procurada dos dois lados dele.</p>
+
+                <h2 id="duas-solucoes">Um problema com mais de uma solução</h2>
+
+                <p>No caso $y' = 2x$ tudo correu bem. O próximo exemplo mostra que uma equação de aparência simples pode falhar na unicidade.</p>
+
+                <div class="definition-box exemplo" id="ex-2-1-2">
+                    <p><strong>Exemplo 2.1.2 (Duas soluções pelo mesmo ponto).</strong> Mostre que $y = 0$ e $y = x^5$ são soluções, em $\mathbb{R}$, do problema $y' = 5y^{4/5}$, $y(0) = 0$. Há outras?</p>
+                    <p><em>Solução.</em> A potência $y^{4/5}$ é a quarta potência da raiz quinta de $y$, definida para todo $y$ real.</p>
+                    <p>Para $y = 0$, os dois membros da equação são nulos, e $y(0) = 0$.</p>
+                    <p>Para $y = x^5$, a raiz quinta de $y$ é $x$. Então $5y^{4/5} = 5x^4$, que é a derivada de $x^5$. Além disso, $y(0) = 0$. As duas funções são soluções do mesmo PVI.</p>
+                    <p>Há infinitas outras. Para qualquer $a \ge 0$, a função</p>
+                    <p>$$ y = \begin{cases} 0, & x \lt a \\ (x - a)^5, & x \ge a \end{cases} $$</p>
+                    <p>satisfaz a equação de cada lado de $a$, pela mesma conta. Em $x = a$, as derivadas laterais são ambas nulas, e a equação também vale ali. A solução pode, portanto, ficar em zero pelo tempo que quiser e sair em qualquer ponto $a$. A condição $y(0) = 0$ não determina o que acontece depois.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-2-1-1">
+                    <svg viewBox="0 0 640 304" role="img" aria-label="Soluções pela origem: y = 0 e y = x⁵ em traço cheio e duas soluções tracejadas que deixam o eixo x em 0,4 e em 0,8">
+<defs><marker id="seta-2-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="52.5" y1="160" x2="600" y2="160" class="fig-axis" marker-end="url(#seta-2-1-1)"/>
+<line x1="270" y1="293" x2="270" y2="22.2" class="fig-axis" marker-end="url(#seta-2-1-1)"/>
+<text x="596" y="180" class="fig-label fig-it">x</text>
+<text x="254" y="32.2" class="fig-label fig-it">y</text>
+<line x1="120" y1="156" x2="120" y2="164" class="fig-axis"/>
+<text x="120" y="180" text-anchor="middle" class="fig-label fig-small">−1</text>
+<line x1="266" y1="255" x2="274" y2="255" class="fig-axis"/>
+<text x="279" y="259" class="fig-label fig-small">−1</text>
+<line x1="420" y1="156" x2="420" y2="164" class="fig-axis"/>
+<text x="420" y="180" text-anchor="middle" class="fig-label fig-small">1</text>
+<line x1="266" y1="65" x2="274" y2="65" class="fig-axis"/>
+<text x="261" y="69" text-anchor="end" class="fig-label fig-small">1</text>
+<path d="M330,160 L332.6,160 L335.3,160 L337.9,160 L340.5,160 L343.2,160 L345.8,160 L348.4,160 L351.1,160 L353.7,160 L356.3,160 L359,160 L361.6,160 L364.3,159.9 L366.9,159.9 L369.5,159.9 L372.2,159.8 L374.8,159.8 L377.4,159.7 L380.1,159.6 L382.7,159.5 L385.3,159.4 L388,159.2 L390.6,159 L393.2,158.7 L395.9,158.4 L398.5,158.1 L401.1,157.7 L403.8,157.3 L406.4,156.7 L409,156.1 L411.7,155.5 L414.3,154.7 L416.9,153.8 L419.6,152.8 L422.2,151.7 L424.8,150.4 L427.5,149 L430.1,147.4 L432.8,145.7 L435.4,143.7 L438,141.6 L440.7,139.2 L443.3,136.7 L445.9,133.8 L448.6,130.7 L451.2,127.3 L453.8,123.6 L456.5,119.5 L459.1,115.1 L461.7,110.4 L464.4,105.2 L467,99.6 L469.6,93.6 L472.3,87.1 L474.9,80.1 L477.5,72.5 L480.2,64.4 L482.8,55.8 L485.4,46.5 L488.1,36.5" class="fig-curve fig-dashed"/>
+<circle cx="330" cy="160" r="3.5" class="fig-arrowhead"/>
+<text x="330" y="180" text-anchor="middle" class="fig-label fig-small">0,4</text>
+<text x="490.1" y="29.5" text-anchor="middle" class="fig-label fig-small">a = 0,4</text>
+<path d="M390,160 L392.6,160 L395.3,160 L397.9,160 L400.5,160 L403.2,160 L405.8,160 L408.4,160 L411.1,160 L413.7,160 L416.3,160 L419,160 L421.6,160 L424.3,159.9 L426.9,159.9 L429.5,159.9 L432.2,159.8 L434.8,159.8 L437.4,159.7 L440.1,159.6 L442.7,159.5 L445.3,159.4 L448,159.2 L450.6,159 L453.2,158.7 L455.9,158.4 L458.5,158.1 L461.1,157.7 L463.8,157.3 L466.4,156.7 L469,156.1 L471.7,155.5 L474.3,154.7 L476.9,153.8 L479.6,152.8 L482.2,151.7 L484.8,150.4 L487.5,149 L490.1,147.4 L492.8,145.7 L495.4,143.7 L498,141.6 L500.7,139.2 L503.3,136.7 L505.9,133.8 L508.6,130.7 L511.2,127.3 L513.8,123.6 L516.5,119.5 L519.1,115.1 L521.7,110.4 L524.4,105.2 L527,99.6 L529.6,93.6 L532.3,87.1 L534.9,80.1 L537.5,72.5 L540.2,64.4 L542.8,55.8 L545.4,46.5 L548.1,36.5" class="fig-curve fig-dashed"/>
+<circle cx="390" cy="160" r="3.5" class="fig-arrowhead"/>
+<text x="390" y="180" text-anchor="middle" class="fig-label fig-small">0,8</text>
+<text x="550.1" y="29.5" text-anchor="middle" class="fig-label fig-small">a = 0,8</text>
+<path d="M111.9,283.5 L114.6,273.5 L117.2,264.2 L119.8,255.6 L122.5,247.5 L125.1,239.9 L127.7,232.9 L130.4,226.4 L133,220.4 L135.6,214.8 L138.3,209.6 L140.9,204.9 L143.5,200.5 L146.2,196.4 L148.8,192.7 L151.4,189.3 L154.1,186.2 L156.7,183.3 L159.3,180.8 L162,178.4 L164.6,176.3 L167.2,174.3 L169.9,172.6 L172.5,171 L175.2,169.6 L177.8,168.3 L180.4,167.2 L183.1,166.2 L185.7,165.3 L188.3,164.5 L191,163.9 L193.6,163.3 L196.2,162.7 L198.9,162.3 L201.5,161.9 L204.1,161.6 L206.8,161.3 L209.4,161 L212,160.8 L214.7,160.6 L217.3,160.5 L219.9,160.4 L222.6,160.3 L225.2,160.2 L227.8,160.2 L230.5,160.1 L233.1,160.1 L235.7,160.1 L238.4,160 L241,160 L243.7,160 L246.3,160 L248.9,160 L251.6,160 L254.2,160 L256.8,160 L259.5,160 L262.1,160 L264.7,160 L267.4,160 L270,160 L272.6,160 L275.3,160 L277.9,160 L280.5,160 L283.2,160 L285.8,160 L288.4,160 L291.1,160 L293.7,160 L296.3,160 L299,160 L301.6,160 L304.3,159.9 L306.9,159.9 L309.5,159.9 L312.2,159.8 L314.8,159.8 L317.4,159.7 L320.1,159.6 L322.7,159.5 L325.3,159.4 L328,159.2 L330.6,159 L333.2,158.7 L335.9,158.4 L338.5,158.1 L341.1,157.7 L343.8,157.3 L346.4,156.7 L349,156.1 L351.7,155.5 L354.3,154.7 L356.9,153.8 L359.6,152.8 L362.2,151.7 L364.8,150.4 L367.5,149 L370.1,147.4 L372.8,145.7 L375.4,143.7 L378,141.6 L380.7,139.2 L383.3,136.7 L385.9,133.8 L388.6,130.7 L391.2,127.3 L393.8,123.6 L396.5,119.5 L399.1,115.1 L401.7,110.4 L404.4,105.2 L407,99.6 L409.6,93.6 L412.3,87.1 L414.9,80.1 L417.5,72.5 L420.2,64.4 L422.8,55.8 L425.4,46.5 L428.1,36.5" class="fig-curve"/>
+<path d="M67.5,160 L582,160" class="fig-curve"/>
+<circle cx="270" cy="160" r="3.5" class="fig-arrowhead"/>
+<text x="420.1" y="29.5" text-anchor="middle" class="fig-label">y = x⁵</text>
+<text x="75" y="151" class="fig-label">y = 0</text>
+</svg>
+                    <figcaption><strong>Figura 2.1.1.</strong> Soluções de $y' = 5y^{4/5}$ que passam pela origem. Em traço cheio, $y = 0$ e $y = x^5$. Tracejadas, duas soluções que acompanham o eixo $x$ até $a = 0{,}4$ e $a = 0{,}8$ e só então o deixam.</figcaption>
+                </figure>
+
+                <p>O que essa equação tem de especial? A função $f(x, y) = 5y^{4/5}$ é contínua em todo o plano. O problema está na sua variação em relação a $y$:</p>
+                <p>$$ \frac{\partial f}{\partial y} = 4y^{-1/5} = \frac{4}{\sqrt[5]{y}}, $$</p>
+                <p>que não existe em $y = 0$ e fica arbitrariamente grande perto dali. Uma variação minúscula de $y$ provoca uma variação relativamente enorme na inclinação, e isso permite que duas soluções saiam do mesmo ponto. O teorema a seguir exclui essa situação.</p>
+
+                <h2 id="teorema">O teorema de existência e unicidade</h2>
+
+                <div class="definition-box teorema" id="teo-2-1-3">
+                    <p><strong>Teorema 2.1.3 (Existência e unicidade, Picard).</strong> Seja $R$ o retângulo $a \le x \le b$, $c \le y \le d$, e seja $(x_0, y_0)$ um ponto do interior de $R$. Se $f$ e $\dfrac{\partial f}{\partial y}$ são contínuas em $R$, então existe um intervalo aberto $I$, centrado em $x_0$, no qual o problema de valor inicial (2.1.1) tem uma única solução.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-2-1-2">
+                    <svg viewBox="0 0 640 296" role="img" aria-label="Retângulo R de a a b e de c a d com o ponto (x₀, y₀) no interior, a curva solução que passa por ele e o intervalo I centrado em x₀">
+<defs><marker id="seta-2-1-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M171,54.8 h360.8 v168.1 h-360.8 Z" class="fig-band"/>
+<rect x="171" y="54.8" width="360.8" height="168.1" class="fig-shape"/>
+<line x1="106" y1="268" x2="581" y2="268" class="fig-axis" marker-end="url(#seta-2-1-2)"/>
+<line x1="130" y1="282" x2="130" y2="18" class="fig-axis" marker-end="url(#seta-2-1-2)"/>
+<text x="577" y="288" class="fig-label fig-it">x</text>
+<text x="114" y="28" class="fig-label fig-it">y</text>
+<line x1="171" y1="268" x2="171" y2="222.9" class="fig-guide"/>
+<text x="171" y="286" text-anchor="middle" class="fig-label fig-it">a</text>
+<line x1="531.8" y1="268" x2="531.8" y2="222.9" class="fig-guide"/>
+<text x="531.8" y="286" text-anchor="middle" class="fig-label fig-it">b</text>
+<line x1="130" y1="222.9" x2="171" y2="222.9" class="fig-guide"/>
+<text x="120" y="227.9" text-anchor="end" class="fig-label fig-it">c</text>
+<line x1="130" y1="54.8" x2="171" y2="54.8" class="fig-guide"/>
+<text x="120" y="59.8" text-anchor="end" class="fig-label fig-it">d</text>
+<path d="M170.2,217.2 L171,217 L171.8,216.8 L172.6,216.7 L173.5,216.5 L174.3,216.3 L175.1,216.1 L175.9,215.9 L176.7,215.7 L177.6,215.5 L178.4,215.4 L179.2,215.2 L180,215 L180.8,214.8 L181.7,214.6 L182.5,214.4 L183.3,214.2 L184.1,214 L184.9,213.8 L185.8,213.6 L186.6,213.4 L187.4,213.2 L188.2,213 L189,212.8 L189.9,212.6 L190.7,212.4 L191.5,212.2 L192.3,212 L193.1,211.8 L194,211.6 L194.8,211.4 L195.6,211.2 L196.4,211 L197.2,210.8 L198.1,210.5 L198.9,210.3 L199.7,210.1 L200.5,209.9 L201.3,209.7 L202.2,209.5 L203,209.3 L203.8,209 L204.6,208.8 L205.4,208.6 L206.3,208.4 L207.1,208.2 L207.9,207.9 L208.7,207.7 L209.5,207.5 L210.4,207.3 L211.2,207 L212,206.8 L212.8,206.6 L213.6,206.4 L214.5,206.1 L215.3,205.9 L216.1,205.7 L216.9,205.4 L217.7,205.2 L218.6,205 L219.4,204.7 L220.2,204.5 L221,204.2 L221.8,204 L222.7,203.8 L223.5,203.5 L224.3,203.3 L225.1,203 L225.9,202.8 L226.8,202.5 L227.6,202.3 L228.4,202 L229.2,201.8 L230,201.5 L230.9,201.3 L231.7,201 L232.5,200.8 L233.3,200.5 L234.1,200.2 L235,200 L235.8,199.7 L236.6,199.4 L237.4,199.2 L238.2,198.9 L239.1,198.6 L239.9,198.4 L240.7,198.1 L241.5,197.8 L242.3,197.5 L243.2,197.3 L244,197 L244.8,196.7 L245.6,196.4 L246.4,196.2 L247.3,195.9 L248.1,195.6 L248.9,195.3 L249.7,195 L250.5,194.7 L251.4,194.4 L252.2,194.1 L253,193.8 L253.8,193.5 L254.6,193.2 L255.5,192.9 L256.3,192.6 L257.1,192.3 L257.9,192 L258.7,191.7 L259.6,191.4 L260.4,191.1 L261.2,190.8 L262,190.5 L262.8,190.1 L263.7,189.8 L264.5,189.5 L265.3,189.2 L266.1,188.9 L266.9,188.5 L267.8,188.2 L268.6,187.9 L269.4,187.5 L270.2,187.2 L271,186.9 L271.9,186.5 L272.7,186.2 L273.5,185.8 L274.3,185.5 L275.1,185.1 L276,184.8 L276.8,184.4 L277.6,184.1 L278.4,183.7 L279.2,183.4 L280.1,183 L280.9,182.6 L281.7,182.3 L282.5,181.9 L283.3,181.5 L284.2,181.1 L285,180.8 L285.8,180.4 L286.6,180 L287.4,179.6 L288.3,179.2 L289.1,178.8 L289.9,178.4 L290.7,178 L291.5,177.6 L292.4,177.2 L293.2,176.8 L294,176.4 L294.8,176 L295.6,175.6 L296.5,175.2 L297.3,174.8 L298.1,174.4 L298.9,173.9 L299.7,173.5 L300.6,173.1 L301.4,172.6 L302.2,172.2 L303,171.7 L303.8,171.3 L304.7,170.9 L305.5,170.4 L306.3,169.9 L307.1,169.5 L307.9,169 L308.8,168.6 L309.6,168.1 L310.4,167.6 L311.2,167.1 L312,166.7 L312.9,166.2 L313.7,165.7 L314.5,165.2 L315.3,164.7 L316.1,164.2 L317,163.7 L317.8,163.2 L318.6,162.7 L319.4,162.2 L320.2,161.6 L321.1,161.1 L321.9,160.6 L322.7,160 L323.5,159.5 L324.3,159 L325.2,158.4 L326,157.9 L326.8,157.3 L327.6,156.7 L328.4,156.2 L329.3,155.6 L330.1,155 L330.9,154.4 L331.7,153.8 L332.5,153.3 L333.4,152.7 L334.2,152.1 L335,151.4 L335.8,150.8 L336.6,150.2 L337.5,149.6 L338.3,149 L339.1,148.3 L339.9,147.7 L340.7,147 L341.6,146.4 L342.4,145.7 L343.2,145 L344,144.4 L344.8,143.7 L345.7,143 L346.5,142.3 L347.3,141.6 L348.1,140.9 L348.9,140.2 L349.8,139.4 L350.6,138.7 L351.4,138 L352.2,137.2 L353,136.5 L353.9,135.7 L354.7,134.9 L355.5,134.2 L356.3,133.4 L357.1,132.6 L358,131.8 L358.8,131 L359.6,130.2 L360.4,129.3 L361.2,128.5 L362.1,127.6 L362.9,126.8 L363.7,125.9 L364.5,125 L365.3,124.2 L366.2,123.3 L367,122.4 L367.8,121.4 L368.6,120.5 L369.4,119.6 L370.3,118.6 L371.1,117.7 L371.9,116.7 L372.7,115.7 L373.5,114.7 L374.4,113.7 L375.2,112.7 L376,111.7 L376.8,110.6 L377.6,109.6 L378.5,108.5 L379.3,107.4 L380.1,106.3 L380.9,105.2 L381.7,104.1 L382.6,103 L383.4,101.8 L384.2,100.7 L385,99.5 L385.8,98.3 L386.7,97.1 L387.5,95.8 L388.3,94.6 L389.1,93.3 L389.9,92 L390.8,90.7 L391.6,89.4 L392.4,88.1 L393.2,86.7 L394,85.4 L394.9,84 L395.7,82.6 L396.5,81.1 L397.3,79.7 L398.1,78.2 L399,76.7 L399.8,75.2 L400.6,73.6 L401.4,72.1 L402.2,70.5 L403.1,68.8 L403.9,67.2 L404.7,65.5 L405.5,63.8 L406.3,62.1 L407.2,60.4 L408,58.6 L408.8,56.8 L409.6,54.9 L410.4,53.1" class="fig-curve"/>
+<line x1="254.9" y1="268" x2="254.9" y2="54.8" class="fig-guide"/>
+<line x1="398.7" y1="268" x2="398.7" y2="54.8" class="fig-guide"/>
+<line x1="254.9" y1="252" x2="398.7" y2="252" class="fig-axis" marker-start="url(#seta-2-1-2)" marker-end="url(#seta-2-1-2)"/>
+<text x="362.8" y="246" text-anchor="middle" class="fig-label fig-it">I</text>
+<line x1="326.8" y1="264" x2="326.8" y2="272" class="fig-axis"/>
+<text x="326.8" y="286" text-anchor="middle" class="fig-label">x₀</text>
+<circle cx="326.8" cy="157.3" r="4.5" class="fig-arrowhead"/>
+<text x="334.8" y="175.3" class="fig-label">(x₀, y₀)</text>
+<text x="181" y="74.8" class="fig-label fig-it">R</text>
+</svg>
+                    <figcaption><strong>Figura 2.1.2.</strong> O teorema garante uma única solução pelo ponto $(x_0, y_0)$ num intervalo $I$ em torno de $x_0$. Esse intervalo pode ser menor que $[a, b]$: a curva desenhada sai de $R$ pelo lado de cima antes de chegar a $x = b$.</figcaption>
+                </figure>
+
+                <p><em>Ideia.</em> Integrando a equação de $x_0$ a $x$ e usando $y(x_0) = y_0$, o PVI se transforma numa equação equivalente, sem derivadas:</p>
+                <p>$$ y(x) = y_0 + \int_{x_0}^{x} f\bigl(t, y(t)\bigr)\,dt. $$</p>
+                <p>A incógnita aparece dos dois lados, e por isso não basta calcular a integral. Mas podemos aproximar a solução por etapas. Começamos com a função constante $y_0$, a colocamos no segundo membro e obtemos uma função $y_1$. Colocamos $y_1$ no segundo membro e obtemos $y_2$, e assim por diante. Para o problema $y' = y$, $y(0) = 1$, por exemplo, as etapas dão</p>
+                <p>$$ 1, \qquad 1 + x, \qquad 1 + x + \frac{x^2}{2}, \qquad \dots $$</p>
+                <p>que são as somas parciais da série da solução $e^x$. A continuidade de $f$ e de $\partial f/\partial y$ garante que essas aproximações convergem num intervalo pequeno em torno de $x_0$ e que o limite é solução.</p>
+                <p>A unicidade vem de $\partial f/\partial y$. Sendo contínua no retângulo, ela é limitada ali por alguma constante $M$, e pelo teorema do valor médio $|f(x, y) - f(x, z)| \le M\,|y - z|$. Duas soluções que estão próximas têm inclinações próximas, e a distância entre elas é controlada pela distância inicial. Se partem do mesmo ponto, essa distância é zero e continua sendo zero. A prova completa está em <a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[04] - O Método de Picard.html">3.4</a>.</p>
+
+                <h2 id="uso">Como usar o teorema</h2>
+
+                <p>Na prática, seguimos três passos: escrever a equação na forma $y' = f(x, y)$, calcular $\partial f/\partial y$ e descobrir em que região do plano as duas funções são contínuas. Se em torno do ponto $(x_0, y_0)$ cabe um retângulo dentro dessa região, há uma única solução passando por ele.</p>
+
+                <div class="definition-box exemplo" id="ex-2-1-4">
+                    <p><strong>Exemplo 2.1.4 (Uma região do plano).</strong> Para a equação $\dfrac{dy}{dx} = \sqrt{y - x}$, ache a região em que o teorema garante uma única solução por cada ponto. O que acontece num ponto da reta $y = x$?</p>
+                    <p><em>Solução.</em> Temos</p>
+                    <p>$$ f(x, y) = \sqrt{y - x}, \qquad \frac{\partial f}{\partial y} = \frac{1}{2\sqrt{y - x}}. $$</p>
+                    <p>A primeira é contínua para $y \ge x$, e a segunda, para $y \gt x$. As duas são contínuas no semiplano aberto $y \gt x$, acima da reta. Em torno de cada ponto desse semiplano cabe um retângulo contido nele, e por cada um desses pontos passa uma única solução. Pelo ponto $(0, 1)$, por exemplo, passa a reta $y = x + 1$, porque $y' = 1$ e $\sqrt{y - x} = \sqrt{1} = 1$. O teorema garante que, perto de $x = 0$, ela é a única.</p>
+                    <p>Abaixo da reta, $f$ não está definida e não há o que procurar.</p>
+                    <p>Sobre a reta, em $(x_0, x_0)$, o teorema não se aplica e nada promete. Vamos ver que ali o PVI não tem solução. Suponha que $y(x)$ fosse uma solução num intervalo aberto em torno de $x_0$ e considere $u(x) = y(x) - x$. Para que a raiz exista, $u(x) \ge 0$ em todo o intervalo, e $u(x_0) = 0$. Logo $u$ tem um mínimo em $x_0$, e $u'(x_0) = 0$. Mas a equação dá</p>
+                    <p>$$ u'(x_0) = \sqrt{u(x_0)} - 1 = -1, $$</p>
+                    <p>uma contradição.</p>
+                </div>
+
+                <h2 id="intervalo">O intervalo em que a solução existe</h2>
+
+                <p>O teorema é <u>local</u>: garante a solução em <em>algum</em> intervalo em torno de $x_0$, sem dizer de que tamanho. Mesmo que $f$ e $\partial f/\partial y$ sejam contínuas no plano inteiro, a solução pode deixar de existir a uma distância finita de $x_0$.</p>
+
+                <div class="definition-box exemplo" id="ex-2-1-5">
+                    <p><strong>Exemplo 2.1.5 (Uma solução que explode).</strong> Mostre que o problema $y' = y^2$, $y(0) = y_0$, com $y_0 \gt 0$, tem a solução $y = \dfrac{y_0}{1 - y_0 x}$ e ache o maior intervalo em que ela existe.</p>
+                    <p><em>Solução.</em> As funções $f(x, y) = y^2$ e $\partial f/\partial y = 2y$ são contínuas em todo o plano, e por cada ponto passa uma única solução. Derivando a função dada,</p>
+                    <p>$$ y' = \frac{y_0 \cdot y_0}{(1 - y_0 x)^2} = \left(\frac{y_0}{1 - y_0 x}\right)^2 = y^2, $$</p>
+                    <p>e $y(0) = y_0$. O denominador se anula em $x = 1/y_0$. A solução precisa estar definida num intervalo que contenha $x = 0$, e o maior possível é $\left(-\infty, \dfrac{1}{y_0}\right)$. Quando $x$ se aproxima de $1/y_0$ pela esquerda, $y \to \infty$.</p>
+                    <p>Para $y_0 = 1$, o intervalo é $(-\infty, 1)$. Para $y_0 = 2$, só $\left(-\infty, \tfrac12\right)$. O ponto em que a solução deixa de existir não aparece na equação, que é inofensiva em todo o plano. Ele depende da condição inicial.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-2-1-3">
+                    <svg viewBox="0 0 640 290" role="img" aria-label="Três soluções de y&#x27; = y² com valores iniciais ½, 1 e 2 e assíntotas verticais em x = 2, x = 1 e x = ½">
+<defs><marker id="seta-2-1-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="35.5" y1="262" x2="599" y2="262" class="fig-axis" marker-end="url(#seta-2-1-3)"/>
+<line x1="300" y1="276" x2="300" y2="14" class="fig-axis" marker-end="url(#seta-2-1-3)"/>
+<text x="595" y="282" class="fig-label fig-it">x</text>
+<text x="284" y="24" class="fig-label fig-it">y</text>
+<line x1="70" y1="258" x2="70" y2="266" class="fig-axis"/>
+<text x="70" y="281" text-anchor="middle" class="fig-label fig-small">−2</text>
+<line x1="185" y1="258" x2="185" y2="266" class="fig-axis"/>
+<text x="185" y="281" text-anchor="middle" class="fig-label fig-small">−1</text>
+<path d="M47,251 L49.9,251 L52.7,250.9 L55.6,250.8 L58.5,250.8 L61.4,250.7 L64.2,250.6 L67.1,250.6 L70,250.5 L72.9,250.4 L75.7,250.4 L78.6,250.3 L81.5,250.2 L84.4,250.1 L87.2,250.1 L90.1,250 L93,249.9 L95.9,249.8 L98.7,249.7 L101.6,249.7 L104.5,249.6 L107.4,249.5 L110.2,249.4 L113.1,249.3 L116,249.2 L118.9,249.1 L121.7,249 L124.6,249 L127.5,248.9 L130.4,248.8 L133.2,248.7 L136.1,248.6 L139,248.5 L141.9,248.4 L144.8,248.3 L147.6,248.2 L150.5,248.1 L153.4,248 L156.2,247.8 L159.1,247.7 L162,247.6 L164.9,247.5 L167.7,247.4 L170.6,247.3 L173.5,247.2 L176.4,247 L179.2,246.9 L182.1,246.8 L185,246.7 L187.9,246.5 L190.8,246.4 L193.6,246.3 L196.5,246.1 L199.4,246 L202.2,245.9 L205.1,245.7 L208,245.6 L210.9,245.4 L213.7,245.3 L216.6,245.1 L219.5,245 L222.4,244.8 L225.2,244.6 L228.1,244.5 L231,244.3 L233.9,244.1 L236.7,244 L239.6,243.8 L242.5,243.6 L245.4,243.4 L248.2,243.2 L251.1,243 L254,242.8 L256.9,242.6 L259.8,242.4 L262.6,242.2 L265.5,242 L268.4,241.8 L271.2,241.6 L274.1,241.3 L277,241.1 L279.9,240.9 L282.7,240.6 L285.6,240.4 L288.5,240.1 L291.4,239.8 L294.2,239.6 L297.1,239.3 L300,239 L302.9,238.7 L305.8,238.4 L308.6,238.1 L311.5,237.8 L314.4,237.5 L317.2,237.1 L320.1,236.8 L323,236.4 L325.9,236.1 L328.8,235.7 L331.6,235.3 L334.5,234.9 L337.4,234.5 L340.2,234.1 L343.1,233.7 L346,233.2 L348.9,232.8 L351.8,232.3 L354.6,231.8 L357.5,231.3 L360.4,230.8 L363.2,230.3 L366.1,229.7 L369,229.1 L371.9,228.5 L374.8,227.9 L377.6,227.3 L380.5,226.6 L383.4,225.9 L386.2,225.2 L389.1,224.4 L392,223.7 L394.9,222.9 L397.7,222 L400.6,221.1 L403.5,220.2 L406.4,219.2 L409.2,218.2 L412.1,217.1 L415,216 L417.9,214.8 L420.8,213.6 L423.6,212.3 L426.5,210.9 L429.4,209.4 L432.2,207.9 L435.1,206.2 L438,204.5 L440.9,202.6 L443.8,200.7 L446.6,198.6 L449.5,196.3 L452.4,193.9 L455.2,191.2 L458.1,188.4 L461,185.3 L463.9,182 L466.8,178.4 L469.6,174.4 L472.5,170 L475.4,165.2 L478.2,159.8 L481.1,153.8 L484,147 L486.9,139.3 L489.8,130.6 L492.6,120.5 L495.5,108.7 L498.4,94.7 L501.2,78 L504.1,57.6 L507,32" class="fig-curve"/>
+<line x1="530" y1="262" x2="530" y2="22.8" class="fig-guide"/>
+<text x="530" y="281" text-anchor="middle" class="fig-label fig-small">2</text>
+<circle cx="300" cy="239" r="3.5" class="fig-arrowhead"/>
+<text x="308" y="254" class="fig-label fig-small">½</text>
+<path d="M47,247.6 L49.2,247.5 L51.3,247.5 L53.5,247.4 L55.6,247.3 L57.8,247.2 L59.9,247.1 L62.1,247 L64.2,246.9 L66.4,246.8 L68.6,246.7 L70.7,246.6 L72.9,246.5 L75,246.4 L77.2,246.3 L79.3,246.2 L81.5,246.1 L83.7,246 L85.8,245.9 L88,245.8 L90.1,245.7 L92.3,245.6 L94.4,245.5 L96.6,245.4 L98.7,245.3 L100.9,245.2 L103.1,245 L105.2,244.9 L107.4,244.8 L109.5,244.7 L111.7,244.6 L113.8,244.4 L116,244.3 L118.2,244.2 L120.3,244 L122.5,243.9 L124.6,243.8 L126.8,243.6 L128.9,243.5 L131.1,243.4 L133.2,243.2 L135.4,243.1 L137.6,242.9 L139.7,242.8 L141.9,242.6 L144,242.5 L146.2,242.3 L148.3,242.2 L150.5,242 L152.7,241.8 L154.8,241.7 L157,241.5 L159.1,241.3 L161.3,241.2 L163.4,241 L165.6,240.8 L167.7,240.6 L169.9,240.4 L172.1,240.2 L174.2,240 L176.4,239.8 L178.5,239.6 L180.7,239.4 L182.8,239.2 L185,239 L187.2,238.8 L189.3,238.6 L191.5,238.3 L193.6,238.1 L195.8,237.9 L197.9,237.6 L200.1,237.4 L202.2,237.1 L204.4,236.9 L206.6,236.6 L208.7,236.4 L210.9,236.1 L213,235.8 L215.2,235.5 L217.3,235.2 L219.5,234.9 L221.7,234.6 L223.8,234.3 L226,234 L228.1,233.7 L230.3,233.4 L232.4,233 L234.6,232.7 L236.7,232.3 L238.9,232 L241.1,231.6 L243.2,231.2 L245.4,230.8 L247.5,230.4 L249.7,230 L251.8,229.6 L254,229.1 L256.2,228.7 L258.3,228.2 L260.5,227.8 L262.6,227.3 L264.8,226.8 L266.9,226.3 L269.1,225.7 L271.2,225.2 L273.4,224.6 L275.6,224.1 L277.7,223.5 L279.9,222.9 L282,222.2 L284.2,221.6 L286.3,220.9 L288.5,220.2 L290.7,219.5 L292.8,218.7 L295,217.9 L297.1,217.1 L299.3,216.3 L301.4,215.4 L303.6,214.5 L305.8,213.6 L307.9,212.6 L310.1,211.6 L312.2,210.5 L314.4,209.4 L316.5,208.3 L318.7,207.1 L320.8,205.8 L323,204.5 L325.2,203.1 L327.3,201.7 L329.5,200.2 L331.6,198.6 L333.8,196.9 L335.9,195.1 L338.1,193.2 L340.2,191.2 L342.4,189.1 L344.6,186.9 L346.7,184.5 L348.9,182 L351,179.3 L353.2,176.4 L355.3,173.3 L357.5,170 L359.7,166.4 L361.8,162.5 L364,158.3 L366.1,153.8 L368.3,148.8 L370.4,143.3 L372.6,137.3 L374.8,130.6 L376.9,123.1 L379.1,114.8 L381.2,105.4 L383.4,94.7 L385.5,82.5 L387.7,68.3 L389.8,51.7 L392,32" class="fig-curve"/>
+<line x1="415" y1="262" x2="415" y2="22.8" class="fig-guide"/>
+<text x="415" y="281" text-anchor="middle" class="fig-label fig-small">1</text>
+<circle cx="300" cy="216" r="3.5" class="fig-arrowhead"/>
+<text x="308" y="231" class="fig-label fig-small">1</text>
+<path d="M47,245 L48.8,244.9 L50.6,244.8 L52.4,244.7 L54.2,244.6 L56,244.5 L57.8,244.4 L59.6,244.2 L61.4,244.1 L63.2,244 L65,243.9 L66.8,243.8 L68.6,243.7 L70.4,243.6 L72.2,243.5 L74,243.3 L75.7,243.2 L77.5,243.1 L79.3,243 L81.1,242.9 L82.9,242.7 L84.7,242.6 L86.5,242.5 L88.3,242.3 L90.1,242.2 L91.9,242.1 L93.7,241.9 L95.5,241.8 L97.3,241.7 L99.1,241.5 L100.9,241.4 L102.7,241.2 L104.5,241.1 L106.3,240.9 L108.1,240.8 L109.9,240.6 L111.7,240.5 L113.5,240.3 L115.3,240.2 L117.1,240 L118.9,239.8 L120.7,239.7 L122.5,239.5 L124.3,239.3 L126.1,239.1 L127.9,239 L129.7,238.8 L131.5,238.6 L133.2,238.4 L135,238.2 L136.8,238 L138.6,237.8 L140.4,237.6 L142.2,237.4 L144,237.2 L145.8,237 L147.6,236.8 L149.4,236.6 L151.2,236.4 L153,236.1 L154.8,235.9 L156.6,235.7 L158.4,235.4 L160.2,235.2 L162,234.9 L163.8,234.7 L165.6,234.4 L167.4,234.2 L169.2,233.9 L171,233.6 L172.8,233.4 L174.6,233.1 L176.4,232.8 L178.2,232.5 L180,232.2 L181.8,231.9 L183.6,231.6 L185.4,231.3 L187.2,230.9 L189,230.6 L190.8,230.3 L192.5,229.9 L194.3,229.6 L196.1,229.2 L197.9,228.8 L199.7,228.5 L201.5,228.1 L203.3,227.7 L205.1,227.3 L206.9,226.9 L208.7,226.4 L210.5,226 L212.3,225.6 L214.1,225.1 L215.9,224.6 L217.7,224.2 L219.5,223.7 L221.3,223.2 L223.1,222.6 L224.9,222.1 L226.7,221.6 L228.5,221 L230.3,220.4 L232.1,219.8 L233.9,219.2 L235.7,218.6 L237.5,217.9 L239.3,217.3 L241.1,216.6 L242.9,215.9 L244.7,215.1 L246.5,214.4 L248.2,213.6 L250,212.8 L251.8,211.9 L253.6,211.1 L255.4,210.2 L257.2,209.2 L259,208.3 L260.8,207.3 L262.6,206.2 L264.4,205.2 L266.2,204 L268,202.9 L269.8,201.7 L271.6,200.4 L273.4,199.1 L275.2,197.7 L277,196.3 L278.8,194.8 L280.6,193.2 L282.4,191.6 L284.2,189.8 L286,188 L287.8,186.1 L289.6,184.1 L291.4,182 L293.2,179.8 L295,177.4 L296.8,174.9 L298.6,172.2 L300.4,169.4 L302.2,166.4 L304,163.2 L305.8,159.8 L307.5,156.1 L309.3,152.1 L311.1,147.9 L312.9,143.3 L314.7,138.3 L316.5,132.9 L318.3,127 L320.1,120.5 L321.9,113.3 L323.7,105.4 L325.5,96.6 L327.3,86.8 L329.1,75.7 L330.9,63.1 L332.7,48.7 L334.5,32" class="fig-curve"/>
+<line x1="357.5" y1="262" x2="357.5" y2="22.8" class="fig-guide"/>
+<text x="357.5" y="281" text-anchor="middle" class="fig-label fig-small">½</text>
+<circle cx="300" cy="170" r="3.5" class="fig-arrowhead"/>
+<text x="308" y="185" class="fig-label fig-small">2</text>
+</svg>
+                    <figcaption><strong>Figura 2.1.3.</strong> Soluções de $y' = y^2$ com $y(0) = \tfrac12$, $1$ e $2$. Cada uma tem a sua assíntota vertical, em $x = 2$, $1$ e $\tfrac12$. Quanto maior o valor inicial, mais cedo a solução explode.</figcaption>
+                </figure>
+
+                <h2 id="nao-se-cruzam">Soluções diferentes não se cruzam</h2>
+
+                <p>Na Figura 2.1.3, as três curvas não se tocam. Isso é uma consequência da unicidade: se duas soluções passassem pelo mesmo ponto, haveria duas soluções do mesmo PVI.</p>
+
+                <div class="definition-box teorema" id="cor-2-1-6">
+                    <p><strong>Corolário 2.1.6 (Soluções que coincidem num ponto).</strong> Suponha que $f$ e $\partial f/\partial y$ sejam contínuas num conjunto aberto $D$ do plano. Sejam $y$ e $z$ duas soluções de $y' = f(x, y)$ no mesmo intervalo aberto $J$, com gráficos contidos em $D$. Se $y(x_0) = z(x_0)$ para algum $x_0 \in J$, então $y = z$ em todo o intervalo $J$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Suponha que as soluções sejam diferentes em algum ponto $x_2 \gt x_0$ de $J$ (o caso $x_2 \lt x_0$ é análogo). Seja $x_1$ o maior número em $[x_0, x_2]$ tal que $y = z$ em todo o intervalo $[x_0, x_1]$. Ele existe porque $y$ e $z$ são contínuas, e $x_1 \lt x_2$. No ponto $x_1$ as duas têm o mesmo valor, $y(x_1) = z(x_1) = y_1$, e portanto são soluções do mesmo PVI com condição em $(x_1, y_1)$. Como $D$ é aberto, há um retângulo contido em $D$ com esse ponto no interior, e o Teorema 2.1.3 garante que $y = z$ num intervalo em torno de $x_1$. Mas então elas coincidem um pouco além de $x_1$, o que contradiz a escolha de $x_1$. $\blacksquare$</p>
+
+                <p>O corolário dá informação sobre soluções que não conhecemos. A função constante $y = 0$ é solução de $y' = y^2$. Logo nenhuma outra solução pode chegar a zero: uma solução positiva num ponto é positiva em todo o seu intervalo. Descobrir as soluções constantes, igualando $f$ a zero, é sempre um bom começo.</p>
+
+                <h2 id="suficientes">Condições suficientes, mas não necessárias</h2>
+
+                <p>Quando as hipóteses do teorema valem, a conclusão está garantida. Quando não valem, o teorema <u>nada afirma</u>. O problema pode ter várias soluções, como no Exemplo 2.1.2, pode não ter nenhuma, como no Exemplo 2.1.4 sobre a reta $y = x$, e pode ainda ter exatamente uma, como no próximo exemplo.</p>
+
+                <div class="definition-box exemplo" id="ex-2-1-7">
+                    <p><strong>Exemplo 2.1.7 (Unicidade sem as hipóteses).</strong> Considere o problema $y' = 1 + \sqrt{|y|}$, $y(0) = 0$. Mostre que as hipóteses do Teorema 2.1.3 falham em $(0, 0)$ e que, mesmo assim, o problema tem uma única solução.</p>
+                    <p><em>Solução.</em> A função $f(x, y) = 1 + \sqrt{|y|}$ é contínua no plano, mas não tem derivada em relação a $y$ em $y = 0$: o quociente $\dfrac{\sqrt{|h|}}{h}$ tende a $\pm\infty$ quando $h \to 0^{\pm}$. O teorema não se aplica.</p>
+                    <p>Observe, porém, que $f \ge 1$. Podemos dividir a equação por $f$ sem perder nada:</p>
+                    <p>$$ \frac{y'(x)}{1 + \sqrt{|y(x)|}} = 1. $$</p>
+                    <p>Seja $G(y) = \displaystyle\int_0^{y} \frac{du}{1 + \sqrt{|u|}}$. Pela regra da cadeia, o primeiro membro é a derivada de $G(y(x))$. Se essa derivada é $1$ e $G(y(0)) = G(0) = 0$, então, para qualquer solução,</p>
+                    <p>$$ G\bigl(y(x)\bigr) = x. $$</p>
+                    <p>A função $G$ tem derivada positiva e é estritamente crescente. Para cada $x$ há, no máximo, um $y$ com $G(y) = x$, e isso prova a unicidade. Para $y \ge 0$, a substituição $u = v^2$ dá</p>
+                    <p>$$ G(y) = \int_0^{\sqrt{y}} \frac{2v}{1 + v}\,dv = 2\sqrt{y} - 2\ln\bigl(1 + \sqrt{y}\bigr), $$</p>
+                    <p>e, para $y \lt 0$, $G(y) = -G(|y|)$. Como $G$ vai de $-\infty$ a $\infty$, a equação $G(y) = x$ tem solução para todo $x$. A inversa de $G$ é derivável, porque $G' \gt 0$, e resolve o problema em $\mathbb{R}$.</p>
+                    <p>A raiz de $|y|$ é tão irregular em zero quanto a potência do Exemplo 2.1.2. A diferença é que lá $f(x, 0) = 0$, e a solução podia ficar parada em $y = 0$. Aqui $f(x, 0) = 1$, e a solução é obrigada a atravessar o ponto ruim.</p>
+                </div>
+
+                <div class="definition-box observacao" id="obs-2-1-8">
+                    <p><strong>Observação 2.1.8 (O que o teorema diz e o que não diz).</strong></p>
+                    <p>(i) <em>Existir não é ter fórmula.</em> Para $y' = e^{-x^2} + y^3$, $f$ e $\partial f/\partial y = 3y^2$ são contínuas no plano, e por cada ponto passa uma única solução. Isso não significa que saibamos escrevê-la.</p>
+                    <p>(ii) <em>Só a existência pede menos.</em> Um teorema de Peano garante pelo menos uma solução se $f$ é contínua em $R$, sem nenhuma hipótese sobre $\partial f/\partial y$. É o caso do Exemplo 2.1.2: existência sim, unicidade não.</p>
+                    <p>(iii) <em>A forma normal importa.</em> A equação $(x - 1)\,y' = 3y$ do <a href="../[0] - Introdução às Equações Diferenciais/[01] - Terminologia e Definições Básicas.html#ex-1-1-11">Exemplo 1.1.11</a>, na forma normal, tem $f(x, y) = \dfrac{3y}{x - 1}$, descontínua em $x = 1$. Fora dessa reta há uma única solução por cada ponto. Em $x = 1$, a equação obriga $y(1) = 0$: a condição $y(1) = 0$ tem infinitas soluções, e a condição $y(1) = 2$, nenhuma.</p>
+                </div>
+
+                <p>Para equações de ordem $n$ há um teorema análogo, em que a condição inicial fixa os valores de $y, y', \dots, y^{(n-1)}$ em $x_0$. Ele aparece em <a href="../[4] - Teoria das Equações Lineares de Ordem Superior/[01] - Problemas de Valor Inicial e de Contorno.html">5.1</a>. Agora que sabemos quando há uma solução para procurar, o próximo tópico, <a href="[02] - Variáveis Separáveis.html">2.2</a>, apresenta o primeiro método para encontrá-la. A conta do Exemplo 2.1.7, em que dividimos por $f$ e integramos, já é esse método.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 2.1.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Variáveis Separáveis.html">2.2 Variáveis Separáveis</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="1ª Lista de Exercícios">
@@ -253,6 +468,14 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#existencia-e-unicidade">Problema de Valor Inicial, Existência e Unicidade</a></li>
+                    <li><a href="#introducao">Introdução</a></li>
+                    <li><a href="#pvi">O problema de valor inicial</a></li>
+                    <li><a href="#duas-solucoes">Um problema com mais de uma solução</a></li>
+                    <li><a href="#teorema">O teorema de existência e unicidade</a></li>
+                    <li><a href="#uso">Como usar o teorema</a></li>
+                    <li><a href="#intervalo">O intervalo em que a solução existe</a></li>
+                    <li><a href="#nao-se-cruzam">Soluções diferentes não se cruzam</a></li>
+                    <li><a href="#suficientes">Condições suficientes, mas não necessárias</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

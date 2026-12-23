@@ -231,9 +231,350 @@
                 <h1 id="outros-modelos">1.3 Modelos de Circuitos, Resfriamento, Escoamento e Crescimento</h1>
                 <p class="lead">Equações diferenciais vindas de circuitos elétricos, da lei de resfriamento, da drenagem de tanques, de cabos, vigas e populações.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="introducao">Introdução</h2>
+
+                <p>No tópico <a href="[02] - Modelos da Mecânica.html">1.2</a> todas as equações vieram da segunda lei de Newton. Fora da mecânica as leis são outras, mas o caminho é parecido: escolhemos a função procurada, dizemos o que será desprezado e escrevemos em símbolos uma frase sobre <u>taxas de variação</u>. Quase todos os modelos deste tópico começam por uma frase desse tipo:</p>
+                <ul>
+                    <li>a soma das quedas de tensão num circuito é igual à tensão da fonte;</li>
+                    <li>a temperatura do café cai tanto mais depressa quanto mais quente ele está em relação à sala;</li>
+                    <li>o volume de água no tanque diminui na mesma taxa em que a água sai pelo furo;</li>
+                    <li>o número de nascimentos por ano é proporcional ao tamanho da população.</li>
+                </ul>
+
+                <p>O objetivo é montar as equações e entender o que cada termo significa. Os métodos para resolvê-las vêm nos capítulos seguintes. Quando for útil, daremos uma solução já pronta e a conferiremos por substituição, como em <a href="[01] - Terminologia e Definições Básicas.html#def-1-1-5">1.1</a>.</p>
+
+                <h2 id="circuitos">Circuitos em série</h2>
+
+                <p>Um circuito em série é um caminho fechado, único, por onde passa a mesma corrente. O da figura tem uma fonte de tensão $E(t)$, um indutor, um resistor e um capacitor. Duas funções descrevem o que acontece nele: a carga $q(t)$ no capacitor e a corrente $i(t)$. Elas não são independentes, pois a corrente é a taxa com que a carga chega ao capacitor:</p>
+                <p>$$ i = \frac{dq}{dt}. $$</p>
+
+                <figure class="lecture-figure" id="fig-1-3-1">
+                    <svg viewBox="0 0 640 290" role="img" aria-label="Circuito em série com fonte E(t), indutor com queda L di/dt, resistor com queda R i e capacitor com queda q/C">
+<defs><marker id="seta-1-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<circle cx="150" cy="150" r="21" class="fig-shape"/>
+<text x="150" y="155" text-anchor="middle" class="fig-label fig-it">E</text>
+<text x="118" y="155" text-anchor="end" class="fig-label">fonte E(t)</text>
+<line x1="150" y1="129" x2="150" y2="70" class="fig-shape"/>
+<line x1="150" y1="171" x2="150" y2="230" class="fig-shape"/>
+<line x1="150" y1="70" x2="258" y2="70" class="fig-shape"/>
+<path d="M258,70 L258.2,67 L259,64 L260.2,61.3 L261.8,59 L263.8,57 L266,55.6 L268.5,54.7 L271,54.4 L273.5,54.7 L276,55.6 L278.2,57 L280.2,59 L281.8,61.3 L283,64 L283.8,67 L284,70 L284,70 L284.2,67 L285,64 L286.2,61.3 L287.8,59 L289.8,57 L292,55.6 L294.5,54.7 L297,54.4 L299.5,54.7 L302,55.6 L304.2,57 L306.2,59 L307.8,61.3 L309,64 L309.8,67 L310,70 L310,70 L310.2,67 L311,64 L312.2,61.3 L313.8,59 L315.8,57 L318,55.6 L320.5,54.7 L323,54.4 L325.5,54.7 L328,55.6 L330.2,57 L332.2,59 L333.8,61.3 L335,64 L335.8,67 L336,70 L336,70 L336.2,67 L337,64 L338.2,61.3 L339.8,59 L341.8,57 L344,55.6 L346.5,54.7 L349,54.4 L351.5,54.7 L354,55.6 L356.2,57 L358.2,59 L359.8,61.3 L361,64 L361.8,67 L362,70" class="fig-shape"/>
+<line x1="362" y1="70" x2="470" y2="70" class="fig-shape"/>
+<text x="310" y="44" text-anchor="middle" class="fig-label">indutor L:  L di/dt</text>
+<line x1="470" y1="70" x2="470" y2="120" class="fig-shape"/>
+<path d="M470,120 L479,125 L461,135 L479,145 L461,155 L479,165 L461,175 L470,180" class="fig-shape"/>
+<line x1="470" y1="180" x2="470" y2="230" class="fig-shape"/>
+<text x="494" y="155" class="fig-label">resistor R:  R i</text>
+<line x1="150" y1="230" x2="304" y2="230" class="fig-shape"/>
+<line x1="316" y1="230" x2="470" y2="230" class="fig-shape"/>
+<line x1="304" y1="212" x2="304" y2="248" class="fig-curve"/>
+<line x1="316" y1="212" x2="316" y2="248" class="fig-curve"/>
+<text x="310" y="272" text-anchor="middle" class="fig-label">capacitor C:  q/C</text>
+<line x1="194" y1="90" x2="244" y2="90" class="fig-axis" marker-end="url(#seta-1-3-1)"/>
+<text x="219" y="108" text-anchor="middle" class="fig-label fig-it">i(t)</text>
+</svg>
+                    <figcaption><strong>Figura 1.3.1.</strong> Circuito em série com fonte $E(t)$, indutor $L$, resistor $R$ e capacitor $C$. Ao lado de cada elemento está a queda de tensão entre os seus terminais.</figcaption>
+                </figure>
+
+                <p>Cada elemento provoca uma queda de tensão, dada por uma lei experimental. As grandezas $L$, $R$ e $C$ são constantes positivas que caracterizam os elementos.</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Elemento</th><th>Constante</th><th>Unidade</th><th>Queda de tensão</th><th>Em termos de $q$</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Indutor</td><td>indutância $L$</td><td>henry (H)</td><td>$L\,\dfrac{di}{dt}$</td><td>$L\,\dfrac{d^2 q}{dt^2}$</td></tr>
+                            <tr><td>Resistor</td><td>resistência $R$</td><td>ohm (Ω)</td><td>$R\,i$</td><td>$R\,\dfrac{dq}{dt}$</td></tr>
+                            <tr><td>Capacitor</td><td>capacitância $C$</td><td>farad (F)</td><td>$\dfrac{1}{C}\,q$</td><td>$\dfrac{1}{C}\,q$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>A tensão é medida em volts (V), a corrente em ampères (A) e a carga em coulombs (C). A <em>segunda lei de Kirchhoff</em> afirma que, num circuito fechado, a soma das quedas de tensão é igual à tensão fornecida pela fonte. É uma forma da conservação da energia: a energia que a fonte entrega a cada unidade de carga é a que os elementos recebem. Somando a última coluna da tabela,</p>
+                <p>$$ L\,\frac{d^2 q}{dt^2} + R\,\frac{dq}{dt} + \frac{1}{C}\,q = E(t). \tag{1.3.1} $$</p>
+                <p>É uma EDO linear de segunda ordem com coeficientes constantes. As condições iniciais que a acompanham são a carga $q(0)$ e a corrente $q'(0) = i(0)$.</p>
+
+                <p>Se não há capacitor, o termo $q/C$ desaparece e é mais simples trabalhar com a corrente. Obtemos uma equação de primeira ordem:</p>
+                <p>$$ L\,\frac{di}{dt} + R\,i = E(t). \tag{1.3.2} $$</p>
+
+                <div class="definition-box exemplo" id="ex-1-3-1">
+                    <p><strong>Exemplo 1.3.1 (Ligar uma bateria a um circuito RL).</strong> Uma bateria de $12\ \text{V}$ é ligada, em $t = 0$, a um resistor de $4\ \Omega$ em série com um indutor de $0{,}2\ \text{H}$. Escreva o problema para a corrente. Sem resolver a equação, diga qual é a taxa de variação inicial da corrente e para que valor ela tende. Depois, verifique que $i(t) = 3\,(1 - e^{-20t})$ é solução.</p>
+                    <p><em>Solução.</em> Por (1.3.2), com $E(t) = 12$ constante, $0{,}2\,\dfrac{di}{dt} + 4\,i = 12$. Dividindo por $0{,}2$ e lembrando que não havia corrente antes da ligação,</p>
+                    <p>$$ \frac{di}{dt} + 20\,i = 60, \qquad i(0) = 0. $$</p>
+                    <p>Em $t = 0$ a corrente é nula, e a equação dá $\dfrac{di}{dt} = 60\ \text{A/s}$. À medida que $i$ aumenta, $\dfrac{di}{dt} = 60 - 20\,i$ diminui, e se anula quando $i = 3\ \text{A}$. A corrente cresce cada vez mais devagar em direção a $3\ \text{A}$, que é o valor $E/R = 12/4$ da lei de Ohm, como se o indutor não existisse.</p>
+                    <p>Para a função dada, $i'(t) = 60\,e^{-20t}$, e</p>
+                    <p>$$ \begin{aligned} i' + 20\,i &= 60\,e^{-20t} + 60\,(1 - e^{-20t}) \\ &= 60. \end{aligned} $$</p>
+                    <p>Além disso, $i(0) = 3\,(1 - 1) = 0$ e $i(t) \to 3$ quando $t \to \infty$, de acordo com o que lemos na equação.</p>
+                </div>
+
+                <p>A equação (1.3.2) será resolvida em <a href="../[3] - Aplicações de Equações de Primeira Ordem/[03] - Circuitos em Série e Misturas.html">4.3</a>, e a (1.3.1), em <a href="../[6] - Modelos Vibratórios/[04] - Circuitos Elétricos e Sistemas Análogos.html">7.4</a>.</p>
+
+                <h2 id="resfriamento">Lei do resfriamento de Newton</h2>
+
+                <p>Uma xícara de café esfria depressa no começo e devagar no fim. A <em>lei do resfriamento de Newton</em> descreve isso: a taxa de variação da temperatura de um corpo é proporcional à diferença entre a sua temperatura e a do meio. Se $T(t)$ é a temperatura do corpo e $T_m$ é a do meio, suposta constante,</p>
+                <p>$$ \frac{dT}{dt} = k\,(T - T_m). \tag{1.3.3} $$</p>
+                <p>A lei é empírica. Ela supõe que a temperatura do corpo é a mesma em todos os seus pontos e funciona bem quando a diferença $T - T_m$ não é muito grande.</p>
+
+                <p>Qual é o sinal de $k$? Se o corpo está mais quente que o meio, $T - T_m \gt 0$ e ele deve esfriar, isto é, $\dfrac{dT}{dt} \lt 0$. Isso exige $k \lt 0$. Se o corpo está mais frio que o meio, $T - T_m \lt 0$, e com o mesmo $k \lt 0$ a equação dá $\dfrac{dT}{dt} \gt 0$: ele esquenta. Um só sinal de $k$ explica os dois casos. Muitos textos escrevem $\dfrac{dT}{dt} = -k\,(T - T_m)$ com $k \gt 0$, o que é a mesma lei.</p>
+
+                <div class="definition-box exemplo" id="ex-1-3-2">
+                    <p><strong>Exemplo 1.3.2 (Café numa sala).</strong> Um café a $90\ ^\circ\text{C}$ é deixado numa sala a $22\ ^\circ\text{C}$. Escreva o modelo. Verifique que $T(t) = 22 + 68\,e^{kt}$ o satisfaz. Sabendo que depois de $5$ minutos o café está a $73\ ^\circ\text{C}$, ache $k$ e a temperatura depois de $10$ minutos.</p>
+                    <p><em>Solução.</em> Com $t$ em minutos, o modelo é</p>
+                    <p>$$ \frac{dT}{dt} = k\,(T - 22), \qquad T(0) = 90. $$</p>
+                    <p>Para $T(t) = 22 + 68\,e^{kt}$, temos $T'(t) = 68k\,e^{kt}$. Por outro lado, $k\,(T - 22) = 68k\,e^{kt}$, e a equação está satisfeita. A condição inicial também, pois $T(0) = 22 + 68 = 90$.</p>
+                    <p>A medida em $t = 5$ dá $22 + 68\,e^{5k} = 73$, ou seja,</p>
+                    <p>$$ e^{5k} = \frac{51}{68} = \frac{3}{4}, \qquad k = \frac{1}{5}\ln\frac{3}{4} \approx -0{,}0575\ \text{min}^{-1}. $$</p>
+                    <p>O valor é negativo, como esperado. Ele diz que, a cada minuto, a temperatura cai a uma taxa de cerca de $5{,}75\%$ da diferença para a sala. No início, essa taxa é $68k \approx -3{,}9\ ^\circ\text{C}$ por minuto.</p>
+                    <p>Para $t = 10$ não precisamos do valor numérico de $k$, porque $e^{10k} = \left(e^{5k}\right)^2 = \dfrac{9}{16}$:</p>
+                    <p>$$ T(10) = 22 + 68 \cdot \frac{9}{16} = 60{,}25\ ^\circ\text{C}. $$</p>
+                    <p>Nos primeiros cinco minutos o café perdeu $17\ ^\circ\text{C}$, e nos cinco seguintes, $12{,}75\ ^\circ\text{C}$.</p>
+                </div>
+
+                <h2 id="cabo">Cabo suspenso</h2>
+
+                <p>Um cabo preso em dois pontos, como um fio entre dois postes, assume uma forma curva. Aqui o tempo não aparece: o cabo está parado, e a lei é o equilíbrio das forças. Colocamos o eixo $y$ passando pelo ponto mais baixo $P_1$ e olhamos o trecho entre $P_1$ e um ponto qualquer $P_2 = (x, y)$. Três forças agem sobre esse trecho:</p>
+                <ul>
+                    <li>a tração em $P_1$, horizontal, de módulo $T_1$;</li>
+                    <li>a tração em $P_2$, tangente ao cabo, de módulo $T_2$, que faz um ângulo $\theta$ com a horizontal;</li>
+                    <li>a carga vertical $W$ que o trecho sustenta, para baixo.</li>
+                </ul>
+
+                <figure class="lecture-figure" id="fig-1-3-2">
+                    <svg viewBox="0 0 640 306" role="img" aria-label="Trecho do cabo entre o ponto mais baixo P₁ e o ponto P₂, com a tração horizontal T₁ em P₁, a tração tangente T₂ em P₂ decomposta em T₂ cos θ e T₂ sen θ, e a carga W para baixo">
+<defs><marker id="seta-1-3-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="60" y1="246" x2="600" y2="246" class="fig-axis" marker-end="url(#seta-1-3-2)"/>
+<line x1="290" y1="260" x2="290" y2="22" class="fig-axis" marker-end="url(#seta-1-3-2)"/>
+<text x="594" y="266" class="fig-label fig-it">x</text>
+<text x="300" y="32" class="fig-label fig-it">y</text>
+<path d="M100,98.3 L103.2,102.7 L106.5,107 L109.8,111.1 L113,115.2 L116.2,119.2 L119.5,123.1 L122.8,126.9 L126,130.6 L129.2,134.2 L132.5,137.7 L135.8,141.1 L139,144.4 L142.2,147.6 L145.5,150.8 L148.8,153.9 L152,156.8 L155.2,159.7 L158.5,162.6 L161.8,165.3 L165,167.9 L168.2,170.5 L171.5,173 L174.8,175.4 L178,177.8 L181.2,180 L184.5,182.2 L187.8,184.3 L191,186.3 L194.2,188.3 L197.5,190.2 L200.8,192 L204,193.8 L207.2,195.5 L210.5,197.1 L213.8,198.6 L217,200.1 L220.2,201.5 L223.5,202.8 L226.8,204.1 L230,205.3 L233.2,206.4 L236.5,207.5 L239.8,208.5 L243,209.5 L246.2,210.3 L249.5,211.2 L252.8,211.9 L256,212.6 L259.2,213.2 L262.5,213.8 L265.8,214.3 L269,214.7 L272.2,215.1 L275.5,215.4 L278.8,215.6 L282,215.8 L285.2,215.9 L288.5,216 L291.8,216 L295,215.9 L298.2,215.8 L301.5,215.6 L304.8,215.4 L308,215 L311.2,214.7 L314.5,214.2 L317.8,213.7 L321,213.2 L324.2,212.5 L327.5,211.8 L330.8,211.1 L334,210.3 L337.2,209.4 L340.5,208.4 L343.8,207.4 L347,206.4 L350.2,205.2 L353.5,204 L356.8,202.7 L360,201.4 L363.2,200 L366.5,198.5 L369.8,196.9 L373,195.3 L376.2,193.6 L379.5,191.9 L382.8,190.1 L386,188.2 L389.2,186.2 L392.5,184.2 L395.8,182 L399,179.8 L402.2,177.6 L405.5,175.2 L408.8,172.8 L412,170.3 L415.2,167.7 L418.5,165.1 L421.8,162.3 L425,159.5 L428.2,156.6 L431.5,153.6 L434.8,150.6 L438,147.4 L441.2,144.2 L444.5,140.8 L447.8,137.4 L451,133.9 L454.2,130.3 L457.5,126.6 L460.8,122.8 L464,118.9 L467.2,114.9 L470.5,110.8 L473.8,106.6 L477,102.4 L480.2,98 L483.5,93.5 L486.8,88.9 L490,84.1" class="fig-guide"/>
+<path d="M290,216 L292.5,216 L295,215.9 L297.5,215.8 L300,215.7 L302.5,215.5 L305,215.3 L307.5,215.1 L310,214.8 L312.5,214.5 L315,214.2 L317.5,213.8 L320,213.3 L322.5,212.9 L325,212.4 L327.5,211.8 L330,211.3 L332.5,210.7 L335,210 L337.5,209.3 L340,208.6 L342.5,207.8 L345,207 L347.5,206.2 L350,205.3 L352.5,204.4 L355,203.4 L357.5,202.4 L360,201.4 L362.5,200.3 L365,199.2 L367.5,198 L370,196.8 L372.5,195.6 L375,194.3 L377.5,193 L380,191.6 L382.5,190.2 L385,188.8 L387.5,187.3 L390,185.7 L392.5,184.2 L395,182.5 L397.5,180.9 L400,179.2 L402.5,177.4 L405,175.6 L407.5,173.8 L410,171.9 L412.5,169.9 L415,167.9 L417.5,165.9 L420,163.8 L422.5,161.7 L425,159.5 L427.5,157.3 L430,155 L432.5,152.7 L435,150.3 L437.5,147.9 L440,145.4" class="fig-curve" style="stroke-width: 3.5"/>
+<line x1="290" y1="216" x2="194" y2="216" class="fig-curve" marker-end="url(#seta-1-3-2)"/>
+<line x1="440" y1="145.4" x2="536" y2="49.3" class="fig-curve" marker-end="url(#seta-1-3-2)"/>
+<line x1="440" y1="145.4" x2="536" y2="145.4" class="fig-guide"/>
+<line x1="536" y1="145.4" x2="536" y2="49.3" class="fig-guide"/>
+<path d="M474,145.4 L473.9,143.2 L473.7,141 L473.3,138.8 L472.8,136.6 L472.2,134.5 L471.4,132.4 L470.5,130.4 L469.4,128.4 L468.3,126.5 L467,124.7 L465.5,123 L464,121.4" class="fig-axis"/>
+<text x="482.5" y="132.8" text-anchor="middle" class="fig-label fig-it">θ</text>
+<text x="494" y="163.4" text-anchor="middle" class="fig-label fig-small">T₂ cos θ</text>
+<text x="544" y="101.4" class="fig-label fig-small">T₂ sen θ</text>
+<text x="542" y="47.3" class="fig-label">T₂</text>
+<text x="186" y="221" text-anchor="end" class="fig-label">T₁</text>
+<line x1="369.5" y1="197.1" x2="369.5" y2="293.2" class="fig-curve" marker-end="url(#seta-1-3-2)"/>
+<text x="378.5" y="285.2" class="fig-label fig-it">W</text>
+<circle cx="290" cy="216" r="3.5" class="fig-arrowhead"/>
+<circle cx="440" cy="145.4" r="3.5" class="fig-arrowhead"/>
+<text x="282" y="206" text-anchor="end" class="fig-label">P₁</text>
+<text x="430" y="135.4" text-anchor="end" class="fig-label">P₂</text>
+</svg>
+                    <figcaption><strong>Figura 1.3.2.</strong> As forças sobre o trecho do cabo entre o ponto mais baixo $P_1$ e o ponto $P_2$. A tração é sempre tangente ao cabo; em $P_1$ ela é horizontal.</figcaption>
+                </figure>
+
+                <p>Como o trecho está em equilíbrio, as forças se anulam em cada direção:</p>
+                <p>$$ T_2\cos\theta = T_1, \qquad T_2\operatorname{sen}\theta = W. $$</p>
+                <p>Dividindo a segunda igualdade pela primeira, $T_2$ se cancela e fica $\operatorname{tg}\theta = W/T_1$. Mas $\operatorname{tg}\theta$ é a inclinação do cabo em $P_2$. Portanto</p>
+                <p>$$ \frac{dy}{dx} = \frac{W}{T_1}. \tag{1.3.4} $$</p>
+                <p>A tração $T_1$ é constante, e $W$ depende de $x$, porque um trecho maior sustenta uma carga maior. A forma do cabo depende de como a carga se distribui. Há dois casos importantes.</p>
+
+                <p><strong>Carga uniforme na horizontal.</strong> Numa ponte pênsil, o tabuleiro pesa muito mais que os cabos e o seu peso se distribui por igual ao longo de $x$. Se $w$ é o peso por metro de tabuleiro, $W = wx$ e (1.3.4) fica $\dfrac{dy}{dx} = \dfrac{w}{T_1}\,x$. Integrando,</p>
+                <p>$$ y = \frac{w}{2T_1}\,x^2 + c, $$</p>
+                <p>e o cabo tem a forma de uma parábola.</p>
+
+                <p><strong>Só o peso do próprio cabo.</strong> Se agora $w$ é o peso por metro de cabo e $s$ é o comprimento do trecho $P_1P_2$, a carga é $W = ws$. O comprimento $s$ é desconhecido, mas a sua derivada não é: o comprimento de arco satisfaz $\dfrac{ds}{dx} = \sqrt{1 + \left(\dfrac{dy}{dx}\right)^2}$. Derivando (1.3.4) em relação a $x$, obtemos</p>
+                <p>$$ \frac{d^2 y}{dx^2} = \frac{w}{T_1}\sqrt{1 + \left(\frac{dy}{dx}\right)^2}. \tag{1.3.5} $$</p>
+                <p>É uma equação de segunda ordem e não linear. A curva não é mais uma parábola. Vamos conferir que o cosseno hiperbólico a satisfaz. Para simplificar, escrevemos $a = T_1/w$ e tomamos $y = a\cosh\dfrac{x}{a}$. Então $y' = \operatorname{senh}\dfrac{x}{a}$, $y'' = \dfrac{1}{a}\cosh\dfrac{x}{a}$, e, como $1 + \operatorname{senh}^2 u = \cosh^2 u$,</p>
+                <p>$$ \frac{1}{a}\sqrt{1 + (y')^2} = \frac{1}{a}\cosh\frac{x}{a} = y''. $$</p>
+                <p>Essa curva se chama <em>catenária</em>. Perto do ponto mais baixo ela quase não se distingue de uma parábola, porque $a\cosh\dfrac{x}{a} = a + \dfrac{x^2}{2a} + \cdots$, com a diferença só nos termos de grau $4$ em diante. O método para chegar a ela, e não só conferi-la, é a substituição $u = y'$ de <a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[03] - Substituições.html">3.3</a>.</p>
+
+                <h2 id="drenagem">Drenagem por um orifício</h2>
+
+                <p>Um tanque com água tem um pequeno furo no fundo. A que velocidade desce o nível? O resultado de que precisamos é a <em>lei de Torricelli</em>: se a altura da água acima do furo é $h$, a água sai com a velocidade que um corpo teria depois de cair da altura $h$. Igualando a energia potencial perdida à energia cinética ganha por uma massa $m$ de água, $mgh = \dfrac12 mv^2$, isto é,</p>
+                <p>$$ v = \sqrt{2gh}. $$</p>
+                <p>A lei despreza o atrito e supõe que o furo é muito menor que a superfície da água, de modo que esta desce devagar.</p>
+
+                <figure class="lecture-figure" id="fig-1-3-3">
+                    <svg viewBox="0 0 640 304" role="img" aria-label="Tanque cilíndrico com água até a altura h, superfície de área A(h), furo de área A₀ no fundo e jato com velocidade raiz de 2gh; o nível desceu Δh">
+<defs><marker id="seta-1-3-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M200,110 L200.1,109 L200.5,107.9 L201.2,106.9 L202.2,105.8 L203.4,104.8 L204.9,103.8 L206.6,102.8 L208.6,101.9 L210.9,100.9 L213.4,100 L216.1,99.1 L219.1,98.2 L222.3,97.4 L225.7,96.6 L229.3,95.9 L233.1,95.1 L237.1,94.5 L241.2,93.8 L245.5,93.2 L250,92.7 L254.6,92.2 L259.3,91.7 L264.2,91.3 L269.1,91 L274.1,90.7 L279.2,90.4 L284.4,90.2 L289.5,90.1 L294.8,90 L300,90 L305.2,90 L310.5,90.1 L315.6,90.2 L320.8,90.4 L325.9,90.7 L330.9,91 L335.8,91.3 L340.7,91.7 L345.4,92.2 L350,92.7 L354.5,93.2 L358.8,93.8 L362.9,94.5 L366.9,95.1 L370.7,95.9 L374.3,96.6 L377.7,97.4 L380.9,98.2 L383.9,99.1 L386.6,100 L389.1,100.9 L391.4,101.9 L393.4,102.8 L395.1,103.8 L396.6,104.8 L397.8,105.8 L398.8,106.9 L399.5,107.9 L399.9,109 L400,110 L400,236 L399.9,237 L399.5,238.1 L398.8,239.1 L397.8,240.2 L396.6,241.2 L395.1,242.2 L393.4,243.2 L391.4,244.1 L389.1,245.1 L386.6,246 L383.9,246.9 L380.9,247.8 L377.7,248.6 L374.3,249.4 L370.7,250.1 L366.9,250.9 L362.9,251.5 L358.8,252.2 L354.5,252.8 L350,253.3 L345.4,253.8 L340.7,254.3 L335.8,254.7 L330.9,255 L325.9,255.3 L320.8,255.6 L315.6,255.8 L310.5,255.9 L305.2,256 L300,256 L294.8,256 L289.5,255.9 L284.4,255.8 L279.2,255.6 L274.1,255.3 L269.1,255 L264.2,254.7 L259.3,254.3 L254.6,253.8 L250,253.3 L245.5,252.8 L241.2,252.2 L237.1,251.5 L233.1,250.9 L229.3,250.1 L225.7,249.4 L222.3,248.6 L219.1,247.8 L216.1,246.9 L213.4,246 L210.9,245.1 L208.6,244.1 L206.6,243.2 L204.9,242.2 L203.4,241.2 L202.2,240.2 L201.2,239.1 L200.5,238.1 L200.1,237 L200,236 Z" class="fig-band"/>
+<path d="M400,34 L399.5,36.1 L397.8,38.2 L395.1,40.2 L391.4,42.1 L386.6,44 L380.9,45.8 L374.3,47.4 L366.9,48.9 L358.8,50.2 L350,51.3 L340.7,52.3 L330.9,53 L320.8,53.6 L310.5,53.9 L300,54 L289.5,53.9 L279.2,53.6 L269.1,53 L259.3,52.3 L250,51.3 L241.2,50.2 L233.1,48.9 L225.7,47.4 L219.1,45.8 L213.4,44 L208.6,42.1 L204.9,40.2 L202.2,38.2 L200.5,36.1 L200,34 L200.5,31.9 L202.2,29.8 L204.9,27.8 L208.6,25.9 L213.4,24 L219.1,22.2 L225.7,20.6 L233.1,19.1 L241.2,17.8 L250,16.7 L259.3,15.7 L269.1,15 L279.2,14.4 L289.5,14.1 L300,14 L310.5,14.1 L320.8,14.4 L330.9,15 L340.7,15.7 L350,16.7 L358.8,17.8 L366.9,19.1 L374.3,20.6 L380.9,22.2 L386.6,24 L391.4,25.9 L395.1,27.8 L397.8,29.8 L399.5,31.9 L400,34" class="fig-shape"/>
+<line x1="200" y1="34" x2="200" y2="236" class="fig-shape"/>
+<line x1="400" y1="34" x2="400" y2="236" class="fig-shape"/>
+<path d="M400,236 L399.9,237 L399.5,238.1 L398.8,239.1 L397.8,240.2 L396.6,241.2 L395.1,242.2 L393.4,243.2 L391.4,244.1 L389.1,245.1 L386.6,246 L383.9,246.9 L380.9,247.8 L377.7,248.6 L374.3,249.4 L370.7,250.1 L366.9,250.9 L362.9,251.5 L358.8,252.2 L354.5,252.8 L350,253.3 L345.4,253.8 L340.7,254.3 L335.8,254.7 L330.9,255 L325.9,255.3 L320.8,255.6 L315.6,255.8 L310.5,255.9 L305.2,256 L300,256 L294.8,256 L289.5,255.9 L284.4,255.8 L279.2,255.6 L274.1,255.3 L269.1,255 L264.2,254.7 L259.3,254.3 L254.6,253.8 L250,253.3 L245.5,252.8 L241.2,252.2 L237.1,251.5 L233.1,250.9 L229.3,250.1 L225.7,249.4 L222.3,248.6 L219.1,247.8 L216.1,246.9 L213.4,246 L210.9,245.1 L208.6,244.1 L206.6,243.2 L204.9,242.2 L203.4,241.2 L202.2,240.2 L201.2,239.1 L200.5,238.1 L200.1,237 L200,236" class="fig-shape"/>
+<path d="M200,236 L200.1,235 L200.5,233.9 L201.2,232.9 L202.2,231.8 L203.4,230.8 L204.9,229.8 L206.6,228.8 L208.6,227.9 L210.9,226.9 L213.4,226 L216.1,225.1 L219.1,224.2 L222.3,223.4 L225.7,222.6 L229.3,221.9 L233.1,221.1 L237.1,220.5 L241.2,219.8 L245.5,219.2 L250,218.7 L254.6,218.2 L259.3,217.7 L264.2,217.3 L269.1,217 L274.1,216.7 L279.2,216.4 L284.4,216.2 L289.5,216.1 L294.8,216 L300,216 L305.2,216 L310.5,216.1 L315.6,216.2 L320.8,216.4 L325.9,216.7 L330.9,217 L335.8,217.3 L340.7,217.7 L345.4,218.2 L350,218.7 L354.5,219.2 L358.8,219.8 L362.9,220.5 L366.9,221.1 L370.7,221.9 L374.3,222.6 L377.7,223.4 L380.9,224.2 L383.9,225.1 L386.6,226 L389.1,226.9 L391.4,227.9 L393.4,228.8 L395.1,229.8 L396.6,230.8 L397.8,231.8 L398.8,232.9 L399.5,233.9 L399.9,235 L400,236" class="fig-guide"/>
+<path d="M400,74 L399.5,76.1 L397.8,78.2 L395.1,80.2 L391.4,82.1 L386.6,84 L380.9,85.8 L374.3,87.4 L366.9,88.9 L358.8,90.2 L350,91.3 L340.7,92.3 L330.9,93 L320.8,93.6 L310.5,93.9 L300,94 L289.5,93.9 L279.2,93.6 L269.1,93 L259.3,92.3 L250,91.3 L241.2,90.2 L233.1,88.9 L225.7,87.4 L219.1,85.8 L213.4,84 L208.6,82.1 L204.9,80.2 L202.2,78.2 L200.5,76.1 L200,74 L200.5,71.9 L202.2,69.8 L204.9,67.8 L208.6,65.9 L213.4,64 L219.1,62.2 L225.7,60.6 L233.1,59.1 L241.2,57.8 L250,56.7 L259.3,55.7 L269.1,55 L279.2,54.4 L289.5,54.1 L300,54 L310.5,54.1 L320.8,54.4 L330.9,55 L340.7,55.7 L350,56.7 L358.8,57.8 L366.9,59.1 L374.3,60.6 L380.9,62.2 L386.6,64 L391.4,65.9 L395.1,67.8 L397.8,69.8 L399.5,71.9 L400,74" class="fig-guide"/>
+<path d="M400,110 L399.5,112.1 L397.8,114.2 L395.1,116.2 L391.4,118.1 L386.6,120 L380.9,121.8 L374.3,123.4 L366.9,124.9 L358.8,126.2 L350,127.3 L340.7,128.3 L330.9,129 L320.8,129.6 L310.5,129.9 L300,130 L289.5,129.9 L279.2,129.6 L269.1,129 L259.3,128.3 L250,127.3 L241.2,126.2 L233.1,124.9 L225.7,123.4 L219.1,121.8 L213.4,120 L208.6,118.1 L204.9,116.2 L202.2,114.2 L200.5,112.1 L200,110 L200.5,107.9 L202.2,105.8 L204.9,103.8 L208.6,101.9 L213.4,100 L219.1,98.2 L225.7,96.6 L233.1,95.1 L241.2,93.8 L250,92.7 L259.3,91.7 L269.1,91 L279.2,90.4 L289.5,90.1 L300,90 L310.5,90.1 L320.8,90.4 L330.9,91 L340.7,91.7 L350,92.7 L358.8,93.8 L366.9,95.1 L374.3,96.6 L380.9,98.2 L386.6,100 L391.4,101.9 L395.1,103.8 L397.8,105.8 L399.5,107.9 L400,110" class="fig-shape"/>
+<text x="300" y="116" text-anchor="middle" class="fig-label">área A(h)</text>
+<path d="M313,236 L312.9,236.4 L312.7,236.8 L312.4,237.2 L311.9,237.6 L311.3,238 L310.5,238.4 L309.7,238.7 L308.7,239 L307.6,239.2 L306.5,239.5 L305.3,239.7 L304,239.8 L302.7,239.9 L301.4,240 L300,240 L298.6,240 L297.3,239.9 L296,239.8 L294.7,239.7 L293.5,239.5 L292.4,239.2 L291.3,239 L290.3,238.7 L289.5,238.4 L288.7,238 L288.1,237.6 L287.6,237.2 L287.3,236.8 L287.1,236.4 L287,236 L287.1,235.6 L287.3,235.2 L287.6,234.8 L288.1,234.4 L288.7,234 L289.5,233.6 L290.3,233.3 L291.3,233 L292.4,232.8 L293.5,232.5 L294.7,232.3 L296,232.2 L297.3,232.1 L298.6,232 L300,232 L301.4,232 L302.7,232.1 L304,232.2 L305.3,232.3 L306.5,232.5 L307.6,232.8 L308.7,233 L309.7,233.3 L310.5,233.6 L311.3,234 L311.9,234.4 L312.4,234.8 L312.7,235.2 L312.9,235.6 L313,236" class="fig-curve"/>
+<line x1="293" y1="259" x2="293" y2="294" class="fig-axis"/>
+<line x1="300" y1="259" x2="300" y2="294" class="fig-axis"/>
+<line x1="307" y1="259" x2="307" y2="294" class="fig-axis"/>
+<line x1="326" y1="262" x2="326" y2="296" class="fig-axis" marker-end="url(#seta-1-3-3)"/>
+<text x="336" y="286" class="fig-label">v = √(2gh)</text>
+<line x1="154" y1="210" x2="285" y2="234" class="fig-axis"/>
+<text x="148" y="212" text-anchor="end" class="fig-label">furo, área A₀</text>
+<line x1="406" y1="110" x2="452" y2="110" class="fig-guide"/>
+<line x1="406" y1="236" x2="452" y2="236" class="fig-guide"/>
+<line x1="444" y1="110" x2="444" y2="236" class="fig-axis" marker-start="url(#seta-1-3-3)" marker-end="url(#seta-1-3-3)"/>
+<text x="454" y="178" class="fig-label fig-it">h</text>
+<line x1="194" y1="74" x2="160" y2="74" class="fig-guide"/>
+<line x1="194" y1="110" x2="160" y2="110" class="fig-guide"/>
+<text x="154" y="97" text-anchor="end" class="fig-label">Δh</text>
+</svg>
+                    <figcaption><strong>Figura 1.3.3.</strong> Tanque cilíndrico com um furo de área $A_0$ no fundo. A superfície da água tem área $A(h)$, constante no cilindro, e está à altura $h$. O volume que falta em cima, quando o nível desce $\Delta h$, é o volume que saiu pelo furo.</figcaption>
+                </figure>
+
+                <div class="definition-box teorema" id="teo-1-3-3">
+                    <p><strong>Teorema 1.3.3 (Equação da drenagem).</strong> Um tanque é drenado por um orifício de área $A_0$ no fundo, e a água sai com a velocidade $\sqrt{2gh}$ da lei de Torricelli. Se a superfície da água tem área $A(h) \gt 0$, função contínua da altura $h$, então, enquanto há água no tanque,</p>
+                    <p>$$ \frac{dh}{dt} = -\frac{A_0}{A(h)}\sqrt{2gh}. \tag{1.3.6} $$</p>
+                    <p>Num tanque cilíndrico, $A(h) = A_w$ é constante.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Seja $V(t)$ o volume de água no instante $t$. Num intervalo curto $\Delta t$, a água que sai forma uma coluna de base $A_0$ e comprimento $v\,\Delta t$, com volume $A_0 v\,\Delta t$. O volume no tanque diminui nessa taxa:</p>
+                <p>$$ \frac{dV}{dt} = -A_0\sqrt{2gh}. $$</p>
+                <p>Agora escrevemos $V$ em termos da altura. No tanque cilíndrico, $V = A_w h$ e $\dfrac{dV}{dt} = A_w\,\dfrac{dh}{dt}$. No caso geral, o volume é a integral das áreas das seções horizontais, $V = \displaystyle\int_0^h A(u)\,du$. Pelo teorema fundamental do cálculo, $\dfrac{dV}{dh} = A(h)$, e a regra da cadeia dá</p>
+                <p>$$ \frac{dV}{dt} = A(h)\,\frac{dh}{dt}. $$</p>
+                <p>Igualando as duas expressões de $\dfrac{dV}{dt}$ e dividindo por $A(h)$, obtemos (1.3.6). $\blacksquare$</p>
+
+                <p>A equação é de primeira ordem e não linear, por causa de $\sqrt{h}$. Num tanque cilíndrico, o nível desce mais devagar à medida que o tanque esvazia, porque a pressão que empurra a água diminui.</p>
+
+                <div class="definition-box exemplo" id="ex-1-3-4">
+                    <p><strong>Exemplo 1.3.4 (Um tanque cônico).</strong> Um tanque tem a forma de um cone com o vértice para baixo, $3\ \text{m}$ de altura e $1\ \text{m}$ de raio na borda. No vértice há um furo circular de raio $2\ \text{cm}$. O tanque está cheio em $t = 0$. Ache a equação para $h(t)$ e verifique que $h^{5/2} = 3^{5/2} - 0{,}009\sqrt{19{,}6}\;t$ a satisfaz. Em quanto tempo o tanque esvazia? Use $g = 9{,}8\ \text{m/s}^2$ e despreze o atrito e o pedaço do cone cortado pelo furo.</p>
+                    <p><em>Solução.</em> Por semelhança de triângulos, o raio da superfície à altura $h$ satisfaz $\dfrac{r}{h} = \dfrac{1}{3}$. Logo $r = \dfrac{h}{3}$ e</p>
+                    <p>$$ \begin{aligned} A(h) &= \pi r^2 = \frac{\pi h^2}{9}, \\[4pt] A_0 &= \pi\,(0{,}02)^2 = 0{,}0004\,\pi. \end{aligned} $$</p>
+                    <p>Substituindo em (1.3.6), o $\pi$ se cancela e $9 \cdot 0{,}0004 = 0{,}0036$:</p>
+                    <p>$$ \begin{aligned} \frac{dh}{dt} &= -\frac{0{,}0036}{h^2}\sqrt{19{,}6\,h} \\[4pt] &= -0{,}0036\sqrt{19{,}6}\;h^{-3/2}, \end{aligned} $$</p>
+                    <p>com $h(0) = 3$.</p>
+                    <p>Derivando a relação dada em relação a $t$, $\dfrac52\,h^{3/2}\,\dfrac{dh}{dt} = -0{,}009\sqrt{19{,}6}$. Multiplicando por $\dfrac25\,h^{-3/2}$, vem $\dfrac{dh}{dt} = -0{,}0036\sqrt{19{,}6}\;h^{-3/2}$, que é a equação. Em $t = 0$ a relação dá $h = 3$.</p>
+                    <p>O tanque esvazia quando $h = 0$:</p>
+                    <p>$$ t = \frac{3^{5/2}}{0{,}009\sqrt{19{,}6}} \approx 391\ \text{s}, $$</p>
+                    <p>cerca de seis minutos e meio. Ao contrário do cilindro, aqui o nível desce cada vez <em>mais depressa</em>: a água sai mais devagar, mas a área da superfície diminui ainda mais rápido.</p>
+                </div>
+
+                <div class="definition-box aplicacao" id="apl-1-3-5">
+                    <p><strong>Aplicação 1.3.5 (Esvaziar uma caixa d'água).</strong> Uma caixa cilíndrica de $1{,}2\ \text{m}$ de diâmetro tem água até $0{,}9\ \text{m}$ de altura, pouco mais de $1\,000$ litros. Ela é esvaziada por uma abertura circular de $25\ \text{mm}$ de diâmetro no fundo (medidas ilustrativas). Quanto tempo leva?</p>
+                    <p>A razão entre as áreas é o quadrado da razão entre os diâmetros: $\dfrac{A_w}{A_0} = \left(\dfrac{1200}{25}\right)^2 = 48^2 = 2304$. Pela equação (1.3.6), enquanto $h \gt 0$,</p>
+                    <p>$$ \frac{d}{dt}\sqrt{h} = \frac{1}{2\sqrt{h}}\,\frac{dh}{dt} = -\frac{A_0}{A_w}\sqrt{\frac{g}{2}}. $$</p>
+                    <p>O segundo membro é constante, e portanto $\sqrt{h}$ diminui linearmente com o tempo:</p>
+                    <p>$$ \sqrt{h(t)} = \sqrt{h_0} - \frac{A_0}{A_w}\sqrt{\frac{g}{2}}\;t. $$</p>
+                    <p>Fazendo $h = 0$, o tempo de esvaziamento é</p>
+                    <p>$$ \begin{aligned} t &= \frac{A_w}{A_0}\sqrt{\frac{2h_0}{g}} = 2304\,\sqrt{\frac{1{,}8}{9{,}8}} \\[4pt] &= 2304 \cdot \frac{3}{7} \approx 987\ \text{s}, \end{aligned} $$</p>
+                    <p>ou $16$ minutos e meio. Na prática demora mais. Ao sair, o jato se estreita, e há algum atrito. Costuma-se corrigir a vazão por um fator experimental, perto de $0{,}6$ para um furo de borda viva. Com ele, o tempo passa a $987/0{,}6 \approx 1\,646\ \text{s}$, cerca de $27$ minutos.</p>
+                </div>
+
+                <h2 id="vigas">Deflexão de vigas</h2>
+
+                <p>Uma prateleira cheia de livros cede um pouco no meio. Para descrever essa deformação, tomamos o eixo $x$ ao longo da viga sem carga, de $x = 0$ a $x = L$, e chamamos de $y(x)$ o deslocamento vertical do eixo da viga no ponto $x$, positivo para baixo. A carga por unidade de comprimento é $w(x)$, também positiva para baixo.</p>
+
+                <div class="definition-box teorema" id="teo-1-3-6">
+                    <p><strong>Teorema 1.3.6 (Equação da viga).</strong> Para uma viga homogênea, de seção transversal uniforme e com pequenas deflexões,</p>
+                    <p>$$ EI\,\frac{d^4 y}{dx^4} = w(x), \tag{1.3.7} $$</p>
+                    <p>em que $E$ é o módulo de elasticidade (de Young) do material e $I$ é o momento de inércia da seção transversal em relação ao eixo neutro.</p>
+                </div>
+
+                <p><em>Ideia.</em> A teoria da elasticidade fornece dois fatos sobre o momento fletor $M(x)$, que mede o quanto a viga é forçada a se curvar em cada ponto. O primeiro é o equilíbrio de cada pedaço da viga, que dá $\dfrac{d^2 M}{dx^2} = w(x)$. O segundo é que o momento é proporcional à curvatura $\kappa$ do eixo deformado, $M = EI\kappa$. Do cálculo,</p>
+                <p>$$ \kappa = \frac{y''}{\bigl[1 + (y')^2\bigr]^{3/2}}. $$</p>
+                <p>Se a deflexão é pequena, $y'$ é próximo de zero, o denominador é próximo de $1$ e $\kappa \approx y''$. Então $M \approx EI\,y''$, e derivando duas vezes chega-se a (1.3.7). O produto $EI$ é a <em>rigidez à flexão</em>: quanto maior, menos a viga cede. A discussão está na seção 1.2 do Zill.</p>
+
+                <p>A equação é linear e de quarta ordem, e pede quatro condições. Elas vêm do modo como a viga é apoiada em cada extremidade:</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Extremidade</th><th>Condições</th><th>Significado</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Engastada (presa na parede)</td><td>$y = 0$, $y' = 0$</td><td>não se desloca nem gira</td></tr>
+                            <tr><td>Apoiada</td><td>$y = 0$, $y'' = 0$</td><td>não se desloca, mas gira livremente: momento nulo</td></tr>
+                            <tr><td>Livre</td><td>$y'' = 0$, $y''' = 0$</td><td>momento nulo e força cortante nula</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Um trampolim, por exemplo, é uma viga engastada em $x = 0$ e livre em $x = L$. As condições são $y(0) = y'(0) = 0$ e $y''(L) = y'''(L) = 0$. Com carga constante $w(x) = w_0$, a função</p>
+                <p>$$ y(x) = \frac{w_0}{24\,EI}\,\bigl(x^4 - 4Lx^3 + 6L^2x^2\bigr) $$</p>
+                <p>resolve o problema. A quarta derivada de $x^4$ é $24$ e a dos outros termos é zero, o que dá $EI\,y^{(4)} = w_0$. Como todos os termos têm grau pelo menos $2$, $y(0) = y'(0) = 0$. Por fim, $y'' = \dfrac{w_0}{2EI}(x - L)^2$ e $y''' = \dfrac{w_0}{EI}(x - L)$ se anulam em $x = L$. Na ponta livre a deflexão é $y(L) = \dfrac{w_0 L^4}{8EI}$: dobrar o comprimento multiplica a deflexão por $16$. As vigas voltam em <a href="../[10] - Aplicações da Transformada de Laplace/[02] - Equação de Volterra, Circuitos e Vigas.html">11.2</a>.</p>
+
+                <h2 id="crescimento">Crescimento de populações</h2>
+
+                <h3 id="crescimento-exponencial">Crescimento exponencial</h3>
+
+                <p>Numa cultura de bactérias com alimento de sobra, o dobro de bactérias produz o dobro de divisões por hora. O número de nascimentos por unidade de tempo é proporcional à população $P(t)$, e o de mortes também. A diferença entre os dois é a taxa de variação:</p>
+                <p>$$ \frac{dP}{dt} = k\,P, \tag{1.3.8} $$</p>
+                <p>com $k \gt 0$ se nascem mais do que morrem. A população é um número inteiro, que varia aos saltos. Tratá-la como função derivável é uma aproximação, boa quando $P$ é grande. As funções $P(t) = P_0\,e^{kt}$ satisfazem a equação, pois $P' = kP_0\,e^{kt} = kP$, e $P(0) = P_0$. Com $k \lt 0$, a mesma equação descreve o decaimento de uma substância radioativa.</p>
+
+                <h3 id="doenca">Disseminação de uma doença</h3>
+
+                <p>Uma pessoa com gripe chega a uma comunidade isolada de $n$ pessoas saudáveis. Sejam $x(t)$ o número de infectados e $y(t)$ o de não infectados. A doença passa nos encontros entre um infectado e um não infectado. Se as pessoas se misturam ao acaso, o número desses encontros por dia é proporcional ao produto $xy$, e</p>
+                <p>$$ \frac{dx}{dt} = k\,x\,y, \qquad k \gt 0. $$</p>
+                <p>Há duas funções desconhecidas, mas o total de pessoas é fixo. Supondo que ninguém se cura nem sai durante o período, $x + y = n + 1$. Eliminando $y$,</p>
+                <p>$$ \frac{dx}{dt} = k\,x\,(n + 1 - x), \qquad x(0) = 1. \tag{1.3.9} $$</p>
+                <p>No início, $x$ é pequeno, $n + 1 - x$ quase não muda e o crescimento é parecido com o exponencial. No fim, há poucas pessoas para infectar e a taxa volta a ser pequena.</p>
+
+                <h3 id="logistica">Equação logística</h3>
+
+                <p>O crescimento exponencial não pode durar para sempre, porque o alimento e o espaço são limitados. Uma correção simples é supor que a taxa de crescimento por indivíduo, $\dfrac{1}{P}\dfrac{dP}{dt}$, não é constante, mas diminui à medida que a população aumenta. A forma mais simples de diminuir é a linear, $a - bP$, com $a, b \gt 0$. Isso dá a <em>equação logística</em></p>
+                <p>$$ \frac{dP}{dt} = P\,(a - bP). \tag{1.3.10} $$</p>
+                <p>A equação da doença (1.3.9) é desse tipo, com $a = k(n + 1)$ e $b = k$. Mesmo sem resolver (1.3.10), dá para tirar conclusões do sinal do segundo membro, para $P \gt 0$:</p>
+                <ul>
+                    <li>se $P \lt a/b$, então $\dfrac{dP}{dt} \gt 0$ e a população cresce;</li>
+                    <li>se $P = a/b$, então $\dfrac{dP}{dt} = 0$, e a função constante $P(t) = a/b$ é solução;</li>
+                    <li>se $P \gt a/b$, então $\dfrac{dP}{dt} \lt 0$ e a população diminui.</li>
+                </ul>
+                <p>O valor $a/b$ é a população que o ambiente sustenta. O crescimento é mais rápido na metade dele, porque $aP - bP^2$ é uma função do segundo grau em $P$ com máximo em $P = \dfrac{a}{2b}$. A equação será resolvida em <a href="../[3] - Aplicações de Equações de Primeira Ordem/[04] - A Equação Logística e Modelos Populacionais.html">4.4</a>.</p>
+
+                <h2 id="capitalizacao">Capitalização contínua</h2>
+
+                <p>Um capital rende juros a uma taxa anual $r$. Se os juros são somados ao capital uma vez por ano, o capital $S_0$ vira $S_0(1 + r)$ no fim do primeiro ano. Se são somados a cada mês, cada mês rende $r/12$ e, no fim do ano, o capital é $S_0(1 + r/12)^{12}$, um pouco maior, porque os juros de um mês também rendem nos seguintes. O que acontece quando o intervalo entre uma capitalização e outra tende a zero?</p>
+
+                <div class="definition-box teorema" id="teo-1-3-7">
+                    <p><strong>Teorema 1.3.7 (Capitalização contínua).</strong> Um capital inicial $S_0$ rende juros à taxa anual $r$, capitalizados em intervalos iguais de duração $h$. Quando $h \to 0$, o capital acumulado depois de $t$ anos tende a $S(t) = S_0\,e^{rt}$, que satisfaz</p>
+                    <p>$$ \frac{dS}{dt} = r\,S, \qquad S(0) = S_0. \tag{1.3.11} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Em cada intervalo de duração $h$, os juros são taxa vezes tempo vezes capital, isto é, $rh$ vezes o capital no começo do intervalo. O capital fica multiplicado por $1 + rh$. Fixamos $t \gt 0$ e dividimos o tempo de $0$ a $t$ em $n$ intervalos de duração $h = t/n$. Depois dos $n$ intervalos, o capital é</p>
+                <p>$$ S_n = S_0\left(1 + \frac{rt}{n}\right)^{n}. $$</p>
+                <p>Fazer $h \to 0$ é fazer $n \to \infty$. Tomando o logaritmo,</p>
+                <p>$$ n\ln\left(1 + \frac{rt}{n}\right) = rt \cdot \frac{\ln(1 + u)}{u}, $$</p>
+                <p>em que $u = rt/n$ tende a zero. O quociente $\dfrac{\ln(1 + u)}{u}$ tende à derivada de $\ln$ em $1$, que vale $1$. O logaritmo tende então a $rt$, e, como a exponencial é contínua, $S_n \to S_0\,e^{rt}$. Derivando o limite $S(t) = S_0\,e^{rt}$, obtemos $S'(t) = rS_0\,e^{rt} = rS(t)$, e $S(0) = S_0$. $\blacksquare$</p>
+
+                <p>A equação também pode ser lida diretamente na regra dos juros. De $S(t + h) - S(t) = rh\,S(t)$ vem $\dfrac{S(t + h) - S(t)}{h} = r\,S(t)$, e o primeiro membro lembra a derivada quando $h \to 0$. A equação é a mesma do crescimento exponencial (1.3.8): o capital cresce como uma população em que cada real gera $r$ reais por ano.</p>
+
+                <div class="definition-box exemplo" id="ex-1-3-8">
+                    <p><strong>Exemplo 1.3.8 (Comparar capitalizações).</strong> Um capital de R\$ $1\,000$ rende $8\%$ ao ano. Compare o valor depois de um ano com capitalização anual, mensal e contínua. Com a capitalização contínua, em quanto tempo o capital dobra?</p>
+                    <p><em>Solução.</em> Com $r = 0{,}08$, os valores depois de um ano são, em reais,</p>
+                    <p>$$ \begin{aligned} \text{anual:} \quad & 1\,000 \cdot 1{,}08 = 1\,080{,}00, \\ \text{mensal:} \quad & 1\,000\left(1 + \tfrac{0{,}08}{12}\right)^{12} \approx 1\,083{,}00, \\ \text{contínua:} \quad & 1\,000\,e^{0{,}08} \approx 1\,083{,}29. \end{aligned} $$</p>
+                    <p>Passar de anual para mensal rende R\$ $3{,}00$ a mais. Passar de mensal para contínua, só R\$ $0{,}29$. A capitalização contínua é um limite, e não um ganho sem fim.</p>
+                    <p>O capital dobra quando $e^{0{,}08t} = 2$, ou seja,</p>
+                    <p>$$ t = \frac{\ln 2}{0{,}08} \approx 8{,}66\ \text{anos}. $$</p>
+                    <p>O tempo não depende do capital inicial, que se cancela na conta.</p>
+                </div>
+
+                <h2 id="resumo">Resumo dos modelos</h2>
+
+                <p>A tabela reúne as equações do tópico, classificadas pelos critérios de <a href="[01] - Terminologia e Definições Básicas.html#classificacao">1.1</a>. A última coluna indica onde cada uma é retomada.</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Modelo</th><th>Equação</th><th>Ordem</th><th>Linear?</th><th>Onde volta</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Circuito LRC</td><td>$Lq'' + Rq' + q/C = E(t)$</td><td>2</td><td>sim</td><td><a href="../[6] - Modelos Vibratórios/[04] - Circuitos Elétricos e Sistemas Análogos.html">7.4</a></td></tr>
+                            <tr><td>Resfriamento</td><td>$T' = k(T - T_m)$</td><td>1</td><td>sim</td><td><a href="../[3] - Aplicações de Equações de Primeira Ordem/[02] - Crescimento, Decaimento e Resfriamento.html">4.2</a></td></tr>
+                            <tr><td>Cabo sob o próprio peso</td><td>$y'' = \dfrac{w}{T_1}\sqrt{1 + (y')^2}$</td><td>2</td><td>não</td><td><a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[03] - Substituições.html">3.3</a></td></tr>
+                            <tr><td>Drenagem</td><td>$h' = -\dfrac{A_0}{A(h)}\sqrt{2gh}$</td><td>1</td><td>não</td><td><a href="../[1] - Equações de Primeira Ordem/[02] - Variáveis Separáveis.html">2.2</a></td></tr>
+                            <tr><td>Viga</td><td>$EI\,y^{(4)} = w(x)$</td><td>4</td><td>sim</td><td><a href="../[10] - Aplicações da Transformada de Laplace/[02] - Equação de Volterra, Circuitos e Vigas.html">11.2</a></td></tr>
+                            <tr><td>Crescimento exponencial e juros</td><td>$P' = kP$</td><td>1</td><td>sim</td><td><a href="../[3] - Aplicações de Equações de Primeira Ordem/[02] - Crescimento, Decaimento e Resfriamento.html">4.2</a></td></tr>
+                            <tr><td>Logística e doença</td><td>$P' = P(a - bP)$</td><td>1</td><td>não</td><td><a href="../[3] - Aplicações de Equações de Primeira Ordem/[04] - A Equação Logística e Modelos Populacionais.html">4.4</a></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>A <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html">1ª Lista de Exercícios</a> encerra o capítulo com problemas de classificação, de verificação de soluções e de dedução de modelos.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 1.2.</li>
+                </ol>
+                <p>Próxima página: <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html">1ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Modelos da Mecânica.html" class="page-nav__btn page-nav__btn--prev" title="1.2 Modelos da Mecânica">
@@ -253,6 +594,21 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#outros-modelos">Modelos de Circuitos, Resfriamento, Escoamento e Crescimento</a></li>
+                    <li><a href="#introducao">Introdução</a></li>
+                    <li><a href="#circuitos">Circuitos em série</a></li>
+                    <li><a href="#resfriamento">Lei do resfriamento de Newton</a></li>
+                    <li><a href="#cabo">Cabo suspenso</a></li>
+                    <li><a href="#drenagem">Drenagem por um orifício</a></li>
+                    <li><a href="#vigas">Deflexão de vigas</a></li>
+                    <li><a href="#crescimento">Crescimento de populações</a>
+                        <ul>
+                            <li><a href="#crescimento-exponencial">Crescimento exponencial</a></li>
+                            <li><a href="#doenca">Disseminação de uma doença</a></li>
+                            <li><a href="#logistica">Equação logística</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#capitalizacao">Capitalização contínua</a></li>
+                    <li><a href="#resumo">Resumo dos modelos</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

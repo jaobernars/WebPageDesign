@@ -231,9 +231,160 @@
                 <h1 id="equacoes-homogeneas">2.3 Equações Homogêneas</h1>
                 <p class="lead">Funções homogêneas e a substituição y = ux, que transforma uma equação homogênea numa equação separável.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="introducao">Introdução</h2>
+
+                <p>A equação $y' = \dfrac{x^2 + y^2}{2xy}$ não é separável: a soma $x^2 + y^2$ não se escreve como produto de uma função de $x$ por uma de $y$. Mas ela tem uma propriedade que compensa. Se trocamos $x$ por $2x$ e $y$ por $2y$, o numerador e o denominador ficam ambos multiplicados por $4$, e o quociente não muda. O mesmo vale para qualquer fator positivo $t$ no lugar de $2$.</p>
+
+                <p>Isso quer dizer que o segundo membro não depende de $x$ e de $y$ separadamente, mas só da razão entre eles. De fato, dividindo o numerador e o denominador por $x^2$,</p>
+                <p>$$ \frac{x^2 + y^2}{2xy} = \frac{1 + (y/x)^2}{2\,(y/x)}. $$</p>
+                <p>É natural, então, usar a razão $u = y/x$ como nova incógnita. Neste tópico mostramos que, com essa troca, a equação se torna <u>separável</u>, e o método de <a href="[02] - Variáveis Separáveis.html#metodo">2.2</a> termina o trabalho.</p>
+
+                <h2 id="funcoes-homogeneas">Funções homogêneas</h2>
+
+                <div class="definition-box" id="def-2-3-1">
+                    <p><strong>Definição 2.3.1 (Função homogênea).</strong> Uma função $f(x, y)$ é <em>homogênea de grau</em> $n$, com $n$ real, se</p>
+                    <p>$$ f(tx, ty) = t^n f(x, y) $$</p>
+                    <p>para todo $t \gt 0$ e todo $(x, y)$ do domínio de $f$.</p>
+                </div>
+
+                <p>Supomos que, se $(x, y)$ está no domínio, então $(tx, ty)$ também está. Num polinômio o grau se reconhece de vista: basta que todos os termos tenham a mesma soma de expoentes.</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-2">
+                    <p><strong>Exemplo 2.3.2 (Reconhecer o grau).</strong> Quais das funções são homogêneas, e de que grau? (a) $x^2 y + 4y^3$; (b) $\sqrt{x^4 + x^2 y^2}$; (c) $x^2 + y$; (d) $\dfrac{x - y}{x + y}\,e^{x/y}$.</p>
+                    <p><em>Solução.</em> Trocamos $x$ por $tx$ e $y$ por $ty$, com $t \gt 0$.</p>
+                    <p><strong>(a)</strong> $(tx)^2(ty) + 4(ty)^3 = t^3(x^2 y + 4y^3)$. É homogênea de grau 3. Os dois termos têm soma de expoentes igual a 3.</p>
+                    <p><strong>(b)</strong> $\sqrt{t^4 x^4 + t^4 x^2 y^2} = t^2\sqrt{x^4 + x^2 y^2}$. É homogênea de grau 2.</p>
+                    <p><strong>(c)</strong> $(tx)^2 + ty = t^2 x^2 + ty$. Os termos têm graus diferentes, e a função não é homogênea. Para confirmar, chame-a de $f$. Como $f(t, 0) = t^2 f(1, 0)$, o grau teria de ser 2. Como $f(0, t) = t\,f(0, 1)$, teria de ser 1.</p>
+                    <p><strong>(d)</strong> $\dfrac{tx - ty}{tx + ty}\,e^{tx/ty} = \dfrac{x - y}{x + y}\,e^{x/y}$, porque $t$ se cancela na fração e no expoente. É homogênea de grau 0.</p>
+                </div>
+
+                <p>Tomando $t = 1/x$, com $x \gt 0$, na Definição 2.3.1, obtemos $f(1, y/x) = x^{-n} f(x, y)$, ou seja,</p>
+                <p>$$ f(x, y) = x^n f\left(1, \frac{y}{x}\right). \tag{2.3.1} $$</p>
+                <p>Uma função homogênea é uma potência de $x$ vezes uma função só de $y/x$. Da mesma forma, para $y \gt 0$, $f(x, y) = y^n f\left(\dfrac{x}{y}, 1\right)$. É essa fatoração que faz o método funcionar.</p>
+
+                <h2 id="equacoes-homogeneas-definicao">Equações homogêneas</h2>
+
+                <div class="definition-box" id="def-2-3-3">
+                    <p><strong>Definição 2.3.3 (Equação homogênea).</strong> A equação</p>
+                    <p>$$ M(x, y)\,dx + N(x, y)\,dy = 0 \tag{2.3.2} $$</p>
+                    <p>é <em>homogênea</em> se $M$ e $N$ são funções homogêneas <em>do mesmo grau</em>.</p>
+                </div>
+
+                <p>A equação $(x^2 + y^2)\,dx - 2xy\,dy = 0$ é homogênea, porque os dois coeficientes têm grau 2. A equação $(x^2 + y^2)\,dx - 2x\,dy = 0$ não é: os graus são 2 e 1.</p>
+
+                <p>Há uma forma equivalente, que costuma ser mais fácil de reconhecer. Toda equação homogênea pode ser escrita, onde $N \ne 0$, como</p>
+                <p>$$ \frac{dy}{dx} = F\left(\frac{y}{x}\right). \tag{2.3.3} $$</p>
+                <p>A ideia é usar (2.3.1) no quociente. Para $x \gt 0$,</p>
+                <p>$$ \frac{dy}{dx} = -\frac{M(x, y)}{N(x, y)} = -\frac{x^n M(1, y/x)}{x^n N(1, y/x)}, $$</p>
+                <p>e as potências de $x$ se cancelam porque os graus são iguais.</p>
+
+                <div class="definition-box observacao" id="obs-2-3-4">
+                    <p><strong>Observação 2.3.4 (Dois sentidos da mesma palavra).</strong> A partir do <a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[01] - Equações Lineares de Primeira Ordem.html">capítulo 3</a>, uma equação <em>linear</em> será chamada de homogênea quando o termo sem $y$ for nulo, como em $y' + x^2 y = 0$. São dois conceitos sem relação. Essa equação é homogênea no sentido linear, mas não no sentido deste tópico: na forma $x^2 y\,dx + dy = 0$, os coeficientes têm graus 3 e 0.</p>
+                </div>
+
+                <h2 id="substituicao">A substituição <em>y</em> = <em>ux</em></h2>
+
+                <div class="definition-box teorema" id="teo-2-3-5">
+                    <p><strong>Teorema 2.3.5 (Redução a uma equação separável).</strong> Se a equação (2.3.2) é homogênea, a substituição $y = ux$ a transforma, em $x \gt 0$, na equação separável</p>
+                    <p>$$ \begin{aligned} &\bigl[M(1, u) + u\,N(1, u)\bigr]\,dx \\ &\qquad + x\,N(1, u)\,du = 0. \end{aligned} \tag{2.3.4} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Seja $n$ o grau de $M$ e $N$. A função $u = y/x$ é derivável onde $x \gt 0$, e de $y = ux$ vem, pela regra do produto, $dy = u\,dx + x\,du$. Por (2.3.1), $M(x, ux) = x^n M(1, u)$ e $N(x, ux) = x^n N(1, u)$. Substituindo em (2.3.2),</p>
+                <p>$$ \begin{aligned} & x^n M(1, u)\,dx \\ &\quad + x^n N(1, u)\,(u\,dx + x\,du) = 0. \end{aligned} $$</p>
+                <p>Dividimos por $x^n$, que não se anula, e juntamos os termos em $dx$. O resultado é (2.3.4). Onde $D(u) = M(1, u) + u\,N(1, u)$ não se anula, dividimos por $x\,D(u)$ e as variáveis ficam separadas:</p>
+                <p>$$ \frac{dx}{x} + \frac{N(1, u)}{D(u)}\,du = 0. \;\;\blacksquare $$</p>
+
+                <p>Em $x \lt 0$ a conta é a mesma. Usamos $t = -x$ no lugar de $x$, e aparecem $M(-1, -u)$ e $N(-1, -u)$ no lugar de $M(1, u)$ e $N(1, u)$. Se $M$ e $N$ são polinômios, a equação que se obtém é a própria (2.3.4).</p>
+
+                <p>Não vale a pena decorar (2.3.4). É melhor repetir a substituição em cada caso. E, como em <a href="[02] - Variáveis Separáveis.html#solucoes-perdidas">2.2</a>, é preciso anotar o que a divisão elimina: se $D(r) = 0$, então $u = r$ é solução constante, e a reta $y = rx$ é solução da equação original.</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-6">
+                    <p><strong>Exemplo 2.3.6 (Uma família de hipérboles).</strong> Resolva $(x^2 + y^2)\,dx - 2xy\,dy = 0$.</p>
+                    <p><em>Solução.</em> É a equação da introdução, homogênea de grau 2. Com $y = ux$ e $dy = u\,dx + x\,du$,</p>
+                    <p>$$ \begin{aligned} (x^2 + u^2 x^2)\,dx - 2ux^2\,(u\,dx + x\,du) &= 0, \\ (1 + u^2 - 2u^2)\,dx - 2ux\,du &= 0, \\ (1 - u^2)\,dx &= 2ux\,du. \end{aligned} $$</p>
+                    <p>Os zeros de $1 - u^2$ são $u = 1$ e $u = -1$. Eles dão as soluções $y = x$ e $y = -x$. Para $u \ne \pm 1$, separamos e integramos:</p>
+                    <p>$$ \begin{aligned} \int \frac{2u}{1 - u^2}\,du &= \int \frac{dx}{x}, \\ -\ln|1 - u^2| &= \ln|x| + c_1. \end{aligned} $$</p>
+                    <p>Logo $\ln|x(1 - u^2)| = -c_1$, e portanto $x(1 - u^2) = C$, com $C = \pm e^{-c_1}$. Voltando a $u = y/x$ e multiplicando por $x$,</p>
+                    <p>$$ x^2 - y^2 = Cx. $$</p>
+                    <p>O valor $C = 0$ dá $y = \pm x$, e as duas retas entram na família. Completando o quadrado, $\left(x - \dfrac{C}{2}\right)^2 - y^2 = \dfrac{C^2}{4}$: para $C \ne 0$, as curvas são hipérboles que passam pela origem e pelo ponto $(C, 0)$. Nesses dois pontos $y = 0$, a tangente é vertical, e a curva deixa de definir $y$ como função derivável de $x$.</p>
+                </div>
+
+                <h2 id="dilatacoes">O que a homogeneidade significa no gráfico</h2>
+
+                <p>Na equação $y' = F(y/x)$, a inclinação é a mesma em todos os pontos de uma semirreta que sai da origem, porque nela $y/x$ é constante. Uma consequência é que, ao ampliar ou reduzir uma solução a partir da origem, obtemos outra solução. De fato, seja $y(x)$ uma solução em $x \gt 0$ e considere $z(x) = t\,y\left(\dfrac{x}{t}\right)$, com $t \gt 0$, cujo gráfico é o de $y$ multiplicado por $t$ nas duas direções. Então</p>
+                <p>$$ z'(x) = y'\left(\frac{x}{t}\right) = F\left(\frac{y(x/t)}{x/t}\right) = F\left(\frac{z(x)}{x}\right). $$</p>
+
+                <p>No Exemplo 2.3.6, a dilatação de fator $t$ leva a curva de constante $C$ na de constante $tC$. Todas as hipérboles com $C \gt 0$ são cópias ampliadas de uma só.</p>
+
+                <figure class="lecture-figure" id="fig-2-3-1">
+                    <svg viewBox="0 0 640 300" role="img" aria-label="Três hipérboles da família, a reta y = x e a reta tracejada y = x/2, que corta as três em pontos com tangentes paralelas">
+<defs><marker id="seta-2-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="50" y1="272" x2="582" y2="272" class="fig-axis" marker-end="url(#seta-2-3-1)"/>
+<line x1="70" y1="286" x2="70" y2="12" class="fig-axis" marker-end="url(#seta-2-3-1)"/>
+<text x="578" y="291" class="fig-label fig-it">x</text>
+<text x="54" y="22" class="fig-label fig-it">y</text>
+<path d="M70,272 L314,28" class="fig-curve"/>
+<text x="274" y="45.6" text-anchor="end" class="fig-label">y = x</text>
+<path d="M150,272 L150.1,270 L150.2,267.9 L150.5,265.9 L150.8,263.9 L151.3,261.8 L151.8,259.8 L152.5,257.8 L153.2,255.7 L154,253.7 L154.9,251.7 L155.8,249.6 L156.9,247.6 L157.9,245.6 L159.1,243.5 L160.3,241.5 L161.6,239.5 L162.9,237.4 L164.2,235.4 L165.6,233.4 L167,231.3 L168.5,229.3 L170,227.3 L171.5,225.2 L173.1,223.2 L174.7,221.2 L176.3,219.1 L177.9,217.1 L179.6,215.1 L181.3,213 L182.9,211 L184.7,209 L186.4,206.9 L188.1,204.9 L189.9,202.9 L191.6,200.8 L193.4,198.8 L195.2,196.8 L197,194.7 L198.8,192.7 L200.6,190.7 L202.5,188.6 L204.3,186.6 L206.1,184.6 L208,182.5 L209.9,180.5 L211.7,178.5 L213.6,176.4 L215.5,174.4 L217.4,172.4 L219.3,170.3 L221.1,168.3 L223,166.3 L225,164.2 L226.9,162.2 L228.8,160.2 L230.7,158.1 L232.6,156.1 L234.5,154.1 L236.5,152 L238.4,150 L240.3,148 L242.3,145.9 L244.2,143.9 L246.1,141.9 L248.1,139.8 L250,137.8 L252,135.8 L253.9,133.7 L255.9,131.7 L257.8,129.7 L259.8,127.6 L261.8,125.6 L263.7,123.6 L265.7,121.5 L267.7,119.5 L269.6,117.5 L271.6,115.4 L273.6,113.4 L275.5,111.4 L277.5,109.3 L279.5,107.3 L281.5,105.3 L283.4,103.2 L285.4,101.2 L287.4,99.2 L289.4,97.1 L291.4,95.1 L293.3,93.1 L295.3,91 L297.3,89 L299.3,87 L301.3,84.9 L303.3,82.9 L305.3,80.9 L307.3,78.8 L309.3,76.8 L311.2,74.8 L313.2,72.7 L315.2,70.7 L317.2,68.7 L319.2,66.6 L321.2,64.6 L323.2,62.6 L325.2,60.5 L327.2,58.5 L329.2,56.5 L331.2,54.4 L333.2,52.4 L335.2,50.4 L337.2,48.3 L339.2,46.3 L341.2,44.3 L343.2,42.2 L345.2,40.2 L347.2,38.2 L349.2,36.1 L351.2,34.1 L353.2,32.1 L355.3,30 L357.3,28" class="fig-curve"/>
+<text x="150" y="291" text-anchor="middle" class="fig-label fig-small">C = 1</text>
+<path d="M230,272 L230,270 L230.1,267.9 L230.2,265.9 L230.4,263.9 L230.6,261.8 L230.9,259.8 L231.3,257.8 L231.6,255.7 L232.1,253.7 L232.5,251.7 L233.1,249.6 L233.6,247.6 L234.3,245.6 L234.9,243.5 L235.6,241.5 L236.4,239.5 L237.1,237.4 L238,235.4 L238.8,233.4 L239.7,231.3 L240.7,229.3 L241.7,227.3 L242.7,225.2 L243.7,223.2 L244.8,221.2 L245.9,219.1 L247,217.1 L248.2,215.1 L249.4,213 L250.6,211 L251.8,209 L253.1,206.9 L254.4,204.9 L255.7,202.9 L257.1,200.8 L258.4,198.8 L259.8,196.8 L261.2,194.7 L262.6,192.7 L264.1,190.7 L265.5,188.6 L267,186.6 L268.5,184.6 L270,182.5 L271.5,180.5 L273.1,178.5 L274.6,176.4 L276.2,174.4 L277.8,172.4 L279.4,170.3 L281,168.3 L282.6,166.3 L284.2,164.2 L285.9,162.2 L287.5,160.2 L289.2,158.1 L290.8,156.1 L292.5,154.1 L294.2,152 L295.9,150 L297.6,148 L299.3,145.9 L301,143.9 L302.8,141.9 L304.5,139.8 L306.2,137.8 L308,135.8 L309.7,133.7 L311.5,131.7 L313.3,129.7 L315.1,127.6 L316.8,125.6 L318.6,123.6 L320.4,121.5 L322.2,119.5 L324,117.5 L325.8,115.4 L327.6,113.4 L329.5,111.4 L331.3,109.3 L333.1,107.3 L334.9,105.3 L336.8,103.2 L338.6,101.2 L340.5,99.2 L342.3,97.1 L344.1,95.1 L346,93.1 L347.9,91 L349.7,89 L351.6,87 L353.5,84.9 L355.3,82.9 L357.2,80.9 L359.1,78.8 L361,76.8 L362.8,74.8 L364.7,72.7 L366.6,70.7 L368.5,68.7 L370.4,66.6 L372.3,64.6 L374.2,62.6 L376.1,60.5 L378,58.5 L379.9,56.5 L381.8,54.4 L383.7,52.4 L385.6,50.4 L387.5,48.3 L389.5,46.3 L391.4,44.3 L393.3,42.2 L395.2,40.2 L397.1,38.2 L399.1,36.1 L401,34.1 L402.9,32.1 L404.8,30 L406.8,28" class="fig-curve"/>
+<text x="230" y="291" text-anchor="middle" class="fig-label fig-small">C = 2</text>
+<path d="M310,272 L310,270 L310.1,267.9 L310.2,265.9 L310.3,263.9 L310.4,261.8 L310.6,259.8 L310.8,257.8 L311.1,255.7 L311.4,253.7 L311.7,251.7 L312.1,249.6 L312.5,247.6 L312.9,245.6 L313.3,243.5 L313.8,241.5 L314.3,239.5 L314.9,237.4 L315.5,235.4 L316.1,233.4 L316.7,231.3 L317.4,229.3 L318.1,227.3 L318.8,225.2 L319.5,223.2 L320.3,221.2 L321.1,219.1 L322,217.1 L322.8,215.1 L323.7,213 L324.6,211 L325.5,209 L326.5,206.9 L327.5,204.9 L328.5,202.9 L329.5,200.8 L330.6,198.8 L331.6,196.8 L332.7,194.7 L333.8,192.7 L335,190.7 L336.1,188.6 L337.3,186.6 L338.5,184.6 L339.7,182.5 L340.9,180.5 L342.1,178.5 L343.4,176.4 L344.7,174.4 L346,172.4 L347.3,170.3 L348.6,168.3 L349.9,166.3 L351.3,164.2 L352.7,162.2 L354,160.2 L355.4,158.1 L356.8,156.1 L358.3,154.1 L359.7,152 L361.1,150 L362.6,148 L364,145.9 L365.5,143.9 L367,141.9 L368.5,139.8 L370,137.8 L371.5,135.8 L373.1,133.7 L374.6,131.7 L376.2,129.7 L377.7,127.6 L379.3,125.6 L380.9,123.6 L382.5,121.5 L384.1,119.5 L385.7,117.5 L387.3,115.4 L388.9,113.4 L390.5,111.4 L392.1,109.3 L393.8,107.3 L395.4,105.3 L397.1,103.2 L398.7,101.2 L400.4,99.2 L402.1,97.1 L403.8,95.1 L405.4,93.1 L407.1,91 L408.8,89 L410.5,87 L412.2,84.9 L414,82.9 L415.7,80.9 L417.4,78.8 L419.1,76.8 L420.9,74.8 L422.6,72.7 L424.4,70.7 L426.1,68.7 L427.9,66.6 L429.6,64.6 L431.4,62.6 L433.1,60.5 L434.9,58.5 L436.7,56.5 L438.5,54.4 L440.2,52.4 L442,50.4 L443.8,48.3 L445.6,46.3 L447.4,44.3 L449.2,42.2 L451,40.2 L452.8,38.2 L454.6,36.1 L456.5,34.1 L458.3,32.1 L460.1,30 L461.9,28" class="fig-curve"/>
+<text x="310" y="291" text-anchor="middle" class="fig-label fig-small">C = 3</text>
+<line x1="70" y1="272" x2="542" y2="36" class="fig-guide"/>
+<text x="526" y="72" class="fig-label">y = x/2</text>
+<line x1="149.5" y1="252.7" x2="203.9" y2="184.7" class="fig-axis"/>
+<circle cx="176.7" cy="218.7" r="3.5" class="fig-arrowhead"/>
+<line x1="256.1" y1="199.3" x2="310.5" y2="131.3" class="fig-axis"/>
+<circle cx="283.3" cy="165.3" r="3.5" class="fig-arrowhead"/>
+<line x1="362.8" y1="146" x2="417.2" y2="78" class="fig-axis"/>
+<circle cx="390" cy="112" r="3.5" class="fig-arrowhead"/>
+</svg>
+                    <figcaption><strong>Figura 2.3.1.</strong> Soluções $x^2 - y^2 = Cx$ com $C = 1$, $2$ e $3$, na parte $y \ge 0$, e a solução $y = x$. A reta tracejada $y = x/2$ corta as três curvas em pontos onde as tangentes são paralelas, com inclinação $\tfrac54$.</figcaption>
+                </figure>
+
+                <h2 id="pvi">Um problema de valor inicial</h2>
+
+                <p>Quando a equação já aparece na forma (2.3.3), não é preciso passar por $M$ e $N$. Basta derivar $y = ux$ em relação a $x$, $y' = u + x\,u'$, e substituir.</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-7">
+                    <p><strong>Exemplo 2.3.7 (Problema de valor inicial).</strong> Resolva $x\,y' = y + x\cos^2\dfrac{y}{x}$, $y(1) = \dfrac{\pi}{4}$.</p>
+                    <p><em>Solução.</em> Como a condição inicial está em $x = 1$, trabalhamos em $x \gt 0$. Dividindo por $x$, $y' = \dfrac{y}{x} + \cos^2\dfrac{y}{x}$, que é da forma (2.3.3). Com $y = ux$,</p>
+                    <p>$$ u + x\,\frac{du}{dx} = u + \cos^2 u, \qquad x\,\frac{du}{dx} = \cos^2 u. $$</p>
+                    <p>As soluções constantes são os zeros do cosseno, $u = \dfrac{\pi}{2} + m\pi$, com $m$ inteiro. Nenhuma satisfaz a condição, que na nova variável é $u(1) = \dfrac{\pi}{4}$. Separando,</p>
+                    <p>$$ \int \frac{du}{\cos^2 u} = \int \frac{dx}{x}, \qquad \operatorname{tg} u = \ln x + c. $$</p>
+                    <p>Em $x = 1$, $\operatorname{tg}\dfrac{\pi}{4} = 0 + c$, e portanto $c = 1$. Como $u(1)$ está entre $-\dfrac{\pi}{2}$ e $\dfrac{\pi}{2}$, e $u$ não pode atingir esses valores, $u = \operatorname{arctg}(1 + \ln x)$. A solução é</p>
+                    <p>$$ y = x\operatorname{arctg}(1 + \ln x), \qquad x \gt 0. $$</p>
+                    <p>Ela fica sempre entre as retas $y = -\dfrac{\pi}{2}x$ e $y = \dfrac{\pi}{2}x$, que são as soluções correspondentes a $u = \pm\dfrac{\pi}{2}$.</p>
+                </div>
+
+                <h2 id="substituicao-x-vy">A substituição <em>x</em> = <em>vy</em></h2>
+
+                <p>O papel das duas variáveis pode ser trocado. Com $x = vy$ e $dx = v\,dy + y\,dv$, em que $v$ é função de $y$, a equação homogênea também se torna separável, pela mesma demonstração. As duas substituições sempre levam a uma equação separável, mas as integrais podem ser bem diferentes. Uma regra prática: a diferencial que recebe dois termos deve multiplicar o coeficiente mais simples. Se $M$ é mais simples que $N$, tente $x = vy$.</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-8">
+                    <p><strong>Exemplo 2.3.8 (Quando trocar os papéis ajuda).</strong> Resolva $x^2 y\,dx + (x^3 + y^3)\,dy = 0$.</p>
+                    <p><em>Solução.</em> Os coeficientes são homogêneos de grau 3, e o de $dx$ é o mais simples. A função $y = 0$ é solução. Para $y \ne 0$, fazemos $x = vy$:</p>
+                    <p>$$ \begin{aligned} v^2 y^3\,(v\,dy + y\,dv) + (v^3 + 1)\,y^3\,dy &= 0, \\ v^2 y\,dv + (2v^3 + 1)\,dy &= 0. \end{aligned} $$</p>
+                    <p>Onde $2v^3 + 1 \ne 0$, separamos:</p>
+                    <p>$$ \frac{v^2}{2v^3 + 1}\,dv + \frac{dy}{y} = 0. $$</p>
+                    <p>A derivada de $2v^3 + 1$ é $6v^2$, e a integral é imediata:</p>
+                    <p>$$ \begin{aligned} \frac16\ln|2v^3 + 1| + \ln|y| &= c_1, \\ (2v^3 + 1)\,y^6 &= C. \end{aligned} $$</p>
+                    <p>Com $v = x/y$, a solução na forma implícita é</p>
+                    <p>$$ 2x^3 y^3 + y^6 = C. $$</p>
+                    <p>O valor $C = 0$ dá $y^3(2x^3 + y^3) = 0$, isto é, $y = 0$ e a reta $y = -\sqrt[3]{2}\,x$, que corresponde a $2v^3 + 1 = 0$. As duas soluções que a divisão eliminou voltam a entrar na família.</p>
+                    <p>Com $y = ux$ teríamos chegado a</p>
+                    <p>$$ \frac{dx}{x} + \frac{1 + u^3}{u\,(u^3 + 2)}\,du = 0, $$</p>
+                    <p>que pede frações parciais. A resposta é a mesma, com mais trabalho.</p>
+                </div>
+
+                <p>A substituição $y = ux$ é a primeira de várias. Em <a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[03] - Substituições.html">3.3</a> tratamos da ideia em geral: escolher uma nova variável que leve a equação a um tipo já conhecido. As equações homogêneas voltam em <a href="../[3] - Aplicações de Equações de Primeira Ordem/[01] - Trajetórias Ortogonais.html">4.1</a>, onde procuramos as curvas que cortam uma família dada em ângulo reto. Antes disso, o próximo tópico, <a href="[04] - Equações Exatas e Fator de Integração.html">2.4</a>, apresenta outro método para equações na forma $M\,dx + N\,dy = 0$.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 2.3.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[04] - Equações Exatas e Fator de Integração.html">2.4 Equações Exatas e Fator de Integração</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Variáveis Separáveis.html" class="page-nav__btn page-nav__btn--prev" title="2.2 Variáveis Separáveis">
@@ -253,6 +404,13 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#equacoes-homogeneas">Equações Homogêneas</a></li>
+                    <li><a href="#introducao">Introdução</a></li>
+                    <li><a href="#funcoes-homogeneas">Funções homogêneas</a></li>
+                    <li><a href="#equacoes-homogeneas-definicao">Equações homogêneas</a></li>
+                    <li><a href="#substituicao">A substituição <em>y</em> = <em>ux</em></a></li>
+                    <li><a href="#dilatacoes">O que a homogeneidade significa no gráfico</a></li>
+                    <li><a href="#pvi">Um problema de valor inicial</a></li>
+                    <li><a href="#substituicao-x-vy">A substituição <em>x</em> = <em>vy</em></a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

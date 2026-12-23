@@ -231,9 +231,341 @@
                 <h1 id="modelos-da-mecanica">1.2 Modelos da Mecânica</h1>
                 <p class="lead">Como a segunda lei de Newton produz equações diferenciais: queda livre, sistema massa-mola, pêndulo e corda girante.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="introducao">Introdução</h2>
+
+                <p>No tópico <a href="[01] - Terminologia e Definições Básicas.html">1.1</a> as equações diferenciais já vinham prontas, e a tarefa era classificá-las e reconhecer as suas soluções. Aqui a pergunta vem antes: <u>de onde saem essas equações?</u> Na mecânica, a resposta quase sempre é a segunda lei de Newton. A lei fala da aceleração, que é uma derivada segunda. As forças, por sua vez, dependem da posição do corpo. Ao igualar as duas coisas, aparece uma equação que relaciona uma função às suas derivadas.</p>
+
+                <p>Vamos fazer isso em quatro casos: um corpo em queda livre, uma massa presa a uma mola, um pêndulo e uma corda que gira. Em cada um, o trabalho é o mesmo: escolher a variável, desenhar as forças, escrever a lei e simplificar. Só a primeira equação será resolvida por completo, porque para ela basta integrar duas vezes. Os métodos para as outras vêm nos capítulos <a href="../[5] - Equações Lineares com Coeficientes Constantes/[01] - Equações Homogêneas com Coeficientes Constantes.html">6</a> e <a href="../[6] - Modelos Vibratórios/[01] - Movimento Harmônico Simples.html">7</a>, mas já podemos conferir, por substituição, que certas funções são soluções.</p>
+
+                <h2 id="modelo">O que é um modelo matemático</h2>
+
+                <p>Imagine que você solta uma pedra do alto de um prédio e quer saber quando ela chega ao chão. A pedra tem cor, forma e textura, o ar oferece resistência, a Terra gira. Quase nada disso faz diferença para o tempo de queda. Montar o modelo é decidir o que entra na conta e escrever o que sobrou em linguagem matemática.</p>
+
+                <div class="definition-box" id="def-1-2-1">
+                    <p><strong>Definição 1.2.1 (Modelo matemático).</strong> Um <em>modelo matemático</em> de um sistema é a descrição desse sistema por meio de variáveis e de relações entre elas, obtidas de hipóteses simplificadoras e de leis conhecidas. Quando as leis envolvem taxas de variação, o modelo é uma equação diferencial, ou um sistema delas, em geral acompanhado de condições sobre a função procurada.</p>
+                </div>
+
+                <p>Nos modelos deste tópico, os passos são estes:</p>
+                <ol>
+                    <li>escolher a função procurada, a variável independente e o sentido positivo;</li>
+                    <li>dizer quais efeitos serão desprezados;</li>
+                    <li>escrever a lei física, aqui $F = ma$, em que $F$ é a resultante das forças;</li>
+                    <li>juntar as condições que o problema fornece, como a posição e a velocidade no instante inicial.</li>
+                </ol>
+
+                <p>Resolvida a equação, comparamos a solução com o que se observa. Se a diferença for grande demais para o uso que se quer, voltamos ao passo 2 e revemos as hipóteses.</p>
+
+                <h2 id="queda-livre">Corpo em queda livre</h2>
+
+                <p>Seja $s(t)$ a altura do corpo em relação ao solo no instante $t$, com o sentido positivo para cima. A velocidade é $v = \dfrac{ds}{dt}$ e a aceleração é</p>
+                <p>$$ a = \frac{dv}{dt} = \frac{d^2 s}{dt^2}. $$</p>
+                <p>Desprezamos a resistência do ar e supomos que o corpo fica perto da superfície da Terra, de modo que a aceleração da gravidade $g$ pode ser tratada como constante. A única força é então o peso, de módulo $mg$, que aponta para baixo, contra o sentido positivo. Pela segunda lei de Newton,</p>
+                <p>$$ m\,\frac{d^2 s}{dt^2} = -mg. $$</p>
+                <p>A massa se cancela, e obtemos</p>
+                <p>$$ \frac{d^2 s}{dt^2} = -g. \tag{1.2.1} $$</p>
+                <p>É uma EDO linear de segunda ordem. O cancelamento de $m$ diz que, sem resistência do ar, corpos de massas diferentes caem do mesmo modo.</p>
+
+                <p>O segundo membro é uma constante, e por isso podemos integrar diretamente. A primeira integração dá a velocidade e a segunda, a altura:</p>
+                <p>$$ \begin{aligned} \frac{ds}{dt} &= -gt + c_1, \\[4pt] s(t) &= -\frac{1}{2}\,g t^2 + c_1 t + c_2. \end{aligned} $$</p>
+                <p>Para fixar as constantes, precisamos de duas informações. Se a altura inicial é $s(0) = s_0$ e a velocidade inicial é $s'(0) = v_0$, então $c_1 = v_0$ e $c_2 = s_0$, isto é,</p>
+                <p>$$ s(t) = s_0 + v_0 t - \frac{1}{2}\,g t^2. \tag{1.2.2} $$</p>
+                <p>Essa é a fórmula do movimento uniformemente variado, aqui obtida como solução de uma equação diferencial. Uma equação acompanhada de condições num mesmo instante é um <em>problema de valor inicial</em>, assunto de <a href="../[1] - Equações de Primeira Ordem/[01] - Problema de Valor Inicial, Existência e Unicidade.html">2.1</a>.</p>
+
+                <div class="definition-box exemplo" id="ex-1-2-2">
+                    <p><strong>Exemplo 1.2.2 (Uma pedra lançada do alto de um prédio).</strong> Do alto de um prédio de $14{,}7\ \text{m}$, uma pedra é lançada verticalmente para cima a $9{,}8\ \text{m/s}$. Na volta, ela passa rente ao prédio e cai no solo. Escreva o problema de valor inicial, ache a altura máxima, o instante em que a pedra chega ao solo e a velocidade nesse instante. Use $g = 9{,}8\ \text{m/s}^2$ e despreze a resistência do ar.</p>
+                    <p><em>Solução.</em> Com o sentido positivo para cima e a origem no solo, o problema é</p>
+                    <p>$$ \frac{d^2 s}{dt^2} = -9{,}8, \qquad s(0) = 14{,}7, \qquad s'(0) = 9{,}8. $$</p>
+                    <p>Integrando uma vez, $s'(t) = -9{,}8\,t + c_1$, e a condição $s'(0) = 9{,}8$ dá $c_1 = 9{,}8$. Integrando de novo, $s(t) = -4{,}9\,t^2 + 9{,}8\,t + c_2$, e $s(0) = 14{,}7$ dá $c_2 = 14{,}7$. Portanto</p>
+                    <p>$$ s(t) = 14{,}7 + 9{,}8\,t - 4{,}9\,t^2. $$</p>
+                    <p>No ponto mais alto a velocidade é nula: $9{,}8 - 9{,}8\,t = 0$, ou seja, $t = 1\ \text{s}$. A altura máxima é $s(1) = 14{,}7 + 9{,}8 - 4{,}9 = 19{,}6\ \text{m}$.</p>
+                    <p>A pedra chega ao solo quando $s(t) = 0$. Dividindo por $-4{,}9$,</p>
+                    <p>$$ t^2 - 2t - 3 = 0, \qquad (t - 3)(t + 1) = 0. $$</p>
+                    <p>A raiz $t = -1$ é anterior ao lançamento e não serve. Logo a pedra chega ao solo em $t = 3\ \text{s}$, com velocidade $s'(3) = 9{,}8 - 29{,}4 = -19{,}6\ \text{m/s}$. O sinal negativo indica que ela está descendo.</p>
+                    <p>O modelo vale só para $0 \lt t \lt 3$. Depois disso o solo passa a exercer uma força que não está na equação, embora a fórmula de $s(t)$ continue definida.</p>
+                </div>
+
+                <h2 id="massa-mola">Sistema massa-mola</h2>
+
+                <p>Pendure um corpo numa mola presa ao teto. A mola estica um pouco e o corpo fica parado. Agora puxe o corpo para baixo e solte. Ele sobe, passa do ponto em que estava parado, desce de novo, e assim por diante. Queremos a equação desse movimento.</p>
+
+                <p>Além da segunda lei de Newton, usamos a <em>lei de Hooke</em>: a força que a mola exerce é proporcional à sua deformação e tem o sentido contrário ao dela. A constante de proporcionalidade $k \gt 0$, a <em>constante da mola</em>, mede a rigidez e tem unidade $\text{N/m}$. A lei é empírica e vale enquanto a deformação não é grande demais.</p>
+
+                <figure class="lecture-figure" id="fig-1-2-1">
+                    <svg viewBox="0 0 640 306" role="img" aria-label="Mola sem o corpo, mola com o corpo em equilíbrio e alongamento s, mola com o corpo deslocado de x para baixo, e as forças k(s + x) para cima e mg para baixo">
+<defs><marker id="seta-1-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M28,24 h84 v10 h-84 Z" class="fig-band"/>
+<line x1="28" y1="34" x2="112" y2="34" class="fig-shape"/>
+<path d="M70,34 L70,43 L81,47.2 L59,55.7 L81,64.1 L59,72.6 L81,81 L59,89.4 L81,97.9 L59,106.3 L81,114.8 L70,119 L70,128" class="fig-shape"/>
+<path d="M168,24 h84 v10 h-84 Z" class="fig-band"/>
+<line x1="168" y1="34" x2="252" y2="34" class="fig-shape"/>
+<path d="M210,34 L210,43 L221,49.6 L199,62.7 L221,75.8 L199,88.9 L221,102 L199,115.1 L221,128.2 L199,141.3 L221,154.4 L210,161 L210,170" class="fig-shape"/>
+<path d="M348,24 h84 v10 h-84 Z" class="fig-band"/>
+<line x1="348" y1="34" x2="432" y2="34" class="fig-shape"/>
+<path d="M390,34 L390,43 L401,52.4 L379,71.3 L401,90.2 L379,109.1 L401,128 L379,146.9 L401,165.8 L379,184.7 L401,203.6 L390,213 L390,222" class="fig-shape"/>
+<rect x="190" y="170" width="40" height="34" class="fig-shape"/>
+<text x="210" y="192" text-anchor="middle" class="fig-label fig-it">m</text>
+<rect x="370" y="222" width="40" height="34" class="fig-shape"/>
+<text x="390" y="244" text-anchor="middle" class="fig-label fig-it">m</text>
+<line x1="40" y1="128" x2="288" y2="128" class="fig-guide"/>
+<line x1="180" y1="170" x2="474" y2="170" class="fig-guide"/>
+<line x1="414" y1="222" x2="474" y2="222" class="fig-guide"/>
+<line x1="268" y1="128" x2="268" y2="170" class="fig-axis" marker-start="url(#seta-1-2-1)" marker-end="url(#seta-1-2-1)"/>
+<text x="277" y="154" class="fig-label fig-it">s</text>
+<line x1="452" y1="170" x2="452" y2="222" class="fig-axis" marker-end="url(#seta-1-2-1)"/>
+<text x="461" y="201" class="fig-label fig-it">x</text>
+<text x="450" y="162" text-anchor="middle" class="fig-label fig-small">x = 0</text>
+<text x="70" y="282" text-anchor="middle" class="fig-label fig-small">mola sem</text>
+<text x="70" y="297" text-anchor="middle" class="fig-label fig-small">o corpo</text>
+<text x="210" y="282" text-anchor="middle" class="fig-label fig-small">corpo em</text>
+<text x="210" y="297" text-anchor="middle" class="fig-label fig-small">equilíbrio</text>
+<text x="390" y="282" text-anchor="middle" class="fig-label fig-small">corpo</text>
+<text x="390" y="297" text-anchor="middle" class="fig-label fig-small">deslocado</text>
+<text x="560" y="282" text-anchor="middle" class="fig-label fig-small">forças</text>
+<text x="560" y="297" text-anchor="middle" class="fig-label fig-small">sobre o corpo</text>
+<rect x="540" y="133" width="40" height="34" class="fig-shape"/>
+<text x="560" y="155" text-anchor="middle" class="fig-label fig-it">m</text>
+<line x1="560" y1="133" x2="560" y2="53" class="fig-curve" marker-end="url(#seta-1-2-1)"/>
+<line x1="560" y1="167" x2="560" y2="217" class="fig-curve" marker-end="url(#seta-1-2-1)"/>
+<text x="570" y="80" class="fig-label">k(s + x)</text>
+<text x="570" y="208" class="fig-label">mg</text>
+</svg>
+                    <figcaption><strong>Figura 1.2.1.</strong> A mesma mola em três situações: sem o corpo, com o corpo parado no equilíbrio e com o corpo deslocado. O alongamento no equilíbrio é $s$, e $x$ é medido a partir do equilíbrio, com o sentido positivo para baixo. No terceiro desenho, o alongamento total é $s + x$. À direita, as duas forças que agem sobre o corpo.</figcaption>
+                </figure>
+
+                <p>A escolha da origem importa. Se medirmos $x$ a partir da ponta da mola sem o corpo, o peso aparece na equação. Se medirmos a partir da posição de equilíbrio, ele some, como mostra a demonstração a seguir.</p>
+
+                <div class="definition-box teorema" id="teo-1-2-3">
+                    <p><strong>Teorema 1.2.3 (Equação do sistema massa-mola).</strong> Um corpo de massa $m$ está preso à extremidade de uma mola vertical de massa desprezível e constante $k$, que obedece à lei de Hooke. Não há amortecimento nem outras forças além do peso e da força da mola. Se $x(t)$ é o deslocamento do corpo a partir da posição de equilíbrio, então</p>
+                    <p>$$ \frac{d^2 x}{dt^2} + \omega^2 x = 0, \qquad \omega^2 = \frac{k}{m}. \tag{1.2.3} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Tomamos o sentido positivo para baixo. Seja $s$ o alongamento da mola no equilíbrio. Nessa posição o corpo está parado e a resultante é nula: o peso $mg$, para baixo, equilibra a força da mola $ks$, para cima. Logo</p>
+                <p>$$ mg = ks. \tag{1.2.4} $$</p>
+                <p>Quando o corpo está na posição $x$, a deformação da mola é $s + x$ e a força que ela exerce é $-k(s + x)$. O sinal vale nos dois sentidos: se $s + x \gt 0$, a mola está esticada e puxa para cima; se $s + x \lt 0$, está comprimida e empurra para baixo. A segunda lei de Newton dá</p>
+                <p>$$ \begin{aligned} m\,\frac{d^2 x}{dt^2} &= mg - k(s + x) \\ &= (mg - ks) - kx \\ &= -kx, \end{aligned} $$</p>
+                <p>pois $mg - ks = 0$ por (1.2.4). Dividindo por $m$ e pondo $\omega^2 = k/m$, o que é possível porque $k/m \gt 0$, obtemos (1.2.3). $\blacksquare$</p>
+
+                <p>A equação (1.2.3) é linear, de segunda ordem, e pede uma função cuja derivada segunda seja ela mesma multiplicada por $-\omega^2$. O seno e o cosseno têm essa propriedade. De fato, para $x(t) = c_1 \cos \omega t + c_2 \operatorname{sen} \omega t$,</p>
+                <p>$$ \begin{aligned} x''(t) &= -\omega^2 c_1 \cos \omega t - \omega^2 c_2 \operatorname{sen} \omega t \\ &= -\omega^2 x(t). \end{aligned} $$</p>
+                <p>Isso combina com o que se vê: o corpo oscila em torno do equilíbrio e repete o movimento a cada intervalo de tempo $\dfrac{2\pi}{\omega}$, o <em>período</em>. Que não há outras soluções é um resultado do <a href="../[4] - Teoria das Equações Lineares de Ordem Superior/[03] - Soluções de Equações Lineares.html">capítulo 5</a>, e o movimento é estudado em <a href="../[6] - Modelos Vibratórios/[01] - Movimento Harmônico Simples.html">7.1</a>.</p>
+
+                <div class="definition-box exemplo" id="ex-1-2-4">
+                    <p><strong>Exemplo 1.2.4 (Da medida à equação).</strong> Um corpo de $0{,}5\ \text{kg}$, pendurado numa mola, a estica $5\ \text{cm}$ até o equilíbrio. Ache $k$ e a equação do movimento. Depois, verifique que $x(t) = 0{,}03\cos 14t$, em metros, descreve o movimento do corpo quando ele é puxado $3\ \text{cm}$ para baixo e solto do repouso. Use $g = 9{,}8\ \text{m/s}^2$.</p>
+                    <p><em>Solução.</em> No SI, $s = 0{,}05\ \text{m}$. Pela condição de equilíbrio (1.2.4),</p>
+                    <p>$$ k = \frac{mg}{s} = \frac{0{,}5 \cdot 9{,}8}{0{,}05} = 98\ \text{N/m}. $$</p>
+                    <p>Então $\omega^2 = \dfrac{k}{m} = \dfrac{98}{0{,}5} = 196\ \text{s}^{-2}$, e a equação é</p>
+                    <p>$$ \frac{d^2 x}{dt^2} + 196\,x = 0. $$</p>
+                    <p>Como o sentido positivo é para baixo, as condições iniciais são $x(0) = 0{,}03$ e $x'(0) = 0$. Para $x(t) = 0{,}03\cos 14t$, temos $x'(t) = -0{,}42\operatorname{sen} 14t$ e $x''(t) = -5{,}88\cos 14t$. Substituindo,</p>
+                    <p>$$ -5{,}88\cos 14t + 196 \cdot 0{,}03\cos 14t = 0, $$</p>
+                    <p>pois $196 \cdot 0{,}03 = 5{,}88$. Além disso, $x(0) = 0{,}03$ e $x'(0) = 0$. O período é $\dfrac{2\pi}{14} \approx 0{,}45\ \text{s}$, pouco mais de duas oscilações por segundo.</p>
+                    <p>Observe que a massa não era necessária para achar $\omega$: de $k = mg/s$ vem $\omega^2 = g/s = 9{,}8/0{,}05 = 196$. Basta medir o alongamento no equilíbrio.</p>
+                </div>
+
+                <h2 id="unidades">Unidades</h2>
+
+                <p>No exemplo anterior, os $5\ \text{cm}$ foram convertidos em $0{,}05\ \text{m}$ antes da conta. Se isso não fosse feito, $k$ sairia cem vezes menor. Todas as grandezas de uma equação precisam estar no mesmo sistema de unidades. Os três sistemas mais comuns nos livros de mecânica são os da tabela, e em todos o tempo é medido em segundos.</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Grandeza</th><th>SI</th><th>cgs</th><th>Inglês (gravitacional)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Comprimento</td><td>metro (m)</td><td>centímetro (cm)</td><td>pé (ft)</td></tr>
+                            <tr><td>Massa</td><td>quilograma (kg)</td><td>grama (g)</td><td>slug</td></tr>
+                            <tr><td>Força</td><td>newton (N)</td><td>dina (dyn)</td><td>libra-força (lb)</td></tr>
+                            <tr><td>Valor aproximado de $g$</td><td>$9{,}8\ \text{m/s}^2$</td><td>$980\ \text{cm/s}^2$</td><td>$32\ \text{ft/s}^2$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>A unidade de força é, em cada sistema, a que faz $F = ma$ valer sem constante: $1\ \text{N} = 1\ \text{kg}\cdot\text{m/s}^2$, $1\ \text{dyn} = 1\ \text{g}\cdot\text{cm/s}^2$ e $1\ \text{lb} = 1\ \text{slug}\cdot\text{ft/s}^2$. As conversões são</p>
+                <p>$$ \begin{aligned} 1\ \text{N} &= 10^5\ \text{dyn}, & 1\ \text{ft} &= 0{,}3048\ \text{m}, \\ 1\ \text{lb} &\approx 4{,}448\ \text{N}, & 1\ \text{slug} &\approx 14{,}59\ \text{kg}. \end{aligned} $$</p>
+
+                <p>Um cuidado com o sistema inglês: a libra-força mede <em>peso</em>, e não massa. Para usar $F = ma$ com um corpo de peso $W$, é preciso antes calcular $m = W/g$. Um corpo que pesa $16\ \text{lb}$, por exemplo, tem massa $16/32 = 0{,}5\ \text{slug}$.</p>
+
+                <div class="definition-box exemplo" id="ex-1-2-5">
+                    <p><strong>Exemplo 1.2.5 (A mesma equação em três sistemas).</strong> Escreva os dados $m = 0{,}5\ \text{kg}$ e $k = 98\ \text{N/m}$ do Exemplo 1.2.4 no cgs e no sistema inglês e compare os valores de $\omega^2 = k/m$.</p>
+                    <p><em>Solução.</em> No cgs, $m = 500\ \text{g}$. Para $k$, convertemos o newton em dinas e o metro em centímetros:</p>
+                    <p>$$ k = 98 \cdot \frac{10^5\ \text{dyn}}{10^2\ \text{cm}} = 98\,000\ \text{dyn/cm}, $$</p>
+                    <p>e $\omega^2 = \dfrac{98\,000}{500} = 196\ \text{s}^{-2}$.</p>
+                    <p>No sistema inglês, $m = \dfrac{0{,}5}{14{,}59} \approx 0{,}03427\ \text{slug}$. Como $1\ \text{N} \approx \dfrac{1}{4{,}448}\ \text{lb}$ e $1\ \text{m} = \dfrac{1}{0{,}3048}\ \text{ft}$,</p>
+                    <p>$$ k \approx 98 \cdot \frac{0{,}3048}{4{,}448} \approx 6{,}715\ \text{lb/ft}, $$</p>
+                    <p>e $\omega^2 \approx \dfrac{6{,}715}{0{,}03427} \approx 196\ \text{s}^{-2}$.</p>
+                    <p>Os valores de $m$ e de $k$ mudam, mas $\omega^2$ é o mesmo, porque a sua unidade, $\text{s}^{-2}$, só envolve o tempo. A equação $x'' + 196x = 0$ vale nos três sistemas, com $x$ em metros, em centímetros ou em pés.</p>
+                </div>
+
+                <h2 id="pendulo">Pêndulo simples</h2>
+
+                <p>Um <em>pêndulo simples</em> é um corpo de massa $m$ preso à ponta de uma haste rígida de comprimento $l$ e massa desprezível, que gira sem atrito num plano vertical em torno da outra ponta. Tratamos o corpo como um ponto e desprezamos a resistência do ar. A posição fica determinada por um só número, o ângulo $\theta$ entre a haste e a vertical, positivo para a direita e medido em radianos.</p>
+
+                <figure class="lecture-figure" id="fig-1-2-2">
+                    <svg viewBox="0 0 640 326" role="img" aria-label="Pêndulo de comprimento l afastado do ângulo θ da vertical, com o arco s = lθ e o peso mg decomposto em mg cos θ ao longo da haste e mg sen θ tangente ao arco">
+<defs><marker id="seta-1-2-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M170,24 h120 v10 h-120 Z" class="fig-band"/>
+<line x1="170" y1="34" x2="290" y2="34" class="fig-shape"/>
+<line x1="230" y1="34" x2="230" y2="270" class="fig-guide"/>
+<path d="M115.3,197.8 L117.8,199.6 L120.3,201.3 L122.9,202.9 L125.5,204.5 L128.1,206.1 L130.8,207.6 L133.4,209.1 L136.1,210.6 L138.8,212 L141.5,213.4 L144.3,214.7 L147.1,216 L149.9,217.2 L152.7,218.4 L155.5,219.6 L158.3,220.7 L161.2,221.8 L164.1,222.8 L167,223.8 L169.9,224.7 L172.8,225.6 L175.7,226.5 L178.7,227.3 L181.6,228.1 L184.6,228.8 L187.6,229.4 L190.6,230.1 L193.6,230.7 L196.6,231.2 L199.6,231.7 L202.6,232.1 L205.6,232.5 L208.7,232.9 L211.7,233.2 L214.7,233.4 L217.8,233.6 L220.8,233.8 L223.9,233.9 L226.9,234 L230,234" class="fig-guide"/>
+<path d="M230,234 L233.1,234 L236.1,233.9 L239.2,233.8 L242.2,233.6 L245.3,233.4 L248.3,233.2 L251.3,232.9 L254.4,232.5 L257.4,232.1 L260.4,231.7 L263.4,231.2 L266.4,230.7 L269.4,230.1 L272.4,229.4 L275.4,228.8 L278.4,228.1 L281.3,227.3 L284.3,226.5 L287.2,225.6 L290.1,224.7 L293,223.8 L295.9,222.8 L298.8,221.8 L301.7,220.7 L304.5,219.6 L307.3,218.4 L310.1,217.2 L312.9,216 L315.7,214.7 L318.5,213.4 L321.2,212 L323.9,210.6 L326.6,209.1 L329.2,207.6 L331.9,206.1 L334.5,204.5 L337.1,202.9 L339.7,201.3 L342.2,199.6 L344.7,197.8" class="fig-curve"/>
+<line x1="230" y1="34" x2="344.7" y2="197.8" class="fig-shape"/>
+<path d="M230,80 L230.7,80 L231.4,80 L232.1,80 L232.8,79.9 L233.5,79.9 L234.2,79.8 L234.9,79.7 L235.6,79.7 L236.3,79.6 L237,79.5 L237.7,79.4 L238.4,79.2 L239.1,79.1 L239.8,79 L240.4,78.8 L241.1,78.6 L241.8,78.5 L242.5,78.3 L243.2,78.1 L243.8,77.9 L244.5,77.7 L245.2,77.4 L245.8,77.2 L246.5,76.9 L247.1,76.7 L247.8,76.4 L248.4,76.1 L249.1,75.9 L249.7,75.6 L250.3,75.3 L251,74.9 L251.6,74.6 L252.2,74.3 L252.8,73.9 L253.4,73.6 L254,73.2 L254.6,72.8 L255.2,72.5 L255.8,72.1 L256.4,71.7" class="fig-axis"/>
+<text x="245.4" y="96.2" text-anchor="middle" class="fig-label fig-it">θ</text>
+<text x="305.1" y="122.1" class="fig-label fig-it">l</text>
+<text x="280.5" y="213" text-anchor="middle" class="fig-label">s = lθ</text>
+<line x1="391.7" y1="264.9" x2="344.7" y2="297.8" class="fig-guide"/>
+<line x1="297.7" y1="230.7" x2="344.7" y2="297.8" class="fig-guide"/>
+<line x1="344.7" y1="197.8" x2="344.7" y2="297.8" class="fig-curve" marker-end="url(#seta-1-2-2)"/>
+<line x1="344.7" y1="197.8" x2="391.7" y2="264.9" class="fig-shape" marker-end="url(#seta-1-2-2)"/>
+<line x1="344.7" y1="197.8" x2="297.7" y2="230.7" class="fig-shape" marker-end="url(#seta-1-2-2)"/>
+<circle cx="344.7" cy="197.8" r="9" class="fig-arrowhead"/>
+<path d="M344.7,241.8 L346.1,241.8 L347.4,241.7 L348.7,241.6 L350.1,241.5 L351.4,241.3 L352.7,241.1 L354.1,240.8 L355.4,240.5 L356.7,240.2 L357.9,239.8 L359.2,239.4 L360.5,238.9 L361.7,238.4 L363,237.9 L364.2,237.3 L365.4,236.7 L366.5,236 L367.7,235.3 L368.8,234.6 L370,233.9" class="fig-axis"/>
+<text x="361.9" y="257.2" text-anchor="middle" class="fig-label fig-it">θ</text>
+<text x="344.7" y="315.8" text-anchor="middle" class="fig-label">mg</text>
+<text x="399.7" y="270.9" class="fig-label">mg cos θ</text>
+<text x="289.7" y="246.7" text-anchor="end" class="fig-label">mg sen θ</text>
+<text x="360.7" y="193.8" class="fig-label fig-it">m</text>
+</svg>
+                    <figcaption><strong>Figura 1.2.2.</strong> O pêndulo simples. O arco percorrido a partir da vertical é $s = l\theta$. O peso $mg$ se decompõe numa parte ao longo da haste, $mg\cos\theta$, e numa parte tangente ao arco, $mg\operatorname{sen}\theta$, que aponta de volta para a vertical.</figcaption>
+                </figure>
+
+                <div class="definition-box teorema" id="teo-1-2-6">
+                    <p><strong>Teorema 1.2.6 (Equação do pêndulo simples).</strong> Nas condições acima, o ângulo $\theta(t)$ satisfaz</p>
+                    <p>$$ \frac{d^2\theta}{dt^2} + \frac{g}{l}\operatorname{sen}\theta = 0. \tag{1.2.5} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> O corpo se move sobre uma circunferência de raio $l$. O comprimento do arco a partir da vertical, com o sinal de $\theta$, é $s = l\theta$. Como $l$ é constante, a aceleração na direção da tangente é</p>
+                <p>$$ \frac{d^2 s}{dt^2} = l\,\frac{d^2\theta}{dt^2}. $$</p>
+                <p>Agem sobre o corpo o peso e a força da haste. A força da haste tem a direção da própria haste, perpendicular à tangente, e não contribui para o movimento ao longo do arco. O peso faz com a haste o ângulo $\theta$, e a sua componente tangencial é $-mg\operatorname{sen}\theta$. O sinal indica que ela aponta sempre de volta para a vertical: é negativa quando $0 \lt \theta \lt \pi$ e positiva quando $-\pi \lt \theta \lt 0$. A segunda lei de Newton na direção tangente dá</p>
+                <p>$$ m l\,\frac{d^2\theta}{dt^2} = -mg\operatorname{sen}\theta, $$</p>
+                <p>e, dividindo por $ml$, obtemos (1.2.5). $\blacksquare$</p>
+
+                <p>De novo a massa se cancela: o movimento do pêndulo depende só de $g$ e de $l$. Mas há uma diferença em relação à mola. A incógnita está dentro do seno, e a equação é <u>não linear</u>. As suas soluções não se escrevem, em geral, com funções elementares.</p>
+
+                <h3 id="linearizacao">A aproximação para pequenas oscilações</h3>
+
+                <p>Quando o ângulo é pequeno, podemos trocar a equação por outra mais simples. A série de Maclaurin do seno é</p>
+                <p>$$ \operatorname{sen}\theta = \theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots $$</p>
+                <p>Para $\theta$ perto de zero, o termo $\theta^3/6$ é muito menor que $\theta$, e $\operatorname{sen}\theta \approx \theta$. Pela estimativa do resto da série, $|\theta - \operatorname{sen}\theta| \le |\theta|^3/6$, de modo que o erro, em relação a $\theta$, não passa de $\theta^2/6$. Com essa troca, (1.2.5) vira a equação <em>linearizada</em></p>
+                <p>$$ \frac{d^2\theta}{dt^2} + \frac{g}{l}\,\theta = 0. \tag{1.2.6} $$</p>
+                <p>Ela tem a mesma forma da equação da mola (1.2.3), agora com $\omega^2 = g/l$. O que já sabemos sobre a mola se aplica: $\theta(t) = c_1\cos\omega t + c_2\operatorname{sen}\omega t$ é solução, e o período é</p>
+                <p>$$ T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{l}{g}}. \tag{1.2.7} $$</p>
+
+                <div class="definition-box exemplo" id="ex-1-2-7">
+                    <p><strong>Exemplo 1.2.7 (Quando a aproximação é boa).</strong> Para um pêndulo de $1\ \text{m}$, compare a aceleração angular dada por (1.2.5) com a dada por (1.2.6) em $\theta = 0{,}1\ \text{rad}$ e em $\theta = 0{,}5\ \text{rad}$. Use $g = 9{,}8\ \text{m/s}^2$.</p>
+                    <p><em>Solução.</em> Com $g/l = 9{,}8\ \text{s}^{-2}$, os módulos são $9{,}8\operatorname{sen}\theta$ na equação original e $9{,}8\,\theta$ na linearizada. A última coluna da tabela é a diferença dividida pelo valor linearizado, que é o mesmo que $(\theta - \operatorname{sen}\theta)/\theta$.</p>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr><th>$\theta$ (rad)</th><th>$\operatorname{sen}\theta$</th><th>$9{,}8\operatorname{sen}\theta$ (rad/s²)</th><th>$9{,}8\,\theta$ (rad/s²)</th><th>Diferença relativa</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>$0{,}1$ (cerca de $5{,}7^\circ$)</td><td>$0{,}09983$</td><td>$0{,}978$</td><td>$0{,}980$</td><td>$0{,}17\%$</td></tr>
+                                <tr><td>$0{,}5$ (cerca de $29^\circ$)</td><td>$0{,}47943$</td><td>$4{,}698$</td><td>$4{,}900$</td><td>$4{,}1\%$</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>A estimativa $\theta^2/6$ dá $0{,}17\%$ e $4{,}2\%$, de acordo com a tabela. O ângulo ficou cinco vezes maior, e a diferença, cerca de vinte e cinco vezes maior, porque ela cresce com $\theta^2$. Em $0{,}1\ \text{rad}$ a linearização serve para quase todo uso. Em $0{,}5\ \text{rad}$, depende da precisão pedida.</p>
+                </div>
+
+                <div class="definition-box aplicacao" id="apl-1-2-8">
+                    <p><strong>Aplicação 1.2.8 (O pêndulo de um relógio).</strong> Nos relógios de pêndulo longo, cada meia oscilação dura $1\ \text{s}$, e o período é $T = 2\ \text{s}$. Isolando $l$ em (1.2.7),</p>
+                    <p>$$ l = \frac{g\,T^2}{4\pi^2} = \frac{9{,}8 \cdot 4}{4\pi^2} = \frac{9{,}8}{\pi^2} \approx 0{,}993\ \text{m}. $$</p>
+                    <p>O pêndulo tem quase um metro, o que explica a altura da caixa desses relógios. O valor $9{,}8\ \text{m/s}^2$ é o arredondamento da gravidade padrão, $9{,}80665\ \text{m/s}^2$, adotada pela 3ª Conferência Geral de Pesos e Medidas em 1901.</p>
+                    <p>Suponha agora que a haste seja de aço e que a temperatura suba $10\ ^\circ\text{C}$. Com o coeficiente de dilatação típico do aço, $1{,}2 \cdot 10^{-5}$ por grau, o comprimento aumenta na proporção de $1{,}2 \cdot 10^{-4}$, pouco mais de um décimo de milímetro. O período varia com $\sqrt{l}$, e o seu aumento relativo é a metade disso, $6 \cdot 10^{-5}$. Em um dia, que tem $86\,400\ \text{s}$, o relógio atrasa cerca de $86\,400 \cdot 6 \cdot 10^{-5} \approx 5\ \text{s}$. Por isso o peso do pêndulo costuma ter um parafuso que permite ajustar o comprimento.</p>
+                </div>
+
+                <h2 id="corda">Corda girante</h2>
+
+                <p>Nos três modelos anteriores a variável independente era o tempo. No próximo ela é a posição. Duas pessoas seguram as pontas de uma corda de pular e a giram com velocidade angular constante. Vista por quem gira junto com ela, a corda tem uma forma fixa, e queremos a equação dessa forma.</p>
+
+                <p>Colocamos o eixo $x$ sobre a reta que une as pontas, em $x = 0$ e $x = L$. Seja $y(x)$ a distância da corda ao eixo no ponto $x$. As hipóteses são:</p>
+                <ul>
+                    <li>a corda tem densidade linear constante $\rho$ (massa por unidade de comprimento) e gira em torno do eixo $x$ com velocidade angular constante $\omega$;</li>
+                    <li>a tração tem módulo constante $T$ e é tangente à corda em cada ponto;</li>
+                    <li>a corda se afasta pouco do eixo, de modo que a inclinação $y'(x)$ é pequena;</li>
+                    <li>o peso é desprezível diante da tração.</li>
+                </ul>
+
+                <figure class="lecture-figure" id="fig-1-2-3">
+                    <svg viewBox="0 0 640 268" role="img" aria-label="Corda presa em x = 0 e x = L, com o pedaço entre x e x + Δx destacado, as trações T tangentes nas duas pontas com ângulos θ₁ e θ₂ e a resultante F apontando para o eixo">
+<defs><marker id="seta-1-2-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="40" y1="236" x2="614" y2="236" class="fig-axis" marker-end="url(#seta-1-2-3)"/>
+<line x1="60" y1="250" x2="60" y2="34" class="fig-axis" marker-end="url(#seta-1-2-3)"/>
+<text x="608" y="256" class="fig-label fig-it">x</text>
+<text x="44" y="44" class="fig-label fig-it">y</text>
+<text x="48" y="255" text-anchor="middle" class="fig-label fig-small">0</text>
+<text x="580" y="255" text-anchor="middle" class="fig-label fig-it">L</text>
+<circle cx="60" cy="236" r="3.5" class="fig-arrowhead"/>
+<circle cx="580" cy="236" r="3.5" class="fig-arrowhead"/>
+<path d="M60,236 L64.3,232.1 L68.7,228.1 L73,224.2 L77.3,220.3 L81.7,216.4 L86,212.5 L90.3,208.7 L94.7,204.8 L99,201 L103.3,197.2 L107.7,193.4 L112,189.6 L116.3,185.9 L120.7,182.2 L125,178.6 L129.3,175 L133.7,171.4 L138,167.9 L142.3,164.4 L146.7,161 L151,157.6 L155.3,154.3 L159.7,151 L164,147.8 L168.3,144.7 L172.7,141.6 L177,138.6 L181.3,135.6 L185.7,132.7 L190,129.9 L194.3,127.2 L198.7,124.5 L203,121.9 L207.3,119.4 L211.7,117 L216,114.6 L220.3,112.4 L224.7,110.2 L229,108.1 L233.3,106.1 L237.7,104.2 L242,102.3 L246.3,100.6 L250.7,99 L255,97.4 L259.3,96 L263.7,94.6 L268,93.3 L272.3,92.2 L276.7,91.1 L281,90.1 L285.3,89.3 L289.7,88.5 L294,87.8 L298.3,87.3 L302.7,86.8 L307,86.5 L311.3,86.2 L315.7,86.1 L320,86 L324.3,86.1 L328.7,86.2 L333,86.5 L337.3,86.8 L341.7,87.3 L346,87.8 L350.3,88.5 L354.7,89.3 L359,90.1 L363.3,91.1 L367.7,92.2 L372,93.3 L376.3,94.6 L380.7,96 L385,97.4 L389.3,99 L393.7,100.6 L398,102.3 L402.3,104.2 L406.7,106.1 L411,108.1 L415.3,110.2 L419.7,112.4 L424,114.6 L428.3,117 L432.7,119.4 L437,121.9 L441.3,124.5 L445.7,127.2 L450,129.9 L454.3,132.7 L458.7,135.6 L463,138.6 L467.3,141.6 L471.7,144.7 L476,147.8 L480.3,151 L484.7,154.3 L489,157.6 L493.3,161 L497.7,164.4 L502,167.9 L506.3,171.4 L510.7,175 L515,178.6 L519.3,182.2 L523.7,185.9 L528,189.6 L532.3,193.4 L536.7,197.2 L541,201 L545.3,204.8 L549.7,208.7 L554,212.5 L558.3,216.4 L562.7,220.3 L567,224.2 L571.3,228.1 L575.7,232.1 L580,236" class="fig-guide"/>
+<path d="M160,150.8 L162.4,149 L164.8,147.2 L167.2,145.5 L169.6,143.8 L172,142.1 L174.4,140.4 L176.8,138.7 L179.2,137.1 L181.6,135.5 L184,133.8 L186.4,132.3 L188.8,130.7 L191.2,129.2 L193.6,127.7 L196,126.2 L198.4,124.7 L200.8,123.2 L203.2,121.8 L205.6,120.4 L208,119 L210.4,117.7 L212.8,116.4 L215.2,115.1 L217.6,113.8 L220,112.6 L222.4,111.3 L224.8,110.1 L227.2,109 L229.6,107.8 L232,106.7 L234.4,105.6 L236.8,104.6 L239.2,103.5 L241.6,102.5 L244,101.5 L246.4,100.6 L248.8,99.7 L251.2,98.8 L253.6,97.9 L256,97.1" class="fig-curve" style="stroke-width: 4"/>
+<line x1="160" y1="150.8" x2="160" y2="236" class="fig-guide"/>
+<text x="160" y="255" text-anchor="middle" class="fig-label fig-small">x</text>
+<circle cx="160" cy="150.8" r="3.5" class="fig-arrowhead"/>
+<line x1="256" y1="97.1" x2="256" y2="236" class="fig-guide"/>
+<text x="256" y="255" text-anchor="middle" class="fig-label fig-small">x + Δx</text>
+<circle cx="256" cy="97.1" r="3.5" class="fig-arrowhead"/>
+<line x1="160" y1="150.8" x2="76.6" y2="213" class="fig-shape" marker-end="url(#seta-1-2-3)"/>
+<line x1="160" y1="150.8" x2="86" y2="150.8" class="fig-guide"/>
+<path d="M116,150.8 L116.1,153.1 L116.3,155.5 L116.6,157.8 L117,160.1 L117.6,162.4 L118.2,164.6 L119,166.9 L120,169 L121,171.1 L122.1,173.2 L123.4,175.2 L124.7,177.1" class="fig-axis"/>
+<text x="105" y="174.1" text-anchor="middle" class="fig-label fig-small">θ₁</text>
+<text x="66.6" y="217" text-anchor="middle" class="fig-label fig-it">T</text>
+<line x1="256" y1="97.1" x2="354.4" y2="63.4" class="fig-shape" marker-end="url(#seta-1-2-3)"/>
+<line x1="256" y1="97.1" x2="330" y2="97.1" class="fig-guide"/>
+<path d="M300,97.1 L300,95.9 L299.9,94.7 L299.9,93.5 L299.7,92.3 L299.6,91.1 L299.4,89.9 L299.2,88.7 L298.9,87.5 L298.7,86.3 L298.4,85.2 L298,84 L297.6,82.8" class="fig-axis"/>
+<text x="342.8" y="87.7" text-anchor="middle" class="fig-label fig-small">θ₂</text>
+<text x="364.4" y="59.4" text-anchor="middle" class="fig-label fig-it">T</text>
+<line x1="208" y1="127" x2="208" y2="177" class="fig-curve" marker-end="url(#seta-1-2-3)"/>
+<text x="216" y="169" class="fig-label fig-it">F</text>
+</svg>
+                    <figcaption><strong>Figura 1.2.3.</strong> Um pedaço da corda entre $x$ e $x + \Delta x$. A tração tem o mesmo módulo $T$ nas duas pontas, mas direções diferentes. É essa diferença de direção que produz uma força resultante apontando para o eixo de rotação.</figcaption>
+                </figure>
+
+                <p>Consideremos o pedaço de corda entre $x$ e $x + \Delta x$. Nas pontas, a tangente faz com o eixo os ângulos $\theta_1$ e $\theta_2$. A corda à direita puxa o pedaço para cima com $T\operatorname{sen}\theta_2$ e a corda à esquerda o puxa para baixo com $T\operatorname{sen}\theta_1$. A resultante na direção $y$ é</p>
+                <p>$$ F = T\operatorname{sen}\theta_2 - T\operatorname{sen}\theta_1. $$</p>
+                <p>Para ângulos pequenos, $\operatorname{sen}\theta \approx \operatorname{tg}\theta$, e a tangente do ângulo é a inclinação da corda. Então</p>
+                <p>$$ F \approx T\bigl[\,y'(x + \Delta x) - y'(x)\,\bigr]. $$</p>
+                <p>Por outro lado, cada ponto da corda descreve uma circunferência de raio $y$, e a aceleração, de módulo $\omega^2 y$, aponta para o eixo, isto é, no sentido negativo de $y$. A massa do pedaço é aproximadamente $\rho\,\Delta x$. A segunda lei de Newton dá</p>
+                <p>$$ T\bigl[\,y'(x + \Delta x) - y'(x)\,\bigr] \approx -(\rho\,\Delta x)\,\omega^2 y. $$</p>
+                <p>Dividindo por $\Delta x$ e fazendo $\Delta x \to 0$, o quociente à esquerda tende à derivada de $y'$, e chegamos a</p>
+                <p>$$ T\,\frac{d^2 y}{dx^2} + \rho\,\omega^2 y = 0. \tag{1.2.8} $$</p>
+
+                <p>As pontas estão presas ao eixo, o que dá as condições</p>
+                <p>$$ y(0) = 0, \qquad y(L) = 0. $$</p>
+                <p>Elas são diferentes das condições da pedra e da mola. Lá, posição e velocidade eram dadas no <em>mesmo</em> instante. Aqui a função é dada em <em>dois</em> pontos, as extremidades do intervalo. São <em>condições de contorno</em>, e essa troca muda o comportamento do problema.</p>
+
+                <div class="definition-box observacao" id="obs-1-2-9">
+                    <p><strong>Observação 1.2.9 (Nem toda velocidade serve).</strong> A função $y = 0$, a corda esticada sobre o eixo, satisfaz (1.2.8) e as condições de contorno para qualquer $\omega$. Procuremos uma solução não nula da forma $y = A\operatorname{sen}\dfrac{\pi x}{L}$, com $A \ne 0$, que se anula nas duas pontas. Como $y'' = -\dfrac{\pi^2}{L^2}\,y$, a equação (1.2.8) fica</p>
+                    <p>$$ \left(-T\,\frac{\pi^2}{L^2} + \rho\,\omega^2\right) y = 0, $$</p>
+                    <p>e isso só vale para todo $x$ se</p>
+                    <p>$$ \omega = \frac{\pi}{L}\sqrt{\frac{T}{\rho}}. $$</p>
+                    <p>Com essa velocidade, a corda pode manter a forma de um arco de seno, e o modelo não determina a amplitude $A$. Um problema de contorno pode, portanto, ter infinitas soluções para certos valores dos parâmetros. O caso geral é tratado em <a href="../[4] - Teoria das Equações Lineares de Ordem Superior/[01] - Problemas de Valor Inicial e de Contorno.html">5.1</a>.</p>
+                </div>
+
+                <h2 id="mesma-equacao">Uma equação, três modelos</h2>
+
+                <p>A mola, o pêndulo para ângulos pequenos e a corda girante levam à mesma equação. Basta trocar o nome das variáveis e o significado da constante:</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Modelo</th><th>Equação</th><th>Função procurada</th><th>Constante que multiplica a função</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Massa-mola</td><td>$x'' + \dfrac{k}{m}\,x = 0$</td><td>deslocamento $x(t)$</td><td>$k/m$</td></tr>
+                            <tr><td>Pêndulo linearizado</td><td>$\theta'' + \dfrac{g}{l}\,\theta = 0$</td><td>ângulo $\theta(t)$</td><td>$g/l$</td></tr>
+                            <tr><td>Corda girante</td><td>$y'' + \dfrac{\rho\,\omega^2}{T}\,y = 0$</td><td>forma da corda $y(x)$</td><td>$\rho\,\omega^2/T$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Na tabela, o $\omega$ da corda é a velocidade angular com que ela gira, e não a constante $\omega$ da mola. Quem souber resolver uma dessas equações sabe resolver as três, e por isso vale a pena estudar equações diferenciais pela forma, e não pelo problema de origem. No próximo tópico, <a href="[03] - Modelos de Circuitos, Resfriamento, Escoamento e Crescimento.html">1.3</a>, montamos modelos fora da mecânica, e algumas equações voltarão a se repetir.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 1.2.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[03] - Modelos de Circuitos, Resfriamento, Escoamento e Crescimento.html">1.3 Modelos de Circuitos, Resfriamento, Escoamento e Crescimento</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Terminologia e Definições Básicas.html" class="page-nav__btn page-nav__btn--prev" title="1.1 Terminologia e Definições Básicas">
@@ -253,6 +585,18 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#modelos-da-mecanica">Modelos da Mecânica</a></li>
+                    <li><a href="#introducao">Introdução</a></li>
+                    <li><a href="#modelo">O que é um modelo matemático</a></li>
+                    <li><a href="#queda-livre">Corpo em queda livre</a></li>
+                    <li><a href="#massa-mola">Sistema massa-mola</a></li>
+                    <li><a href="#unidades">Unidades</a></li>
+                    <li><a href="#pendulo">Pêndulo simples</a>
+                        <ul>
+                            <li><a href="#linearizacao">A aproximação para pequenas oscilações</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#corda">Corda girante</a></li>
+                    <li><a href="#mesma-equacao">Uma equação, três modelos</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
