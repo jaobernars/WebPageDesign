@@ -230,11 +230,137 @@
             <div class="prose">
 
                 <h1 id="comprimento-de-arco">6.3 Integral em Relação ao Comprimento de Arco</h1>
-                <p class="lead">Integrar uma função escalar ao longo de uma curva: comprimento, massa de um fio e valor médio sobre a curva.</p>
+                <p class="lead">Como integrar uma função real ao longo de uma curva e calcular o comprimento, a massa e o momento de inércia de um fio.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="definicao">Definição</h2>
+                <p>Um fio fino tem a forma de uma curva $\gamma : [a, b] \to \mathbb{R}^3$ de classe $C^1$, e a massa por unidade de comprimento no ponto $X$ é $\delta(X)$. Para calcular a massa, dividimos o fio em
+                    arcos pequenos. O arco entre $\gamma(t)$ e $\gamma(t + \Delta t)$ tem comprimento</p>
+                <p>$$ \Delta s = \int_t^{t + \Delta t} \|\gamma'(u)\|\,du \approx \|\gamma'(t)\|\,\Delta t $$</p>
+                <p>(<a href="#fig-6-3-1">Figura 6.3.1</a>), e a sua massa é aproximadamente $\delta(\gamma(t))\,\|\gamma'(t)\|\,\Delta t$. Somando as massas dos arcos e passando ao limite, chegamos à integral de
+                    $\delta(\gamma(t))\,\|\gamma'(t)\|$ em $[a, b]$. A mesma construção serve para qualquer função contínua.</p>
+
+                <figure class="lecture-figure" id="fig-6-3-1">
+                    <svg viewBox="0 0 640 255" role="img" aria-label="Figura 6.3.1: uma curva com um arco pequeno destacado e o vetor tangente multiplicado por delta t no início do arco">
+<defs><marker id="seta-6-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M90,235 L95.5,230.8 L101,226.7 L106.5,222.5 L112,218.4 L117.5,214.3 L123,210.1 L128.5,206 L134,201.9 L139.5,197.9 L145,193.8 L150.5,189.8 L156,185.8 L161.5,181.8 L167,177.9 L172.5,174 L178,170.1 L183.5,166.2 L189,162.4 L194.5,158.7 L200,155 L205.5,151.3 L211,147.7 L216.5,144.1 L222,140.6 L227.5,137.1 L233,133.7 L238.5,130.3 L244,127 L249.5,123.8 L255,120.6 L260.5,117.5 L266,114.4 L271.5,111.5 L277,108.6 L282.5,105.7 L288,103 L293.5,100.3 L299,97.6 L304.5,95.1 L310,92.7 L315.5,90.3 L321,88 L326.5,85.8 L332,83.6 L337.5,81.6 L343,79.6 L348.5,77.8 L354,76 L359.5,74.3 L365,72.7 L370.5,71.2 L376,69.8 L381.5,68.5 L387,67.2 L392.5,66.1 L398,65 L403.5,64.1 L409,63.3 L414.5,62.5 L420,61.9 L425.5,61.3 L431,60.8 L436.5,60.5 L442,60.2 L447.5,60.1 L453,60 L458.5,60 L464,60.2 L469.5,60.4 L475,60.7 L480.5,61.2 L486,61.7 L491.5,62.3 L497,63 L502.5,63.9 L508,64.8 L513.5,65.8 L519,66.9 L524.5,68.1 L530,69.4" class="fig-axis"/>
+<path d="M222,140.6 L225,138.7 L227.9,136.8 L230.9,135 L233.9,133.1 L236.8,131.3 L239.8,129.5 L242.8,127.7 L245.8,126 L248.7,124.2 L251.7,122.5 L254.7,120.8 L257.6,119.1 L260.6,117.4 L263.6,115.8 L266.6,114.1 L269.5,112.5 L272.5,110.9 L275.5,109.4 L278.4,107.8 L281.4,106.3 L284.4,104.8 L287.3,103.3 L290.3,101.8 L293.3,100.4 L296.2,98.9 L299.2,97.5 L302.2,96.2 L305.2,94.8 L308.1,93.5 L311.1,92.2 L314.1,90.9 L317,89.6 L320,88.4 L323,87.2 L325.9,86 L328.9,84.8 L331.9,83.7 L334.9,82.6 L337.8,81.5 L340.8,80.4" class="fig-curve" style="stroke-width: 4"/>
+<line x1="222" y1="140.6" x2="340.8" y2="65" class="fig-guide" marker-end="url(#seta-6-3-1)"/>
+<circle cx="222" cy="140.6" r="4.5" class="fig-arrowhead"/>
+<circle cx="340.8" cy="80.4" r="4.5" class="fig-arrowhead"/>
+<text x="230" y="158.6" class="fig-label">γ(t)</text>
+<text x="346.8" y="102.4" class="fig-label">γ(t + Δt)</text>
+<text x="299.7" y="123.2" class="fig-label fig-it">Δs</text>
+<text x="326.8" y="59" text-anchor="end" class="fig-label">γ′(t) Δt</text>
+<text x="539" y="74.4" class="fig-label fig-it">γ</text>
+</svg>
+                    <figcaption><strong>Figura 6.3.1.</strong> O arco entre $\gamma(t)$ e $\gamma(t + \Delta t)$, de comprimento $\Delta s$, e o vetor $\gamma'(t)\,\Delta t$, de comprimento
+                        $\|\gamma'(t)\|\,\Delta t$. Os dois comprimentos são próximos quando $\Delta t$ é pequeno.</figcaption>
+                </figure>
+
+                <div class="definition-box" id="def-6-3-1">
+                    <p><strong>Definição 6.3.1 (Integral em relação ao comprimento de arco).</strong> Sejam $\gamma : [a, b] \to \mathbb{R}^n$ uma curva de classe $C^1$ e $f$ uma função real contínua na imagem de
+                        $\gamma$. A integral de $f$ sobre $\gamma$ <em>em relação ao comprimento de arco</em> é dada por</p>
+                    <p>$$ \int_\gamma f\,ds = \int_a^b f(\gamma(t))\,\|\gamma'(t)\|\,dt. \tag{6.3.1} $$</p>
+                </div>
+
+                <p>Se $f$ é a função constante $1$, a integral é o comprimento da curva:</p>
+                <p>$$ L = \int_\gamma ds = \int_a^b \|\gamma'(t)\|\,dt. \tag{6.3.2} $$</p>
+                <p>Se $\gamma$ é <a href="[02] - Mudança de Parâmetro e Curvas C¹ por Partes.html#def-6-2-4">de classe $C^1$ por partes</a>, somamos as integrais nos pedaços.</p>
+
+                <div class="definition-box teorema" id="teo-6-3-2">
+                    <p><strong>Teorema 6.3.2.</strong> Se $\gamma_2$ é obtida de $\gamma_1$ por uma <a href="[02] - Mudança de Parâmetro e Curvas C¹ por Partes.html#def-6-2-1">mudança de parâmetro</a>, que pode
+                        conservar ou inverter a orientação, então</p>
+                    <p>$$ \int_{\gamma_2} f\,ds = \int_{\gamma_1} f\,ds. $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Seja $\gamma_2(u) = \gamma_1(g(u))$, com $c \le u \le d$. Então $\|\gamma_2'(u)\| = \|\gamma_1'(g(u))\|\,|g'(u)|$. Se $g' \gt 0$ em $(c, d)$, a substituição $t = g(u)$ dá a
+                    igualdade, como no <a href="[02] - Mudança de Parâmetro e Curvas C¹ por Partes.html#teo-6-2-2">Teorema 6.2.2</a>. Se $g' \lt 0$, temos $|g'(u)| = -g'(u)$, $g(c) = b$ e $g(d) = a$, e</p>
+                <p>$$ \int_{\gamma_2} f\,ds = -\int_b^a f(\gamma_1(t))\,\|\gamma_1'(t)\|\,dt = \int_{\gamma_1} f\,ds. \qquad \blacksquare $$</p>
+
+                <p>A massa e o comprimento de um fio não dependem, portanto, do sentido em que o percorremos. Já a integral de linha de um campo vetorial troca de sinal quando invertemos a orientação.</p>
+
+                <div class="definition-box exemplo" id="ex-6-3-3">
+                    <p><strong>Exemplo 6.3.3 (Uma circunferência).</strong> (Adaptado do Exemplo 1 da seção 6.5 do G3.) Calcule $\int_\gamma (x^2 + y^2)\,ds$, em que $\gamma(t) = (R\cos t, R\operatorname{sen} t)$, com $0 \le t \le 2\pi$ e $R \gt 0$.</p>
+                    <p><em>Solução.</em> Temos $\|\gamma'(t)\| = \sqrt{R^2\operatorname{sen}^2 t + R^2\cos^2 t} = R$, e o integrando vale $R^2$ em toda a curva. Portanto</p>
+                    <p>$$ \int_\gamma (x^2 + y^2)\,ds = \int_0^{2\pi} R^2 \cdot R\,dt = 2\pi R^3, $$</p>
+                    <p>que é o valor constante $R^2$ vezes o comprimento $2\pi R$.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-6-3-4">
+                    <p><strong>Exemplo 6.3.4 (Comprimento de uma volta de hélice).</strong> Calcule o comprimento de $\gamma(t) = (a\cos t, a\operatorname{sen} t, bt)$, com $0 \le t \le 2\pi$, $a \gt 0$ e
+                        $b \gt 0$.</p>
+                    <p><em>Solução.</em> Como $\gamma'(t) = (-a\operatorname{sen} t, a\cos t, b)$, temos $\|\gamma'(t)\| = \sqrt{a^2 + b^2}$, e</p>
+                    <p>$$ L = \int_0^{2\pi} \sqrt{a^2 + b^2}\,dt = 2\pi\sqrt{a^2 + b^2}. $$</p>
+                    <p>A hélice está sobre um cilindro de raio $a$. Se abrimos o cilindro num plano, uma volta da hélice vira a hipotenusa de um triângulo retângulo de catetos $2\pi a$, o comprimento da
+                        circunferência, e $2\pi b$, a altura subida. O teorema de Pitágoras dá o mesmo comprimento.</p>
+                </div>
+
+                <h2 id="fios">Massa, centro de massa e momento de inércia de um fio</h2>
+                <p>Seja $\delta$ a <em>densidade linear</em> do fio, contínua e não negativa, em $\text{kg/m}$. As definições repetem as de
+                    <a href="../[4] - Integrais Triplas/[05] - Centro de Massa e Momento de Inércia.html">5.5</a>, com integrais em relação ao comprimento de arco.</p>
+
+                <div class="definition-box" id="def-6-3-5">
+                    <p><strong>Definição 6.3.5.</strong> A <em>massa</em> do fio é</p>
+                    <p>$$ M = \int_\gamma \delta\,ds. \tag{6.3.3} $$</p>
+                    <p>Se $M \gt 0$, o <em>centro de massa</em> é o ponto $(x_c, y_c, z_c)$ dado por</p>
+                    <p>$$ \begin{aligned} x_c &= \frac1M \int_\gamma x\,\delta\,ds, \qquad y_c = \frac1M \int_\gamma y\,\delta\,ds, \\ z_c &= \frac1M \int_\gamma z\,\delta\,ds. \end{aligned} \tag{6.3.4} $$</p>
+                    <p>O <em>momento de inércia</em> em relação a um eixo é</p>
+                    <p>$$ I = \int_\gamma r^2\,\delta\,ds, \tag{6.3.5} $$</p>
+                    <p>em que $r(x, y, z)$ é a distância do ponto $(x, y, z)$ ao eixo.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-6-3-6">
+                    <p><strong>Exemplo 6.3.6 (Massa de um fio parabólico).</strong> Calcule a massa do fio $\gamma(t) = (t, t^2, 0)$, com $0 \le t \le 1$ e densidade linear $\delta(x, y, z) = x$.</p>
+                    <p><em>Solução.</em> Temos $\gamma'(t) = (1, 2t, 0)$ e $\|\gamma'(t)\| = \sqrt{1 + 4t^2}$. Sobre o fio, a densidade é $t$. Como $t\sqrt{1 + 4t^2}$ é a derivada de
+                        $\frac{(1 + 4t^2)^{3/2}}{12}$,</p>
+                    <p>$$ M = \int_0^1 t\sqrt{1 + 4t^2}\,dt = \left[ \frac{(1 + 4t^2)^{3/2}}{12} \right]_0^1 = \frac{5\sqrt5 - 1}{12} \approx 0{,}848. $$</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-6-3-7">
+                    <p><strong>Exemplo 6.3.7 (Um fio semicircular).</strong> Determine o centro de massa de um fio homogêneo com a forma da semicircunferência $x^2 + y^2 = R^2$, $y \ge 0$, no plano $xy$.</p>
+                    <p><em>Solução.</em> Seja $k$ a densidade. Tomamos $\gamma(t) = (R\cos t, R\operatorname{sen} t, 0)$, com $0 \le t \le \pi$, e $\|\gamma'(t)\| = R$. A massa é $M = k\pi R$. O fio está no plano $xy$,
+                        e $z_c = 0$. Além disso,</p>
+                    <p>$$ \begin{aligned} \int_\gamma x\,k\,ds &= kR^2 \int_0^\pi \cos t\,dt = 0, \\ \int_\gamma y\,k\,ds &= kR^2 \int_0^\pi \operatorname{sen} t\,dt = 2kR^2. \end{aligned} $$</p>
+                    <p>Logo $x_c = 0$ e $y_c = \frac{2kR^2}{k\pi R} = \frac{2R}{\pi} \approx 0{,}637\,R$. Para o
+                        <a href="../[3] - Mudança de Variáveis na Integral Dupla/[04] - Massa e Centro de Massa.html#ex-4-4-5">semidisco homogêneo</a> do mesmo raio, tínhamos $y_c \approx 0{,}424\,R$. No fio, toda a
+                        massa está à distância $R$ da origem, e o centro de massa fica mais alto.</p>
+                </div>
+
+                <div class="definition-box aplicacao" id="apl-6-3-8">
+                    <p><strong>Aplicação 6.3.8 (Um anel).</strong> (Adaptado do Exemplo 3 e do exercício 4 da seção 6.5 do G3.) Um anel fino e homogêneo tem raio $R = 0{,}30\ \text{m}$ e densidade linear $k = 0{,}25\ \text{kg/m}$. Calcule a massa e os momentos de inércia em
+                        relação ao eixo perpendicular ao plano do anel que passa pelo centro e em relação a um diâmetro. (Dados ilustrativos.)</p>
+                    <p>Pomos o anel no plano $xy$, com centro na origem. A massa é $M = 2\pi kR \approx 0{,}47\ \text{kg}$. Todos os pontos do anel estão à distância $R$ do eixo $z$. Por isso</p>
+                    <p>$$ I_z = \int_\gamma (x^2 + y^2)\,k\,ds = R^2 \int_\gamma k\,ds = MR^2 \approx 0{,}042\ \text{kg}\cdot\text{m}^2. $$</p>
+                    <p>Para os eixos $x$ e $y$, que contêm diâmetros, os quadrados das distâncias aos pontos do anel são $y^2$ e $x^2$. Assim, $I_x + I_y = I_z$. Por simetria, $I_x$ e $I_y$ são iguais. Logo</p>
+                    <p>$$ I_x = \frac12 MR^2 \approx 0{,}021\ \text{kg}\cdot\text{m}^2. $$</p>
+                    <p>Se o anel rola por uma rampa como a da
+                        <a href="../[4] - Integrais Triplas/[05] - Centro de Massa e Momento de Inércia.html#apl-5-5-9">Aplicação 5.5.9</a>, temos $\beta = \frac{I_z}{MR^2} = 1$. Depois de descer $H = 0{,}50\ \text{m}$, a
+                        velocidade é $\sqrt{gH} \approx 2{,}2\ \text{m/s}$. Ele chega depois da bola e do cilindro.</p>
+                </div>
+
+                <h2 id="componente-tangencial">Relação com a integral de um campo vetorial</h2>
+                <p>Se $\gamma'(t) \ne \vec 0$, o vetor $\vec T(t) = \frac{\gamma'(t)}{\|\gamma'(t)\|}$ é unitário, tangente à curva, e aponta no sentido do percurso. O número $\vec F(\gamma(t)) \cdot \vec T(t)$ é a
+                    <em>componente tangencial</em> de $\vec F$ no ponto $\gamma(t)$.</p>
+
+                <div class="definition-box teorema" id="teo-6-3-9">
+                    <p><strong>Teorema 6.3.9.</strong> Sejam $\vec F$ um campo vetorial contínuo no aberto $\Omega$ do $\mathbb{R}^n$ e $\gamma : [a, b] \to \Omega$ uma curva injetora de classe $C^1$, com
+                        $\gamma'(t) \ne \vec 0$ para todo $t$. Então</p>
+                    <p>$$ \int_\gamma \vec F \cdot d\vec r = \int_\gamma \vec F \cdot \vec T\,ds. \tag{6.3.6} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Como $\gamma$ é injetora, a cada ponto da curva corresponde um único $t$, e $\vec F \cdot \vec T$ é uma função contínua bem definida na imagem de $\gamma$. Como
+                    $\gamma'(t) = \|\gamma'(t)\|\,\vec T(t)$,</p>
+                <p>$$ \int_\gamma \vec F \cdot d\vec r = \int_a^b \vec F(\gamma(t)) \cdot \vec T(t)\,\|\gamma'(t)\|\,dt = \int_\gamma \vec F \cdot \vec T\,ds. \qquad \blacksquare $$</p>
+
+                <p>A igualdade também vale para uma curva fechada que só repete o ponto inicial no final, porque um ponto não altera a integral. No
+                    <a href="[01] - Integral de Linha de um Campo Vetorial.html#ex-6-1-3">Exemplo 6.1.3</a>, o campo $(-y, x)$ tem componente tangencial constante, igual a $R$, na circunferência de raio $R$. A
+                    integral é $R$ vezes o comprimento $2\pi R$, e reencontramos $2\pi R^2$.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seção 6.5.</li>
+                </ol>
+                <p>Próximo: <a href="../../Listas de Exercícios/[06] - 6ª Lista de Exercícios.html">6ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Mudança de Parâmetro e Curvas C¹ por Partes.html" class="page-nav__btn page-nav__btn--prev" title="6.2 Mudança de Parâmetro e Curvas C¹ por Partes">
@@ -254,6 +380,9 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#comprimento-de-arco">Integral em Relação ao Comprimento de Arco</a></li>
+                    <li><a href="#definicao">Definição</a></li>
+                    <li><a href="#fios">Massa, centro de massa e momento de inércia de um fio</a></li>
+                    <li><a href="#componente-tangencial">Relação com a integral de um campo vetorial</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

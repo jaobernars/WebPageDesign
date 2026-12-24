@@ -230,11 +230,124 @@
             <div class="prose">
 
                 <h1 id="mudanca-de-parametro">6.2 Mudança de Parâmetro e Curvas C¹ por Partes</h1>
-                <p class="lead">Por que a integral de linha não depende da parametrização, só da orientação, e como integrar sobre curvas feitas de pedaços.</p>
+                <p class="lead">O que acontece com a integral de linha quando mudamos a parametrização da curva, e como integrar sobre curvas com vértices.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="parametrizacoes">Parametrizações de uma mesma curva</h2>
+                <p>A integral de linha foi definida em <a href="[01] - Integral de Linha de um Campo Vetorial.html#def-6-1-1">(6.1.1)</a> com uma parametrização $\gamma$. O mesmo caminho pode ser percorrido mais
+                    depressa, mais devagar ou no sentido contrário. Vamos comparar as integrais nesses casos.</p>
+
+                <div class="definition-box" id="def-6-2-1">
+                    <p><strong>Definição 6.2.1 (Mudança de parâmetro).</strong> Sejam $\gamma_1 : [a, b] \to \mathbb{R}^n$ e $\gamma_2 : [c, d] \to \mathbb{R}^n$ curvas de classe $C^1$. Suponhamos que</p>
+                    <p>$$ \gamma_2(u) = \gamma_1(g(u)), \qquad c \le u \le d, $$</p>
+                    <p>em que $g : [c, d] \to \mathbb{R}$ é de classe $C^1$ e tem imagem $[a, b]$. Dizemos que $\gamma_2$ é obtida de $\gamma_1$ por uma <em>mudança de parâmetro que conserva a orientação</em> se
+                        $g'(u) \gt 0$ em $(c, d)$, e por uma <em>mudança de parâmetro que inverte a orientação</em> se $g'(u) \lt 0$ em $(c, d)$.</p>
+                </div>
+
+                <p>No primeiro caso, $g$ é crescente, com $g(c) = a$ e $g(d) = b$, e as duas curvas têm o mesmo ponto inicial e o mesmo ponto final. No segundo, $g$ é decrescente, com $g(c) = b$ e $g(d) = a$, e
+                    $\gamma_2$ começa onde $\gamma_1$ termina.</p>
+
+                <div class="definition-box teorema" id="teo-6-2-2">
+                    <p><strong>Teorema 6.2.2.</strong> Sejam $\vec F$ um campo vetorial contínuo no aberto $\Omega$ do $\mathbb{R}^n$ e $\gamma_1$ e $\gamma_2$ curvas de classe $C^1$ em $\Omega$.</p>
+                    <p>(a) Se $\gamma_2$ é obtida de $\gamma_1$ por uma mudança de parâmetro que conserva a orientação, então</p>
+                    <p>$$ \int_{\gamma_2} \vec F \cdot d\vec r = \int_{\gamma_1} \vec F \cdot d\vec r. $$</p>
+                    <p>(b) Se a mudança de parâmetro inverte a orientação, então</p>
+                    <p>$$ \int_{\gamma_2} \vec F \cdot d\vec r = -\int_{\gamma_1} \vec F \cdot d\vec r. $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Pela regra da cadeia, $\gamma_2'(u) = g'(u)\,\gamma_1'(g(u))$. Fazendo $t = g(u)$, $dt = g'(u)\,du$, obtemos</p>
+                <p>$$ \begin{aligned} \int_{\gamma_2} \vec F \cdot d\vec r &= \int_c^d \vec F(\gamma_1(g(u))) \cdot \gamma_1'(g(u))\,g'(u)\,du \\
+                    &= \int_{g(c)}^{g(d)} \vec F(\gamma_1(t)) \cdot \gamma_1'(t)\,dt. \end{aligned} $$</p>
+                <p>Em (a), os limites são $a$ e $b$, e a última integral é a de $\vec F$ sobre $\gamma_1$. Em (b), os limites são $b$ e $a$, e trocá-los muda o sinal. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-6-2-3">
+                    <p><strong>Exemplo 6.2.3 (Três parametrizações de um segmento).</strong> Calcule $\int xy\,dx + x\,dy$ sobre as curvas $\gamma_1(t) = (2t, t)$, $\gamma_2(u) = (2u^2, u^2)$ e
+                        $\gamma_3(u) = (2 - 2u, 1 - u)$, com os parâmetros em $[0, 1]$.</p>
+                    <p><em>Solução.</em> As três percorrem o segmento de extremos $(0, 0)$ e $(2, 1)$. Para a primeira,</p>
+                    <p>$$ \int_{\gamma_1} xy\,dx + x\,dy = \int_0^1 (2t^2 \cdot 2 + 2t)\,dt = \frac43 + 1 = \frac73. $$</p>
+                    <p>A segunda é obtida da primeira com $g(u) = u^2$, que tem derivada positiva em $(0, 1)$. O teorema garante o mesmo valor, e a conta confirma:</p>
+                    <p>$$ \int_{\gamma_2} xy\,dx + x\,dy = \int_0^1 (2u^4 \cdot 4u + 2u^2 \cdot 2u)\,du = \frac43 + 1 = \frac73. $$</p>
+                    <p>A terceira é obtida da primeira com $g(u) = 1 - u$, que inverte a orientação. Pelo teorema, a integral é $-\frac73$.</p>
+                </div>
+
+                <p>Ter a mesma imagem não basta para que as integrais sejam iguais. A curva $\gamma(t) = (\cos t, \operatorname{sen} t)$ com $0 \le t \le 4\pi$ tem a mesma imagem que a de uma volta só, mas dá duas
+                    voltas na circunferência. A integral de $-y\,dx + x\,dy$ é $4\pi$ sobre ela e $2\pi$ sobre a de uma volta.</p>
+                <p>Quando damos apenas a imagem e o sentido de percurso, subentendemos uma parametrização que percorre a curva uma única vez, com $\gamma'(t) \ne \vec 0$. Se a curva não se cruza nem se fecha,
+                    duas parametrizações desse tipo, no mesmo sentido, são obtidas uma da outra por uma mudança de parâmetro que conserva a orientação, e a integral é a mesma.</p>
+
+                <h2 id="curvas-c1-por-partes">Curvas de classe $C^1$ por partes</h2>
+                <p>O contorno de um triângulo não tem vetor tangente nos vértices, mas é formado por três segmentos. Para integrar sobre curvas assim, somamos as integrais nos pedaços.</p>
+
+                <div class="definition-box" id="def-6-2-4">
+                    <p><strong>Definição 6.2.4 (Curva de classe $C^1$ por partes).</strong> Uma curva contínua $\gamma : [a, b] \to \mathbb{R}^n$ é de <em>classe $C^1$ por partes</em> se existem pontos
+                        $a = t_0 \lt t_1 \lt \dots \lt t_n = b$ tais que a restrição $\gamma_i$ de $\gamma$ a cada intervalo $[t_{i-1}, t_i]$ é de classe $C^1$. Se $\vec F$ é um campo contínuo num aberto que contém
+                        a imagem de $\gamma$, definimos</p>
+                    <p>$$ \int_\gamma \vec F \cdot d\vec r = \int_{\gamma_1} \vec F \cdot d\vec r + \dots + \int_{\gamma_n} \vec F \cdot d\vec r. \tag{6.2.1} $$</p>
+                </div>
+
+                <p>O valor não depende dos pontos de divisão escolhidos, porque dividir um intervalo em dois não altera a soma das integrais. Pelo Teorema 6.2.2, podemos parametrizar cada pedaço num intervalo à nossa escolha, desde que o sentido de percurso seja mantido. Para o segmento que vai do ponto $A$ ao ponto $B$, usamos</p>
+                <p>$$ \gamma(t) = A + t(B - A), \qquad 0 \le t \le 1. \tag{6.2.2} $$</p>
+                <p>Nos segmentos paralelos aos eixos a conta fica mais curta. Se $x$ é constante, a parcela com $dx$ é zero. Se $y$ é constante, a parcela com $dy$ é zero.</p>
+
+                <div class="definition-box exemplo" id="ex-6-2-5">
+                    <p><strong>Exemplo 6.2.5 (Uma poligonal).</strong> (Adaptado do Exemplo 2 da seção 6.4 do G3.) Calcule $\int_\gamma y\,dx + x^2\,dy$, em que $\gamma$ é a poligonal que vai de $(0, 0)$ a $(1, 0)$ e depois a $(1, 2)$.</p>
+                    <p><em>Solução.</em> No primeiro segmento, $y = 0$ e $dy = 0$, e a integral é zero. No segundo, tomamos $x = 1$ e $y = t$, com $0 \le t \le 2$. Como $dx = 0$,</p>
+                    <p>$$ \int_\gamma y\,dx + x^2\,dy = 0 + \int_0^2 1^2\,dt = 2. $$</p>
+                    <p>Sobre o segmento que liga diretamente $(0, 0)$ a $(1, 2)$, com $x = t$ e $y = 2t$, a integral é $\int_0^1 (2t + 2t^2)\,dt = \frac53$. Mais uma vez, o valor depende do caminho.</p>
+                </div>
+
+                <h2 id="curvas-fechadas">Curvas fechadas</h2>
+                <p>Uma curva $\gamma : [a, b] \to \mathbb{R}^n$ é <em>fechada</em> se $\gamma(a) = \gamma(b)$. Para indicar que a curva é fechada, podemos escrever $\oint_\gamma \vec F \cdot d\vec r$. O valor não depende do ponto em que começamos: se partimos de outro ponto, percorremos os mesmos pedaços em outra ordem, e a soma é a mesma.</p>
+                <p>A fronteira de um triângulo, de um retângulo ou de um disco é percorrida no <em>sentido anti-horário</em> quando a região fica sempre à esquerda de quem anda sobre ela.</p>
+
+                <div class="definition-box exemplo" id="ex-6-2-6">
+                    <p><strong>Exemplo 6.2.6 (A fronteira de um triângulo).</strong> (Adaptado do Exemplo 3 da seção 6.4 do G3.) Calcule $\oint_\gamma xy\,dx + x\,dy$, em que $\gamma$ é a fronteira do triângulo de vértices $(0, 0)$, $(2, 0)$ e $(0, 1)$,
+                        percorrida no sentido anti-horário.</p>
+                    <p><em>Solução.</em> Partimos da origem e percorremos os três lados na ordem da <a href="#fig-6-2-1">Figura 6.2.1</a>. Em $\gamma_1$, $y = 0$ e $dy = 0$, e a integral é zero. Em $\gamma_3$,
+                        $x = 0$, e a integral também é zero. Em $\gamma_2$, que vai de $(2, 0)$ a $(0, 1)$, a fórmula (6.2.2) dá $x = 2 - 2t$ e $y = t$, com $0 \le t \le 1$. Logo</p>
+                    <p>$$ \begin{aligned} \oint_\gamma xy\,dx + x\,dy &= \int_0^1 \big[ (2 - 2t)\,t\,(-2) + (2 - 2t) \big]\,dt \\ &= \int_0^1 (4t^2 - 6t + 2)\,dt = \frac43 - 3 + 2 = \frac13. \end{aligned} $$</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-6-2-1">
+                    <svg viewBox="0 0 640 255" role="img" aria-label="Figura 6.2.1: triângulo de vértices (0, 0), (2, 0) e (0, 1) com os três lados orientados no sentido anti-horário">
+<defs><marker id="seta-6-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M190.0,210.0 L460.0,210.0 L190.0,75.0 Z" class="fig-band"/>
+<line x1="156.2" y1="210" x2="541" y2="210" class="fig-axis" marker-end="url(#seta-6-2-1)"/>
+<line x1="190" y1="239.7" x2="190" y2="27.8" class="fig-axis" marker-end="url(#seta-6-2-1)"/>
+<text x="533" y="228" class="fig-label fig-it">x</text>
+<text x="174" y="35.8" class="fig-label fig-it">y</text>
+<path d="M190,210 L460,210 L190,75 Z" class="fig-curve"/>
+<line x1="325" y1="210" x2="335.8" y2="210" class="fig-curve" marker-end="url(#seta-6-2-1)"/>
+<line x1="325" y1="142.5" x2="314.2" y2="137.1" class="fig-curve" marker-end="url(#seta-6-2-1)"/>
+<line x1="190" y1="139.8" x2="190" y2="150.6" class="fig-curve" marker-end="url(#seta-6-2-1)"/>
+<circle cx="190" cy="210" r="3.5" class="fig-arrowhead"/>
+<circle cx="460" cy="210" r="3.5" class="fig-arrowhead"/>
+<circle cx="190" cy="75" r="3.5" class="fig-arrowhead"/>
+<text x="325" y="231" text-anchor="middle" class="fig-label fig-it">γ₁</text>
+<text x="335" y="134.5" class="fig-label fig-it">γ₂</text>
+<text x="179" y="149.2" text-anchor="end" class="fig-label fig-it">γ₃</text>
+<text x="460" y="231" text-anchor="middle" class="fig-label">(2, 0)</text>
+<text x="200" y="70" class="fig-label">(0, 1)</text>
+<text x="181" y="229" text-anchor="end" class="fig-label fig-it">O</text>
+</svg>
+                    <figcaption><strong>Figura 6.2.1.</strong> A fronteira do triângulo do Exemplo 6.2.6, percorrida no sentido anti-horário. A curva é de classe $C^1$ por partes, com vértices em
+                        $(0, 0)$, $(2, 0)$ e $(0, 1)$.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-6-2-7">
+                    <p><strong>Exemplo 6.2.7 (Uma integral que dá a área).</strong> Calcule $\oint_\gamma -y\,dx + x\,dy$, em que $\gamma$ é a fronteira do quadrado $0 \le x \le L$, $0 \le y \le L$, percorrida no
+                        sentido anti-horário.</p>
+                    <p><em>Solução.</em> No lado de baixo, $y = 0$ e $dy = 0$. No lado esquerdo, $x = 0$ e $dx = 0$. As duas integrais são iguais a zero. No lado direito, $x = L$ e $y$ vai de $0$ a $L$. No lado de
+                        cima, $y = L$ e $x$ vai de $L$ a $0$. Portanto</p>
+                    <p>$$ \oint_\gamma -y\,dx + x\,dy = \int_0^L L\,dy + \int_L^0 (-L)\,dx = L^2 + L^2 = 2L^2. $$</p>
+                    <p>O resultado é o dobro da área do quadrado. No <a href="[01] - Integral de Linha de um Campo Vetorial.html#ex-6-1-3">Exemplo 6.1.3</a>, a mesma integral sobre a circunferência de raio $R$ deu
+                        $2\pi R^2$, que é o dobro da área do disco. O teorema de Green, no tópico <a href="../[7] - Teorema de Green/[01] - Green para Retângulos.html">8.1</a>, explica esse resultado.</p>
+                </div>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seções 6.3 e 6.4.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[03] - Integral em Relação ao Comprimento de Arco.html">6.3 Integral em Relação ao Comprimento de Arco</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Integral de Linha de um Campo Vetorial.html" class="page-nav__btn page-nav__btn--prev" title="6.1 Integral de Linha de um Campo Vetorial">
@@ -254,6 +367,9 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#mudanca-de-parametro">Mudança de Parâmetro e Curvas C¹ por Partes</a></li>
+                    <li><a href="#parametrizacoes">Parametrizações de uma mesma curva</a></li>
+                    <li><a href="#curvas-c1-por-partes">Curvas de classe $C^1$ por partes</a></li>
+                    <li><a href="#curvas-fechadas">Curvas fechadas</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
