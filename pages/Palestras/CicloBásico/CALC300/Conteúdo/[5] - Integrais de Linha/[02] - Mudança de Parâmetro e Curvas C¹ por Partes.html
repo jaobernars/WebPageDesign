@@ -230,11 +230,11 @@
             <div class="prose">
 
                 <h1 id="mudanca-de-parametro">6.2 Mudança de Parâmetro e Curvas C¹ por Partes</h1>
-                <p class="lead">O que acontece com a integral de linha quando mudamos a parametrização da curva, e como integrar sobre curvas com vértices.</p>
+                <p class="lead">Como a integral de linha muda com a parametrização da curva e como integrar sobre curvas com vértices.</p>
 
                 <h2 id="parametrizacoes">Parametrizações de uma mesma curva</h2>
                 <p>A integral de linha foi definida em <a href="[01] - Integral de Linha de um Campo Vetorial.html#def-6-1-1">(6.1.1)</a> com uma parametrização $\gamma$. O mesmo caminho pode ser percorrido mais
-                    depressa, mais devagar ou no sentido contrário. Vamos comparar as integrais nesses casos.</p>
+                    depressa, mais devagar ou no sentido contrário.</p>
 
                 <div class="definition-box" id="def-6-2-1">
                     <p><strong>Definição 6.2.1 (Mudança de parâmetro).</strong> Sejam $\gamma_1 : [a, b] \to \mathbb{R}^n$ e $\gamma_2 : [c, d] \to \mathbb{R}^n$ curvas de classe $C^1$. Suponhamos que</p>
@@ -248,9 +248,9 @@
 
                 <div class="definition-box teorema" id="teo-6-2-2">
                     <p><strong>Teorema 6.2.2.</strong> Sejam $\vec F$ um campo vetorial contínuo no aberto $\Omega$ do $\mathbb{R}^n$ e $\gamma_1$ e $\gamma_2$ curvas de classe $C^1$ em $\Omega$.</p>
-                    <p>(a) Se $\gamma_2$ é obtida de $\gamma_1$ por uma mudança de parâmetro que conserva a orientação, então</p>
+                    <p>(a) Se uma mudança de parâmetro que conserva a orientação leva $\gamma_1$ em $\gamma_2$, as integrais são iguais:</p>
                     <p>$$ \int_{\gamma_2} \vec F \cdot d\vec r = \int_{\gamma_1} \vec F \cdot d\vec r. $$</p>
-                    <p>(b) Se a mudança de parâmetro inverte a orientação, então</p>
+                    <p>(b) Se a mudança de parâmetro inverte a orientação, a integral troca de sinal:</p>
                     <p>$$ \int_{\gamma_2} \vec F \cdot d\vec r = -\int_{\gamma_1} \vec F \cdot d\vec r. $$</p>
                 </div>
 
@@ -264,46 +264,50 @@
                         $\gamma_3(u) = (2 - 2u, 1 - u)$, com os parâmetros em $[0, 1]$.</p>
                     <p><em>Solução.</em> As três percorrem o segmento de extremos $(0, 0)$ e $(2, 1)$. Para a primeira,</p>
                     <p>$$ \int_{\gamma_1} xy\,dx + x\,dy = \int_0^1 (2t^2 \cdot 2 + 2t)\,dt = \frac43 + 1 = \frac73. $$</p>
-                    <p>A segunda é obtida da primeira com $g(u) = u^2$, que tem derivada positiva em $(0, 1)$. O teorema garante o mesmo valor, e a conta confirma:</p>
+                    <p>A segunda é obtida da primeira com $g(u) = u^2$. A derivada $g'(u) = 2u$ se anula em $u = 0$, mas é positiva em $(0, 1)$, como pede a Definição 6.2.1. Pelo teorema, a integral também é
+                    $\frac73$. De fato,</p>
                     <p>$$ \int_{\gamma_2} xy\,dx + x\,dy = \int_0^1 (2u^4 \cdot 4u + 2u^2 \cdot 2u)\,du = \frac43 + 1 = \frac73. $$</p>
                     <p>A terceira é obtida da primeira com $g(u) = 1 - u$, que inverte a orientação. Pelo teorema, a integral é $-\frac73$.</p>
                 </div>
 
-                <p>Ter a mesma imagem não basta para que as integrais sejam iguais. A curva $\gamma(t) = (\cos t, \operatorname{sen} t)$ com $0 \le t \le 4\pi$ tem a mesma imagem que a de uma volta só, mas dá duas
-                    voltas na circunferência. A integral de $-y\,dx + x\,dy$ é $4\pi$ sobre ela e $2\pi$ sobre a de uma volta.</p>
-                <p>Quando damos apenas a imagem e o sentido de percurso, subentendemos uma parametrização que percorre a curva uma única vez, com $\gamma'(t) \ne \vec 0$. Se a curva não se cruza nem se fecha,
-                    duas parametrizações desse tipo, no mesmo sentido, são obtidas uma da outra por uma mudança de parâmetro que conserva a orientação, e a integral é a mesma.</p>
+                <p>Ter a mesma imagem não basta para que as integrais sejam iguais. Para $\gamma(t) = (\cos t, \operatorname{sen} t)$, temos $-y\,dx + x\,dy = (\operatorname{sen}^2 t + \cos^2 t)\,dt = dt$. A integral vale $2\pi$ se $0 \le t \le 2\pi$ e $4\pi$ se $0 \le t \le 4\pi$. A imagem é a mesma circunferência, mas no segundo caso a curva dá duas voltas.</p>
+                <p>Quando damos apenas a imagem e o sentido de percurso, subentendemos que a curva é percorrida uma única vez. Pode-se mostrar que duas parametrizações injetoras de classe $C^1$ de um mesmo arco, com
+                    derivadas não nulas e no mesmo sentido, são sempre obtidas uma da outra por uma mudança de parâmetro que conserva a orientação. Pelo Teorema 6.2.2, a integral é a mesma com qualquer uma
+                    delas.</p>
 
                 <h2 id="curvas-c1-por-partes">Curvas de classe $C^1$ por partes</h2>
-                <p>O contorno de um triângulo não tem vetor tangente nos vértices, mas é formado por três segmentos. Para integrar sobre curvas assim, somamos as integrais nos pedaços.</p>
+                <p>Nos vértices de um triângulo, a direção do percurso muda bruscamente, e o contorno todo não tem uma parametrização de classe $C^1$ com derivada não nula. Cada lado, porém, é um segmento. Para integrar sobre o contorno, somamos as integrais sobre os três lados.</p>
 
                 <div class="definition-box" id="def-6-2-4">
                     <p><strong>Definição 6.2.4 (Curva de classe $C^1$ por partes).</strong> Uma curva contínua $\gamma : [a, b] \to \mathbb{R}^n$ é de <em>classe $C^1$ por partes</em> se existem pontos
-                        $a = t_0 \lt t_1 \lt \dots \lt t_n = b$ tais que a restrição $\gamma_i$ de $\gamma$ a cada intervalo $[t_{i-1}, t_i]$ é de classe $C^1$. Se $\vec F$ é um campo contínuo num aberto que contém
+                        $a = t_0 \lt t_1 \lt \dots \lt t_m = b$ tais que a restrição $\gamma_i$ de $\gamma$ a cada intervalo $[t_{i-1}, t_i]$ é de classe $C^1$. Se $\vec F$ é um campo contínuo num aberto que contém
                         a imagem de $\gamma$, definimos</p>
-                    <p>$$ \int_\gamma \vec F \cdot d\vec r = \int_{\gamma_1} \vec F \cdot d\vec r + \dots + \int_{\gamma_n} \vec F \cdot d\vec r. \tag{6.2.1} $$</p>
+                    <p>$$ \int_\gamma \vec F \cdot d\vec r = \int_{\gamma_1} \vec F \cdot d\vec r + \dots + \int_{\gamma_m} \vec F \cdot d\vec r. \tag{6.2.1} $$</p>
                 </div>
 
-                <p>O valor não depende dos pontos de divisão escolhidos, porque dividir um intervalo em dois não altera a soma das integrais. Pelo Teorema 6.2.2, podemos parametrizar cada pedaço num intervalo à nossa escolha, desde que o sentido de percurso seja mantido. Para o segmento que vai do ponto $A$ ao ponto $B$, usamos</p>
+                <p>O valor não depende da divisão escolhida. Reunindo os pontos de duas divisões, obtemos uma divisão comum. Como acrescentar pontos não altera a soma das integrais, as duas divisões dão o mesmo resultado. Também podemos parametrizar cada pedaço em
+                    qualquer intervalo $[c, d]$: basta uma mudança de parâmetro $g(u) = \alpha u + \beta$ com $\alpha \gt 0$, que, pelo Teorema 6.2.2, não altera a integral. Para o segmento que vai do ponto $A$ ao ponto $B$, usamos</p>
                 <p>$$ \gamma(t) = A + t(B - A), \qquad 0 \le t \le 1. \tag{6.2.2} $$</p>
-                <p>Nos segmentos paralelos aos eixos a conta fica mais curta. Se $x$ é constante, a parcela com $dx$ é zero. Se $y$ é constante, a parcela com $dy$ é zero.</p>
+                <p>Num segmento vertical, $x$ é constante e a parcela com $dx$ é zero. Num segmento horizontal, a parcela com $dy$ é zero.</p>
 
                 <div class="definition-box exemplo" id="ex-6-2-5">
                     <p><strong>Exemplo 6.2.5 (Uma poligonal).</strong> (Adaptado do Exemplo 2 da seção 6.4 do G3.) Calcule $\int_\gamma y\,dx + x^2\,dy$, em que $\gamma$ é a poligonal que vai de $(0, 0)$ a $(1, 0)$ e depois a $(1, 2)$.</p>
                     <p><em>Solução.</em> No primeiro segmento, $y = 0$ e $dy = 0$, e a integral é zero. No segundo, tomamos $x = 1$ e $y = t$, com $0 \le t \le 2$. Como $dx = 0$,</p>
                     <p>$$ \int_\gamma y\,dx + x^2\,dy = 0 + \int_0^2 1^2\,dt = 2. $$</p>
-                    <p>Sobre o segmento que liga diretamente $(0, 0)$ a $(1, 2)$, com $x = t$ e $y = 2t$, a integral é $\int_0^1 (2t + 2t^2)\,dt = \frac53$. Mais uma vez, o valor depende do caminho.</p>
+                    <p>Sobre o segmento que liga diretamente $(0, 0)$ a $(1, 2)$, com $x = t$ e $y = 2t$, a integral é $\int_0^1 (2t + 2t^2)\,dt = \frac53$. Os extremos são os mesmos, mas as integrais são diferentes.</p>
                 </div>
 
                 <h2 id="curvas-fechadas">Curvas fechadas</h2>
-                <p>Uma curva $\gamma : [a, b] \to \mathbb{R}^n$ é <em>fechada</em> se $\gamma(a) = \gamma(b)$. Para indicar que a curva é fechada, podemos escrever $\oint_\gamma \vec F \cdot d\vec r$. O valor não depende do ponto em que começamos: se partimos de outro ponto, percorremos os mesmos pedaços em outra ordem, e a soma é a mesma.</p>
-                <p>A fronteira de um triângulo, de um retângulo ou de um disco é percorrida no <em>sentido anti-horário</em> quando a região fica sempre à esquerda de quem anda sobre ela.</p>
+                <p>Uma curva $\gamma : [a, b] \to \mathbb{R}^n$ é <em>fechada</em> se $\gamma(a) = \gamma(b)$. Para indicar que a curva é fechada, podemos escrever $\oint_\gamma \vec F \cdot d\vec r$. O valor não depende do ponto em que começamos. Se partimos de $\gamma(s)$, com $a \lt s \lt b$, percorremos primeiro o trecho correspondente a $[s, b]$ e depois o correspondente a
+                    $[a, s]$. Como $\gamma(b) = \gamma(a)$, os dois trechos se ligam, e a soma das integrais é a mesma.</p>
+                <p>Percorremos a fronteira de um triângulo, de um retângulo ou de um disco no <em>sentido anti-horário</em> quando a região fica sempre à nossa esquerda.</p>
 
                 <div class="definition-box exemplo" id="ex-6-2-6">
                     <p><strong>Exemplo 6.2.6 (A fronteira de um triângulo).</strong> (Adaptado do Exemplo 3 da seção 6.4 do G3.) Calcule $\oint_\gamma xy\,dx + x\,dy$, em que $\gamma$ é a fronteira do triângulo de vértices $(0, 0)$, $(2, 0)$ e $(0, 1)$,
                         percorrida no sentido anti-horário.</p>
-                    <p><em>Solução.</em> Partimos da origem e percorremos os três lados na ordem da <a href="#fig-6-2-1">Figura 6.2.1</a>. Em $\gamma_1$, $y = 0$ e $dy = 0$, e a integral é zero. Em $\gamma_3$,
-                        $x = 0$, e a integral também é zero. Em $\gamma_2$, que vai de $(2, 0)$ a $(0, 1)$, a fórmula (6.2.2) dá $x = 2 - 2t$ e $y = t$, com $0 \le t \le 1$. Logo</p>
+                    <p><em>Solução.</em> Partimos da origem e percorremos os três lados na ordem da <a href="#fig-6-2-1">Figura 6.2.1</a>. As integrais sobre os lados que estão nos eixos são nulas: em
+                        $\gamma_1$ temos $y = 0$ e $dy = 0$, e em $\gamma_3$ temos $x = 0$. Falta o lado $\gamma_2$, que vai de $(2, 0)$ a $(0, 1)$. Pela fórmula (6.2.2), $x = 2 - 2t$ e $y = t$, com $0 \le t \le 1$.
+                        Logo</p>
                     <p>$$ \begin{aligned} \oint_\gamma xy\,dx + x\,dy &= \int_0^1 \big[ (2 - 2t)\,t\,(-2) + (2 - 2t) \big]\,dt \\ &= \int_0^1 (4t^2 - 6t + 2)\,dt = \frac43 - 3 + 2 = \frac13. \end{aligned} $$</p>
                 </div>
 
@@ -334,10 +338,10 @@
                 </figure>
 
                 <div class="definition-box exemplo" id="ex-6-2-7">
-                    <p><strong>Exemplo 6.2.7 (Uma integral que dá a área).</strong> Calcule $\oint_\gamma -y\,dx + x\,dy$, em que $\gamma$ é a fronteira do quadrado $0 \le x \le L$, $0 \le y \le L$, percorrida no
+                    <p><strong>Exemplo 6.2.7 (O dobro da área).</strong> Calcule $\oint_\gamma -y\,dx + x\,dy$, em que $\gamma$ é a fronteira do quadrado $0 \le x \le L$, $0 \le y \le L$, com $L \gt 0$, percorrida no
                         sentido anti-horário.</p>
-                    <p><em>Solução.</em> No lado de baixo, $y = 0$ e $dy = 0$. No lado esquerdo, $x = 0$ e $dx = 0$. As duas integrais são iguais a zero. No lado direito, $x = L$ e $y$ vai de $0$ a $L$. No lado de
-                        cima, $y = L$ e $x$ vai de $L$ a $0$. Portanto</p>
+                    <p><em>Solução.</em> Nos lados que estão sobre os eixos, a integral é zero: num deles $y = 0$ e $dy = 0$, e no outro $x = 0$ e $dx = 0$. Percorremos o lado direito de baixo para cima, com $x = L$ e $y$
+                        variando de $0$ a $L$, e o lado superior da direita para a esquerda, com $y = L$ e $x$ variando de $L$ a $0$. Portanto</p>
                     <p>$$ \oint_\gamma -y\,dx + x\,dy = \int_0^L L\,dy + \int_L^0 (-L)\,dx = L^2 + L^2 = 2L^2. $$</p>
                     <p>O resultado é o dobro da área do quadrado. No <a href="[01] - Integral de Linha de um Campo Vetorial.html#ex-6-1-3">Exemplo 6.1.3</a>, a mesma integral sobre a circunferência de raio $R$ deu
                         $2\pi R^2$, que é o dobro da área do disco. O teorema de Green, no tópico <a href="../[7] - Teorema de Green/[01] - Green para Retângulos.html">8.1</a>, explica esse resultado.</p>

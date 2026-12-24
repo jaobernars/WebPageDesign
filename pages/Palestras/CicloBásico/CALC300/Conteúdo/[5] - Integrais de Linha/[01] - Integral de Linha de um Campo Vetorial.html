@@ -230,15 +230,15 @@
             <div class="prose">
 
                 <h1 id="integral-de-linha">6.1 Integral de Linha de um Campo Vetorial</h1>
-                <p class="lead">Como somar um campo vetorial ao longo de uma curva e calcular o trabalho de uma força.</p>
+                <p class="lead">Como integrar um campo vetorial ao longo de uma curva e calcular o trabalho de uma força.</p>
 
                 <h2 id="trabalho">Do trabalho à integral de linha</h2>
-                <p>Se uma força constante $\vec F$ atua numa partícula que se desloca em linha reta do ponto $A$ ao ponto $B$, o trabalho dela é o produto escalar $\vec F \cdot (B - A)$. Queremos
+                <p>Se uma força constante $\vec F$ atua numa partícula que se desloca em linha reta do ponto $A$ ao ponto $B$, o trabalho dessa força é o produto escalar $\vec F \cdot (B - A)$. Queremos
                     calcular o trabalho quando a força varia de um ponto para outro e o caminho é curvo.</p>
                 <p>Seja $\vec F$ um <a href="../[0] - Campos Vetoriais/[02] - Campos Vetoriais.html#def-1-2-1">campo de forças</a> contínuo e seja $\gamma(t)$, com $a \le t \le b$, a posição da partícula no
-                    instante $t$. Supomos que $\gamma$ é de classe $C^1$. Dividimos $[a, b]$ em intervalos pequenos por pontos $a = t_0 \lt t_1 \lt \dots \lt t_n = b$. Entre $t_{i-1}$ e $t_i$, a força é
-                    aproximadamente $\vec F(\gamma(t_{i-1}))$ e o deslocamento é aproximadamente $\gamma'(t_{i-1})\,\Delta t_i$, em que $\Delta t_i = t_i - t_{i-1}$
-                    (<a href="#fig-6-1-1">Figura 6.1.1</a>). O trabalho total é, então, aproximadamente</p>
+                    instante $t$. Supomos que $\gamma$ é de classe $C^1$. Dividimos $[a, b]$ em intervalos pequenos por pontos $a = t_0 \lt t_1 \lt \dots \lt t_n = b$. Em cada intervalo, de duração $\Delta t_i = t_i - t_{i-1}$, aproximamos a força por
+                    $\vec F(\gamma(t_{i-1}))$ e o deslocamento $\gamma(t_i) - \gamma(t_{i-1})$ por $\gamma'(t_{i-1})\,\Delta t_i$ (<a href="#fig-6-1-1">Figura 6.1.1</a>). O trabalho total é, então,
+                    aproximadamente</p>
                 <p>$$ \sum_{i=1}^{n} \vec F(\gamma(t_{i-1})) \cdot \gamma'(t_{i-1})\,\Delta t_i. $$</p>
                 <p>Essa é uma soma de Riemann da função contínua $\vec F(\gamma(t)) \cdot \gamma'(t)$ em $[a, b]$. Quando o maior $\Delta t_i$ tende a zero, a soma tende à integral dessa função.</p>
 
@@ -264,8 +264,7 @@
 <text x="60" y="235" text-anchor="middle" class="fig-label">γ(a)</text>
 <text x="560" y="219.1" class="fig-label">γ(b)</text>
 </svg>
-                    <figcaption><strong>Figura 6.1.1.</strong> Uma curva $\gamma$, com o campo $\vec F$ (setas cheias) e o vetor tangente $\gamma'(t)$ (setas tracejadas) em três pontos. Só a componente de
-                        $\vec F$ na direção de $\gamma'(t)$ contribui para o trabalho.</figcaption>
+                    <figcaption><strong>Figura 6.1.1.</strong> Uma curva $\gamma$, com o campo $\vec F$ (setas cheias) e o vetor tangente $\gamma'(t)$ (setas tracejadas) em três pontos. Só a componente tangencial de $\vec F$ contribui para o trabalho.</figcaption>
                 </figure>
 
                 <div class="definition-box" id="def-6-1-1">
@@ -278,7 +277,7 @@
                     campo, fazemos o produto escalar com $\gamma'(t)$ e integramos em $t$.</p>
 
                 <div class="definition-box exemplo" id="ex-6-1-2">
-                    <p><strong>Exemplo 6.1.2 (Um arco de parábola).</strong> Calcule $\int_\gamma \vec F \cdot d\vec r$, em que $\vec F(x, y) = (xy, x)$ e $\gamma(t) = (t, t^2)$, com $0 \le t \le 1$.</p>
+                    <p><strong>Exemplo 6.1.2 (Um arco de parábola).</strong> (Com a curva do exercício 3 da seção 6.1 do G3.) Calcule $\int_\gamma \vec F \cdot d\vec r$, em que $\vec F(x, y) = (xy, x)$ e $\gamma(t) = (t, t^2)$, com $0 \le t \le 1$.</p>
                     <p><em>Solução.</em> Sobre a curva, $x = t$ e $y = t^2$. Logo $\vec F(\gamma(t)) = (t^3, t)$. Como $\gamma'(t) = (1, 2t)$,</p>
                     <p>$$ \begin{aligned} \int_\gamma \vec F \cdot d\vec r &= \int_0^1 (t^3, t) \cdot (1, 2t)\,dt \\ &= \int_0^1 (t^3 + 2t^2)\,dt = \frac14 + \frac23 = \frac{11}{12}. \end{aligned} $$</p>
                 </div>
@@ -286,8 +285,7 @@
                 <div class="definition-box exemplo" id="ex-6-1-3">
                     <p><strong>Exemplo 6.1.3 (Uma volta na circunferência).</strong> (Adaptado do Exemplo 2 da seção 6.1 do G3.) Seja $\gamma(t) = (R\cos t, R\operatorname{sen} t)$, com $0 \le t \le 2\pi$ e $R \gt 0$. Calcule o trabalho dos campos
                         $\vec G(x, y) = (-y, x)$ e $\vec F(x, y) = (x, y)$ ao longo de $\gamma$.</p>
-                    <p><em>Solução.</em> A derivada é $\gamma'(t) = (-R\operatorname{sen} t, R\cos t)$. Para o primeiro campo, $\vec G(\gamma(t)) = (-R\operatorname{sen} t, R\cos t)$, que é igual a
-                        $\gamma'(t)$. Portanto</p>
+                    <p><em>Solução.</em> Temos $\gamma'(t) = (-R\operatorname{sen} t, R\cos t)$. Como $y = R\operatorname{sen} t$ e $x = R\cos t$ sobre a curva, $\vec G(\gamma(t))$ é igual a $\gamma'(t)$, e</p>
                     <p>$$ \int_\gamma \vec G \cdot d\vec r = \int_0^{2\pi} (R^2\operatorname{sen}^2 t + R^2\cos^2 t)\,dt = 2\pi R^2. $$</p>
                     <p>Para o segundo, $\vec F(\gamma(t)) \cdot \gamma'(t) = -R^2\cos t\operatorname{sen} t + R^2\operatorname{sen} t\cos t = 0$, e o trabalho é zero. Os dois campos estão na
                         <a href="../[0] - Campos Vetoriais/[02] - Campos Vetoriais.html#fig-1-2-1">Figura 1.2.1</a>. O campo $\vec G$ é tangente à circunferência e aponta no sentido do movimento. O campo
@@ -295,17 +293,16 @@
                 </div>
 
                 <h2 id="notacao-diferencial">A notação $P\,dx + Q\,dy + R\,dz$</h2>
-                <p>Escrevemos $\vec F = (P, Q, R)$ e $\gamma(t) = (x(t), y(t), z(t))$. O produto escalar em (6.1.1) é $P\,x'(t) + Q\,y'(t) + R\,z'(t)$, com $P$, $Q$ e $R$ calculadas em $\gamma(t)$. Isso sugere a
-                    notação</p>
-                <p>$$ \begin{aligned} &\int_\gamma P\,dx + Q\,dy + R\,dz \\ &\qquad = \int_a^b \left[ P\,\frac{dx}{dt} + Q\,\frac{dy}{dt} + R\,\frac{dz}{dt} \right] dt \end{aligned} \tag{6.1.2} $$</p>
-                <p>para a integral de linha de $\vec F$ sobre $\gamma$. No plano, escrevemos apenas $\int_\gamma P\,dx + Q\,dy$. O Exemplo 6.1.2, por exemplo, pede
-                    $\int_\gamma xy\,dx + x\,dy$.</p>
+                <p>Se $\vec F = (P, Q, R)$ e $\gamma(t) = (x(t), y(t), z(t))$, o produto escalar em (6.1.1) é $P\,x'(t) + Q\,y'(t) + R\,z'(t)$, com $P$, $Q$ e $R$ calculadas em $\gamma(t)$. Por isso, a integral de
+                    linha de $\vec F$ sobre $\gamma$ também se escreve na forma</p>
+                <p>$$ \begin{aligned} &\int_\gamma P\,dx + Q\,dy + R\,dz \\ &\qquad = \int_a^b \left[ P\,\frac{dx}{dt} + Q\,\frac{dy}{dt} + R\,\frac{dz}{dt} \right] dt. \end{aligned} \tag{6.1.2} $$</p>
+                <p>No plano, escrevemos apenas $\int_\gamma P\,dx + Q\,dy$. No Exemplo 6.1.2, calculamos $\int_\gamma xy\,dx + x\,dy$.</p>
 
                 <div class="definition-box exemplo" id="ex-6-1-4">
                     <p><strong>Exemplo 6.1.4 (Uma volta de hélice).</strong> (Adaptado do exercício 1(a) da seção 6.1 do G3.) Calcule $\int_\gamma x\,dx + y\,dy + z\,dz$, em que $\gamma(t) = (2\cos t, 2\operatorname{sen} t, 3t)$, com $0 \le t \le 2\pi$.</p>
                     <p><em>Solução.</em> Temos $\frac{dx}{dt} = -2\operatorname{sen} t$, $\frac{dy}{dt} = 2\cos t$ e $\frac{dz}{dt} = 3$. Por (6.1.2), a integral é</p>
                     <p>$$ \int_0^{2\pi} (-4\cos t\operatorname{sen} t + 4\operatorname{sen} t\cos t + 9t)\,dt = \int_0^{2\pi} 9t\,dt = 18\pi^2. $$</p>
-                    <p>As parcelas em $x$ e $y$ se cancelam, como no segundo campo do Exemplo 6.1.3, e só a subida contribui.</p>
+                    <p>As parcelas em $x$ e $y$ se cancelam, como no segundo campo do Exemplo 6.1.3, e resta a integral de $z\,dz$.</p>
                 </div>
 
                 <div class="definition-box exemplo" id="ex-6-1-5">
@@ -338,15 +335,14 @@
 <text x="420" y="258" text-anchor="middle" class="fig-label">1</text>
 <text x="216" y="50" text-anchor="end" class="fig-label">1</text>
 </svg>
-                    <figcaption><strong>Figura 6.1.2.</strong> O segmento $\gamma_1$ e o arco de parábola $\gamma$ têm os mesmos extremos, mas as integrais de $xy\,dx + x\,dy$ sobre eles são
-                        diferentes.</figcaption>
+                    <figcaption><strong>Figura 6.1.2.</strong> Dois caminhos de $(0, 0)$ a $(1, 1)$: o segmento $\gamma_1$ e o arco de parábola $\gamma$.</figcaption>
                 </figure>
 
                 <h2 id="trabalho-e-energia">Trabalho e energia cinética</h2>
-                <p>A segunda lei de Newton relaciona o trabalho da força resultante com a variação da velocidade da partícula.</p>
+                <p>O trabalho da força resultante sobre uma partícula é igual à variação da sua energia cinética. A demonstração usa a segunda lei de Newton.</p>
 
                 <div class="definition-box teorema" id="teo-6-1-6">
-                    <p><strong>Teorema 6.1.6 (Trabalho e energia cinética).</strong> Uma partícula de massa $m$ se move sob a ação de uma força resultante $\vec F$, dada por um campo contínuo. A sua posição é
+                    <p><strong>Teorema 6.1.6 (Trabalho e energia cinética).</strong> (Adaptado do Exemplo 3 da seção 6.1 do G3.) Uma partícula de massa $m$ se move sob a ação de uma força resultante $\vec F$, dada por um campo contínuo. A sua posição é
                         $\gamma(t)$, com $a \le t \le b$, e $\gamma$ é de classe $C^2$. Se $v_a$ e $v_b$ são os módulos da velocidade nos instantes $a$ e $b$, então</p>
                     <p>$$ \int_\gamma \vec F \cdot d\vec r = \frac12 m v_b^2 - \frac12 m v_a^2. \tag{6.1.3} $$</p>
                 </div>
@@ -354,27 +350,25 @@
                 <p><em>Demonstração.</em> Pela segunda lei de Newton, $\vec F(\gamma(t)) = m\,\gamma''(t)$. Pela regra da derivada do produto escalar,</p>
                 <p>$$ \frac{d}{dt} \|\gamma'(t)\|^2 = \frac{d}{dt} \big( \gamma'(t) \cdot \gamma'(t) \big) = 2\,\gamma''(t) \cdot \gamma'(t). $$</p>
                 <p>Portanto</p>
-                <p>$$ \int_\gamma \vec F \cdot d\vec r = \int_a^b m\,\gamma''(t) \cdot \gamma'(t)\,dt = \left[ \frac12 m\,\|\gamma'(t)\|^2 \right]_a^b, $$</p>
-                <p>que é o segundo membro de (6.1.3). $\blacksquare$</p>
+                <p>$$ \begin{aligned} \int_\gamma \vec F \cdot d\vec r &= \int_a^b m\,\gamma''(t) \cdot \gamma'(t)\,dt = \left[ \frac12 m\,\|\gamma'(t)\|^2 \right]_a^b \\
+                    &= \frac12 m v_b^2 - \frac12 m v_a^2. \qquad \blacksquare \end{aligned} $$</p>
 
                 <div class="definition-box aplicacao" id="apl-6-1-7">
                     <p><strong>Aplicação 6.1.7 (Trabalho da força gravitacional).</strong> Um satélite de massa $m = 500\ \text{kg}$ é levado da superfície da Terra a uma altura de $400\ \text{km}$. Calcule o
                         trabalho da força gravitacional.</p>
-                    <p>Com a origem no centro da Terra, a força na posição $X$ é $\vec F(X) = -GMm\,\frac{X}{\|X\|^3}$, como na
-                        <a href="../[0] - Campos Vetoriais/[02] - Campos Vetoriais.html#apl-1-2-10">Aplicação 1.2.10</a>. Seja $\gamma$ um caminho qualquer de classe $C^1$ que não entra na Terra, e seja
-                        $r(t) = \|\gamma(t)\|$. Derivando $r^2 = \gamma \cdot \gamma$, obtemos $r\,r' = \gamma \cdot \gamma'$. Assim,</p>
+                    <p>Supomos que a distribuição de massa da Terra tenha simetria esférica e tomamos o centro da Terra como origem. A força na posição $X$ é $\vec F(X) = -GMm\,\frac{X}{\|X\|^3}$, como na
+                        <a href="../[0] - Campos Vetoriais/[02] - Campos Vetoriais.html#apl-1-2-10">Aplicação 1.2.10</a>. Seja $\gamma : [a, b] \to \mathbb{R}^3$ um caminho qualquer de classe $C^1$ que não passa pelo interior da Terra, e seja $r(t) = \|\gamma(t)\|$. Derivando $r^2 = \gamma \cdot \gamma$, obtemos $r\,r' = \gamma \cdot \gamma'$. Assim,</p>
                     <p>$$ \begin{aligned} \vec F(\gamma(t)) \cdot \gamma'(t) &= -GMm\,\frac{\gamma(t) \cdot \gamma'(t)}{r(t)^3} \\ &= -GMm\,\frac{r'(t)}{r(t)^2} = \frac{d}{dt} \left( \frac{GMm}{r(t)} \right). \end{aligned} $$</p>
                     <p>Integrando de $a$ a $b$, encontramos</p>
                     <p>$$ \int_\gamma \vec F \cdot d\vec r = GMm \left( \frac{1}{r(b)} - \frac{1}{r(a)} \right). \tag{6.1.4} $$</p>
-                    <p>Aqui o trabalho só depende das distâncias inicial e final ao centro da Terra, qualquer que seja o caminho. Com $GM = 3{,}98 \times 10^{14}\ \text{m}^3/\text{s}^2$,
-                        $r(a) = 6{,}37 \times 10^6\ \text{m}$ e $r(b) = 6{,}77 \times 10^6\ \text{m}$, o trabalho é aproximadamente $-1{,}85 \times 10^9\ \text{J}$. O sinal é negativo porque o satélite se
-                        afasta e a força aponta para o centro.</p>
-                    <p>Se usássemos o valor da superfície, $g = 9{,}81\ \text{m/s}^2$, em toda a subida de altura $h = 400\ \text{km}$, o módulo do trabalho seria $mgh \approx 1{,}96 \times 10^9\ \text{J}$, cerca de $6\%$ maior, porque a
-                        força diminui com a altura.</p>
+                    <p>O trabalho só depende das distâncias inicial e final ao centro da Terra. Com $GM = 3{,}98 \times 10^{14}\ \text{m}^3/\text{s}^2$,
+                        $r(a) = 6{,}37 \times 10^6\ \text{m}$ e $r(b) = 6{,}77 \times 10^6\ \text{m}$, o trabalho é aproximadamente $-1{,}85 \times 10^9\ \text{J}$. O trabalho é negativo porque a distância final é maior que a inicial.</p>
+                    <p>Se a gravidade tivesse em toda a subida o valor da superfície, $g = 9{,}81\ \text{m/s}^2$, o módulo do trabalho seria $mgh \approx 1{,}96 \times 10^9\ \text{J}$, com $h = 400\ \text{km}$. Esse
+                        valor é cerca de $6\%$ maior, porque a força diminui com a altura.</p>
                 </div>
 
-                <p>No Exemplo 6.1.5 o resultado muda com o caminho, e na Aplicação 6.1.7 não muda. No tópico
-                    <a href="../[6] - Campos Conservativos/[03] - Condições para um Campo Ser Conservativo.html">7.3</a> veremos quais campos têm essa segunda propriedade.</p>
+                <p>No tópico
+                    <a href="../[6] - Campos Conservativos/[03] - Condições para um Campo Ser Conservativo.html">7.3</a> veremos para quais campos a integral de linha só depende dos extremos do caminho.</p>
 
                 <h2 id="referencias">Referências</h2>
                 <ol>
