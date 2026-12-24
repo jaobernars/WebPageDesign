@@ -232,9 +232,220 @@
                 <h1 id="propriedades-da-integral-dupla">2.3 Propriedades da Integral Dupla</h1>
                 <p class="lead">Linearidade, monotonicidade, aditividade em relação ao domínio e o teorema do valor médio para integrais duplas.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>A integral dupla tem várias das propriedades da integral de uma variável. Nas estimativas, a área do domínio faz o papel do
+                    comprimento do intervalo. Também podemos dividir o domínio em duas partes e somar as integrais, desde que a função seja integrável em cada parte e a interseção
+                    das duas tenha conteúdo nulo (tópico <a href="[02] - Conteúdo Nulo e Integrabilidade.html">2.2</a>).</p>
+
+                <h2 id="linearidade-e-comparacao">Linearidade e comparação</h2>
+
+                <div class="definition-box teorema" id="teo-2-3-1">
+                    <p><strong>Teorema 2.3.1.</strong> Sejam $f$ e $g$ integráveis em $B$ e $k$ um número real.</p>
+                    <p>(a) As funções $f + g$ e $kf$ são integráveis em $B$, e</p>
+                    <p>$$ \begin{aligned} \iint_B (f + g)\,dx\,dy &= \iint_B f\,dx\,dy + \iint_B g\,dx\,dy, \\
+                        \iint_B kf\,dx\,dy &= k \iint_B f\,dx\,dy. \end{aligned} $$</p>
+                    <p>(b) Se $f(x, y) \le g(x, y)$ para todo $(x, y) \in B$, então</p>
+                    <p>$$ \iint_B f\,dx\,dy \le \iint_B g\,dx\,dy. $$</p>
+                    <p>(c) A função $|f|$ é integrável em $B$, e</p>
+                    <p>$$ \left| \iint_B f\,dx\,dy \right| \le \iint_B |f|\,dx\,dy. $$</p>
+                </div>
+
+                <p><em>Ideia.</em> Fixemos uma partição e os pontos $X_{ij}$. Indicando por $S(f)$ a soma de Riemann de $f$, temos</p>
+                <p>$$ S(f + g) = S(f) + S(g), \qquad S(kf) = k\,S(f). $$</p>
+                <p>Se $f \le g$, cada parcela de $S(f)$ é menor ou igual à parcela correspondente de $S(g)$, e $S(f) \le S(g)$. Essas relações se
+                    mantêm quando $\Delta \to 0$, o que dá (a) e (b).</p>
+                <p>A integrabilidade de $|f|$ exige uma demonstração à parte, que omitimos. Como $-|f| \le f \le |f|$, de (a) e (b) obtemos</p>
+                <p>$$ -\iint_B |f|\,dx\,dy \le \iint_B f\,dx\,dy \le \iint_B |f|\,dx\,dy, $$</p>
+                <p>que é a desigualdade de (c).</p>
+                <p>Tomando $f = 0$ em (b), vemos que, se $g$ é integrável e $g \ge 0$ em $B$, então $\iint_B g\,dx\,dy \ge 0$. Comparando $f$ com duas
+                    constantes, obtemos uma estimativa para a integral.</p>
+
+                <div class="definition-box teorema" id="cor-2-3-2">
+                    <p><strong>Corolário 2.3.2 (Estimativa pela área).</strong> Seja $B$ um conjunto que tem área e seja $f$ integrável em $B$. Se
+                        $m \le f(x, y) \le M$ para todo $(x, y) \in B$, então</p>
+                    <p>$$ m \cdot \text{área de } B \le \iint_B f(x, y)\,dx\,dy \le M \cdot \text{área de } B. \tag{2.3.1} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Pelo Teorema 2.3.1(a), a integral da constante $m$ em $B$ é $m \iint_B dx\,dy$, isto é, $m$ vezes a área de
+                    $B$. O mesmo vale para $M$. Basta aplicar o item (b) às desigualdades $m \le f$ e $f \le M$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-3">
+                    <p><strong>Exemplo 2.3.3 (Estimativa no disco).</strong> Seja $B$ o disco $x^2 + y^2 \le 1$. Determine um limite inferior e um limite superior para a integral</p>
+                    <p>$$ I = \iint_B \sqrt{4 + x^2 + y^2}\,dx\,dy. $$</p>
+                    <p><em>Solução.</em> O integrando é contínuo e limitado no disco, cuja fronteira tem conteúdo nulo. Logo é integrável, pelo
+                        <a href="[02] - Conteúdo Nulo e Integrabilidade.html#teo-2-2-7">Teorema 2.2.7</a>. No disco, $0 \le x^2 + y^2 \le 1$, e portanto</p>
+                    <p>$$ 2 \le \sqrt{4 + x^2 + y^2} \le \sqrt 5. $$</p>
+                    <p>Como a área do disco é $\pi$, a desigualdade (2.3.1) dá</p>
+                    <p>$$ 2\pi \le I \le \sqrt 5\,\pi. $$</p>
+                    <p>Em particular, $6{,}28 \lt I \lt 7{,}03$. Com as coordenadas polares, no tópico
+                        <a href="../[3] - Mudança de Variáveis na Integral Dupla/[03] - Coordenadas Polares.html">4.3</a>, poderemos calcular o valor exato, $\frac{2\pi}{3}\left(5\sqrt 5 - 8\right) \approx 6{,}66$.</p>
+                </div>
+
+                <h2 id="aditividade">Conteúdo nulo e aditividade</h2>
+
+                <div class="definition-box teorema" id="teo-2-3-4">
+                    <p><strong>Teorema 2.3.4.</strong></p>
+                    <p>(a) Se $D$ tem conteúdo nulo e $f$ é limitada em $D$, então $f$ é integrável em $D$ e $\iint_D f\,dx\,dy = 0$.</p>
+                    <p>(b) Sejam $f$ integrável em $B$ e $g$ limitada em $B$. Se $g = f$ em $B$, exceto nos pontos de um conjunto de conteúdo
+                        nulo, então $g$ é integrável em $B$ e</p>
+                    <p>$$ \iint_B g\,dx\,dy = \iint_B f\,dx\,dy. $$</p>
+                    <p>(c) Se $f$ é integrável em $B_1$ e em $B_2$ e $B_1 \cap B_2$ tem conteúdo nulo, então $f$ é integrável em
+                        $B_1 \cup B_2$ e</p>
+                    <p>$$ \iint_{B_1 \cup B_2} f\,dx\,dy = \iint_{B_1} f\,dx\,dy + \iint_{B_2} f\,dx\,dy. \tag{2.3.2} $$</p>
+                </div>
+
+                <p><em>Ideia.</em> (a) Numa soma de Riemann, só podem ser diferentes de zero as parcelas dos retângulos que encontram $D$. Como vimos no tópico
+                    <a href="[02] - Conteúdo Nulo e Integrabilidade.html#conjunto-de-conteudo-nulo">2.2</a>, a área total desses retângulos tende a zero com $\Delta$. Se $|f| \le M$, a
+                    soma tem módulo no máximo igual a $M$ vezes essa área e também tende a zero.</p>
+                <p>(b) Toda função integrável é limitada. Se $f$ não fosse limitada, em qualquer partição a sua extensão por zero seria ilimitada em pelo menos um dos retângulos e,
+                    mudando só o ponto escolhido nele, obteríamos somas de Riemann de módulo tão grande quanto quiséssemos. A diferença $g - f$ é, portanto, limitada e só pode ser diferente de zero num conjunto
+                    de conteúdo nulo. Pelo argumento de (a), a integral de $g - f$ em $B$ é zero. Como $g = f + (g - f)$, basta usar a
+                    linearidade.</p>
+                <p>(c) Seja $R$ um retângulo que contém $B_1$ e $B_2$, e sejam $\bar f_1$ e $\bar f_2$ as extensões por zero a $R$ das restrições de $f$ a
+                    $B_1$ e a $B_2$. Em $B_1 \cap B_2$, a soma $\bar f_1 + \bar f_2$ vale $2f$. Nos demais pontos de $R$, ela coincide com a extensão
+                    por zero de $f$ definida em $B_1 \cup B_2$. Por (b), essa diferença não altera a integral.</p>
+
+                <figure class="lecture-figure" id="fig-2-3-1">
+                    <svg viewBox="0 0 640 255" role="img" aria-label="Figura 2.3.1: uma região dividida por uma curva em duas partes, B₁, sombreada, e B₂">
+<path d="M367.2,29.7 L360.5,29.3 L353.7,29.1 L347.0,29.0 L340.2,29.1 L333.5,29.3 L326.7,29.6 L320.0,30.0 L313.3,30.5 L306.5,31.2 L299.8,32.0 L293.0,32.9 L286.3,33.9 L279.5,35.0 L272.8,36.3 L266.0,37.6 L259.3,39.0 L252.6,40.5 L245.9,42.1 L239.2,43.8 L232.5,45.6 L225.8,47.5 L219.2,49.5 L212.6,51.5 L206.1,53.6 L199.6,55.8 L193.2,58.0 L186.9,60.3 L180.7,62.6 L174.5,65.1 L168.5,67.5 L162.6,70.0 L156.9,72.6 L151.3,75.2 L145.9,77.9 L140.7,80.6 L135.7,83.3 L130.9,86.1 L126.3,88.9 L122.0,91.7 L117.9,94.5 L114.1,97.4 L110.6,100.3 L107.4,103.2 L104.4,106.1 L101.8,109.1 L99.6,112.1 L97.6,115.0 L96.1,118.0 L94.8,121.0 L93.9,124.0 L93.4,127.0 L93.2,130.0 L93.4,133.0 L93.9,136.0 L94.8,139.0 L96.1,142.0 L97.6,145.0 L99.6,147.9 L101.8,150.9 L104.4,153.9 L107.4,156.8 L110.6,159.7 L114.1,162.6 L117.9,165.5 L122.0,168.3 L126.3,171.1 L130.9,173.9 L135.7,176.7 L140.7,179.4 L145.9,182.1 L151.3,184.8 L156.9,187.4 L162.6,190.0 L168.5,192.5 L174.5,194.9 L180.7,197.4 L186.9,199.7 L193.2,202.0 L199.6,204.2 L206.1,206.4 L212.6,208.5 L219.2,210.5 L225.8,212.5 L232.5,214.4 L239.2,216.2 L245.9,217.9 L252.6,219.5 L259.3,221.0 L266.0,222.4 L272.8,223.7 L272.8,223.7 L271.6,220.5 L270.5,217.3 L269.5,214.0 L268.5,210.8 L267.7,207.6 L266.9,204.3 L266.4,201.1 L266.1,197.9 L265.9,194.6 L266.0,191.4 L266.3,188.2 L266.9,184.9 L267.8,181.7 L269.0,178.5 L270.4,175.2 L272.1,172.0 L274.1,168.8 L276.4,165.5 L278.9,162.3 L281.7,159.1 L284.8,155.8 L288.1,152.6 L291.6,149.4 L295.3,146.1 L299.1,142.9 L303.1,139.7 L307.2,136.4 L311.4,133.2 L315.7,129.9 L320.0,126.7 L324.3,123.5 L328.6,120.2 L332.8,117.0 L336.9,113.8 L340.9,110.5 L344.7,107.3 L348.4,104.1 L351.9,100.8 L355.2,97.6 L358.3,94.4 L361.1,91.1 L363.6,87.9 L365.9,84.7 L367.9,81.4 L369.6,78.2 L371.0,75.0 L372.2,71.7 L373.1,68.5 L373.7,65.3 L374.0,62.0 L374.1,58.8 L373.9,55.6 L373.6,52.3 L373.1,49.1 L372.3,45.9 L371.5,42.6 L370.5,39.4 L369.5,36.2 L368.4,32.9 L367.2,29.7 Z" class="fig-band"/>
+<path d="M546.8,130 L546.6,126 L546.1,122.1 L545.2,118.1 L543.9,114.2 L542.4,110.2 L540.4,106.4 L538.2,102.5 L535.6,98.7 L532.6,95 L529.4,91.3 L525.9,87.7 L522.1,84.1 L518,80.6 L513.7,77.2 L509.1,73.9 L504.3,70.7 L499.3,67.6 L494.1,64.6 L488.7,61.6 L483.1,58.8 L477.4,56.1 L471.5,53.5 L465.5,51.1 L459.3,48.7 L453.1,46.5 L446.8,44.4 L440.4,42.4 L433.9,40.6 L427.4,38.9 L420.8,37.3 L414.2,35.9 L407.5,34.6 L400.8,33.4 L394.1,32.4 L387.4,31.5 L380.7,30.8 L374,30.2 L367.2,29.7 L360.5,29.3 L353.7,29.1 L347,29 L340.2,29.1 L333.5,29.3 L326.7,29.6 L320,30 L313.3,30.5 L306.5,31.2 L299.8,32 L293,32.9 L286.3,33.9 L279.5,35 L272.8,36.3 L266,37.6 L259.3,39 L252.6,40.5 L245.9,42.1 L239.2,43.8 L232.5,45.6 L225.8,47.5 L219.2,49.5 L212.6,51.5 L206.1,53.6 L199.6,55.8 L193.2,58 L186.9,60.3 L180.7,62.6 L174.5,65.1 L168.5,67.5 L162.6,70 L156.9,72.6 L151.3,75.2 L145.9,77.9 L140.7,80.6 L135.7,83.3 L130.9,86.1 L126.3,88.9 L122,91.7 L117.9,94.5 L114.1,97.4 L110.6,100.3 L107.4,103.2 L104.4,106.1 L101.8,109.1 L99.6,112.1 L97.6,115 L96.1,118 L94.8,121 L93.9,124 L93.4,127 L93.2,130 L93.4,133 L93.9,136 L94.8,139 L96.1,142 L97.6,145 L99.6,147.9 L101.8,150.9 L104.4,153.9 L107.4,156.8 L110.6,159.7 L114.1,162.6 L117.9,165.5 L122,168.3 L126.3,171.1 L130.9,173.9 L135.7,176.7 L140.7,179.4 L145.9,182.1 L151.3,184.8 L156.9,187.4 L162.6,190 L168.5,192.5 L174.5,194.9 L180.7,197.4 L186.9,199.7 L193.2,202 L199.6,204.2 L206.1,206.4 L212.6,208.5 L219.2,210.5 L225.8,212.5 L232.5,214.4 L239.2,216.2 L245.9,217.9 L252.6,219.5 L259.3,221 L266,222.4 L272.8,223.7 L279.5,225 L286.3,226.1 L293,227.1 L299.8,228 L306.5,228.8 L313.3,229.5 L320,230 L326.7,230.4 L333.5,230.7 L340.2,230.9 L347,231 L353.7,230.9 L360.5,230.7 L367.2,230.3 L374,229.8 L380.7,229.2 L387.4,228.5 L394.1,227.6 L400.8,226.6 L407.5,225.4 L414.2,224.1 L420.8,222.7 L427.4,221.1 L433.9,219.4 L440.4,217.6 L446.8,215.6 L453.1,213.5 L459.3,211.3 L465.5,208.9 L471.5,206.5 L477.4,203.9 L483.1,201.2 L488.7,198.4 L494.1,195.4 L499.3,192.4 L504.3,189.3 L509.1,186.1 L513.7,182.8 L518,179.4 L522.1,175.9 L525.9,172.3 L529.4,168.7 L532.6,165 L535.6,161.3 L538.2,157.5 L540.4,153.6 L542.4,149.8 L543.9,145.8 L545.2,141.9 L546.1,137.9 L546.6,134 Z" class="fig-curve"/>
+<path d="M367.2,29.7 L368.4,32.9 L369.5,36.2 L370.5,39.4 L371.5,42.6 L372.3,45.9 L373.1,49.1 L373.6,52.3 L373.9,55.6 L374.1,58.8 L374,62 L373.7,65.3 L373.1,68.5 L372.2,71.7 L371,75 L369.6,78.2 L367.9,81.4 L365.9,84.7 L363.6,87.9 L361.1,91.1 L358.3,94.4 L355.2,97.6 L351.9,100.8 L348.4,104.1 L344.7,107.3 L340.9,110.5 L336.9,113.8 L332.8,117 L328.6,120.2 L324.3,123.5 L320,126.7 L315.7,129.9 L311.4,133.2 L307.2,136.4 L303.1,139.7 L299.1,142.9 L295.3,146.1 L291.6,149.4 L288.1,152.6 L284.8,155.8 L281.7,159.1 L278.9,162.3 L276.4,165.5 L274.1,168.8 L272.1,172 L270.4,175.2 L269,178.5 L267.8,181.7 L266.9,184.9 L266.3,188.2 L266,191.4 L265.9,194.6 L266.1,197.9 L266.4,201.1 L266.9,204.3 L267.7,207.6 L268.5,210.8 L269.5,214 L270.5,217.3 L271.6,220.5 L272.8,223.7" class="fig-curve"/>
+<text x="205" y="136" class="fig-label">B₁</text>
+<text x="425" y="136" class="fig-label">B₂</text>
+</svg>
+                    <figcaption><strong>Figura 2.3.1.</strong> Uma curva de conteúdo nulo divide $B$ em duas partes, $B_1$ e $B_2$, que só têm em comum os pontos da curva. Se $f$ é integrável em
+                        cada parte, a integral em $B$ é a soma das duas integrais.</figcaption>
+                </figure>
+
+                <p>No <a href="[02] - Conteúdo Nulo e Integrabilidade.html#ex-2-2-9">Exemplo 2.2.9</a>, a função era constante de cada lado de uma diagonal. Agora podemos calcular a sua
+                    integral.</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-5">
+                    <p><strong>Exemplo 2.3.5 (Um quadrado e dois triângulos).</strong> No quadrado $0 \le x \le 2$, $0 \le y \le 2$, considere a função que vale $1$ se $y \le x$ e $3$ se $y \gt x$. Calcule a sua
+                        integral.</p>
+                    <p><em>Solução.</em> A diagonal $y = x$ divide o quadrado nos triângulos $T_1$, em que $y \le x$, e $T_2$, em que $y \ge x$.
+                        Cada um tem área $2$, e os dois têm em comum só a diagonal, que tem conteúdo nulo. Em $T_1$ a função é constante e</p>
+                    <p>$$ \iint_{T_1} f\,dx\,dy = 1 \cdot 2 = 2. $$</p>
+                    <p>Em $T_2$ a função vale $3$, exceto na diagonal, onde vale $1$. Pelo Teorema 2.3.4(b), podemos trocá-la pela constante
+                        $3$ sem alterar a integral:</p>
+                    <p>$$ \iint_{T_2} f\,dx\,dy = 3 \cdot 2 = 6. $$</p>
+                    <p>Por (2.3.2), a integral no quadrado é $2 + 6 = 8$.</p>
+                </div>
+
+                <h2 id="funcao-nao-definida">Funções não definidas em alguns pontos</h2>
+                <p>A expressão $\frac{\operatorname{sen}(xy)}{xy}$ não está definida nos eixos. Num retângulo $R$, os trechos dos eixos contidos em
+                    $R$ têm conteúdo nulo. Se atribuímos à função o valor $1$ nesses pontos, obtemos uma função contínua em $R$, pois
+                    $\operatorname{sen}(u)/u$ tende a $1$ quando $u \to 0$. Pelo Teorema 2.3.4(b), qualquer outra escolha de valores que mantenha a
+                    função limitada dá a mesma integral.</p>
+
+                <div class="definition-box" id="def-2-3-6">
+                    <p><strong>Definição 2.3.6.</strong> Sejam $B \subset \mathbb{R}^2$ um conjunto limitado, $D \subset B$ um conjunto de conteúdo nulo e $f$ uma função definida nos pontos
+                        de $B$ que não estão em $D$. Se existe $g : B \to \mathbb{R}$ integrável em $B$ com $g(x, y) = f(x, y)$ fora de $D$, definimos</p>
+                    <p>$$ \iint_B f(x, y)\,dx\,dy = \iint_B g(x, y)\,dx\,dy. $$</p>
+                </div>
+
+                <p>O valor da integral não depende da escolha de $g$. Duas funções integráveis em $B$ que coincidem com $f$ fora de $D$ só podem
+                    diferir em $D$ e, pelo Teorema 2.3.4(b), têm a mesma integral.</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-7">
+                    <p><strong>Exemplo 2.3.7 (Funções não definidas na circunferência).</strong> (Adaptado dos Exemplos 1 e 2 da seção 2.5 do G3.) Seja $B$ o disco $x^2 + y^2 \le 1$. Mostre que
+                        existem as integrais em $B$ de</p>
+                    <p>$$ \text{(a) } f_1(x, y) = \frac{1 - (x^2 + y^2)^2}{1 - x^2 - y^2} \qquad\qquad
+                        \text{(b) } f_2(x, y) = \cos \frac{1}{1 - x^2 - y^2} $$</p>
+                    <p><em>Solução.</em> As duas funções não estão definidas na circunferência $x^2 + y^2 = 1$, que tem conteúdo nulo.</p>
+                    <p>(a) O numerador é uma diferença de quadrados, $(1 - x^2 - y^2)(1 + x^2 + y^2)$. Fora da circunferência,
+                        $f_1(x, y) = 1 + x^2 + y^2$. Tomamos $g(x, y) = 1 + x^2 + y^2$ em todo o disco. Essa função é contínua e limitada, a
+                        fronteira do disco tem conteúdo nulo e, pelo <a href="[02] - Conteúdo Nulo e Integrabilidade.html#teo-2-2-7">Teorema 2.2.7</a>, $g$ é integrável. Logo</p>
+                    <p>$$ \iint_B \frac{1 - (x^2 + y^2)^2}{1 - x^2 - y^2}\,dx\,dy = \iint_B (1 + x^2 + y^2)\,dx\,dy. $$</p>
+                    <p>(b) Fixemos um ponto da circunferência e vamos até ele ao longo de um raio. Quando a distância $r$ à origem tende a $1$, a expressão
+                        $1/(1 - r^2)$ passa por todos os valores suficientemente grandes, e o cosseno continua a assumir os valores $1$ e $-1$. Logo $f_2$ não
+                        tem limite nesse ponto, e nenhum valor na circunferência torna a função contínua ali. Mesmo assim, podemos
+                        definir $g = f_2$ no disco aberto e $g = 0$ na circunferência. Temos $|g| \le 1$, e $g$ só é descontínua na
+                        circunferência. Pelo <a href="[02] - Conteúdo Nulo e Integrabilidade.html#teo-2-2-7">Teorema 2.2.7</a>, $g$ é integrável, e a integral de $f_2$ em $B$ existe.</p>
+                </div>
+
+                <h2 id="valor-medio">O teorema do valor médio</h2>
+                <p>A média aritmética de $n$ números é a soma deles dividida por $n$. Se trocássemos todos os números pela média, a soma seria a mesma.
+                    Para uma função $f$ definida em $B$, procuramos a constante cuja integral em $B$ é igual à de $f$. Como a integral de uma constante
+                    é o produto dela pela área de $B$, basta dividir a integral de $f$ por essa área, quando ela é positiva.</p>
+
+                <div class="definition-box" id="def-2-3-8">
+                    <p><strong>Definição 2.3.8 (Valor médio).</strong> Seja $B$ um conjunto de área $\alpha \gt 0$ e seja $f$ integrável em $B$. O
+                        <em>valor médio</em> de $f$ em $B$ é</p>
+                    <p>$$ f_{\text{méd}} = \frac{1}{\alpha} \iint_B f(x, y)\,dx\,dy. \tag{2.3.3} $$</p>
+                </div>
+
+                <p>Se $f \ge 0$, o sólido de base $B$ e altura constante $f_{\text{méd}}$ tem o mesmo volume que o sólido entre $B$ e o gráfico de $f$. Quando a área de $B$ é positiva, o teorema a seguir garante, sob certas hipóteses, que $f$ assume o seu valor médio em algum ponto de
+                    $B$. Lembremos que um conjunto $B$ do plano é <em>compacto</em> se é limitado e contém todos os pontos da sua fronteira. Ele é
+                    <em>conexo por caminhos</em> se podemos ligar quaisquer dois pontos de $B$ por uma curva contínua contida em $B$.</p>
+
+                <div class="definition-box teorema" id="teo-2-3-9">
+                    <p><strong>Teorema 2.3.9 (Valor médio para integrais duplas).</strong> Seja $B$ um conjunto não vazio, compacto e conexo por
+                        caminhos, com fronteira de conteúdo nulo, e seja $\alpha$ a área de $B$. Se $f$ é contínua em $B$, existe
+                        $(r, s) \in B$ tal que</p>
+                    <p>$$ \iint_B f(x, y)\,dx\,dy = \alpha\,f(r, s). \tag{2.3.4} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Como $f$ é contínua e $B$ é compacto, pelo teorema de Weierstrass $f$ assume o valor mínimo em algum ponto $P_0$ de $B$ e o valor máximo em algum ponto $P_1$ de $B$. Em particular, $f$ é limitada e, pelo <a href="[02] - Conteúdo Nulo e Integrabilidade.html#teo-2-2-7">Teorema 2.2.7</a>, integrável em $B$. Pelo
+                    Corolário 2.3.2,</p>
+                <p>$$ \alpha\,f(P_0) \le \iint_B f(x, y)\,dx\,dy \le \alpha\,f(P_1). $$</p>
+                <p>Se $\alpha = 0$, a integral é zero e (2.3.4) vale com qualquer ponto de $B$. Se $\alpha \gt 0$, dividimos por $\alpha$ e
+                    obtemos</p>
+                <p>$$ f(P_0) \le f_{\text{méd}} \le f(P_1). $$</p>
+                <p>Seja $\gamma : [a, b] \to B$ uma curva contínua com $\gamma(a) = P_0$ e $\gamma(b) = P_1$. A função $\varphi(t) = f(\gamma(t))$ é
+                    contínua em $[a, b]$, com $\varphi(a) = f(P_0)$ e $\varphi(b) = f(P_1)$. Pelo teorema do valor intermediário, existe
+                    $t_0 \in [a, b]$ tal que $\varphi(t_0) = f_{\text{méd}}$. Tomando $(r, s) = \gamma(t_0)$, obtemos $f(r, s) = f_{\text{méd}}$. Multiplicando por $\alpha$ e usando (2.3.3), chegamos a (2.3.4). $\blacksquare$</p>
+                <p>Se $B$ não for conexo por caminhos, a conclusão pode falhar. Seja $B$ a reunião de dois discos fechados disjuntos de mesmo raio, com $f = 0$ num deles e $f = 1$ no outro. A função é contínua em $B$ e o seu valor médio é $1/2$, que ela não assume.</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-10">
+                    <p><strong>Exemplo 2.3.10 (Valor médio de $x^2$).</strong> Calcule o valor médio de $f(x, y) = x^2$ no quadrado $B$ dado por
+                        $0 \le x \le 3$, $0 \le y \le 3$, e determine os pontos em que $f$ assume esse valor.</p>
+                    <p><em>Solução.</em> A função é contínua no quadrado e, portanto, integrável. Como no <a href="[01] - Somas de Riemann e a Integral Dupla.html#ex-2-1-4">Exemplo 2.1.4</a>, dividimos cada lado em $n$
+                        partes iguais e escolhemos em cada quadrado o vértice superior direito. Cada quadrado tem área $9/n^2$, e no
+                        ponto $(3i/n,\ 3j/n)$ a função vale $9i^2/n^2$. A soma é</p>
+                    <p>$$ S_n = \sum_{i=1}^{n} \sum_{j=1}^{n} \frac{9i^2}{n^2} \cdot \frac{9}{n^2}
+                        = \frac{81}{n^4} \cdot n \sum_{i=1}^{n} i^2, $$</p>
+                    <p>pois as parcelas não dependem de $j$. Como $1^2 + 2^2 + \cdots + n^2 = n(n + 1)(2n + 1)/6$,</p>
+                    <p>$$ S_n = \frac{81}{n^3} \cdot \frac{n(n + 1)(2n + 1)}{6}
+                        = \frac{27}{2} \left( 1 + \frac1n \right) \left( 2 + \frac1n \right). $$</p>
+                    <p>Quando $n \to \infty$, $S_n$ tende a $27$. Como o quadrado tem área $9$, o valor médio de $f$ é $27/9 = 3$. Em $[0, 3]$, a única solução de $x^2 = 3$ é
+                        $x = \sqrt 3$. Os pontos procurados formam o segmento
+                        $x = \sqrt 3$, $0 \le y \le 3$.</p>
+                </div>
+
+                <div class="definition-box aplicacao" id="apl-2-3-11">
+                    <p><strong>Aplicação 2.3.11 (Temperatura média de uma placa).</strong> Uma placa fina de alumínio ocupa o retângulo $R$ dado por
+                        $0 \le x \le 0{,}4$ e $0 \le y \le 0{,}3$, com $x$ e $y$ em metros. A temperatura inicial da placa, em graus Celsius, é</p>
+                    <p>$$ T(x, y) = 30 + 50x + 40y. $$</p>
+                    <p>A placa tem massa de $0{,}65\ \text{kg}$, distribuída uniformemente, e o calor específico do alumínio é cerca de
+                        $900\ \text{J/(kg}\cdot{}^\circ\text{C)}$. Quanto calor a placa cede ao esfriar até a temperatura uniforme de $20\ {}^\circ\text{C}$?
+                        (Dados ilustrativos.)</p>
+                    <p>Sejam $m$ a massa da placa, $A$ a sua área e $c$ o calor específico, que consideramos constante. Como a massa está distribuída
+                        uniformemente, um pequeno retângulo de área $\Delta A$ tem massa $(m/A)\,\Delta A$. Tomando como temperatura inicial do retângulo a temperatura $T(x, y)$ de um dos seus pontos, obtemos para o calor cedido por ele a
+                        aproximação</p>
+                    <p>$$ \frac{m}{A}\,c\,[T(x, y) - 20]\,\Delta A. $$</p>
+                    <p>Somando as parcelas e passando ao limite, obtemos o calor total</p>
+                    <p>$$ Q = \frac{mc}{A} \iint_R [T(x, y) - 20]\,dx\,dy = mc\,(T_{\text{méd}} - 20). $$</p>
+                    <p>Para calcular $T_{\text{méd}}$, bastam, pela linearidade, as integrais de $1$, $x$ e $y$ em $R$. Num retângulo $0 \le x \le a$,
+                        $0 \le y \le b$, dividimos cada lado em $n$ partes iguais. Com os vértices superiores direitos, a soma de Riemann da função $x$
+                        é</p>
+                    <p>$$ \sum_{i=1}^{n} \sum_{j=1}^{n} \frac{ai}{n} \cdot \frac{ab}{n^2}
+                        = \frac{a^2 b}{n^3} \cdot n \cdot \frac{n(n + 1)}{2} = \frac{a^2 b}{2} \left( 1 + \frac1n \right), $$</p>
+                    <p>que tende a $a^2 b/2$. Dividindo pela área $ab$, vemos que o valor médio de $x$ é $a/2$. Do mesmo modo, o de $y$ é
+                        $b/2$. Com $a = 0{,}4$ e $b = 0{,}3$,</p>
+                    <p>$$ T_{\text{méd}} = 30 + 50 \cdot 0{,}2 + 40 \cdot 0{,}15 = 46\ {}^\circ\text{C}. $$</p>
+                    <p>O calor cedido é</p>
+                    <p>$$ Q = mc\,(T_{\text{méd}} - 20) = 0{,}65 \cdot 900 \cdot 26 \approx 1{,}5 \cdot 10^4\ \text{J}. $$</p>
+                    <p>A temperatura vale $46\ {}^\circ\text{C}$ nos pontos da placa em que $50x + 40y = 16$. Um deles é o centro,
+                        $(0{,}2,\ 0{,}15)$.</p>
+                </div>
+
+                <p>No tópico <a href="../[2] - Teorema de Fubini/[01] - Fubini em Retângulos.html">3.1</a>, veremos como o teorema de Fubini permite calcular uma integral dupla por meio de duas integrais de uma variável.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seção 2.5.</li>
+                </ol>
+                <p>Próximo: <a href="../../Listas de Exercícios/[02] - 2ª Lista de Exercícios.html">2ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Conteúdo Nulo e Integrabilidade.html" class="page-nav__btn page-nav__btn--prev" title="2.2 Conteúdo Nulo e Integrabilidade">
@@ -254,6 +465,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#propriedades-da-integral-dupla">Propriedades da Integral Dupla</a></li>
+                    <li><a href="#linearidade-e-comparacao">Linearidade e comparação</a></li>
+                    <li><a href="#aditividade">Conteúdo nulo e aditividade</a></li>
+                    <li><a href="#funcao-nao-definida">Funções não definidas em alguns pontos</a></li>
+                    <li><a href="#valor-medio">O teorema do valor médio</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
