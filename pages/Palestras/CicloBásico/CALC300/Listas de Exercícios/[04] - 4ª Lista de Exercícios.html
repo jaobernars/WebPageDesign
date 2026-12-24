@@ -230,13 +230,145 @@
             <div class="prose">
 
                 <h1 id="lista-4">4ª Lista de Exercícios</h1>
-                <p class="lead">Exercícios do Guidorizzi, resolvidos passo a passo, sobre o capítulo 4 — Mudança de Variáveis na Integral Dupla.</p>
+                <p class="lead">Nove exercícios resolvidos sobre mudança de variáveis, coordenadas polares e centro de massa.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Nos Problemas 4.1, 4.2, 4.6 e 4.7 usamos coordenadas polares, como no tópico
+                    <a href="../Conteúdo/[3] - Mudança de Variáveis na Integral Dupla/[03] - Coordenadas Polares.html">4.3</a>. Nos Problemas 4.3 a 4.5 fazemos outras mudanças de variáveis, como no tópico
+                    <a href="../Conteúdo/[3] - Mudança de Variáveis na Integral Dupla/[02] - O Teorema da Mudança de Variáveis.html">4.2</a>, e calculamos o
+                    <a href="../Conteúdo/[3] - Mudança de Variáveis na Integral Dupla/[01] - Transformações do Plano e o Jacobiano.html#def-4-1-1">jacobiano</a>.
+                    Nos dois últimos calculamos o centro de massa de uma placa, como no tópico
+                    <a href="../Conteúdo/[3] - Mudança de Variáveis na Integral Dupla/[04] - Massa e Centro de Massa.html">4.4</a>.</p>
 
                 <h2 id="problemas">Problemas</h2>
 
+                <p id="prb-4-1"><strong>Problema 4.1.</strong> (G3, Exercícios 4.2, n.º 1(a)) Calcule $\iint_B (x^2 + 2y)\,dx\,dy$, onde $B$ é o círculo
+                    $x^2 + y^2 \le 4$.</p>
+                <p><em>Solução.</em> Em polares, $B$ é dado por $0 \le \theta \le 2\pi$ e $0 \le \rho \le 2$. A parcela $2y$ tem integral zero, porque
+                    $\int_0^{2\pi} \operatorname{sen}\theta\,d\theta = 0$. Resta integrar $x^2$:</p>
+                <p>$$ \begin{aligned} \iint_B x^2\,dx\,dy &= \int_0^{2\pi} \int_0^2 \rho^2\cos^2\theta\;\rho\,d\rho\,d\theta \\ &= \left( \int_0^{2\pi} \cos^2\theta\,d\theta \right) \left( \int_0^2 \rho^3\,d\rho \right) = \pi \cdot 4 = 4\pi. \end{aligned} $$</p>
+
+                <p id="prb-4-2"><strong>Problema 4.2.</strong> (G3, Exercícios 4.2, n.º 1(e)) Calcule $\iint_B e^{x^2 + y^2}\,dx\,dy$, onde $B$ é o conjunto de
+                    todos $(x, y)$ tais que $1 \le x^2 + y^2 \le 4$, $-x \le y \le x$, $x \ge 0$.</p>
+                <p><em>Solução.</em> Como $x \ge 0$ e $-x \le y \le x$, temos $-\frac{\pi}{4} \le \theta \le \frac{\pi}{4}$. A condição $1 \le x^2 + y^2 \le 4$ dá $1 \le \rho \le 2$. Como $\rho e^{\rho^2}$ é a derivada de
+                    $\frac{e^{\rho^2}}{2}$,</p>
+                <p>$$ \iint_B e^{x^2 + y^2}\,dx\,dy = \int_{-\pi/4}^{\pi/4} \int_1^2 e^{\rho^2} \rho\,d\rho\,d\theta
+                    = \frac{\pi}{2} \left[ \frac{e^{\rho^2}}{2} \right]_1^2 = \frac{\pi (e^4 - e)}{4}. $$</p>
+
+                <p id="prb-4-3"><strong>Problema 4.3.</strong> (G3, Exercícios 4.2, n.º 1(c)) Calcule $\iint_B x^2\,dx\,dy$, onde $B$ é o conjunto
+                    $4x^2 + y^2 \le 1$.</p>
+                <p><em>Solução.</em> A região é limitada por uma elipse. Fazemos $2x = \rho\cos\theta$ e $y = \rho\operatorname{sen}\theta$, com $\rho \ge 0$. Como $4x^2 + y^2 = \rho^2$, a região é dada por $0 \le \theta \le 2\pi$ e $0 \le \rho \le 1$. O jacobiano é</p>
+                <p>$$ \frac{\partial(x, y)}{\partial(\theta, \rho)} = \begin{vmatrix} -\frac12 \rho\operatorname{sen}\theta & \frac12 \cos\theta \\
+                    \rho\cos\theta & \operatorname{sen}\theta \end{vmatrix} = -\frac{\rho}{2}. $$</p>
+                <p>O módulo é $\frac{\rho}{2}$. Como $x^2 = \frac{\rho^2\cos^2\theta}{4}$, a integral é</p>
+                <p>$$ \int_0^{2\pi} \int_0^1 \frac{\rho^2\cos^2\theta}{4} \cdot \frac{\rho}{2}\,d\rho\,d\theta
+                    = \frac18 \cdot \pi \cdot \frac14 = \frac{\pi}{32}. $$</p>
+
+                <p id="prb-4-4"><strong>Problema 4.4.</strong> (G3, Exercícios 4.2, n.º 1(f)) Calcule
+                    $\iint_B \dfrac{\sqrt[3]{y - x}}{1 + y + x}\,dx\,dy$, onde $B$ é o triângulo de vértices $(0, 0)$, $(1, 0)$ e $(0, 1)$.</p>
+                <p><em>Solução.</em> O integrando sugere $u = y - x$ e $v = x + y$. Então $x = \frac{v - u}{2}$, $y = \frac{u + v}{2}$ e</p>
+                <p>$$ \frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} -1 & 1 \\ 1 & 1 \end{vmatrix} = -2, \qquad
+                    \left| \frac{\partial(x, y)}{\partial(u, v)} \right| = \frac12. $$</p>
+                <p>No triângulo, $v = x + y$ varia de $0$ a $1$. As condições $x \ge 0$ e $y \ge 0$ ficam $u \le v$ e $u \ge -v$. Assim, para cada $v$, $u$ varia de $-v$ a
+                    $v$:</p>
+                <p>$$ \iint_B \frac{\sqrt[3]{y - x}}{1 + y + x}\,dx\,dy = \frac12 \int_0^1 \frac{1}{1 + v} \left( \int_{-v}^{v} \sqrt[3]{u}\,du \right) dv = 0. $$</p>
+                <p>A integral de dentro é zero porque $\sqrt[3]{u}$ é ímpar. Também se chega ao resultado pela simetria da integral original. Quando trocamos $x$ e $y$, o triângulo permanece o mesmo e o integrando muda de sinal.</p>
+
+                <p id="prb-4-5"><strong>Problema 4.5.</strong> (G3, Exercícios 4.2, n.º 1(h)) Calcule $\iint_B \dfrac{e^{y - x^2}}{y - x^2}\,dx\,dy$, onde $B$ é o
+                    conjunto de todos $(x, y)$ tais que $1 + x^2 \le y \le 2 + x^2$, $y \ge x + x^2$ e $x \ge 0$.</p>
+                <p><em>Solução.</em> A expressão $y - x^2$ aparece no integrando e nas duas primeiras condições, que podemos escrever como $1 \le y - x^2 \le 2$ e $y - x^2 \ge x$. Tomamos $u = x$ e
+                    $v = y - x^2$, isto é, $x = u$ e $y = v + u^2$. O jacobiano é</p>
+                <p>$$ \frac{\partial(x, y)}{\partial(u, v)} = \begin{vmatrix} 1 & 0 \\ 2u & 1 \end{vmatrix} = 1. $$</p>
+                <p>As condições ficam $1 \le v \le 2$, $v \ge u$ e $u \ge 0$. Para cada $v$ entre $1$ e $2$, $u$ varia de $0$ a $v$. Como $\frac{e^v}{v}$ não depende de $u$, a integral em $u$ apenas introduz o fator $v$, que cancela o denominador:</p>
+                <p>$$ \int_1^2 \int_0^v \frac{e^v}{v}\,du\,dv = \int_1^2 e^v\,dv = e^2 - e. $$</p>
+                <p>Na outra ordem, teríamos de integrar $\frac{e^v}{v}$ em $v$, e essa função não tem primitiva elementar.</p>
+
+                <p id="prb-4-6"><strong>Problema 4.6.</strong> (G3, Exercícios 4.2, n.º 1(g)) Calcule $\iint_B x\,dx\,dy$, onde $B$ é o conjunto, no plano $xy$,
+                    limitado pela cardioide $\rho = 1 - \cos\theta$.</p>
+                <p><em>Solução.</em> Para cada $\theta$ em $[0, 2\pi]$, $\rho$ varia de $0$ a $1 - \cos\theta$. Logo</p>
+                <p>$$ \iint_B x\,dx\,dy = \int_0^{2\pi} \int_0^{1 - \cos\theta} \rho^2\cos\theta\,d\rho\,d\theta
+                    = \frac13 \int_0^{2\pi} (1 - \cos\theta)^3\cos\theta\,d\theta. $$</p>
+                <p>Desenvolvendo o cubo, o integrando fica $\cos\theta - 3\cos^2\theta + 3\cos^3\theta - \cos^4\theta$. Em $[0, 2\pi]$, as potências ímpares do cosseno têm integral zero. Para as pares, usamos $\cos^2\theta = \frac{1 + \cos 2\theta}{2}$, como no
+                    <a href="../Conteúdo/[2] - Teorema de Fubini/[03] - Inversão da Ordem, Áreas e Volumes.html#ex-3-3-6">Exemplo 3.3.6</a>, e obtemos
+                    $\int_0^{2\pi} \cos^2\theta\,d\theta = \pi$ e $\int_0^{2\pi} \cos^4\theta\,d\theta = \frac{3\pi}{4}$. Portanto</p>
+                <p>$$ \iint_B x\,dx\,dy = \frac13 \left( -3\pi - \frac{3\pi}{4} \right) = -\frac{5\pi}{4}. $$</p>
+                <p>O sinal negativo tem explicação geométrica. Quando refletimos em relação ao eixo $y$ a parte de $B$ em que $x \gt 0$, a imagem fica inteiramente em $B$. As integrais de $x$ sobre essa parte e sobre a sua imagem se
+                    cancelam, e o que sobra de $B$ está à esquerda do eixo $y$.</p>
+
+                <p id="prb-4-7"><strong>Problema 4.7.</strong> (G3, Exercícios 4.2, n.º 2(a)) Passe para coordenadas polares e calcule
+                    $\displaystyle\int_0^1 \left[ \int_{x^2}^{\sqrt{2 - x^2}} \sqrt{x^2 + y^2}\,dy \right] dx$.</p>
+                <p><em>Solução.</em> A região $B$ está entre a parábola $y = x^2$ e a circunferência $x^2 + y^2 = 2$, com $0 \le x \le 1$. As duas curvas se encontram em
+                    $(1, 1)$, no ângulo $\frac{\pi}{4}$ (<a href="#fig-l4-1">Figura 1</a>). Em polares, a parábola tem equação
+                    $\rho\operatorname{sen}\theta = \rho^2\cos^2\theta$. Para $0 \lt \theta \le \frac{\pi}{4}$ e $\rho \gt 0$, isso dá</p>
+                <p>$$ \rho = \frac{\operatorname{sen}\theta}{\cos^2\theta}. $$</p>
+
+                <figure class="lecture-figure" id="fig-l4-1">
+                    <svg viewBox="0 0 640 290" role="img" aria-label="Figura 1: região entre a parábola y = x² e a circunferência de raio raiz de 2, dividida pela semirreta de ângulo π/4">
+<defs><marker id="seta-l4-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M225.0,262.0 L227.6,262.0 L230.2,261.8 L232.8,261.6 L235.3,261.3 L237.9,260.9 L240.5,260.4 L243.1,259.9 L245.7,259.2 L248.2,258.5 L250.8,257.7 L253.4,256.8 L256.0,255.8 L258.6,254.7 L261.2,253.6 L263.8,252.3 L266.3,251.0 L268.9,249.6 L271.5,248.1 L274.1,246.5 L276.7,244.8 L279.2,243.0 L281.8,241.2 L284.4,239.2 L287.0,237.2 L289.6,235.1 L292.2,232.9 L294.8,230.6 L297.3,228.2 L299.9,225.8 L302.5,223.2 L305.1,220.6 L307.7,217.9 L310.2,215.1 L312.8,212.2 L315.4,209.3 L318.0,206.2 L320.6,203.1 L323.2,199.8 L325.8,196.5 L328.3,193.1 L330.9,189.6 L333.5,186.1 L336.1,182.4 L338.7,178.6 L341.2,174.8 L343.8,170.9 L346.4,166.9 L349.0,162.8 L351.6,158.6 L354.2,154.4 L356.8,150.0 L359.3,145.6 L361.9,141.1 L364.5,136.4 L367.1,131.8 L369.7,127.0 L372.2,122.1 L374.8,117.2 L377.4,112.1 L380.0,107.0 L380.0,107.0 L378.0,105.0 L375.9,103.0 L373.8,101.0 L371.7,99.1 L369.5,97.2 L367.4,95.3 L365.2,93.5 L362.9,91.6 L360.7,89.9 L358.4,88.1 L356.2,86.4 L353.8,84.7 L351.5,83.0 L349.2,81.3 L346.8,79.7 L344.4,78.2 L342.0,76.6 L339.5,75.1 L337.1,73.6 L334.6,72.2 L332.1,70.7 L329.6,69.4 L327.1,68.0 L324.5,66.7 L322.0,65.4 L319.4,64.2 L316.8,62.9 L314.2,61.7 L311.5,60.6 L308.9,59.5 L306.2,58.4 L303.6,57.4 L300.9,56.3 L298.2,55.4 L295.5,54.4 L292.7,53.5 L290.0,52.7 L287.3,51.8 L284.5,51.0 L281.7,50.3 L279.0,49.5 L276.2,48.9 L273.4,48.2 L270.6,47.6 L267.8,47.0 L264.9,46.5 L262.1,46.0 L259.3,45.5 L256.5,45.1 L253.6,44.7 L250.8,44.3 L247.9,44.0 L245.1,43.7 L242.2,43.5 L239.3,43.3 L236.5,43.1 L233.6,43.0 L230.7,42.9 L227.9,42.8 L225.0,42.8 Z" class="fig-band"/>
+<line x1="201.8" y1="262" x2="496.2" y2="262" class="fig-axis" marker-end="url(#seta-l4-1)"/>
+<line x1="225" y1="277.5" x2="225" y2="10.9" class="fig-axis" marker-end="url(#seta-l4-1)"/>
+<path d="M444.2,262 L444.2,259.1 L444.1,256.3 L444,253.4 L443.9,250.5 L443.7,247.7 L443.5,244.8 L443.3,241.9 L443,239.1 L442.7,236.2 L442.3,233.4 L441.9,230.5 L441.5,227.7 L441,224.9 L440.5,222.1 L440,219.2 L439.4,216.4 L438.8,213.6 L438.1,210.8 L437.5,208 L436.7,205.3 L436,202.5 L435.2,199.7 L434.3,197 L433.5,194.3 L432.6,191.5 L431.6,188.8 L430.7,186.1 L429.6,183.4 L428.6,180.8 L427.5,178.1 L426.4,175.5 L425.3,172.8 L424.1,170.2 L422.8,167.6 L421.6,165 L420.3,162.5 L419,159.9 L417.6,157.4 L416.3,154.9 L414.8,152.4 L413.4,149.9 L411.9,147.5 L410.4,145 L408.8,142.6 L407.3,140.2 L405.7,137.8 L404,135.5 L402.3,133.2 L400.6,130.8 L398.9,128.6 L397.1,126.3 L395.4,124.1 L393.5,121.8 L391.7,119.6 L389.8,117.5 L387.9,115.3 L386,113.2 L384,111.1 L382,109 L380,107" class="fig-guide"/>
+<path d="M225,262 L227.6,262 L230.2,261.8 L232.8,261.6 L235.3,261.3 L237.9,260.9 L240.5,260.4 L243.1,259.9 L245.7,259.2 L248.2,258.5 L250.8,257.7 L253.4,256.8 L256,255.8 L258.6,254.7 L261.2,253.6 L263.8,252.3 L266.3,251 L268.9,249.6 L271.5,248.1 L274.1,246.5 L276.7,244.8 L279.2,243 L281.8,241.2 L284.4,239.2 L287,237.2 L289.6,235.1 L292.2,232.9 L294.8,230.6 L297.3,228.2 L299.9,225.8 L302.5,223.2 L305.1,220.6 L307.7,217.9 L310.2,215.1 L312.8,212.2 L315.4,209.3 L318,206.2 L320.6,203.1 L323.2,199.8 L325.8,196.5 L328.3,193.1 L330.9,189.6 L333.5,186.1 L336.1,182.4 L338.7,178.6 L341.2,174.8 L343.8,170.9 L346.4,166.9 L349,162.8 L351.6,158.6 L354.2,154.4 L356.8,150 L359.3,145.6 L361.9,141.1 L364.5,136.4 L367.1,131.8 L369.7,127 L372.2,122.1 L374.8,117.2 L377.4,112.1 L380,107 L380,107 L378,105 L375.9,103 L373.8,101 L371.7,99.1 L369.5,97.2 L367.4,95.3 L365.2,93.5 L362.9,91.6 L360.7,89.9 L358.4,88.1 L356.2,86.4 L353.8,84.7 L351.5,83 L349.2,81.3 L346.8,79.7 L344.4,78.2 L342,76.6 L339.5,75.1 L337.1,73.6 L334.6,72.2 L332.1,70.7 L329.6,69.4 L327.1,68 L324.5,66.7 L322,65.4 L319.4,64.2 L316.8,62.9 L314.2,61.7 L311.5,60.6 L308.9,59.5 L306.2,58.4 L303.6,57.4 L300.9,56.3 L298.2,55.4 L295.5,54.4 L292.7,53.5 L290,52.7 L287.3,51.8 L284.5,51 L281.7,50.3 L279,49.5 L276.2,48.9 L273.4,48.2 L270.6,47.6 L267.8,47 L264.9,46.5 L262.1,46 L259.3,45.5 L256.5,45.1 L253.6,44.7 L250.8,44.3 L247.9,44 L245.1,43.7 L242.2,43.5 L239.3,43.3 L236.5,43.1 L233.6,43 L230.7,42.9 L227.9,42.8 L225,42.8 Z" class="fig-curve"/>
+<line x1="225" y1="262" x2="426.5" y2="60.5" class="fig-guide"/>
+<line x1="380" y1="262" x2="380" y2="107" class="fig-guide"/>
+<circle cx="380" cy="107" r="3.5" class="fig-arrowhead"/>
+<text x="432.5" y="64.5" class="fig-label">θ = π/4</text>
+<text x="488.2" y="280" class="fig-label fig-it">x</text>
+<text x="209" y="18.9" class="fig-label fig-it">y</text>
+<text x="380" y="280" text-anchor="middle" class="fig-label">1</text>
+<text x="217" y="47.8" text-anchor="end" class="fig-label">√2</text>
+<text x="387.8" y="192.2" class="fig-label">y = x²</text>
+<text x="392" y="112" class="fig-label">(1, 1)</text>
+<text x="276.1" y="130.2" text-anchor="middle" class="fig-label fig-it">B</text>
+</svg>
+                    <figcaption><strong>Figura 1.</strong> A região do Problema 4.7. Abaixo da semirreta $\theta = \frac{\pi}{4}$, o limite de $\rho$ é dado pela parábola.
+                        Acima dela, é dado pela circunferência.</figcaption>
+                </figure>
+
+                <p>Para $0 \le \theta \le \frac{\pi}{4}$, a semirreta que parte da origem sai de $B$ pela parábola, e $\rho$ varia de $0$ a
+                    $\frac{\operatorname{sen}\theta}{\cos^2\theta}$. Para $\frac{\pi}{4} \le \theta \le \frac{\pi}{2}$, ela sai pela circunferência, e $\rho$ varia de $0$ a
+                    $\sqrt2$. O integrando $\sqrt{x^2 + y^2}$ é $\rho$ e, com o fator do jacobiano, integramos $\rho^2$. Como $\int_0^a \rho^2\,d\rho = \frac{a^3}{3}$, a
+                    integral é</p>
+                <p>$$ \frac13 \int_0^{\pi/4} \frac{\operatorname{sen}^3\theta}{\cos^6\theta}\,d\theta + \int_{\pi/4}^{\pi/2} \frac{2\sqrt2}{3}\,d\theta. $$</p>
+                <p>A segunda parcela vale $\frac{\pi}{4} \cdot \frac{2\sqrt2}{3} = \frac{\pi\sqrt2}{6}$. Na primeira, deixamos o fator $\frac13$ para o fim, escrevemos
+                    $\operatorname{sen}^3\theta = (1 - \cos^2\theta)\operatorname{sen}\theta$ e fazemos $u = \cos\theta$:</p>
+                <p>$$ \begin{aligned} \int_0^{\pi/4} \frac{\operatorname{sen}^3\theta}{\cos^6\theta}\,d\theta &= \int_{\sqrt2/2}^{1} \left( u^{-6} - u^{-4} \right) du
+                    = \left[ -\frac{1}{5u^5} + \frac{1}{3u^3} \right]_{\sqrt2/2}^{1} \\
+                    &= \frac{2}{15} + \frac{4\sqrt2}{5} - \frac{2\sqrt2}{3} = \frac{2 + 2\sqrt2}{15}. \end{aligned} $$</p>
+                <p>Multiplicando por $\frac13$ e somando a segunda parcela, obtemos</p>
+                <p>$$ \frac{2(1 + \sqrt2)}{45} + \frac{\pi\sqrt2}{6} \approx 0{,}848. $$</p>
+
+                <p id="prb-4-8"><strong>Problema 4.8.</strong> (G3, Exercícios 4.3, n.º 1(b)) Calcule o centro de massa, sendo
+                    $B = \{(x, y) \in \mathbb{R}^2 \mid x^2 + 4y^2 \le 1,\ y \ge 0\}$ e a densidade proporcional à distância do ponto ao eixo $x$.</p>
+                <p><em>Solução.</em> Em $B$ temos $y \ge 0$, e a densidade é $\delta(x, y) = ky$, com $k \gt 0$. A região e a densidade são simétricas em relação ao eixo
+                    $y$. Pelo <a href="../Conteúdo/[3] - Mudança de Variáveis na Integral Dupla/[04] - Massa e Centro de Massa.html#teo-4-4-4">Teorema 4.4.4</a>,
+                    $x_c = 0$.</p>
+                <p>Fazemos $x = \rho\cos\theta$ e $2y = \rho\operatorname{sen}\theta$, com $0 \le \theta \le \pi$ e $0 \le \rho \le 1$. O módulo do jacobiano é
+                    $\frac{\rho}{2}$. A massa é</p>
+                <p>$$ M = k \int_0^\pi \int_0^1 \frac{\rho\operatorname{sen}\theta}{2} \cdot \frac{\rho}{2}\,d\rho\,d\theta
+                    = \frac k4 \cdot 2 \cdot \frac13 = \frac k6. $$</p>
+                <p>O momento em relação ao eixo $x$ é</p>
+                <p>$$ \begin{aligned} M_x = \iint_B y \cdot ky\,dx\,dy &= k \int_0^\pi \int_0^1 \frac{\rho^2\operatorname{sen}^2\theta}{4} \cdot \frac{\rho}{2}\,d\rho\,d\theta \\ &= \frac k8 \cdot \frac{\pi}{2} \cdot \frac14 = \frac{k\pi}{64}. \end{aligned} $$</p>
+                <p>Logo $y_c = \frac{k\pi}{64} \cdot \frac6k = \frac{3\pi}{32} \approx 0{,}295$. O centro de massa é $\left( 0, \frac{3\pi}{32} \right)$.</p>
+
+                <p id="prb-4-9"><strong>Problema 4.9.</strong> (G3, Exercícios 4.3, n.º 1(f)) Calcule o centro de massa, sendo $B$ o conjunto de todos $(x, y)$ tais que
+                    $1 \le x^2 + y^2 \le 4$, $y \ge 0$, e a densidade proporcional à distância do ponto à origem.</p>
+                <p><em>Solução.</em> A densidade é $\delta = k\rho$, com $k \gt 0$, e a região e a densidade são simétricas em relação ao eixo $y$. Logo $x_c = 0$. Em polares, $B$ é dado
+                    por $0 \le \theta \le \pi$ e $1 \le \rho \le 2$, e</p>
+                <p>$$ \begin{aligned} M &= k \int_0^\pi \int_1^2 \rho \cdot \rho\,d\rho\,d\theta = k\pi \cdot \frac73, \\
+                    M_x &= k \int_0^\pi \int_1^2 \rho\operatorname{sen}\theta \cdot \rho \cdot \rho\,d\rho\,d\theta = k \cdot 2 \cdot \frac{15}{4} = \frac{15k}{2}.
+                    \end{aligned} $$</p>
+                <p>Portanto</p>
+                <p>$$ y_c = \frac{15k}{2} \cdot \frac{3}{7k\pi} = \frac{45}{14\pi} \approx 1{,}023, $$</p>
+                <p>e o centro de massa é $\left( 0, \frac{45}{14\pi} \right)$, pouco acima da borda interna da placa.</p>
+
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Exercícios 4.2 e 4.3.</li>
+                </ol>
+                <p>Próximo tópico:
+                    <a href="../Conteúdo/[4] - Integrais Triplas/[01] - Integral Tripla, Definição e Integrabilidade.html">5.1 Integral Tripla, Definição e
+                    Integrabilidade</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../Conteúdo/[3] - Mudança de Variáveis na Integral Dupla/[04] - Massa e Centro de Massa.html" class="page-nav__btn page-nav__btn--prev" title="4.4 Massa e Centro de Massa">

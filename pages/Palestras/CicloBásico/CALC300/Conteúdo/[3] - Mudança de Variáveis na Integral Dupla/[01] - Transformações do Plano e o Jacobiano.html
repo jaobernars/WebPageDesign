@@ -230,11 +230,180 @@
             <div class="prose">
 
                 <h1 id="transformacoes-e-jacobiano">4.1 Transformações do Plano e o Jacobiano</h1>
-                <p class="lead">Como uma transformação do plano deforma pequenas regiões e por que o jacobiano mede essa deformação de área.</p>
+                <p class="lead">Como uma transformação do plano deforma pequenos retângulos e por que o jacobiano mede a mudança de área.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Na integral de uma variável, a substituição $x = g(u)$ traz o fator $g'(u)$. O módulo dele indica por quanto se multiplica, aproximadamente, o comprimento de um pequeno intervalo em $u$. Numa
+                    integral dupla, trocamos as duas variáveis de uma vez, com $(x, y) = \varphi(u, v)$, e o fator passa a comparar áreas.</p>
+
+                <h2 id="retangulo-pequeno">A imagem de um retângulo pequeno</h2>
+                <p>Seja $\varphi(u, v) = (x(u, v), y(u, v))$ uma transformação de classe $C^1$ num aberto $\Omega$ do $\mathbb{R}^2$. Tomemos em $\Omega$
+                    um retângulo $A$ dado por $u_0 \le u \le u_0 + \Delta u$, $v_0 \le v \le v_0 + \Delta v$. Em geral, a imagem $\varphi(A)$ tem lados
+                    curvos, como no <a href="../[0] - Campos Vetoriais/[01] - Funções a Valores Vetoriais, Limite, Continuidade e Derivadas Parciais.html#ex-1-1-2">Exemplo 1.1.2</a>.
+                    Queremos estimar a área de $\varphi(A)$ quando $\Delta u$ e $\Delta v$ são pequenos.</p>
+                <p>Como $\varphi$ é de classe $C^1$, ela é diferenciável, e perto de $(u_0, v_0)$ vale a aproximação</p>
+                <p>$$ \varphi(u_0 + h, v_0 + k) \approx \varphi(u_0, v_0) + h\,\frac{\partial \varphi}{\partial u}(u_0, v_0)
+                    + k\,\frac{\partial \varphi}{\partial v}(u_0, v_0). $$</p>
+                <p>O erro dividido por $\sqrt{h^2 + k^2}$ tende a zero quando $(h, k) \to (0, 0)$. Fazendo $h$ variar em $[0, \Delta u]$ e $k$ em
+                    $[0, \Delta v]$, obtemos no segundo membro os pontos do paralelogramo com um vértice em $\varphi(u_0, v_0)$ e lados dados pelos
+                    vetores</p>
+                <p>$$ \frac{\partial \varphi}{\partial u}(u_0, v_0)\,\Delta u \qquad \text{e} \qquad
+                    \frac{\partial \varphi}{\partial v}(u_0, v_0)\,\Delta v. $$</p>
+                <p>Quando não são nulos, esses vetores são tangentes às curvas em que $\varphi$ transforma os lados de $A$ que saem de $(u_0, v_0)$. A
+                    <a href="#fig-4-1-1">Figura 4.1.1</a> sugere que a área do paralelogramo é uma boa estimativa para a área de $\varphi(A)$.</p>
+
+                <figure class="lecture-figure" id="fig-4-1-1">
+                    <svg viewBox="0 0 640 290" role="img" aria-label="Figura 4.1.1: um retângulo pequeno A no plano uv, à esquerda, e, à direita, a sua imagem de lados curvos com o paralelogramo formado pelos vetores tangentes no vértice">
+<defs><marker id="seta-4-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="21.8" y1="240" x2="283" y2="240" class="fig-axis" marker-end="url(#seta-4-1-1)"/>
+<line x1="36" y1="254.2" x2="36" y2="88" class="fig-axis" marker-end="url(#seta-4-1-1)"/>
+<text x="275" y="258" class="fig-label fig-it">u</text>
+<text x="20" y="96" class="fig-label fig-it">v</text>
+<line x1="178.5" y1="240" x2="178.5" y2="192.5" class="fig-guide"/>
+<line x1="216.5" y1="240" x2="216.5" y2="192.5" class="fig-guide"/>
+<line x1="36" y1="192.5" x2="178.5" y2="192.5" class="fig-guide"/>
+<line x1="36" y1="154.5" x2="178.5" y2="154.5" class="fig-guide"/>
+<path d="M178.5,192.5 L216.5,192.5 L216.5,154.5 L178.5,154.5 Z" class="fig-band"/>
+<path d="M178.5,192.5 L216.5,192.5 L216.5,154.5 L178.5,154.5 Z" class="fig-curve"/>
+<circle cx="178.5" cy="192.5" r="3.5" class="fig-arrowhead"/>
+<text x="197.5" y="178.5" text-anchor="middle" class="fig-label fig-it">A</text>
+<text x="178.5" y="258" text-anchor="middle" class="fig-label fig-it">u₀</text>
+<text x="222.5" y="258" text-anchor="middle" class="fig-label fig-it">u₀ + Δu</text>
+<text x="28" y="197.5" text-anchor="end" class="fig-label fig-it">v₀</text>
+<text x="44" y="148.5" class="fig-label fig-it">v₀ + Δv</text>
+<path d="M497.2,229.3 L499.7,228.5 L502.2,227.7 L504.7,226.8 L507.2,226.0 L509.7,225.2 L512.3,224.4 L514.8,223.6 L517.4,222.7 L520.0,221.9 L522.6,221.1 L525.3,220.3 L527.9,219.5 L530.6,218.6 L533.2,217.8 L535.9,217.0 L538.7,216.2 L541.4,215.4 L544.1,214.5 L546.9,213.7 L549.7,212.9 L552.5,212.1 L555.3,211.3 L558.1,210.4 L561.0,209.6 L563.8,208.8 L566.7,208.0 L569.6,207.2 L572.5,206.3 L575.4,205.5 L578.4,204.7 L581.3,203.9 L584.3,203.1 L587.3,202.2 L590.3,201.4 L593.3,200.6 L596.4,199.8 L599.4,199.0 L602.5,198.1 L605.6,197.3 L608.7,196.5 L608.7,196.5 L607.9,193.4 L607.0,190.3 L606.2,187.2 L605.3,184.0 L604.4,180.9 L603.5,177.8 L602.6,174.7 L601.6,171.6 L600.7,168.5 L599.7,165.3 L598.7,162.2 L597.7,159.1 L596.7,156.0 L595.6,152.9 L594.6,149.8 L593.5,146.6 L592.4,143.5 L591.3,140.4 L590.2,137.3 L589.0,134.2 L587.9,131.1 L586.7,127.9 L585.5,124.8 L584.3,121.7 L583.1,118.6 L581.9,115.5 L580.6,112.4 L579.3,109.3 L578.0,106.1 L576.7,103.0 L575.4,99.9 L574.1,96.8 L572.7,93.7 L571.4,90.6 L570.0,87.4 L568.6,84.3 L567.2,81.2 L565.7,78.1 L564.3,75.0 L562.8,71.9 L562.8,71.9 L559.7,73.3 L556.6,74.8 L553.5,76.3 L550.5,77.8 L547.4,79.2 L544.4,80.7 L541.4,82.2 L538.4,83.7 L535.4,85.1 L532.5,86.6 L529.5,88.1 L526.6,89.6 L523.7,91.0 L520.8,92.5 L517.9,94.0 L515.0,95.5 L512.2,97.0 L509.4,98.4 L506.6,99.9 L503.8,101.4 L501.0,102.9 L498.2,104.3 L495.5,105.8 L492.7,107.3 L490.0,108.8 L487.3,110.2 L484.6,111.7 L482.0,113.2 L479.3,114.7 L476.7,116.1 L474.1,117.6 L471.5,119.1 L468.9,120.6 L466.3,122.0 L463.8,123.5 L461.3,125.0 L458.7,126.5 L456.2,127.9 L453.7,129.4 L451.3,130.9 L451.3,130.9 L452.7,133.4 L454.2,135.8 L455.6,138.3 L457.1,140.7 L458.5,143.2 L459.8,145.7 L461.2,148.1 L462.6,150.6 L463.9,153.0 L465.2,155.5 L466.5,158.0 L467.8,160.4 L469.1,162.9 L470.3,165.3 L471.6,167.8 L472.8,170.3 L474.0,172.7 L475.2,175.2 L476.4,177.6 L477.5,180.1 L478.7,182.6 L479.8,185.0 L480.9,187.5 L482.0,189.9 L483.1,192.4 L484.1,194.9 L485.2,197.3 L486.2,199.8 L487.2,202.2 L488.2,204.7 L489.2,207.2 L490.1,209.6 L491.1,212.1 L492.0,214.5 L492.9,217.0 L493.8,219.5 L494.7,221.9 L495.5,224.4 L496.4,226.8 L497.2,229.3 Z" class="fig-band"/>
+<path d="M497.2,229.3 L499.7,228.5 L502.2,227.7 L504.7,226.8 L507.2,226 L509.7,225.2 L512.3,224.4 L514.8,223.6 L517.4,222.7 L520,221.9 L522.6,221.1 L525.3,220.3 L527.9,219.5 L530.6,218.6 L533.2,217.8 L535.9,217 L538.7,216.2 L541.4,215.4 L544.1,214.5 L546.9,213.7 L549.7,212.9 L552.5,212.1 L555.3,211.3 L558.1,210.4 L561,209.6 L563.8,208.8 L566.7,208 L569.6,207.2 L572.5,206.3 L575.4,205.5 L578.4,204.7 L581.3,203.9 L584.3,203.1 L587.3,202.2 L590.3,201.4 L593.3,200.6 L596.4,199.8 L599.4,199 L602.5,198.1 L605.6,197.3 L608.7,196.5 L608.7,196.5 L607.9,193.4 L607,190.3 L606.2,187.2 L605.3,184 L604.4,180.9 L603.5,177.8 L602.6,174.7 L601.6,171.6 L600.7,168.5 L599.7,165.3 L598.7,162.2 L597.7,159.1 L596.7,156 L595.6,152.9 L594.6,149.8 L593.5,146.6 L592.4,143.5 L591.3,140.4 L590.2,137.3 L589,134.2 L587.9,131.1 L586.7,127.9 L585.5,124.8 L584.3,121.7 L583.1,118.6 L581.9,115.5 L580.6,112.4 L579.3,109.3 L578,106.1 L576.7,103 L575.4,99.9 L574.1,96.8 L572.7,93.7 L571.4,90.6 L570,87.4 L568.6,84.3 L567.2,81.2 L565.7,78.1 L564.3,75 L562.8,71.9 L562.8,71.9 L559.7,73.3 L556.6,74.8 L553.5,76.3 L550.5,77.8 L547.4,79.2 L544.4,80.7 L541.4,82.2 L538.4,83.7 L535.4,85.1 L532.5,86.6 L529.5,88.1 L526.6,89.6 L523.7,91 L520.8,92.5 L517.9,94 L515,95.5 L512.2,97 L509.4,98.4 L506.6,99.9 L503.8,101.4 L501,102.9 L498.2,104.3 L495.5,105.8 L492.7,107.3 L490,108.8 L487.3,110.2 L484.6,111.7 L482,113.2 L479.3,114.7 L476.7,116.1 L474.1,117.6 L471.5,119.1 L468.9,120.6 L466.3,122 L463.8,123.5 L461.3,125 L458.7,126.5 L456.2,127.9 L453.7,129.4 L451.3,130.9 L451.3,130.9 L452.7,133.4 L454.2,135.8 L455.6,138.3 L457.1,140.7 L458.5,143.2 L459.8,145.7 L461.2,148.1 L462.6,150.6 L463.9,153 L465.2,155.5 L466.5,158 L467.8,160.4 L469.1,162.9 L470.3,165.3 L471.6,167.8 L472.8,170.3 L474,172.7 L475.2,175.2 L476.4,177.6 L477.5,180.1 L478.7,182.6 L479.8,185 L480.9,187.5 L482,189.9 L483.1,192.4 L484.1,194.9 L485.2,197.3 L486.2,199.8 L487.2,202.2 L488.2,204.7 L489.2,207.2 L490.1,209.6 L491.1,212.1 L492,214.5 L492.9,217 L493.8,219.5 L494.7,221.9 L495.5,224.4 L496.4,226.8 L497.2,229.3 Z" class="fig-curve"/>
+<path d="M497.2,229.3 L595.6,196.5 L562.8,98.1 L464.4,130.9 Z" class="fig-guide"/>
+<line x1="497.2" y1="229.3" x2="595.6" y2="196.5" class="fig-curve" marker-end="url(#seta-4-1-1)"/>
+<line x1="497.2" y1="229.3" x2="464.4" y2="130.9" class="fig-curve" marker-end="url(#seta-4-1-1)"/>
+<circle cx="497.2" cy="229.3" r="3.5" class="fig-arrowhead"/>
+<text x="491.2" y="247.3" text-anchor="end" class="fig-label">φ(u₀, v₀)</text>
+<text x="525.9" y="163.7" text-anchor="middle" class="fig-label">φ(A)</text>
+<text x="581.6" y="230.5" text-anchor="middle" class="fig-label">(∂φ/∂u) Δu</text>
+<text x="450.4" y="160.9" text-anchor="end" class="fig-label">(∂φ/∂v) Δv</text>
+<path d="M266,112 C300,78 334,78 368,102" class="fig-axis" marker-end="url(#seta-4-1-1)"/>
+<text x="318" y="78" text-anchor="middle" class="fig-label fig-it">φ</text>
+</svg>
+                    <figcaption><strong>Figura 4.1.1.</strong> O retângulo $A$ de vértice $\left(\frac32, \frac12\right)$ e lados
+                        $\Delta u = \Delta v = 0{,}4$ e a sua imagem por $\varphi(u, v) = (u^2 - v^2,\ 2uv)$. O paralelogramo tracejado tem como lados os vetores $0{,}4\,(3, 1)$ e $0{,}4\,(-1, 3)$, calculados com as derivadas parciais no
+                        vértice.</figcaption>
+                </figure>
+
+                <p>A área do paralelogramo determinado por dois vetores é a norma do produto vetorial. Vendo as derivadas parciais como vetores do espaço
+                    com terceira componente zero, temos</p>
+                <p>$$ \frac{\partial \varphi}{\partial u} \wedge \frac{\partial \varphi}{\partial v}
+                    = \begin{vmatrix} \vec i & \vec j & \vec k \\ \dfrac{\partial x}{\partial u} & \dfrac{\partial y}{\partial u} & 0 \\
+                    \dfrac{\partial x}{\partial v} & \dfrac{\partial y}{\partial v} & 0 \end{vmatrix}
+                    = \left( \frac{\partial x}{\partial u}\frac{\partial y}{\partial v}
+                    - \frac{\partial x}{\partial v}\frac{\partial y}{\partial u} \right) \vec k. $$</p>
+                <p>O coeficiente de $\vec k$ é o determinante da matriz das derivadas parciais.</p>
+
+                <h2 id="jacobiano">O jacobiano</h2>
+
+                <div class="definition-box" id="def-4-1-1">
+                    <p><strong>Definição 4.1.1 (Jacobiano).</strong> Seja $(x, y) = \varphi(u, v)$ uma transformação de classe $C^1$. O
+                        <em>determinante jacobiano</em>, ou <em>jacobiano</em>, de $\varphi$ é</p>
+                    <p>$$ \frac{\partial(x, y)}{\partial(u, v)}
+                        = \begin{vmatrix} \dfrac{\partial x}{\partial u} & \dfrac{\partial x}{\partial v} \\
+                        \dfrac{\partial y}{\partial u} & \dfrac{\partial y}{\partial v} \end{vmatrix}
+                        = \frac{\partial x}{\partial u}\frac{\partial y}{\partial v} - \frac{\partial x}{\partial v}\frac{\partial y}{\partial u}. $$</p>
+                </div>
+
+                <p>A norma do produto vetorial das derivadas parciais é o módulo do jacobiano. Multiplicando os dois vetores por $\Delta u$ e $\Delta v$,
+                    obtemos para a área de $\varphi(A)$ a estimativa</p>
+                <p>$$ \text{área de } \varphi(A) \approx \left| \frac{\partial(x, y)}{\partial(u, v)}(u_0, v_0) \right| \Delta u\,\Delta v.
+                    \tag{4.1.1} $$</p>
+                <p>O módulo do jacobiano em $(u_0, v_0)$ é, portanto, aproximadamente a razão entre a área da imagem e a área de um retângulo pequeno junto
+                    desse ponto. Se ele é maior que $1$, há ampliação local de área. Se é menor que $1$, há contração. Como as derivadas parciais são contínuas, num retângulo pequeno o jacobiano varia
+                    pouco, e em (4.1.1) podemos calculá-lo em qualquer ponto de $A$.</p>
+                <p>Na transformação da Figura 4.1.1, $\frac{\partial(x, y)}{\partial(u, v)} = (2u)(2u) - (-2v)(2v) = 4(u^2 + v^2)$. No ponto
+                    $\left(\frac32, \frac12\right)$ o jacobiano é $10$. Perto desse ponto, a transformação multiplica as áreas aproximadamente por $10$.</p>
+
+                <div class="definition-box exemplo" id="ex-4-1-2">
+                    <p><strong>Exemplo 4.1.2 (Comparação com a área exata).</strong> Seja $\varphi(u, v) = (u, uv)$. Estime por (4.1.1) a área da imagem do
+                        retângulo $A$ dado por $2 \le u \le 2{,}1$, $1 \le v \le 1{,}2$ e compare com a área exata.</p>
+                    <p><em>Solução.</em> Com $x = u$ e $y = uv$,</p>
+                    <p>$$ \frac{\partial(x, y)}{\partial(u, v)} = \begin{vmatrix} 1 & 0 \\ v & u \end{vmatrix} = u. $$</p>
+                    <p>No vértice $(2, 1)$ o jacobiano é $2$. A estimativa é $2 \cdot 0{,}1 \cdot 0{,}2 = 0{,}04$.</p>
+                    <p>Como $y = vx$ e $1 \le v \le 1{,}2$, para cada $x$ entre $2$ e $2{,}1$ temos $x \le y \le 1{,}2x$. A imagem é um trapézio de área</p>
+                    <p>$$ \int_2^{2{,}1} (1{,}2x - x)\,dx = 0{,}2 \cdot \frac{2{,}1^2 - 2^2}{2} = 0{,}041. $$</p>
+                    <p>O erro é de cerca de $2{,}4\%$ da área exata. Se mantivermos o vértice $(2, 1)$ e reduzirmos os dois lados à metade, a estimativa será $0{,}01$, a área exata será $0{,}010125$ e o erro
+                        cairá para cerca de $1{,}2\%$.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-4-1-3">
+                    <p><strong>Exemplo 4.1.3 (Uma transformação linear).</strong> Calcule o jacobiano de $\varphi(u, v) = (2u + v,\ u + 3v)$ e a área da
+                        imagem do quadrado $0 \le u \le 1$, $0 \le v \le 1$.</p>
+                    <p><em>Solução.</em> As derivadas parciais são constantes, e</p>
+                    <p>$$ \frac{\partial(x, y)}{\partial(u, v)} = \begin{vmatrix} 2 & 1 \\ 1 & 3 \end{vmatrix} = 5. $$</p>
+                    <p>Aqui $\varphi(u, v) = u\,(2, 1) + v\,(1, 3)$. A imagem do quadrado é o paralelogramo de vértices $(0, 0)$, $(2, 1)$, $(3, 4)$ e $(1, 3)$, e a área é exatamente $5$.</p>
+                </div>
+
+                <p>O mesmo vale para qualquer transformação linear $\varphi(u, v) = (au + bv,\ cu + dv)$. O jacobiano é a constante $ad - bc$, e (4.1.1) é
+                    uma igualdade, mesmo para retângulos grandes. Se $ad - bc = 0$, os vetores $(a, c)$ e $(b, d)$ são linearmente dependentes, e a imagem do retângulo é um segmento ou um ponto, com área zero.</p>
+
+                <div class="definition-box exemplo" id="ex-4-1-4">
+                    <p><strong>Exemplo 4.1.4 (Coordenadas polares).</strong> (Adaptado do Exemplo da seção 4.1 do G3.) Calcule o jacobiano de
+                        $\varphi(\theta, \rho) = (\rho\cos\theta,\ \rho\operatorname{sen}\theta)$, com $\rho \ge 0$. Compare (4.1.1) com a área exata da
+                        imagem do retângulo $\theta_0 \le \theta \le \theta_0 + \Delta\theta$, $\rho_0 \le \rho \le \rho_0 + \Delta\rho$, com
+                        $\Delta\theta \lt 2\pi$.</p>
+                    <p><em>Solução.</em> Como a ordem é $(\theta, \rho)$, derivamos em relação a $\theta$ na primeira coluna e em relação a $\rho$ na segunda:</p>
+                    <p>$$ \frac{\partial(x, y)}{\partial(\theta, \rho)}
+                        = \begin{vmatrix} -\rho\operatorname{sen}\theta & \cos\theta \\ \rho\cos\theta & \operatorname{sen}\theta \end{vmatrix}
+                        = -\rho\operatorname{sen}^2\theta - \rho\cos^2\theta = -\rho. $$</p>
+                    <p>O módulo é $\rho$. A estimativa pelo vértice $(\theta_0, \rho_0)$ é $\rho_0\,\Delta\rho\,\Delta\theta$. A imagem do retângulo é um pedaço de coroa circular, ou
+                        um setor, se $\rho_0 = 0$. Para a área exata, subtraímos dois setores de ângulo $\Delta\theta$:</p>
+                    <p>$$ \frac{(\rho_0 + \Delta\rho)^2\,\Delta\theta}{2} - \frac{\rho_0^2\,\Delta\theta}{2}
+                        = \left( \rho_0 + \frac{\Delta\rho}{2} \right) \Delta\rho\,\Delta\theta. $$</p>
+                    <p>Com o raio médio $\rho_0 + \frac{\Delta\rho}{2}$ no lugar de $\rho_0$, a estimativa daria a área exata. Mantendo $\Delta\theta$ e
+                        $\Delta\rho$ fixos, a área da imagem aumenta com $\rho_0$, porque o arco de ângulo $\Delta\theta$ tem comprimento
+                        $\rho\,\Delta\theta$.</p>
+                </div>
+
+                <p>Na ordem $(\rho, \theta)$, as colunas do determinante trocam de lugar e o jacobiano passa a ser $\rho$. O módulo continua o mesmo.</p>
+
+                <h2 id="jacobiano-da-inversa">O jacobiano da inversa</h2>
+                <p>Quando conhecemos $u$ e $v$ em função de $x$ e $y$, podemos calcular $\frac{\partial(x, y)}{\partial(u, v)}$ sem resolver o sistema para $x$
+                    e $y$.</p>
+
+                <div class="definition-box teorema" id="teo-4-1-5">
+                    <p><strong>Teorema 4.1.5 (Jacobiano da inversa).</strong> Seja $(x, y) = \varphi(u, v)$ uma transformação de classe $C^1$ entre dois
+                        abertos do plano, com inversa $(u, v) = \psi(x, y)$ também de classe $C^1$. Então os dois jacobianos são diferentes de zero e, em
+                        pontos correspondentes,</p>
+                    <p>$$ \frac{\partial(x, y)}{\partial(u, v)} = \frac{1}{\dfrac{\partial(u, v)}{\partial(x, y)}}. \tag{4.1.2} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Temos $\psi(\varphi(u, v)) = (u, v)$. Pela regra da cadeia, vale a igualdade de matrizes abaixo, com as derivadas da primeira matriz calculadas em $(x, y) = \varphi(u, v)$ e as da
+                    segunda em $(u, v)$:</p>
+                <p>$$ \begin{bmatrix} \dfrac{\partial u}{\partial x} & \dfrac{\partial u}{\partial y} \\
+                    \dfrac{\partial v}{\partial x} & \dfrac{\partial v}{\partial y} \end{bmatrix}
+                    \begin{bmatrix} \dfrac{\partial x}{\partial u} & \dfrac{\partial x}{\partial v} \\
+                    \dfrac{\partial y}{\partial u} & \dfrac{\partial y}{\partial v} \end{bmatrix}
+                    = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}. $$</p>
+                <p>O determinante de um produto é o produto dos determinantes. Logo</p>
+                <p>$$ \frac{\partial(u, v)}{\partial(x, y)} \cdot \frac{\partial(x, y)}{\partial(u, v)} = 1. $$</p>
+                <p>Nenhum dos fatores pode ser zero. Dividindo os dois membros pelo primeiro fator, obtemos (4.1.2). $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-4-1-6">
+                    <p><strong>Exemplo 4.1.6 (Soma e diferença).</strong> Sejam $u = x + y$ e $v = x - y$. Calcule $\frac{\partial(x, y)}{\partial(u, v)}$ de
+                        duas maneiras.</p>
+                    <p><em>Solução.</em> O jacobiano de $(u, v)$ em relação a $(x, y)$ é</p>
+                    <p>$$ \frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} 1 & 1 \\ 1 & -1 \end{vmatrix} = -2. $$</p>
+                    <p>Como a transformação é linear e o determinante não é zero, a inversa existe e também é linear. Por (4.1.2),
+                        $\frac{\partial(x, y)}{\partial(u, v)} = -\frac12$.</p>
+                    <p>Para conferir, invertemos a transformação. Somando e subtraindo as duas equações, obtemos $x = \frac{u + v}{2}$ e $y = \frac{u - v}{2}$. Então</p>
+                    <p>$$ \frac{\partial(x, y)}{\partial(u, v)}
+                        = \begin{vmatrix} \frac12 & \frac12 \\ \frac12 & -\frac12 \end{vmatrix} = -\frac14 - \frac14 = -\frac12. $$</p>
+                    <p>A imagem de um retângulo do plano $uv$ tem, portanto, a metade da área dele.</p>
+                </div>
+
+                <p>No tópico <a href="[02] - O Teorema da Mudança de Variáveis.html">4.2</a> veremos como a estimativa (4.1.1) entra nas somas de Riemann da
+                    integral dupla.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seção 4.1.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - O Teorema da Mudança de Variáveis.html">4.2 O Teorema da Mudança de Variáveis</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[03] - 3ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="3ª Lista de Exercícios">
@@ -254,6 +423,9 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#transformacoes-e-jacobiano">Transformações do Plano e o Jacobiano</a></li>
+                    <li><a href="#retangulo-pequeno">A imagem de um retângulo pequeno</a></li>
+                    <li><a href="#jacobiano">O jacobiano</a></li>
+                    <li><a href="#jacobiano-da-inversa">O jacobiano da inversa</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

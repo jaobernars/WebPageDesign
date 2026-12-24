@@ -230,11 +230,200 @@
             <div class="prose">
 
                 <h1 id="mudanca-de-variaveis-dupla">4.2 O Teorema da Mudança de Variáveis</h1>
-                <p class="lead">O enunciado da mudança de variáveis na integral dupla e seu uso com transformações lineares e outras substituições.</p>
+                <p class="lead">Como escolher uma mudança de variáveis e usá-la para simplificar uma integral dupla.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Em <a href="[01] - Transformações do Plano e o Jacobiano.html#jacobiano">4.1</a> vimos que uma transformação $\varphi$ de classe $C^1$
+                    multiplica a área de um retângulo pequeno aproximadamente pelo módulo do jacobiano. Com essa estimativa, passamos de uma integral em $x$ e
+                    $y$ a uma integral em $u$ e $v$.</p>
+
+                <h2 id="o-teorema">O teorema</h2>
+                <p>Sejam $B_{uv}$ um retângulo de lados paralelos aos eixos, $\varphi$ injetora no interior de $B_{uv}$ e $B = \varphi(B_{uv})$. Dividimos $B_{uv}$ em retângulos pequenos $R_{ij}$, de lados $\Delta u_i$ e $\Delta v_j$, e escolhemos um ponto
+                    $(\bar u_i, \bar v_j)$ em cada um. As imagens $B_{ij} = \varphi(R_{ij})$ cobrem $B$ com pedaços de lados curvos. Como $\varphi$ é injetora no interior, eles só podem se sobrepor nas imagens dos lados dos
+                    retângulos, que têm conteúdo nulo. Se $f$ é contínua em
+                    $B$, ela varia pouco em cada pedaço, e</p>
+                <p>$$ \begin{aligned} \iint_B f(x, y)\,dx\,dy &\approx \sum_{i} \sum_{j} f(\varphi(\bar u_i, \bar v_j)) \cdot (\text{área de } B_{ij}) \\
+                    &\approx \sum_{i} \sum_{j} f(\varphi(\bar u_i, \bar v_j))
+                    \left| \frac{\partial(x, y)}{\partial(u, v)}(\bar u_i, \bar v_j) \right| \Delta u_i\,\Delta v_j. \end{aligned} $$</p>
+                <p>A última expressão é uma soma de Riemann da função $f(\varphi(u, v)) \left| \frac{\partial(x, y)}{\partial(u, v)} \right|$ em $B_{uv}$. Quando
+                    os lados dos retângulos tendem a zero, ela tende à integral dessa função. A fórmula vale também para regiões mais gerais.</p>
+
+                <div class="definition-box teorema" id="teo-4-2-1">
+                    <p><strong>Teorema 4.2.1 (Mudança de variáveis na integral dupla).</strong> Seja $(x, y) = \varphi(u, v)$ uma transformação de classe
+                        $C^1$ num aberto $\Omega$ do $\mathbb{R}^2$. Seja $B_{uv} \subset \Omega$ um conjunto fechado e limitado, com fronteira de conteúdo
+                        nulo, e seja $B = \varphi(B_{uv})$. Suponhamos que</p>
+                    <p>(a) $\varphi$ seja injetora no interior de $B_{uv}$;</p>
+                    <p>(b) o jacobiano de $\varphi$ seja diferente de zero no interior de $B_{uv}$.</p>
+                    <p>Se $f$ é integrável em $B$, então</p>
+                    <p>$$ \iint_B f(x, y)\,dx\,dy = \iint_{B_{uv}} f(\varphi(u, v)) \left| \frac{\partial(x, y)}{\partial(u, v)} \right| du\,dv.
+                        \tag{4.2.1} $$</p>
+                </div>
+
+                <p>Para completar o argumento das somas, seria preciso mostrar que a soma dos erros nas estimativas das áreas tende a zero. Não faremos essa
+                    demonstração aqui.</p>
+                
+                <p>As condições (a) e (b) só precisam valer no interior de $B_{uv}$. Tanto a fronteira quanto a sua imagem têm conteúdo nulo, e por isso o que acontece na fronteira não altera as integrais. Em coordenadas
+                    polares, por exemplo, todos os pontos $(\theta, 0)$ têm por imagem a origem, e o jacobiano $-\rho$ se anula nesses pontos.</p>
+                <p>O módulo aparece porque o fator que multiplica as áreas não pode ser negativo. Na integral de uma variável, se $f$ é contínua em $[a, b]$ e
+                    $g$ é uma bijeção de classe $C^1$ de um intervalo sobre $[a, b]$, escrevemos
+                    $\int_a^b f(x)\,dx = \int_{g^{-1}(a)}^{g^{-1}(b)} f(g(u))\,g'(u)\,du$, sem módulo. Se $g$ é decrescente, os limites aparecem em ordem
+                    trocada e compensam o sinal de $g'$.</p>
+
+                <h2 id="como-usar">Como usar o teorema</h2>
+                <p>Escolhemos $u$ e $v$ de modo que a região ou o integrando fique mais simples. Depois calculamos o jacobiano, diretamente ou por
+                    <a href="[01] - Transformações do Plano e o Jacobiano.html#teo-4-1-5">(4.1.2)</a>, e determinamos $B_{uv}$ escrevendo em $u$ e $v$ as
+                    desigualdades que definem $B$. Verificadas as hipóteses do teorema, calculamos a integral em $B_{uv}$, em geral com integrais iteradas.</p>
+
+                <div class="definition-box exemplo" id="ex-4-2-2">
+                    <p><strong>Exemplo 4.2.2 (Um paralelogramo).</strong> Calcule $\iint_B (x + y)^2\,dx\,dy$, em que $B$ é a região dada por
+                        $0 \le x + y \le 3$ e $0 \le 2x - y \le 3$.</p>
+                    <p><em>Solução.</em> A região é o paralelogramo de vértices $(0, 0)$, $(1, -1)$, $(2, 1)$ e $(1, 2)$. Se integrássemos primeiro em $y$, os dois limites mudariam de expressão em $x = 1$. Tomamos $u = x + y$ e $v = 2x - y$, e $B_{uv}$ é o quadrado $0 \le u \le 3$, $0 \le v \le 3$
+                        (<a href="#fig-4-2-1">Figura 4.2.1</a>).</p>
+                    <p>Calculando primeiro o jacobiano da inversa, obtemos</p>
+                    <p>$$ \frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} 1 & 1 \\ 2 & -1 \end{vmatrix} = -3, \qquad
+                        \left| \frac{\partial(x, y)}{\partial(u, v)} \right| = \frac13. $$</p>
+                    <p>Como a transformação $x = \frac{u + v}{3}$, $y = \frac{2u - v}{3}$ é linear e inversível, pelo Teorema 4.2.1 temos</p>
+                    <p>$$ \iint_B (x + y)^2\,dx\,dy = \int_0^3 \int_0^3 u^2 \cdot \frac13\,du\,dv
+                        = \frac13 \cdot 9 \cdot 3 = 9. $$</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-4-2-1">
+                    <svg viewBox="0 0 640 276" role="img" aria-label="Figura 4.2.1: o quadrado de lado 3 no plano uv e o paralelogramo de vértices (0, 0), (1, −1), (2, 1) e (1, 2) no plano xy, cada um dividido em nove partes iguais">
+<defs><marker id="seta-4-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="41.3" y1="222" x2="264.6" y2="222" class="fig-axis" marker-end="url(#seta-4-2-1)"/>
+<line x1="50" y1="230.7" x2="50" y2="13.2" class="fig-axis" marker-end="url(#seta-4-2-1)"/>
+<text x="256.6" y="240" class="fig-label fig-it">u</text>
+<text x="34" y="21.2" class="fig-label fig-it">v</text>
+<line x1="394.5" y1="178" x2="608" y2="178" class="fig-axis" marker-end="url(#seta-4-2-1)"/>
+<line x1="405" y1="258.5" x2="405" y2="13.5" class="fig-axis" marker-end="url(#seta-4-2-1)"/>
+<text x="600" y="196" class="fig-label fig-it">x</text>
+<text x="389" y="21.5" class="fig-label fig-it">y</text>
+<path d="M50.0,222.0 L224.0,222.0 L224.0,48.0 L50.0,48.0 Z" class="fig-band"/>
+<line x1="108" y1="222" x2="108" y2="48" class="fig-guide"/>
+<line x1="50" y1="164" x2="224" y2="164" class="fig-guide"/>
+<line x1="166" y1="222" x2="166" y2="48" class="fig-guide"/>
+<line x1="50" y1="106" x2="224" y2="106" class="fig-guide"/>
+<path d="M50,222 L224,222 L224,48 L50,48 Z" class="fig-curve"/>
+<path d="M405.0,178.0 L475.0,38.0 L545.0,108.0 L475.0,248.0 Z" class="fig-band"/>
+<line x1="428.3" y1="131.3" x2="498.3" y2="201.3" class="fig-guide"/>
+<line x1="428.3" y1="201.3" x2="498.3" y2="61.3" class="fig-guide"/>
+<line x1="451.7" y1="84.7" x2="521.7" y2="154.7" class="fig-guide"/>
+<line x1="451.7" y1="224.7" x2="521.7" y2="84.7" class="fig-guide"/>
+<path d="M405,178 L475,38 L545,108 L475,248 Z" class="fig-curve"/>
+<text x="224" y="240" text-anchor="middle" class="fig-label">3</text>
+<text x="41" y="53" text-anchor="end" class="fig-label">3</text>
+<text x="471" y="29" text-anchor="middle" class="fig-label">(1, 2)</text>
+<text x="553" y="113" class="fig-label">(2, 1)</text>
+<text x="479" y="266" text-anchor="middle" class="fig-label">(1, −1)</text>
+<text x="520" y="69" class="fig-label">u = 3</text>
+<text x="503.3" y="221.3" class="fig-label">v = 3</text>
+<text x="137" y="140" text-anchor="middle" class="fig-label fig-it">Bᵤᵥ</text>
+<text x="475" y="148" text-anchor="middle" class="fig-label fig-it">B</text>
+</svg>
+                    <figcaption><strong>Figura 4.2.1.</strong> O quadrado $B_{uv}$ e o paralelogramo $B$ do Exemplo 4.2.2. Aos nove quadrados iguais de $B_{uv}$ correspondem nove paralelogramos iguais, cada um com um terço da área do quadrado.</figcaption>
+                </figure>
+
+                
+
+                <div class="definition-box exemplo" id="ex-4-2-3">
+                    <p><strong>Exemplo 4.2.3 (Um triângulo).</strong> (Adaptado do Exemplo 1 da seção 4.2 do G3.) Calcule
+                        $\iint_B e^{(x - y)/(x + y)}\,dx\,dy$, em que $B$ é o triângulo de vértices $(0, 0)$, $(2, 0)$ e $(0, 2)$.</p>
+                    <p><em>Solução.</em> Na origem, onde a expressão não está definida, damos ao integrando o valor $1$. O valor num único ponto não altera a integral. Nos outros
+                        pontos de $B$ temos $|x - y| \le x + y$, e o integrando fica entre $e^{-1}$ e $e$. A função é, portanto, limitada e só é descontínua na
+                        origem. Como a fronteira do triângulo tem conteúdo nulo, ela é integrável, pelo
+                        <a href="../[1] - Integrais Duplas/[02] - Conteúdo Nulo e Integrabilidade.html#teo-2-2-7">Teorema 2.2.7</a>.</p>
+                    <p>Com $u = x + y$ e $v = x - y$, o expoente se reduz a $\frac vu$. Pelo
+                        <a href="[01] - Transformações do Plano e o Jacobiano.html#ex-4-1-6">Exemplo 4.1.6</a>, $x = \frac{u + v}{2}$, $y = \frac{u - v}{2}$
+                        e o módulo do jacobiano é $\frac12$. O triângulo é dado por $x \ge 0$, $y \ge 0$ e $x + y \le 2$. Em $u$ e $v$, essas condições
+                        são $v \ge -u$, $v \le u$ e $u \le 2$. Para cada $u$ entre $0$ e $2$, $v$ varia de $-u$ a $u$. A integral em $v$ existe para todo $u$, e vale zero para $u = 0$. Pelo teorema de Fubini,
+                        aplicado à extensão por zero como na demonstração do
+                        <a href="../[2] - Teorema de Fubini/[02] - Regiões Limitadas por Gráficos.html#cor-3-2-1">Corolário 3.2.1</a>,</p>
+                    <p>$$ \iint_B e^{(x - y)/(x + y)}\,dx\,dy = \frac12 \int_0^2 \int_{-u}^{u} e^{v/u}\,dv\,du. $$</p>
+                    <p>Para $u \gt 0$, a integral de dentro é</p>
+                    <p>$$ \int_{-u}^{u} e^{v/u}\,dv = \Big[ u\,e^{v/u} \Big]_{v=-u}^{v=u} = u\,(e - e^{-1}). $$</p>
+                    <p>O resultado é</p>
+                    <p>$$ \frac{e - e^{-1}}{2} \int_0^2 u\,du = e - e^{-1} \approx 2{,}35. $$</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-4-2-4">
+                    <p><strong>Exemplo 4.2.4 (Área da elipse).</strong> Calcule a área da região $B$ dada por
+                        $\frac{x^2}{a^2} + \frac{y^2}{b^2} \le 1$, com $a \gt 0$ e $b \gt 0$.</p>
+                    <p><em>Solução.</em> Com $x = au$ e $y = bv$, a condição que define $B$ passa a ser $u^2 + v^2 \le 1$, e $B_{uv}$ é o disco de raio $1$. O
+                        jacobiano é</p>
+                    <p>$$ \frac{\partial(x, y)}{\partial(u, v)} = \begin{vmatrix} a & 0 \\ 0 & b \end{vmatrix} = ab. $$</p>
+                    <p>A área de $B$ é</p>
+                    <p>$$ \iint_B dx\,dy = \iint_{B_{uv}} ab\,du\,dv = ab \cdot (\text{área de } B_{uv}) = \pi ab. $$</p>
+                    <p>Se $a = b$, a região é um disco de raio $a$ e a fórmula dá $\pi a^2$.</p>
+                </div>
+
+                <h2 id="fronteiras-curvas">Uma região de lados curvos</h2>
+                <p>Quando os lados da região são curvas de nível de duas funções, vale a pena experimentar essas funções como novas variáveis e verificar se
+                    $B_{uv}$ é um retângulo.</p>
+
+                <div class="definition-box exemplo" id="ex-4-2-5">
+                    <p><strong>Exemplo 4.2.5 (Entre hipérboles e retas).</strong> Calcule a área da região $B$ do primeiro quadrante limitada pelas
+                        hipérboles $xy = 1$ e $xy = 2$ e pelas retas $y = x$ e $y = 2x$.</p>
+                    <p><em>Solução.</em> Tomamos $u = xy$ e $v = \frac yx$. As desigualdades $1 \le xy \le 2$ e $1 \le \frac yx \le 2$ dão o quadrado $B_{uv}$, com $1 \le u \le 2$ e $1 \le v \le 2$
+                        (<a href="#fig-4-2-2">Figura 4.2.2</a>). Temos $uv = y^2$ e $\frac uv = x^2$. Como $x$ e $y$ são positivos, a única solução é</p>
+                    <p>$$ x = \sqrt{\frac uv}, \qquad y = \sqrt{uv}. $$</p>
+                    <p>Essas funções são de classe $C^1$ para $u \gt 0$ e $v \gt 0$. É mais simples calcular o jacobiano da inversa:</p>
+                    <p>$$ \frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} y & x \\ -\dfrac{y}{x^2} & \dfrac1x \end{vmatrix}
+                        = \frac yx + \frac yx = 2v. $$</p>
+                    <p>Por (4.1.2), $\frac{\partial(x, y)}{\partial(u, v)} = \frac{1}{2v}$, e a área é</p>
+                    <p>$$ \iint_B dx\,dy = \int_1^2 \int_1^2 \frac{1}{2v}\,du\,dv = \frac12 \int_1^2 \frac{dv}{v} = \frac{\ln 2}{2} \approx 0{,}347. $$</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-4-2-2">
+                    <svg viewBox="0 0 640 264" role="img" aria-label="Figura 4.2.2: o quadrado com u e v entre 1 e 2 no plano uv e a região do plano xy entre duas hipérboles e duas retas que passam pela origem, com as linhas coordenadas">
+<defs><marker id="seta-4-2-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="41.6" y1="236" x2="268.4" y2="236" class="fig-axis" marker-end="url(#seta-4-2-2)"/>
+<line x1="50" y1="244.4" x2="50" y2="26" class="fig-axis" marker-end="url(#seta-4-2-2)"/>
+<text x="260.4" y="254" class="fig-label fig-it">u</text>
+<text x="34" y="34" class="fig-label fig-it">v</text>
+<line x1="374.6" y1="236" x2="608.6" y2="236" class="fig-axis" marker-end="url(#seta-4-2-2)"/>
+<line x1="385" y1="246.4" x2="385" y2="17.6" class="fig-axis" marker-end="url(#seta-4-2-2)"/>
+<text x="600.6" y="254" class="fig-label fig-it">x</text>
+<text x="369" y="25.6" class="fig-label fig-it">y</text>
+<line x1="385" y1="236" x2="489" y2="132" class="fig-guide"/>
+<line x1="385" y1="236" x2="458.5" y2="88.9" class="fig-guide"/>
+<path d="M134.0,152.0 L136.1,152.0 L138.2,152.0 L140.3,152.0 L142.4,152.0 L144.5,152.0 L146.6,152.0 L148.7,152.0 L150.8,152.0 L152.9,152.0 L155.0,152.0 L157.1,152.0 L159.2,152.0 L161.3,152.0 L163.4,152.0 L165.5,152.0 L167.6,152.0 L169.7,152.0 L171.8,152.0 L173.9,152.0 L176.0,152.0 L178.1,152.0 L180.2,152.0 L182.3,152.0 L184.4,152.0 L186.5,152.0 L188.6,152.0 L190.7,152.0 L192.8,152.0 L194.9,152.0 L197.0,152.0 L199.1,152.0 L201.2,152.0 L203.3,152.0 L205.4,152.0 L207.5,152.0 L209.6,152.0 L211.7,152.0 L213.8,152.0 L215.9,152.0 L218.0,152.0 L218.0,152.0 L218.0,149.9 L218.0,147.8 L218.0,145.7 L218.0,143.6 L218.0,141.5 L218.0,139.4 L218.0,137.3 L218.0,135.2 L218.0,133.1 L218.0,131.0 L218.0,128.9 L218.0,126.8 L218.0,124.7 L218.0,122.6 L218.0,120.5 L218.0,118.4 L218.0,116.3 L218.0,114.2 L218.0,112.1 L218.0,110.0 L218.0,107.9 L218.0,105.8 L218.0,103.7 L218.0,101.6 L218.0,99.5 L218.0,97.4 L218.0,95.3 L218.0,93.2 L218.0,91.1 L218.0,89.0 L218.0,86.9 L218.0,84.8 L218.0,82.7 L218.0,80.6 L218.0,78.5 L218.0,76.4 L218.0,74.3 L218.0,72.2 L218.0,70.1 L218.0,68.0 L218.0,68.0 L215.9,68.0 L213.8,68.0 L211.7,68.0 L209.6,68.0 L207.5,68.0 L205.4,68.0 L203.3,68.0 L201.2,68.0 L199.1,68.0 L197.0,68.0 L194.9,68.0 L192.8,68.0 L190.7,68.0 L188.6,68.0 L186.5,68.0 L184.4,68.0 L182.3,68.0 L180.2,68.0 L178.1,68.0 L176.0,68.0 L173.9,68.0 L171.8,68.0 L169.7,68.0 L167.6,68.0 L165.5,68.0 L163.4,68.0 L161.3,68.0 L159.2,68.0 L157.1,68.0 L155.0,68.0 L152.9,68.0 L150.8,68.0 L148.7,68.0 L146.6,68.0 L144.5,68.0 L142.4,68.0 L140.3,68.0 L138.2,68.0 L136.1,68.0 L134.0,68.0 L134.0,68.0 L134.0,70.1 L134.0,72.2 L134.0,74.3 L134.0,76.4 L134.0,78.5 L134.0,80.6 L134.0,82.7 L134.0,84.8 L134.0,86.9 L134.0,89.0 L134.0,91.1 L134.0,93.2 L134.0,95.3 L134.0,97.4 L134.0,99.5 L134.0,101.6 L134.0,103.7 L134.0,105.8 L134.0,107.9 L134.0,110.0 L134.0,112.1 L134.0,114.2 L134.0,116.3 L134.0,118.4 L134.0,120.5 L134.0,122.6 L134.0,124.7 L134.0,126.8 L134.0,128.9 L134.0,131.0 L134.0,133.1 L134.0,135.2 L134.0,137.3 L134.0,139.4 L134.0,141.5 L134.0,143.6 L134.0,145.7 L134.0,147.8 L134.0,149.9 L134.0,152.0 Z" class="fig-band"/>
+<path d="M162,152 L162,149.9 L162,147.8 L162,145.7 L162,143.6 L162,141.5 L162,139.4 L162,137.3 L162,135.2 L162,133.1 L162,131 L162,128.9 L162,126.8 L162,124.7 L162,122.6 L162,120.5 L162,118.4 L162,116.3 L162,114.2 L162,112.1 L162,110 L162,107.9 L162,105.8 L162,103.7 L162,101.6 L162,99.5 L162,97.4 L162,95.3 L162,93.2 L162,91.1 L162,89 L162,86.9 L162,84.8 L162,82.7 L162,80.6 L162,78.5 L162,76.4 L162,74.3 L162,72.2 L162,70.1 L162,68" class="fig-guide"/>
+<path d="M134,124 L136.1,124 L138.2,124 L140.3,124 L142.4,124 L144.5,124 L146.6,124 L148.7,124 L150.8,124 L152.9,124 L155,124 L157.1,124 L159.2,124 L161.3,124 L163.4,124 L165.5,124 L167.6,124 L169.7,124 L171.8,124 L173.9,124 L176,124 L178.1,124 L180.2,124 L182.3,124 L184.4,124 L186.5,124 L188.6,124 L190.7,124 L192.8,124 L194.9,124 L197,124 L199.1,124 L201.2,124 L203.3,124 L205.4,124 L207.5,124 L209.6,124 L211.7,124 L213.8,124 L215.9,124 L218,124" class="fig-guide"/>
+<path d="M190,152 L190,149.9 L190,147.8 L190,145.7 L190,143.6 L190,141.5 L190,139.4 L190,137.3 L190,135.2 L190,133.1 L190,131 L190,128.9 L190,126.8 L190,124.7 L190,122.6 L190,120.5 L190,118.4 L190,116.3 L190,114.2 L190,112.1 L190,110 L190,107.9 L190,105.8 L190,103.7 L190,101.6 L190,99.5 L190,97.4 L190,95.3 L190,93.2 L190,91.1 L190,89 L190,86.9 L190,84.8 L190,82.7 L190,80.6 L190,78.5 L190,76.4 L190,74.3 L190,72.2 L190,70.1 L190,68" class="fig-guide"/>
+<path d="M134,96 L136.1,96 L138.2,96 L140.3,96 L142.4,96 L144.5,96 L146.6,96 L148.7,96 L150.8,96 L152.9,96 L155,96 L157.1,96 L159.2,96 L161.3,96 L163.4,96 L165.5,96 L167.6,96 L169.7,96 L171.8,96 L173.9,96 L176,96 L178.1,96 L180.2,96 L182.3,96 L184.4,96 L186.5,96 L188.6,96 L190.7,96 L192.8,96 L194.9,96 L197,96 L199.1,96 L201.2,96 L203.3,96 L205.4,96 L207.5,96 L209.6,96 L211.7,96 L213.8,96 L215.9,96 L218,96" class="fig-guide"/>
+<path d="M134,152 L136.1,152 L138.2,152 L140.3,152 L142.4,152 L144.5,152 L146.6,152 L148.7,152 L150.8,152 L152.9,152 L155,152 L157.1,152 L159.2,152 L161.3,152 L163.4,152 L165.5,152 L167.6,152 L169.7,152 L171.8,152 L173.9,152 L176,152 L178.1,152 L180.2,152 L182.3,152 L184.4,152 L186.5,152 L188.6,152 L190.7,152 L192.8,152 L194.9,152 L197,152 L199.1,152 L201.2,152 L203.3,152 L205.4,152 L207.5,152 L209.6,152 L211.7,152 L213.8,152 L215.9,152 L218,152 L218,152 L218,149.9 L218,147.8 L218,145.7 L218,143.6 L218,141.5 L218,139.4 L218,137.3 L218,135.2 L218,133.1 L218,131 L218,128.9 L218,126.8 L218,124.7 L218,122.6 L218,120.5 L218,118.4 L218,116.3 L218,114.2 L218,112.1 L218,110 L218,107.9 L218,105.8 L218,103.7 L218,101.6 L218,99.5 L218,97.4 L218,95.3 L218,93.2 L218,91.1 L218,89 L218,86.9 L218,84.8 L218,82.7 L218,80.6 L218,78.5 L218,76.4 L218,74.3 L218,72.2 L218,70.1 L218,68 L218,68 L215.9,68 L213.8,68 L211.7,68 L209.6,68 L207.5,68 L205.4,68 L203.3,68 L201.2,68 L199.1,68 L197,68 L194.9,68 L192.8,68 L190.7,68 L188.6,68 L186.5,68 L184.4,68 L182.3,68 L180.2,68 L178.1,68 L176,68 L173.9,68 L171.8,68 L169.7,68 L167.6,68 L165.5,68 L163.4,68 L161.3,68 L159.2,68 L157.1,68 L155,68 L152.9,68 L150.8,68 L148.7,68 L146.6,68 L144.5,68 L142.4,68 L140.3,68 L138.2,68 L136.1,68 L134,68 L134,68 L134,70.1 L134,72.2 L134,74.3 L134,76.4 L134,78.5 L134,80.6 L134,82.7 L134,84.8 L134,86.9 L134,89 L134,91.1 L134,93.2 L134,95.3 L134,97.4 L134,99.5 L134,101.6 L134,103.7 L134,105.8 L134,107.9 L134,110 L134,112.1 L134,114.2 L134,116.3 L134,118.4 L134,120.5 L134,122.6 L134,124.7 L134,126.8 L134,128.9 L134,131 L134,133.1 L134,135.2 L134,137.3 L134,139.4 L134,141.5 L134,143.6 L134,145.7 L134,147.8 L134,149.9 L134,152 Z" class="fig-curve"/>
+<path d="M489.0,132.0 L490.3,130.7 L491.6,129.4 L492.8,128.2 L494.1,126.9 L495.3,125.7 L496.5,124.5 L497.7,123.3 L498.9,122.1 L500.1,120.9 L501.3,119.7 L502.4,118.6 L503.6,117.4 L504.7,116.3 L505.8,115.2 L507.0,114.0 L508.1,112.9 L509.1,111.9 L510.2,110.8 L511.3,109.7 L512.4,108.6 L513.4,107.6 L514.5,106.5 L515.5,105.5 L516.6,104.4 L517.6,103.4 L518.6,102.4 L519.6,101.4 L520.6,100.4 L521.6,99.4 L522.6,98.4 L523.6,97.4 L524.5,96.5 L525.5,95.5 L526.5,94.5 L527.4,93.6 L528.4,92.6 L529.3,91.7 L530.2,90.8 L531.2,89.8 L532.1,88.9 L532.1,88.9 L530.3,87.1 L528.5,85.3 L526.9,83.5 L525.2,81.7 L523.7,80.0 L522.2,78.3 L520.7,76.6 L519.3,74.9 L517.9,73.2 L516.6,71.6 L515.3,69.9 L514.0,68.3 L512.8,66.7 L511.6,65.1 L510.4,63.5 L509.3,62.0 L508.2,60.4 L507.1,58.9 L506.1,57.4 L505.1,55.9 L504.1,54.4 L503.1,52.9 L502.2,51.4 L501.3,50.0 L500.4,48.5 L499.5,47.1 L498.6,45.6 L497.8,44.2 L497.0,42.8 L496.2,41.4 L495.4,40.0 L494.6,38.7 L493.9,37.3 L493.1,36.0 L492.4,34.6 L491.7,33.3 L491.0,31.9 L490.3,30.6 L489.7,29.3 L489.0,28.0 L489.0,28.0 L488.3,29.3 L487.7,30.6 L487.0,31.9 L486.4,33.3 L485.7,34.6 L485.0,36.0 L484.3,37.3 L483.7,38.7 L483.0,40.0 L482.3,41.4 L481.6,42.8 L480.9,44.2 L480.2,45.6 L479.5,47.1 L478.7,48.5 L478.0,50.0 L477.3,51.4 L476.6,52.9 L475.8,54.4 L475.1,55.9 L474.3,57.4 L473.6,58.9 L472.8,60.4 L472.0,62.0 L471.2,63.5 L470.4,65.1 L469.6,66.7 L468.8,68.3 L468.0,69.9 L467.2,71.6 L466.4,73.2 L465.6,74.9 L464.7,76.6 L463.9,78.3 L463.0,80.0 L462.1,81.7 L461.2,83.5 L460.4,85.3 L459.5,87.1 L458.5,88.9 L458.5,88.9 L459.0,89.8 L459.5,90.8 L460.0,91.7 L460.4,92.6 L461.0,93.6 L461.5,94.5 L462.0,95.5 L462.5,96.5 L463.1,97.4 L463.6,98.4 L464.2,99.4 L464.8,100.4 L465.4,101.4 L466.0,102.4 L466.6,103.4 L467.2,104.4 L467.9,105.5 L468.5,106.5 L469.2,107.6 L469.9,108.6 L470.6,109.7 L471.4,110.8 L472.1,111.9 L472.9,112.9 L473.7,114.0 L474.5,115.2 L475.3,116.3 L476.2,117.4 L477.1,118.6 L478.0,119.7 L479.0,120.9 L479.9,122.1 L480.9,123.3 L482.0,124.5 L483.1,125.7 L484.2,126.9 L485.3,128.2 L486.5,129.4 L487.7,130.7 L489.0,132.0 Z" class="fig-band"/>
+<path d="M505.1,115.9 L503.6,114.4 L502.2,112.9 L500.8,111.5 L499.5,110 L498.2,108.6 L497,107.2 L495.8,105.8 L494.6,104.4 L493.5,103.1 L492.4,101.7 L491.4,100.4 L490.3,99.1 L489.3,97.8 L488.4,96.5 L487.4,95.2 L486.5,93.9 L485.6,92.6 L484.7,91.4 L483.9,90.2 L483.1,88.9 L482.2,87.7 L481.5,86.5 L480.7,85.3 L479.9,84.1 L479.2,82.9 L478.5,81.7 L477.8,80.6 L477.1,79.4 L476.4,78.3 L475.8,77.1 L475.1,76 L474.5,74.9 L473.9,73.8 L473.3,72.7 L472.7,71.6 L472.1,70.5 L471.6,69.4 L471,68.3 L470.5,67.2 L469.9,66.2" class="fig-guide"/>
+<path d="M475.1,115.9 L476.2,114.4 L477.3,112.9 L478.4,111.5 L479.5,110 L480.5,108.6 L481.6,107.2 L482.6,105.8 L483.7,104.4 L484.7,103.1 L485.7,101.7 L486.7,100.4 L487.7,99.1 L488.7,97.8 L489.6,96.5 L490.6,95.2 L491.6,93.9 L492.5,92.6 L493.5,91.4 L494.4,90.2 L495.3,88.9 L496.2,87.7 L497.1,86.5 L498,85.3 L498.9,84.1 L499.8,82.9 L500.7,81.7 L501.6,80.6 L502.4,79.4 L503.3,78.3 L504.1,77.1 L505,76 L505.8,74.9 L506.7,73.8 L507.5,72.7 L508.3,71.6 L509.1,70.5 L510,69.4 L510.8,68.3 L511.6,67.2 L512.4,66.2" class="fig-guide"/>
+<path d="M519.3,101.7 L517.6,100.1 L516,98.4 L514.5,96.8 L513,95.2 L511.6,93.6 L510.2,92 L508.9,90.5 L507.6,88.9 L506.3,87.4 L505.1,85.9 L503.9,84.4 L502.8,82.9 L501.6,81.5 L500.6,80 L499.5,78.6 L498.5,77.1 L497.5,75.7 L496.5,74.3 L495.6,72.9 L494.6,71.6 L493.7,70.2 L492.8,68.8 L492,67.5 L491.1,66.2 L490.3,64.8 L489.5,63.5 L488.7,62.2 L488,60.9 L487.2,59.7 L486.5,58.4 L485.8,57.1 L485.1,55.9 L484.4,54.6 L483.7,53.4 L483.1,52.2 L482.4,50.9 L481.8,49.7 L481.1,48.5 L480.5,47.3 L479.9,46.1" class="fig-guide"/>
+<path d="M465.6,101.7 L466.6,100.1 L467.5,98.4 L468.5,96.8 L469.5,95.2 L470.4,93.6 L471.4,92 L472.3,90.5 L473.2,88.9 L474.2,87.4 L475.1,85.9 L476,84.4 L476.9,82.9 L477.7,81.5 L478.6,80 L479.5,78.6 L480.3,77.1 L481.2,75.7 L482,74.3 L482.8,72.9 L483.7,71.6 L484.5,70.2 L485.3,68.8 L486.1,67.5 L486.9,66.2 L487.7,64.8 L488.5,63.5 L489.3,62.2 L490,60.9 L490.8,59.7 L491.6,58.4 L492.3,57.1 L493.1,55.9 L493.8,54.6 L494.6,53.4 L495.3,52.2 L496,50.9 L496.8,49.7 L497.5,48.5 L498.2,47.3 L498.9,46.1" class="fig-guide"/>
+<path d="M489,132 L490.3,130.7 L491.6,129.4 L492.8,128.2 L494.1,126.9 L495.3,125.7 L496.5,124.5 L497.7,123.3 L498.9,122.1 L500.1,120.9 L501.3,119.7 L502.4,118.6 L503.6,117.4 L504.7,116.3 L505.8,115.2 L507,114 L508.1,112.9 L509.1,111.9 L510.2,110.8 L511.3,109.7 L512.4,108.6 L513.4,107.6 L514.5,106.5 L515.5,105.5 L516.6,104.4 L517.6,103.4 L518.6,102.4 L519.6,101.4 L520.6,100.4 L521.6,99.4 L522.6,98.4 L523.6,97.4 L524.5,96.5 L525.5,95.5 L526.5,94.5 L527.4,93.6 L528.4,92.6 L529.3,91.7 L530.2,90.8 L531.2,89.8 L532.1,88.9 L532.1,88.9 L530.3,87.1 L528.5,85.3 L526.9,83.5 L525.2,81.7 L523.7,80 L522.2,78.3 L520.7,76.6 L519.3,74.9 L517.9,73.2 L516.6,71.6 L515.3,69.9 L514,68.3 L512.8,66.7 L511.6,65.1 L510.4,63.5 L509.3,62 L508.2,60.4 L507.1,58.9 L506.1,57.4 L505.1,55.9 L504.1,54.4 L503.1,52.9 L502.2,51.4 L501.3,50 L500.4,48.5 L499.5,47.1 L498.6,45.6 L497.8,44.2 L497,42.8 L496.2,41.4 L495.4,40 L494.6,38.7 L493.9,37.3 L493.1,36 L492.4,34.6 L491.7,33.3 L491,31.9 L490.3,30.6 L489.7,29.3 L489,28 L489,28 L488.3,29.3 L487.7,30.6 L487,31.9 L486.4,33.3 L485.7,34.6 L485,36 L484.3,37.3 L483.7,38.7 L483,40 L482.3,41.4 L481.6,42.8 L480.9,44.2 L480.2,45.6 L479.5,47.1 L478.7,48.5 L478,50 L477.3,51.4 L476.6,52.9 L475.8,54.4 L475.1,55.9 L474.3,57.4 L473.6,58.9 L472.8,60.4 L472,62 L471.2,63.5 L470.4,65.1 L469.6,66.7 L468.8,68.3 L468,69.9 L467.2,71.6 L466.4,73.2 L465.6,74.9 L464.7,76.6 L463.9,78.3 L463,80 L462.1,81.7 L461.2,83.5 L460.4,85.3 L459.5,87.1 L458.5,88.9 L458.5,88.9 L459,89.8 L459.5,90.8 L460,91.7 L460.4,92.6 L461,93.6 L461.5,94.5 L462,95.5 L462.5,96.5 L463.1,97.4 L463.6,98.4 L464.2,99.4 L464.8,100.4 L465.4,101.4 L466,102.4 L466.6,103.4 L467.2,104.4 L467.9,105.5 L468.5,106.5 L469.2,107.6 L469.9,108.6 L470.6,109.7 L471.4,110.8 L472.1,111.9 L472.9,112.9 L473.7,114 L474.5,115.2 L475.3,116.3 L476.2,117.4 L477.1,118.6 L478,119.7 L479,120.9 L479.9,122.1 L480.9,123.3 L482,124.5 L483.1,125.7 L484.2,126.9 L485.3,128.2 L486.5,129.4 L487.7,130.7 L489,132 Z" class="fig-curve"/>
+<line x1="134" y1="236" x2="134" y2="152" class="fig-guide"/>
+<line x1="50" y1="152" x2="134" y2="152" class="fig-guide"/>
+<text x="134" y="254" text-anchor="middle" class="fig-label">1</text>
+<text x="41" y="157" text-anchor="end" class="fig-label">1</text>
+<line x1="218" y1="236" x2="218" y2="152" class="fig-guide"/>
+<line x1="50" y1="68" x2="134" y2="68" class="fig-guide"/>
+<text x="218" y="254" text-anchor="middle" class="fig-label">2</text>
+<text x="41" y="73" text-anchor="end" class="fig-label">2</text>
+<text x="438.7" y="204.3" class="fig-label">y = x</text>
+<text x="433.1" y="119.8" text-anchor="end" class="fig-label">y = 2x</text>
+<text x="519.3" y="64" class="fig-label">xy = 2</text>
+<text x="497.3" y="150.7" class="fig-label">xy = 1</text>
+<text x="176" y="115" text-anchor="middle" class="fig-label fig-it">Bᵤᵥ</text>
+<text x="489" y="85" text-anchor="middle" class="fig-label fig-it">B</text>
+</svg>
+                    <figcaption><strong>Figura 4.2.2.</strong> O quadrado $B_{uv}$ e a região $B$ do Exemplo 4.2.5. Aos segmentos verticais do quadrado correspondem arcos de hipérbole, e aos horizontais, segmentos de retas que passam pela
+                        origem.</figcaption>
+                </figure>
+
+                <p>Aqui o jacobiano não é constante. Na malha da Figura 4.2.2, os quadrados de uma mesma linha têm imagens de áreas iguais. De uma linha para a de cima, a área das imagens
+                    diminui, porque $\frac{1}{2v}$ diminui quando $v$ aumenta.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seção 4.2.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[03] - Coordenadas Polares.html">4.3 Coordenadas Polares</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Transformações do Plano e o Jacobiano.html" class="page-nav__btn page-nav__btn--prev" title="4.1 Transformações do Plano e o Jacobiano">
@@ -254,6 +443,9 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#mudanca-de-variaveis-dupla">O Teorema da Mudança de Variáveis</a></li>
+                    <li><a href="#o-teorema">O teorema</a></li>
+                    <li><a href="#como-usar">Como usar o teorema</a></li>
+                    <li><a href="#fronteiras-curvas">Uma região de lados curvos</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

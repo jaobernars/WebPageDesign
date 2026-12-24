@@ -230,11 +230,174 @@
             <div class="prose">
 
                 <h1 id="massa-e-centro-de-massa">4.4 Massa e Centro de Massa</h1>
-                <p class="lead">Massa, momentos e centro de massa de uma placa com densidade variável, calculados por integrais duplas.</p>
+                <p class="lead">Como usar integrais duplas para calcular a massa, os momentos e o centro de massa de uma placa.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Uma placa fina ocupa uma região $B$ do plano. Se o material ou a espessura mudam de um ponto para outro, não basta conhecer a área para achar a
+                    massa. Neste tópico, $B$ é um conjunto fechado e limitado, de área positiva e com fronteira de conteúdo nulo.</p>
+
+                <h2 id="densidade-e-massa">Densidade e massa</h2>
+                <p>A <em>densidade superficial</em> $\delta(x, y)$ é a massa por unidade de área junto do ponto $(x, y)$, medida em $\text{kg/m}^2$. Num retângulo pequeno contido em $B$, de lados $\Delta x$ e $\Delta y$, a massa é aproximadamente $\delta(x, y)\,\Delta x\,\Delta y$, em que $(x, y)$ é um
+                    ponto do retângulo. Somando essas aproximações nos retângulos de uma partição, com $\delta$ igual a zero fora de $B$, obtemos uma soma de Riemann de
+                    $\delta$.</p>
+
+                <div class="definition-box" id="def-4-4-1">
+                    <p><strong>Definição 4.4.1 (Massa).</strong> Seja $\delta$ uma função contínua em $B$, com $\delta(x, y) \ge 0$. A <em>massa</em> de uma placa
+                        que ocupa $B$ e tem densidade superficial $\delta$ é</p>
+                    <p>$$ M = \iint_B \delta(x, y)\,dx\,dy. \tag{4.4.1} $$</p>
+                </div>
+
+                <p>Se $\delta$ é constante, a placa é <em>homogênea</em> e a massa é o produto de $\delta$ pela área de $B$. O quociente entre a massa e a área de $B$ é o
+                    <a href="../[1] - Integrais Duplas/[03] - Propriedades da Integral Dupla.html#def-2-3-8">valor médio</a> da densidade.</p>
+
+                <h2 id="centro-de-massa">Centro de massa</h2>
+                <p>Para partículas de massas $m_1, \dots, m_n$ nos pontos $(x_1, y_1), \dots, (x_n, y_n)$, a abscissa do centro de massa é a média das abscissas, cada
+                    uma com peso igual à massa da partícula:</p>
+                <p>$$ x_c = \frac{m_1 x_1 + \dots + m_n x_n}{m_1 + \dots + m_n}. $$</p>
+                <p>Numa placa, trocamos cada retângulo da partição por uma partícula de massa $\delta(x, y)\,\Delta x\,\Delta y$, colocada no ponto escolhido $(x, y)$. O
+                    numerador e o denominador passam a ser somas de Riemann de $x\,\delta(x, y)$ e de $\delta(x, y)$, e tendem às integrais dessas funções quando os lados
+                    dos retângulos tendem a zero. Para a ordenada, usamos $y$ no lugar de $x$ no numerador.</p>
+
+                <div class="definition-box" id="def-4-4-2">
+                    <p><strong>Definição 4.4.2 (Momentos e centro de massa).</strong> Os <em>momentos estáticos</em> da placa em relação aos eixos $x$ e $y$ são,
+                        respectivamente,</p>
+                    <p>$$ M_x = \iint_B y\,\delta(x, y)\,dx\,dy, \quad M_y = \iint_B x\,\delta(x, y)\,dx\,dy. \tag{4.4.2} $$</p>
+                    <p>Se $M \gt 0$, o <em>centro de massa</em> da placa é o ponto $(x_c, y_c)$ dado por</p>
+                    <p>$$ x_c = \frac{M_y}{M}, \qquad y_c = \frac{M_x}{M}. \tag{4.4.3} $$</p>
+                </div>
+
+                <p>No momento em relação ao eixo $x$ aparece a coordenada $y$, que é a distância ao eixo com sinal positivo acima dele e negativo abaixo. Numa placa homogênea, a densidade se
+                    cancela nos quocientes, e $x_c$ e $y_c$ são os valores médios de $x$ e de $y$ em $B$.</p>
+
+                <div class="definition-box exemplo" id="ex-4-4-3">
+                    <p><strong>Exemplo 4.4.3 (Um quadrado).</strong> Uma placa ocupa o quadrado $0 \le x \le 1$, $0 \le y \le 1$ e tem densidade
+                        $\delta(x, y) = x + y$. Calcule a massa e o centro de massa.</p>
+                    <p><em>Solução.</em> A massa é</p>
+                    <p>$$ M = \int_0^1 \int_0^1 (x + y)\,dy\,dx = \int_0^1 \left( x + \frac12 \right) dx = 1. $$</p>
+                    <p>O momento em relação ao eixo $y$ é</p>
+                    <p>$$ M_y = \int_0^1 \int_0^1 x(x + y)\,dy\,dx = \int_0^1 \left( x^2 + \frac x2 \right) dx = \frac13 + \frac14 = \frac{7}{12}. $$</p>
+                    <p>Quando trocamos $x$ e $y$ entre si, o quadrado e a densidade não mudam, e por isso $M_x = M_y$. O centro de massa é
+                        $\left( \frac{7}{12}, \frac{7}{12} \right)$. Ele fica na diagonal, entre o centro do quadrado e o vértice $(1, 1)$, onde a densidade é máxima.</p>
+                </div>
+
+                <h2 id="simetria">Simetria</h2>
+                <p>No exemplo anterior, a região e a densidade eram simétricas em relação à reta $y = x$. Se elas são simétricas em relação a um dos eixos, o centro de massa
+                    está nesse eixo.</p>
+
+                <div class="definition-box teorema" id="teo-4-4-4">
+                    <p><strong>Teorema 4.4.4.</strong> Suponhamos que $B$ seja simétrico em relação ao eixo $y$ e que $\delta(-x, y) = \delta(x, y)$ para todo
+                        $(x, y)$ de $B$. Se $M \gt 0$, então $x_c = 0$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Fazemos $x = -u$ e $y = v$. O jacobiano é $-1$, de módulo $1$, e $B_{uv}$ é o próprio $B$, pela simetria. Pelo
+                    <a href="[02] - O Teorema da Mudança de Variáveis.html#teo-4-2-1">Teorema 4.2.1</a>,</p>
+                <p>$$ \begin{aligned} M_y = \iint_B x\,\delta(x, y)\,dx\,dy &= \iint_B (-u)\,\delta(-u, v)\,du\,dv \\ &= -\iint_B u\,\delta(u, v)\,du\,dv = -M_y. \end{aligned} $$</p>
+                <p>Logo $M_y = 0$ e $x_c = 0$. $\blacksquare$</p>
+
+                <p>Do mesmo modo, $y_c = 0$ se $B$ é simétrico em relação ao eixo $x$ e $\delta(x, -y) = \delta(x, y)$. A simetria da região não basta. O quadrado do Exemplo 4.4.3
+                    é simétrico em relação à reta $x = \frac12$, mas a densidade não é, e $x_c \ne \frac12$.</p>
+
+                <div class="definition-box exemplo" id="ex-4-4-5">
+                    <p><strong>Exemplo 4.4.5 (Um semidisco homogêneo).</strong> Determine o centro de massa de uma placa de densidade constante $k \gt 0$ que ocupa o semidisco $x^2 + y^2 \le R^2$, $y \ge 0$.</p>
+                    <p><em>Solução.</em> Pelo Teorema 4.4.4, $x_c = 0$. Como a área do semidisco é $\frac{\pi R^2}{2}$, a massa é
+                        $M = \frac{k\pi R^2}{2}$. Em <a href="[03] - Coordenadas Polares.html#cor-4-3-2">coordenadas polares</a>, o semidisco é dado por
+                        $0 \le \theta \le \pi$ e $0 \le \rho \le R$, e</p>
+                    <p>$$ M_x = k \int_0^\pi \int_0^R (\rho\operatorname{sen}\theta)\,\rho\,d\rho\,d\theta
+                        = k \cdot \frac{R^3}{3} \int_0^\pi \operatorname{sen}\theta\,d\theta = \frac{2kR^3}{3}. $$</p>
+                    <p>Portanto</p>
+                    <p>$$ y_c = \frac{2kR^3}{3} \cdot \frac{2}{k\pi R^2} = \frac{4R}{3\pi} \approx 0{,}424\,R. $$</p>
+                    <p>O centro de massa fica abaixo da metade da altura, porque o semidisco é mais largo junto do diâmetro
+                        (<a href="#fig-4-4-1">Figura 4.4.1</a>).</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-4-4-1">
+                    <svg viewBox="0 0 640 255" role="img" aria-label="Figura 4.4.1: semidisco de raio R com o centro de massa marcado no eixo de simetria, um pouco abaixo da metade da altura">
+<defs><marker id="seta-4-4-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M510.0,225.0 L509.9,218.4 L509.5,211.7 L509.0,205.1 L508.2,198.6 L507.1,192.0 L505.8,185.5 L504.4,179.0 L502.6,172.6 L500.7,166.3 L498.5,160.0 L496.2,153.8 L493.6,147.7 L490.8,141.7 L487.8,135.8 L484.5,130.0 L481.1,124.3 L477.5,118.8 L473.7,113.3 L469.7,108.0 L465.5,102.9 L461.2,97.9 L456.7,93.0 L452.0,88.3 L447.1,83.8 L442.1,79.5 L437.0,75.3 L431.7,71.3 L426.2,67.5 L420.7,63.9 L415.0,60.5 L409.2,57.2 L403.3,54.2 L397.3,51.4 L391.2,48.8 L385.0,46.5 L378.7,44.3 L372.4,42.4 L366.0,40.6 L359.5,39.2 L353.0,37.9 L346.4,36.8 L339.9,36.0 L333.3,35.5 L326.6,35.1 L320.0,35.0 L313.4,35.1 L306.7,35.5 L300.1,36.0 L293.6,36.8 L287.0,37.9 L280.5,39.2 L274.0,40.6 L267.6,42.4 L261.3,44.3 L255.0,46.5 L248.8,48.8 L242.7,51.4 L236.7,54.2 L230.8,57.2 L225.0,60.5 L219.3,63.9 L213.8,67.5 L208.3,71.3 L203.0,75.3 L197.9,79.5 L192.9,83.8 L188.0,88.3 L183.3,93.0 L178.8,97.9 L174.5,102.9 L170.3,108.0 L166.3,113.3 L162.5,118.8 L158.9,124.3 L155.5,130.0 L152.2,135.8 L149.2,141.7 L146.4,147.7 L143.8,153.8 L141.5,160.0 L139.3,166.3 L137.4,172.6 L135.6,179.0 L134.2,185.5 L132.9,192.0 L131.8,198.6 L131.0,205.1 L130.5,211.7 L130.1,218.4 L130.0,225.0 Z" class="fig-band"/>
+<line x1="73" y1="225" x2="576.5" y2="225" class="fig-axis" marker-end="url(#seta-4-4-1)"/>
+<line x1="320" y1="247.8" x2="320" y2="6.5" class="fig-axis" marker-end="url(#seta-4-4-1)"/>
+<text x="568.5" y="243" class="fig-label fig-it">x</text>
+<text x="304" y="14.5" class="fig-label fig-it">y</text>
+<path d="M510,225 L509.9,218.4 L509.5,211.7 L509,205.1 L508.2,198.6 L507.1,192 L505.8,185.5 L504.4,179 L502.6,172.6 L500.7,166.3 L498.5,160 L496.2,153.8 L493.6,147.7 L490.8,141.7 L487.8,135.8 L484.5,130 L481.1,124.3 L477.5,118.8 L473.7,113.3 L469.7,108 L465.5,102.9 L461.2,97.9 L456.7,93 L452,88.3 L447.1,83.8 L442.1,79.5 L437,75.3 L431.7,71.3 L426.2,67.5 L420.7,63.9 L415,60.5 L409.2,57.2 L403.3,54.2 L397.3,51.4 L391.2,48.8 L385,46.5 L378.7,44.3 L372.4,42.4 L366,40.6 L359.5,39.2 L353,37.9 L346.4,36.8 L339.9,36 L333.3,35.5 L326.6,35.1 L320,35 L313.4,35.1 L306.7,35.5 L300.1,36 L293.6,36.8 L287,37.9 L280.5,39.2 L274,40.6 L267.6,42.4 L261.3,44.3 L255,46.5 L248.8,48.8 L242.7,51.4 L236.7,54.2 L230.8,57.2 L225,60.5 L219.3,63.9 L213.8,67.5 L208.3,71.3 L203,75.3 L197.9,79.5 L192.9,83.8 L188,88.3 L183.3,93 L178.8,97.9 L174.5,102.9 L170.3,108 L166.3,113.3 L162.5,118.8 L158.9,124.3 L155.5,130 L152.2,135.8 L149.2,141.7 L146.4,147.7 L143.8,153.8 L141.5,160 L139.3,166.3 L137.4,172.6 L135.6,179 L134.2,185.5 L132.9,192 L131.8,198.6 L131,205.1 L130.5,211.7 L130.1,218.4 L130,225 Z" class="fig-curve"/>
+<line x1="155.5" y1="130" x2="484.5" y2="130" class="fig-guide"/>
+<circle cx="320" cy="144.4" r="4.5" class="fig-arrowhead"/>
+<text x="330" y="160.4" class="fig-label fig-it">C</text>
+<text x="496.5" y="135" class="fig-label">R/2</text>
+<text x="510" y="243" text-anchor="middle" class="fig-label">R</text>
+<text x="130" y="243" text-anchor="middle" class="fig-label">−R</text>
+<text x="328" y="29" class="fig-label">R</text>
+</svg>
+                    <figcaption><strong>Figura 4.4.1.</strong> O semidisco homogêneo do Exemplo 4.4.5 e o centro de massa $C = \left( 0, \frac{4R}{3\pi} \right)$. A linha tracejada indica
+                        $y = \frac R2$.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-4-4-6">
+                    <p><strong>Exemplo 4.4.6 (Um triângulo com densidade variável).</strong> Uma placa ocupa o triângulo $B$ de vértices $(0, 0)$, $(1, 0)$ e
+                        $(0, 1)$ e tem densidade $\delta(x, y) = 1 + x$. Determine o centro de massa e compare-o com o da placa homogênea.</p>
+                    <p><em>Solução.</em> Para cada $x$ entre $0$ e $1$, $y$ varia de $0$ a $1 - x$. Como $1 + x$ não depende de $y$, a integral em $y$ é $(1 + x)(1 - x)$, e a massa é</p>
+                    <p>$$ M = \int_0^1 \int_0^{1 - x} (1 + x)\,dy\,dx = \int_0^1 (1 - x^2)\,dx = \frac23. $$</p>
+                    <p>Os momentos são</p>
+                    <p>$$ \begin{aligned} M_y &= \int_0^1 \int_0^{1 - x} x(1 + x)\,dy\,dx = \int_0^1 (x - x^3)\,dx = \frac14, \\
+                        M_x &= \int_0^1 \int_0^{1 - x} y(1 + x)\,dy\,dx = \frac12 \int_0^1 (1 + x)(1 - x)^2\,dx \\
+                        &= \frac12 \int_0^1 (1 - x - x^2 + x^3)\,dx = \frac{5}{24}. \end{aligned} $$</p>
+                    <p>Dividindo pela massa, obtemos $x_c = \frac38$ e $y_c = \frac{5}{16}$.</p>
+                    <p>Na placa homogênea, $x_c$ e $y_c$ são os valores médios de $x$ e de $y$, iguais entre si por simetria. Como a área do triângulo é $\frac12$ e
+                        $\iint_B x\,dx\,dy = \int_0^1 x(1 - x)\,dx = \frac16$, o centro de massa é $\left( \frac13, \frac13 \right)$. A densidade $1 + x$ cresce com $x$ e dá
+                        mais peso às partes da direita, onde o triângulo é mais baixo. Por isso $x_c$ aumenta e $y_c$ diminui.</p>
+                </div>
+
+                <h2 id="placas-com-furo">Placas com furo e equilíbrio</h2>
+                <p>Sejam $D$ um disco e $F$ um disco menor, contido no interior de $D$. Retirando de $D$ o interior de $F$, obtemos uma região $B$. Se $f$ é contínua em $D$, a
+                    <a href="../[1] - Integrais Duplas/[03] - Propriedades da Integral Dupla.html#teo-2-3-4">aditividade</a> dá
+                    $\iint_B f\,dx\,dy = \iint_D f\,dx\,dy - \iint_F f\,dx\,dy$. A massa e os momentos da placa furada são, portanto, os do disco inteiro menos os
+                    da parte retirada.</p>
+
+                <div class="definition-box aplicacao" id="apl-4-4-7">
+                    <p><strong>Aplicação 4.4.7 (Onde apoiar uma placa furada).</strong> Uma chapa de aço de $2\ \text{mm}$ de espessura tem densidade superficial
+                        $k = 15{,}7\ \text{kg/m}^2$. Ela tem a forma de um disco de raio $0{,}30\ \text{m}$ com um furo circular de raio $0{,}10\ \text{m}$, cujo centro
+                        está a $0{,}15\ \text{m}$ do centro do disco. Em que ponto devemos colocar um único apoio para que ela fique em equilíbrio na horizontal? (Dados ilustrativos.)</p>
+                    <p>Colocamos a origem no centro do disco e o centro do furo em $(d, 0)$, com $d = 0{,}15\ \text{m}$. Sejam $R = 0{,}30\ \text{m}$ e
+                        $a = 0{,}10\ \text{m}$. Tomamos o eixo $z$ na vertical, para cima. Tomamos um pedaço pequeno da placa, de área $\Delta A$, e concentramos o peso dele, $(0, 0, -gk\,\Delta A)$, num ponto $(x, y)$ do pedaço. O torque em
+                    relação ao ponto de apoio $(p, q)$ é</p>
+                    <p>$$ (x - p,\ y - q,\ 0) \wedge (0,\ 0,\ -gk\,\Delta A) = gk\,\big( -(y - q),\ x - p,\ 0 \big)\,\Delta A. $$</p>
+                    <p>No equilíbrio, a força do apoio compensa o peso da placa e o torque total é zero. Como a força do apoio não produz torque em relação ao próprio ponto de
+                    apoio, basta que a soma dos torques do peso seja zero. Passando ao limite, obtemos</p>
+                    <p>$$ \begin{aligned} k \iint_B (x - p)\,dx\,dy &= M_y - pM = 0, \\ k \iint_B (y - q)\,dx\,dy &= M_x - qM = 0. \end{aligned} $$</p>
+                    <p>Por (4.4.3), $p = x_c$ e $q = y_c$, e o apoio deve ficar no centro de massa. A placa é simétrica em relação ao eixo $x$, e portanto $y_c = 0$.</p>
+                    <p>A massa é $M = k\pi(R^2 - a^2)$. No disco inteiro, $\iint_D x\,dx\,dy = 0$, por simetria. No furo $F$, com coordenadas polares centradas em
+                        $(d, 0)$,</p>
+                    <p>$$ \iint_F x\,dx\,dy = \int_0^{2\pi} \int_0^a (d + \rho\cos\theta)\,\rho\,d\rho\,d\theta = \pi a^2 d, $$</p>
+                    <p>porque a integral de $\cos\theta$ em $[0, 2\pi]$ é zero. Assim, $M_y = -k\pi a^2 d$ e</p>
+                    <p>$$ x_c = -\frac{a^2 d}{R^2 - a^2} = -\frac{0{,}01 \cdot 0{,}15}{0{,}09 - 0{,}01}\ \text{m} \approx -0{,}019\ \text{m}. $$</p>
+                    <p>O apoio deve ficar a cerca de $1{,}9\ \text{cm}$ do centro do disco, do lado oposto ao do furo (<a href="#fig-4-4-2">Figura 4.4.2</a>). A
+                        posição não depende de $k$, porque a placa é homogênea. A massa é $M = 15{,}7 \cdot \pi \cdot 0{,}08\ \text{kg} \approx 3{,}9\ \text{kg}$ e, com $g = 9{,}8\ \text{m/s}^2$, o apoio sustenta um peso de cerca de
+                        $39\ \text{N}$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-4-4-2">
+                    <svg viewBox="0 0 640 300" role="img" aria-label="Figura 4.4.2: placa em forma de disco com um furo circular à direita do centro; o centro de massa C fica um pouco à esquerda do centro O do disco">
+<defs><marker id="seta-4-4-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M446.0,150.0 L445.8,143.4 L445.3,136.8 L444.4,130.3 L443.2,123.8 L441.7,117.4 L439.8,111.1 L437.6,104.8 L435.1,98.8 L432.3,92.8 L429.1,87.0 L425.7,81.4 L421.9,75.9 L417.9,70.7 L413.6,65.7 L409.1,60.9 L404.3,56.4 L399.3,52.1 L394.1,48.1 L388.6,44.3 L383.0,40.9 L377.2,37.7 L371.2,34.9 L365.2,32.4 L358.9,30.2 L352.6,28.3 L346.2,26.8 L339.7,25.6 L333.2,24.7 L326.6,24.2 L320.0,24.0 L313.4,24.2 L306.8,24.7 L300.3,25.6 L293.8,26.8 L287.4,28.3 L281.1,30.2 L274.8,32.4 L268.8,34.9 L262.8,37.7 L257.0,40.9 L251.4,44.3 L245.9,48.1 L240.7,52.1 L235.7,56.4 L230.9,60.9 L226.4,65.7 L222.1,70.7 L218.1,75.9 L214.3,81.4 L210.9,87.0 L207.7,92.8 L204.9,98.8 L202.4,104.8 L200.2,111.1 L198.3,117.4 L196.8,123.8 L195.6,130.3 L194.7,136.8 L194.2,143.4 L194.0,150.0 L194.2,156.6 L194.7,163.2 L195.6,169.7 L196.8,176.2 L198.3,182.6 L200.2,188.9 L202.4,195.2 L204.9,201.2 L207.7,207.2 L210.9,213.0 L214.3,218.6 L218.1,224.1 L222.1,229.3 L226.4,234.3 L230.9,239.1 L235.7,243.6 L240.7,247.9 L245.9,251.9 L251.4,255.7 L257.0,259.1 L262.8,262.3 L268.8,265.1 L274.8,267.6 L281.1,269.8 L287.4,271.7 L293.8,273.2 L300.3,274.4 L306.8,275.3 L313.4,275.8 L320.0,276.0 L326.6,275.8 L333.2,275.3 L339.7,274.4 L346.2,273.2 L352.6,271.7 L358.9,269.8 L365.2,267.6 L371.2,265.1 L377.2,262.3 L383.0,259.1 L388.6,255.7 L394.1,251.9 L399.3,247.9 L404.3,243.6 L409.1,239.1 L413.6,234.3 L417.9,229.3 L421.9,224.1 L425.7,218.6 L429.1,213.0 L432.3,207.2 L435.1,201.2 L437.6,195.2 L439.8,188.9 L441.7,182.6 L443.2,176.2 L444.4,169.7 L445.3,163.2 L445.8,156.6 Z M425.0,150.0 L424.9,147.8 L424.8,145.6 L424.5,143.4 L424.1,141.3 L423.6,139.1 L422.9,137.0 L422.2,134.9 L421.4,132.9 L420.4,130.9 L419.4,129.0 L418.2,127.1 L417.0,125.3 L415.6,123.6 L414.2,121.9 L412.7,120.3 L411.1,118.8 L409.4,117.4 L407.7,116.0 L405.9,114.8 L404.0,113.6 L402.1,112.6 L400.1,111.6 L398.1,110.8 L396.0,110.1 L393.9,109.4 L391.7,108.9 L389.6,108.5 L387.4,108.2 L385.2,108.1 L383.0,108.0 L380.8,108.1 L378.6,108.2 L376.4,108.5 L374.3,108.9 L372.1,109.4 L370.0,110.1 L367.9,110.8 L365.9,111.6 L363.9,112.6 L362.0,113.6 L360.1,114.8 L358.3,116.0 L356.6,117.4 L354.9,118.8 L353.3,120.3 L351.8,121.9 L350.4,123.6 L349.0,125.3 L347.8,127.1 L346.6,129.0 L345.6,130.9 L344.6,132.9 L343.8,134.9 L343.1,137.0 L342.4,139.1 L341.9,141.3 L341.5,143.4 L341.2,145.6 L341.1,147.8 L341.0,150.0 L341.1,152.2 L341.2,154.4 L341.5,156.6 L341.9,158.7 L342.4,160.9 L343.1,163.0 L343.8,165.1 L344.6,167.1 L345.6,169.1 L346.6,171.0 L347.8,172.9 L349.0,174.7 L350.4,176.4 L351.8,178.1 L353.3,179.7 L354.9,181.2 L356.6,182.6 L358.3,184.0 L360.1,185.2 L362.0,186.4 L363.9,187.4 L365.9,188.4 L367.9,189.2 L370.0,189.9 L372.1,190.6 L374.3,191.1 L376.4,191.5 L378.6,191.8 L380.8,191.9 L383.0,192.0 L385.2,191.9 L387.4,191.8 L389.6,191.5 L391.7,191.1 L393.9,190.6 L396.0,189.9 L398.1,189.2 L400.1,188.4 L402.1,187.4 L404.0,186.4 L405.9,185.2 L407.7,184.0 L409.4,182.6 L411.1,181.2 L412.7,179.7 L414.2,178.1 L415.6,176.4 L417.0,174.7 L418.2,172.9 L419.4,171.0 L420.4,169.1 L421.4,167.1 L422.2,165.1 L422.9,163.0 L423.6,160.9 L424.1,158.7 L424.5,156.6 L424.8,154.4 L424.9,152.2 Z" class="fig-band" fill-rule="evenodd"/>
+<line x1="160.4" y1="150" x2="496.4" y2="150" class="fig-axis" marker-end="url(#seta-4-4-2)"/>
+<line x1="320" y1="288.6" x2="320" y2="7.2" class="fig-axis" marker-end="url(#seta-4-4-2)"/>
+<text x="488.4" y="168" class="fig-label fig-it">x</text>
+<text x="304" y="15.2" class="fig-label fig-it">y</text>
+<path d="M446,150 L445.8,143.4 L445.3,136.8 L444.4,130.3 L443.2,123.8 L441.7,117.4 L439.8,111.1 L437.6,104.8 L435.1,98.8 L432.3,92.8 L429.1,87 L425.7,81.4 L421.9,75.9 L417.9,70.7 L413.6,65.7 L409.1,60.9 L404.3,56.4 L399.3,52.1 L394.1,48.1 L388.6,44.3 L383,40.9 L377.2,37.7 L371.2,34.9 L365.2,32.4 L358.9,30.2 L352.6,28.3 L346.2,26.8 L339.7,25.6 L333.2,24.7 L326.6,24.2 L320,24 L313.4,24.2 L306.8,24.7 L300.3,25.6 L293.8,26.8 L287.4,28.3 L281.1,30.2 L274.8,32.4 L268.8,34.9 L262.8,37.7 L257,40.9 L251.4,44.3 L245.9,48.1 L240.7,52.1 L235.7,56.4 L230.9,60.9 L226.4,65.7 L222.1,70.7 L218.1,75.9 L214.3,81.4 L210.9,87 L207.7,92.8 L204.9,98.8 L202.4,104.8 L200.2,111.1 L198.3,117.4 L196.8,123.8 L195.6,130.3 L194.7,136.8 L194.2,143.4 L194,150 L194.2,156.6 L194.7,163.2 L195.6,169.7 L196.8,176.2 L198.3,182.6 L200.2,188.9 L202.4,195.2 L204.9,201.2 L207.7,207.2 L210.9,213 L214.3,218.6 L218.1,224.1 L222.1,229.3 L226.4,234.3 L230.9,239.1 L235.7,243.6 L240.7,247.9 L245.9,251.9 L251.4,255.7 L257,259.1 L262.8,262.3 L268.8,265.1 L274.8,267.6 L281.1,269.8 L287.4,271.7 L293.8,273.2 L300.3,274.4 L306.8,275.3 L313.4,275.8 L320,276 L326.6,275.8 L333.2,275.3 L339.7,274.4 L346.2,273.2 L352.6,271.7 L358.9,269.8 L365.2,267.6 L371.2,265.1 L377.2,262.3 L383,259.1 L388.6,255.7 L394.1,251.9 L399.3,247.9 L404.3,243.6 L409.1,239.1 L413.6,234.3 L417.9,229.3 L421.9,224.1 L425.7,218.6 L429.1,213 L432.3,207.2 L435.1,201.2 L437.6,195.2 L439.8,188.9 L441.7,182.6 L443.2,176.2 L444.4,169.7 L445.3,163.2 L445.8,156.6 Z" class="fig-curve"/>
+<path d="M425,150 L424.9,147.8 L424.8,145.6 L424.5,143.4 L424.1,141.3 L423.6,139.1 L422.9,137 L422.2,134.9 L421.4,132.9 L420.4,130.9 L419.4,129 L418.2,127.1 L417,125.3 L415.6,123.6 L414.2,121.9 L412.7,120.3 L411.1,118.8 L409.4,117.4 L407.7,116 L405.9,114.8 L404,113.6 L402.1,112.6 L400.1,111.6 L398.1,110.8 L396,110.1 L393.9,109.4 L391.7,108.9 L389.6,108.5 L387.4,108.2 L385.2,108.1 L383,108 L380.8,108.1 L378.6,108.2 L376.4,108.5 L374.3,108.9 L372.1,109.4 L370,110.1 L367.9,110.8 L365.9,111.6 L363.9,112.6 L362,113.6 L360.1,114.8 L358.3,116 L356.6,117.4 L354.9,118.8 L353.3,120.3 L351.8,121.9 L350.4,123.6 L349,125.3 L347.8,127.1 L346.6,129 L345.6,130.9 L344.6,132.9 L343.8,134.9 L343.1,137 L342.4,139.1 L341.9,141.3 L341.5,143.4 L341.2,145.6 L341.1,147.8 L341,150 L341.1,152.2 L341.2,154.4 L341.5,156.6 L341.9,158.7 L342.4,160.9 L343.1,163 L343.8,165.1 L344.6,167.1 L345.6,169.1 L346.6,171 L347.8,172.9 L349,174.7 L350.4,176.4 L351.8,178.1 L353.3,179.7 L354.9,181.2 L356.6,182.6 L358.3,184 L360.1,185.2 L362,186.4 L363.9,187.4 L365.9,188.4 L367.9,189.2 L370,189.9 L372.1,190.6 L374.3,191.1 L376.4,191.5 L378.6,191.8 L380.8,191.9 L383,192 L385.2,191.9 L387.4,191.8 L389.6,191.5 L391.7,191.1 L393.9,190.6 L396,189.9 L398.1,189.2 L400.1,188.4 L402.1,187.4 L404,186.4 L405.9,185.2 L407.7,184 L409.4,182.6 L411.1,181.2 L412.7,179.7 L414.2,178.1 L415.6,176.4 L417,174.7 L418.2,172.9 L419.4,171 L420.4,169.1 L421.4,167.1 L422.2,165.1 L422.9,163 L423.6,160.9 L424.1,158.7 L424.5,156.6 L424.8,154.4 L424.9,152.2 Z" class="fig-curve"/>
+<circle cx="312.1" cy="150" r="4.5" class="fig-arrowhead"/>
+<circle cx="383" cy="150" r="2.5" class="fig-arrowhead"/>
+<text x="304.1" y="143" text-anchor="end" class="fig-label fig-it">C</text>
+<text x="327" y="167" class="fig-label fig-it">O</text>
+<text x="383" y="141" text-anchor="middle" class="fig-label">(d, 0)</text>
+</svg>
+                    <figcaption><strong>Figura 4.4.2.</strong> A placa da Aplicação 4.4.7, em escala. O ponto $O$ é o centro do disco, e $C$ é o centro de massa,
+                        deslocado para o lado oposto ao do furo.</figcaption>
+                </figure>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seção 4.3.</li>
+                </ol>
+                <p>Próximo: <a href="../../Listas de Exercícios/[04] - 4ª Lista de Exercícios.html">4ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[03] - Coordenadas Polares.html" class="page-nav__btn page-nav__btn--prev" title="4.3 Coordenadas Polares">
@@ -254,6 +417,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#massa-e-centro-de-massa">Massa e Centro de Massa</a></li>
+                    <li><a href="#densidade-e-massa">Densidade e massa</a></li>
+                    <li><a href="#centro-de-massa">Centro de massa</a></li>
+                    <li><a href="#simetria">Simetria</a></li>
+                    <li><a href="#placas-com-furo">Placas com furo e equilíbrio</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
