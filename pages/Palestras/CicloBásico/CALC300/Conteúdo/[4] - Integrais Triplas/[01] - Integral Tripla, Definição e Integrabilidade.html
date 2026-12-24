@@ -230,11 +230,175 @@
             <div class="prose">
 
                 <h1 id="integral-tripla">5.1 Integral Tripla, Definição e Integrabilidade</h1>
-                <p class="lead">A integral tripla como limite de somas de Riemann em caixas, e quando ela existe.</p>
+                <p class="lead">Como definir a integral tripla por somas de Riemann e saber se uma função é integrável.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Para estimar a massa de um sólido, podemos dividi-lo em pedaços pequenos e multiplicar o volume de cada um pela densidade num dos seus pontos. A soma dessas
+                    parcelas é uma aproximação da massa e leva à integral tripla, definida como a
+                    <a href="../[1] - Integrais Duplas/[01] - Somas de Riemann e a Integral Dupla.html#def-2-1-5">integral dupla</a>, com caixas no lugar de retângulos.</p>
+
+                <h2 id="definicao">Definição</h2>
+                <p>Uma <em>caixa</em> é um paralelepípedo $R$ de faces paralelas aos planos coordenados, dado por $a_1 \le x \le a_2$, $b_1 \le y \le b_2$ e
+                    $c_1 \le z \le c_2$, com $a_1 \lt a_2$, $b_1 \lt b_2$ e $c_1 \lt c_2$. Dividindo os três intervalos em $n$, $m$ e $p$ partes, obtemos $nmp$ caixas menores
+                    $R_{ijk}$, de arestas $\Delta x_i$,
+                    $\Delta y_j$ e $\Delta z_k$ (<a href="#fig-5-1-1">Figura 5.1.1</a>). Indicamos por $\Delta$ o maior desses comprimentos.</p>
+
+                <figure class="lecture-figure" id="fig-5-1-1">
+                    <svg viewBox="0 0 640 310" role="img" aria-label="Figura 5.1.1: caixa em perspectiva dividida por planos paralelos às faces, com uma das caixas menores em destaque">
+<defs><marker id="seta-5-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="275" y1="205" x2="205" y2="253.7" class="fig-guide"/>
+<line x1="275" y1="205" x2="439.1" y2="237.5" class="fig-guide"/>
+<line x1="275" y1="205" x2="275" y2="84.1" class="fig-guide"/>
+<line x1="205" y1="253.7" x2="172.9" y2="276" class="fig-axis" marker-end="url(#seta-5-1-1)"/>
+<text x="158.9" y="280" class="fig-label fig-it">x</text>
+<line x1="439.1" y1="237.5" x2="488.3" y2="247.2" class="fig-axis" marker-end="url(#seta-5-1-1)"/>
+<text x="494.3" y="252.2" class="fig-label fig-it">y</text>
+<line x1="275" y1="84.1" x2="275" y2="32.3" class="fig-axis" marker-end="url(#seta-5-1-1)"/>
+<text x="259" y="40.3" class="fig-label fig-it">z</text>
+<path d="M259.7,264.5 L259.7,143.6 L329.7,94.9" class="fig-axis"/>
+<path d="M314.4,275.3 L314.4,154.4 L384.4,105.7" class="fig-axis"/>
+<path d="M205,213.4 L369.1,245.9 L439.1,197.2" class="fig-axis"/>
+<path d="M205,173.1 L369.1,205.6 L439.1,156.9" class="fig-axis"/>
+<path d="M421.6,249.6 L421.6,128.7 L257.5,96.3" class="fig-axis"/>
+<path d="M404.1,261.8 L404.1,140.9 L240,108.4" class="fig-axis"/>
+<path d="M386.6,274 L386.6,153.1 L222.5,120.6" class="fig-axis"/>
+<path d="M205,253.7 L369.1,286.2 L369.1,165.3 L205,132.8 Z" class="fig-curve"/>
+<path d="M439.1,237.5 L369.1,286.2 L369.1,165.3 L439.1,116.6 Z" class="fig-curve"/>
+<path d="M275,84.1 L205,132.8 L369.1,165.3 L439.1,116.6 Z" class="fig-curve"/>
+<path d="M314.4,194.7 L369.1,205.6 L369.1,165.3 L314.4,154.4 Z" class="fig-band" style="opacity: 0.55"/>
+<path d="M314.4,194.7 L369.1,205.6 L369.1,165.3 L314.4,154.4 Z" class="fig-curve"/>
+<path d="M386.6,193.4 L369.1,205.6 L369.1,165.3 L386.6,153.1 Z" class="fig-band" style="opacity: 0.8"/>
+<path d="M386.6,193.4 L369.1,205.6 L369.1,165.3 L386.6,153.1 Z" class="fig-curve"/>
+<path d="M331.9,142.3 L314.4,154.4 L369.1,165.3 L386.6,153.1 Z" class="fig-band" style="opacity: 0.35"/>
+<path d="M331.9,142.3 L314.4,154.4 L369.1,165.3 L386.6,153.1 Z" class="fig-curve"/>
+</svg>
+                    <figcaption><strong>Figura 5.1.1.</strong> Uma caixa dividida em $4 \cdot 3 \cdot 3 = 36$ caixas menores. A caixa em destaque tem volume
+                        $\Delta x_i\,\Delta y_j\,\Delta z_k$.</figcaption>
+                </figure>
+
+                <p>Seja $B$ um conjunto limitado do espaço, contido na caixa $R$, e seja $f : B \to \mathbb{R}$. Como na integral dupla, $\bar f$ é a função que coincide com
+                    $f$ em $B$ e vale zero fora de $B$.</p>
+
+                <div class="definition-box" id="def-5-1-1">
+                    <p><strong>Definição 5.1.1 (Integral tripla).</strong> Escolhido um ponto $X_{ijk}$ em cada $R_{ijk}$, a <em>soma de Riemann</em> de $f$ relativa à
+                        partição e a esses pontos é</p>
+                    <p>$$ \sum_{i=1}^{n} \sum_{j=1}^{m} \sum_{k=1}^{p} \bar f(X_{ijk})\,\Delta x_i\,\Delta y_j\,\Delta z_k. $$</p>
+                    <p>A função $f$ é <em>integrável</em> em $B$ se essas somas tendem a um número $L$ quando $\Delta \to 0$, qualquer que seja a escolha dos pontos. O número
+                        $L$ é a <em>integral tripla</em> de $f$ sobre $B$:</p>
+                    <p>$$ \begin{aligned} &\iiint_B f(x, y, z)\,dx\,dy\,dz \\ &\qquad = \lim_{\Delta \to 0} \sum_{i=1}^{n} \sum_{j=1}^{m} \sum_{k=1}^{p} \bar f(X_{ijk})\,\Delta x_i\,\Delta y_j\,\Delta z_k. \end{aligned} \tag{5.1.1} $$</p>
+                </div>
+
+                <p>O limite tem o mesmo sentido da Definição 2.1.5: dado $\varepsilon \gt 0$, existe $\eta \gt 0$ tal que toda soma de Riemann com $\Delta \lt \eta$ difere de $L$ por menos de $\varepsilon$. O valor da integral não depende da caixa $R$ escolhida. Também se escreve $dV$ no lugar de $dx\,dy\,dz$.</p>
+
+                <div class="definition-box exemplo" id="ex-5-1-2">
+                    <p><strong>Exemplo 5.1.2 (Função constante numa caixa).</strong> Seja $f(x, y, z) = k$ numa caixa $R$ de lados $a$, $b$ e $c$. Calcule
+                        $\iiint_R k\,dx\,dy\,dz$.</p>
+                    <p><em>Solução.</em> Qualquer que seja a escolha dos pontos, $f$ vale $k$ em todos eles. Como os volumes das caixas menores somam $abc$, toda soma de Riemann vale $kabc$. Logo</p>
+                    <p>$$ \iiint_R k\,dx\,dy\,dz = kabc. $$</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-5-1-3">
+                    <p><strong>Exemplo 5.1.3 (Somas de Riemann num cubo).</strong> (Adaptado do exercício 3 da seção 5.4 do G3.) Seja $f(x, y, z) = x + y + z$ no cubo $R$ dado por $0 \le x \le 1$, $0 \le y \le 1$ e
+                        $0 \le z \le 1$. Divida cada lado em duas partes iguais e calcule a menor e a maior soma de Riemann. Depois, calcule a integral, sabendo que ela
+                        existe.</p>
+                    <p><em>Solução.</em> São oito cubos de volume $\frac18$. Como $f$ cresce com $x$, com $y$ e com $z$, em cada cubo o menor valor de $f$ está no vértice mais
+                        próximo da origem e o maior, no vértice oposto. Nos oito vértices mais próximos da origem, a coordenada $x$ vale $0$ quatro vezes e $\frac12$ outras quatro, com média $\frac14$. O mesmo ocorre com $y$ e $z$, e
+                        a média de $f$ é $3 \cdot \frac14 = \frac34$. Nos vértices opostos, cada coordenada aumenta $\frac12$, e a média de $f$ é $3 \cdot \frac34 = \frac94$. Como cada
+                        cubo tem volume $\frac18$, a soma de Riemann é a média dos oito valores de $f$. A menor soma é $\frac34$ e a maior, $\frac94$.</p>
+                    <p>Dividimos agora cada lado em $n$ partes iguais e escolhemos em cada cubo o vértice mais afastado da origem. A coordenada $x$ assume os valores
+                        $\frac1n, \frac2n, \dots, 1$, cada um o mesmo número de vezes, e tem média $\frac{1 + 2 + \dots + n}{n^2} = \frac{n + 1}{2n}$. O mesmo vale para $y$ e $z$, e a
+                        soma de Riemann é</p>
+                    <p>$$ 3 \cdot \frac{n + 1}{2n} = \frac32 + \frac{3}{2n}. $$</p>
+                    <p>Quando $n \to \infty$, essas somas tendem a $\frac32$. Como a integral existe, ela é esse limite:</p>
+                    <p>$$ \iiint_R (x + y + z)\,dx\,dy\,dz = \frac32. $$</p>
+                </div>
+
+                <h2 id="conteudo-nulo-no-espaco">Conteúdo nulo no espaço</h2>
+                <p>No <a href="../[1] - Integrais Duplas/[02] - Conteúdo Nulo e Integrabilidade.html#def-2-2-1">plano</a>, definimos conteúdo nulo com retângulos e áreas. No espaço,
+                    usamos caixas e volumes.</p>
+
+                <div class="definition-box" id="def-5-1-4">
+                    <p><strong>Definição 5.1.4 (Conteúdo nulo no espaço).</strong> Um conjunto $D \subset \mathbb{R}^3$ tem <em>conteúdo nulo</em> se, para todo
+                        $\varepsilon \gt 0$, existe um número finito de caixas que cobrem $D$ e cujos volumes têm soma menor que $\varepsilon$.</p>
+                </div>
+
+                <p>Um quadrado de lado $1$ no plano $xy$, com lados paralelos aos eixos, tem área $1$, mas tem conteúdo nulo no espaço. Basta cobri-lo com uma caixa de base igual a ele e altura menor que
+                    $\varepsilon$. O teorema abaixo trata de superfícies mais gerais.</p>
+
+                <div class="definition-box teorema" id="teo-5-1-5">
+                    <p><strong>Teorema 5.1.5.</strong> Seja $K \subset \mathbb{R}^2$ um conjunto fechado e limitado.</p>
+                    <p>(a) Se $g : K \to \mathbb{R}$ é contínua, o gráfico de $g$ tem conteúdo nulo.</p>
+                    <p>(b) Se $\Omega \subset \mathbb{R}^2$ é um aberto que contém $K$ e $\varphi : \Omega \to \mathbb{R}^3$ é de classe $C^1$, a imagem $\varphi(K)$ tem conteúdo nulo.</p>
+                    <p>(c) A reunião de um número finito de conjuntos de conteúdo nulo tem conteúdo nulo.</p>
+                </div>
+
+                <p><em>Ideia.</em> Em (a), tomamos um retângulo de área $A$ que contém $K$ e o dividimos em retângulos pequenos. Como $g$ é contínua em $K$, que é fechado e limitado, podemos fazer a
+                    divisão de modo que, em cada retângulo pequeno, os valores de $g$ nos pontos de $K$ difiram menos que $\frac{\varepsilon}{2A}$. O pedaço do gráfico sobre ele cabe
+                    então numa caixa dessa altura, e os volumes das caixas somam no máximo $\frac{\varepsilon}{2}$.</p>
+                <p>Em (b), cobrimos $K$ com um número finito de quadrados contidos em $\Omega$ e dividimos cada um em $n^2$ quadrados iguais. Como as derivadas parciais de $\varphi$ são
+                    limitadas nesses quadrados, a imagem de cada quadrado menor cabe num cubo de aresta $\frac Cn$, em que $C$ não depende de $n$. Em cada quadrado da cobertura, os
+                    volumes desses cubos somam $n^2 \cdot \frac{C^3}{n^3} = \frac{C^3}{n}$, que tende a zero. O item (c) se demonstra como no plano.</p>
+
+                <div class="definition-box exemplo" id="ex-5-1-6">
+                    <p><strong>Exemplo 5.1.6 (A fronteira da bola).</strong> Mostre que a esfera $x^2 + y^2 + z^2 = R^2$ tem conteúdo nulo.</p>
+                    <p><em>Solução.</em> A esfera é a reunião dos gráficos de $z = \sqrt{R^2 - x^2 - y^2}$ e $z = -\sqrt{R^2 - x^2 - y^2}$, duas funções contínuas no disco
+                        $x^2 + y^2 \le R^2$. Pelos itens (a) e (c), ela tem conteúdo nulo.</p>
+                </div>
+
+                <h2 id="integrabilidade">Quando a integral existe</h2>
+
+                <div class="definition-box teorema" id="teo-5-1-7">
+                    <p><strong>Teorema 5.1.7 (Condição suficiente de integrabilidade).</strong> Seja $B \subset \mathbb{R}^3$ um conjunto limitado cuja fronteira tem conteúdo nulo,
+                        e seja $f : B \to \mathbb{R}$ uma função limitada. Se o conjunto dos pontos de $B$ em que $f$ é descontínua tem conteúdo nulo, então $f$ é integrável em
+                        $B$.</p>
+                </div>
+
+                <p><em>Ideia.</em> O argumento é o do
+                    <a href="../[1] - Integrais Duplas/[02] - Conteúdo Nulo e Integrabilidade.html#teo-2-2-7">Teorema 2.2.7</a>. Cobrimos a fronteira de $B$ e os pontos de descontinuidade de $f$ com um número finito de caixas abertas de volume total pequeno. Quando $\Delta$ é suficientemente
+                    pequeno, as caixas da partição que encontram essa cobertura também têm volume total pequeno e, como $f$ é limitada, contribuem pouco para a soma. Os pontos de $R$ fora da
+                    cobertura formam um conjunto fechado e limitado, no qual $\bar f$ é uniformemente contínua. Nas demais caixas, portanto, a escolha dos pontos altera pouco a soma.</p>
+
+                <p>A fronteira de uma bola fechada tem conteúdo nulo pelo Exemplo 5.1.6, e a de uma caixa também, por ser a reunião de seis retângulos. Toda função contínua num desses
+                    conjuntos é limitada, porque eles são fechados e limitados, e é integrável pelo Teorema 5.1.7. É o caso da função do Exemplo 5.1.3.</p>
+
+                <p>As propriedades vistas <a href="../[1] - Integrais Duplas/[03] - Propriedades da Integral Dupla.html#teo-2-3-1">em 2.3</a> continuam válidas, com as mesmas
+                    demonstrações. A integral tripla é linear e respeita desigualdades. Não muda se alteramos a função num conjunto de conteúdo nulo, desde que ela continue
+                    limitada. Se $f$ é integrável em $B_1$ e em $B_2$ e $B_1 \cap B_2$ tem conteúdo nulo, a integral em $B_1 \cup B_2$ é a soma das integrais nas duas partes.</p>
+
+                <h2 id="volume-e-massa">Volume e massa</h2>
+
+                <div class="definition-box" id="def-5-1-8">
+                    <p><strong>Definição 5.1.8 (Volume).</strong> Seja $B \subset \mathbb{R}^3$ um conjunto limitado cuja fronteira tem conteúdo nulo. O <em>volume</em> de $B$ é</p>
+                    <p>$$ \text{volume de } B = \iiint_B dx\,dy\,dz. \tag{5.1.2} $$</p>
+                </div>
+
+                <p>Na soma de Riemann da função $1$, somamos os volumes das caixas $R_{ijk}$ cujo ponto escolhido está em $B$. Se $B$ é uma caixa de arestas $a$, $b$ e $c$, o Exemplo
+                    5.1.2 com $k = 1$ dá o volume $abc$.</p>
+
+                <p>Suponhamos agora que $B$ seja também fechado e que um sólido ocupe $B$, com densidade $\delta(x, y, z)$ contínua e não negativa, em $\text{kg/m}^3$. A massa de uma
+                    caixa pequena contida em $B$ é aproximadamente $\delta(x, y, z)\,\Delta x\,\Delta y\,\Delta z$, em que $(x, y, z)$ é um ponto da caixa. Somando e passando ao limite,
+                    chegamos à massa do sólido, que definimos por</p>
+                <p>$$ M = \iiint_B \delta(x, y, z)\,dx\,dy\,dz. \tag{5.1.3} $$</p>
+
+                <div class="definition-box aplicacao" id="apl-5-1-9">
+                    <p><strong>Aplicação 5.1.9 (Água salgada num tanque).</strong> Um tanque em forma de caixa, com base de $0{,}50\ \text{m}$ por $0{,}40\ \text{m}$, contém água salgada até a altura de $0{,}60\ \text{m}$. O sal se concentra no fundo,
+                        e a densidade da solução à altura $z$, em metros, é $\delta(z) = 1030 - 50z$, em $\text{kg/m}^3$. Qual é a massa da solução? (Dados ilustrativos.)</p>
+                    <p>A solução ocupa a caixa $0 \le x \le 0{,}50$, $0 \le y \le 0{,}40$, $0 \le z \le 0{,}60$. Como $\delta$ é contínua, a integral existe, e podemos escolher os pontos como for
+                        mais conveniente. Tomamos, em todas as caixas de uma mesma camada, pontos com a mesma altura $\bar z_k$. A densidade é a mesma nesses pontos, e as áreas
+                        $\Delta x_i\,\Delta y_j$ somam a área da base, $A = 0{,}20\ \text{m}^2$. A soma de Riemann fica</p>
+                    <p>$$ \sum_{k=1}^{p} \delta(\bar z_k)\,A\,\Delta z_k. $$</p>
+                    <p>Essa é uma soma de Riemann da função $A\,\delta(z)$ no intervalo $[0;\ 0{,}60]$. No limite,</p>
+                    <p>$$ M = A \int_0^{0{,}60} (1030 - 50z)\,dz = 0{,}20 \cdot (618 - 9) = 121{,}8\ \text{kg}. $$</p>
+                    <p>O volume é $0{,}12\ \text{m}^3$, e a densidade média é $121{,}8 / 0{,}12 = 1015\ \text{kg/m}^3$, igual à densidade à meia altura.</p>
+                </div>
+
+                <p>A integral tripla se reduziu a uma integral simples porque a densidade só depende de $z$ e todas as seções horizontais do tanque têm a mesma área. No tópico
+                    <a href="[02] - Cálculo por Redução a Integral Dupla.html">5.2</a> tratamos de sólidos e densidades mais gerais.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seções 5.1 a 5.4.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Cálculo por Redução a Integral Dupla.html">5.2 Cálculo por Redução a Integral Dupla</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[04] - 4ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="4ª Lista de Exercícios">
@@ -254,6 +418,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#integral-tripla">Integral Tripla, Definição e Integrabilidade</a></li>
+                    <li><a href="#definicao">Definição</a></li>
+                    <li><a href="#conteudo-nulo-no-espaco">Conteúdo nulo no espaço</a></li>
+                    <li><a href="#integrabilidade">Quando a integral existe</a></li>
+                    <li><a href="#volume-e-massa">Volume e massa</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

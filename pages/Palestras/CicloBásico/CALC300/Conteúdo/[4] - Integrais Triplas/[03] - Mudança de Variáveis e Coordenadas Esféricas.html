@@ -230,11 +230,223 @@
             <div class="prose">
 
                 <h1 id="coordenadas-esfericas">5.3 Mudança de Variáveis e Coordenadas Esféricas</h1>
-                <p class="lead">A mudança de variáveis em três dimensões e as coordenadas esféricas, próprias para bolas, cones e cascas.</p>
+                <p class="lead">Como mudar de variáveis numa integral tripla e calcular volumes e massas em coordenadas esféricas.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="mudanca-de-variaveis">Mudança de variáveis</h2>
+                <p>Seja $(x, y, z) = \varphi(u, v, w)$ uma transformação de classe $C^1$. O <em>jacobiano</em> de $\varphi$ é o determinante</p>
+                <p>$$ \frac{\partial(x, y, z)}{\partial(u, v, w)} = \begin{vmatrix}
+                    \dfrac{\partial x}{\partial u} & \dfrac{\partial x}{\partial v} & \dfrac{\partial x}{\partial w} \\[2ex]
+                    \dfrac{\partial y}{\partial u} & \dfrac{\partial y}{\partial v} & \dfrac{\partial y}{\partial w} \\[2ex]
+                    \dfrac{\partial z}{\partial u} & \dfrac{\partial z}{\partial v} & \dfrac{\partial z}{\partial w} \end{vmatrix}. $$</p>
+                <p>A imagem de uma caixa pequena é aproximadamente um paralelepípedo. As arestas que partem de um mesmo vértice são os vetores $\frac{\partial\varphi}{\partial u}\,\Delta u$,
+                    $\frac{\partial\varphi}{\partial v}\,\Delta v$ e $\frac{\partial\varphi}{\partial w}\,\Delta w$, com as derivadas calculadas nesse vértice. O volume de um paralelepípedo é o
+                    módulo do determinante formado pelos vetores das arestas. O módulo do jacobiano é, portanto, o fator que multiplica aproximadamente o volume da caixa, como vimos para
+                    as áreas <a href="../[3] - Mudança de Variáveis na Integral Dupla/[01] - Transformações do Plano e o Jacobiano.html#jacobiano">em 4.1</a>.</p>
+
+                <div class="definition-box teorema" id="teo-5-3-1">
+                    <p><strong>Teorema 5.3.1 (Mudança de variáveis na integral tripla).</strong> Seja $(x, y, z) = \varphi(u, v, w)$ uma transformação de classe $C^1$ num aberto
+                        $\Omega$ do $\mathbb{R}^3$. Seja $B_{uvw} \subset \Omega$ um conjunto fechado e limitado, com fronteira de conteúdo nulo, e seja $B = \varphi(B_{uvw})$.
+                        Suponhamos que, no interior de $B_{uvw}$, $\varphi$ seja injetora e o jacobiano seja diferente de zero. Se $f$ é integrável em $B$, então</p>
+                    <p>$$ \begin{aligned} &\iiint_B f(x, y, z)\,dx\,dy\,dz \\
+                        &\qquad = \iiint_{B_{uvw}} f(\varphi(u, v, w)) \left| \frac{\partial(x, y, z)}{\partial(u, v, w)} \right| du\,dv\,dw. \end{aligned} \tag{5.3.1} $$</p>
+                </div>
+
+                <p>A ideia da demonstração é a do
+                    <a href="../[3] - Mudança de Variáveis na Integral Dupla/[02] - O Teorema da Mudança de Variáveis.html#teo-4-2-1">Teorema 4.2.1</a>, com volumes no lugar de áreas. Também
+                    aqui a imagem da fronteira tem conteúdo nulo. Por isso, basta que $\varphi$ seja injetora e que o jacobiano não se anule no interior de $B_{uvw}$. Se a transformação tem inversa de classe $C^1$, o produto dos dois jacobianos,
+                    calculados em pontos correspondentes, é $1$.</p>
+
+                <div class="definition-box exemplo" id="ex-5-3-2">
+                    <p><strong>Exemplo 5.3.2 (Um paralelepípedo oblíquo).</strong> Calcule o volume do sólido $B$ dado por $0 \le x + y \le 2$, $0 \le y + z \le 3$ e
+                        $0 \le x + z \le 1$.</p>
+                    <p><em>Solução.</em> Tomamos $u = x + y$, $v = y + z$ e $w = x + z$, e a região passa a ser a caixa $B_{uvw}$ dada por $0 \le u \le 2$, $0 \le v \le 3$ e $0 \le w \le 1$. O jacobiano da transformação que leva $(x, y, z)$ em $(u, v, w)$ é</p>
+                    <p>$$ \frac{\partial(u, v, w)}{\partial(x, y, z)} = \begin{vmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{vmatrix} = 2. $$</p>
+                    <p>Como essa transformação é linear e o determinante não é zero, ela tem inversa, também linear, de jacobiano $\frac12$. O volume é</p>
+                    <p>$$ \iiint_B dx\,dy\,dz = \iiint_{B_{uvw}} \frac12\,du\,dv\,dw = \frac12 \cdot 2 \cdot 3 \cdot 1 = 3. $$</p>
+                </div>
+
+                <h2 id="coordenadas-esfericas-definicao">Coordenadas esféricas</h2>
+                <p>Seja $P = (x, y, z)$ um ponto fora do eixo $z$. Indicamos por $\rho$ a distância de $P$ à origem $O$ e por $\varphi$ o ângulo entre $\overrightarrow{OP}$ e o semieixo
+                    positivo $z$. O ângulo $\theta$ é o das coordenadas polares da projeção de $P$ no plano $xy$, medido a partir do semieixo positivo $x$ (<a href="#fig-5-3-1">Figura 5.3.1</a>). A projeção de $P$ está à distância $\rho\operatorname{sen}\varphi$ da origem, e portanto</p>
+                <p>$$ x = \rho\operatorname{sen}\varphi\cos\theta, \qquad y = \rho\operatorname{sen}\varphi\operatorname{sen}\theta, \qquad z = \rho\cos\varphi, \tag{5.3.2} $$</p>
+                <p>com $\rho \ge 0$, $0 \le \varphi \le \pi$ e $0 \le \theta \le 2\pi$. Em particular, $x^2 + y^2 + z^2 = \rho^2$. Nos pontos do eixo $z$, qualquer $\theta$ serve, e na origem os dois ângulos são arbitrários.</p>
+
+                <figure class="lecture-figure" id="fig-5-3-1">
+                    <svg viewBox="0 0 640 310" role="img" aria-label="Figura 5.3.1: ponto P no espaço com a distância à origem, o ângulo com o eixo z e o ângulo da projeção com o eixo x">
+<defs><marker id="seta-5-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="285" y1="210" x2="186.7" y2="278.3" class="fig-axis" marker-end="url(#seta-5-3-1)"/>
+<text x="172.7" y="282.3" class="fig-label fig-it">x</text>
+<line x1="285" y1="210" x2="469.2" y2="246.4" class="fig-axis" marker-end="url(#seta-5-3-1)"/>
+<text x="475.2" y="251.4" class="fig-label fig-it">y</text>
+<line x1="285" y1="210" x2="285" y2="26.1" class="fig-axis" marker-end="url(#seta-5-3-1)"/>
+<text x="269" y="34.1" class="fig-label fig-it">z</text>
+<line x1="285" y1="210" x2="355.4" y2="123.8" class="fig-curve"/>
+<line x1="285" y1="210" x2="355.4" y2="254.6" class="fig-guide"/>
+<line x1="355.4" y1="123.8" x2="355.4" y2="254.6" class="fig-guide"/>
+<line x1="355.4" y1="123.8" x2="285" y2="79.3" class="fig-guide"/>
+<path d="M257.9,228.9 L259.6,229.2 L261.4,229.5 L263.2,229.8 L265,230 L266.9,230.3 L268.8,230.5 L270.6,230.7 L272.5,230.9 L274.5,231 L276.4,231.1 L278.3,231.2 L280.3,231.3 L282.2,231.3 L284.2,231.4 L286.2,231.4 L288.1,231.3 L290.1,231.3 L292,231.2 L293.9,231.1 L295.9,231 L297.8,230.8 L299.7,230.7 L301.6,230.5 L303.4,230.2 L305.3,230 L307.1,229.7 L308.9,229.4 L310.7,229.1 L312.4,228.8 L314.1,228.4" class="fig-axis"/>
+<path d="M285,153.2 L285.8,153.7 L286.6,154.3 L287.4,154.9 L288.2,155.5 L289,156.2 L289.8,156.9 L290.6,157.6 L291.4,158.4 L292.2,159.3 L293,160.1 L293.7,161 L294.5,161.9 L295.3,162.9 L296,163.9 L296.8,164.9 L297.5,165.9 L298.2,167 L299,168.1 L299.7,169.2 L300.4,170.4 L301.1,171.6 L301.7,172.8 L302.4,174.1 L303.1,175.3 L303.7,176.6 L304.4,177.9 L305,179.3 L305.6,180.6 L306.2,182 L306.8,183.4" class="fig-axis"/>
+<circle cx="355.4" cy="123.8" r="4" class="fig-arrowhead"/>
+<circle cx="355.4" cy="254.6" r="3" class="fig-arrowhead"/>
+<text x="286.6" y="244.8" text-anchor="middle" class="fig-label fig-it">θ</text>
+<text x="299.9" y="155.7" text-anchor="middle" class="fig-label fig-it">φ</text>
+<text x="336.6" y="168.6" class="fig-label fig-it">ρ</text>
+<text x="365.4" y="125.8" class="fig-label">P = (x, y, z)</text>
+<text x="364.4" y="263.6" class="fig-label">P₁</text>
+<text x="271" y="205" class="fig-label fig-it">O</text>
+</svg>
+                    <figcaption><strong>Figura 5.3.1.</strong> As coordenadas esféricas $(\theta, \rho, \varphi)$ do ponto $P$. O ponto $P_1$ é a projeção de $P$ no plano $xy$, a uma
+                        distância $\rho\operatorname{sen}\varphi$ da origem.</figcaption>
+                </figure>
+
+                <p>Em muitos livros de física os nomes são trocados: $\theta$ é o ângulo com o semieixo positivo $z$ e $\varphi$ é o ângulo no plano $xy$.</p>
+
+                <div class="definition-box teorema" id="teo-5-3-3">
+                    <p><strong>Teorema 5.3.3 (Jacobiano das coordenadas esféricas).</strong></p>
+                    <p>$$ \frac{\partial(x, y, z)}{\partial(\theta, \rho, \varphi)} = \rho^2\operatorname{sen}\varphi. \tag{5.3.3} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Derivando (5.3.2) em relação a $\theta$, a $\rho$ e a $\varphi$, nessa ordem, obtemos</p>
+                <p>$$ \frac{\partial(x, y, z)}{\partial(\theta, \rho, \varphi)} = \begin{vmatrix}
+                    -\rho\operatorname{sen}\varphi\operatorname{sen}\theta & \operatorname{sen}\varphi\cos\theta & \rho\cos\varphi\cos\theta \\
+                    \rho\operatorname{sen}\varphi\cos\theta & \operatorname{sen}\varphi\operatorname{sen}\theta & \rho\cos\varphi\operatorname{sen}\theta \\
+                    0 & \cos\varphi & -\rho\operatorname{sen}\varphi \end{vmatrix}. $$</p>
+                <p>Colocamos em evidência $\rho\operatorname{sen}\varphi$ na primeira coluna e $\rho$ na terceira, e desenvolvemos o determinante pela terceira linha:</p>
+                <p>$$ \begin{aligned} &\rho^2\operatorname{sen}\varphi \begin{vmatrix} -\operatorname{sen}\theta & \operatorname{sen}\varphi\cos\theta & \cos\varphi\cos\theta \\
+                    \cos\theta & \operatorname{sen}\varphi\operatorname{sen}\theta & \cos\varphi\operatorname{sen}\theta \\ 0 & \cos\varphi & -\operatorname{sen}\varphi \end{vmatrix} \\
+                    &\quad = \rho^2\operatorname{sen}\varphi \left[ -\cos\varphi\,(-\cos\varphi) - \operatorname{sen}\varphi\,(-\operatorname{sen}\varphi) \right]
+                    = \rho^2\operatorname{sen}\varphi. \end{aligned} $$</p>
+                <p>Nos dois determinantes $2 \times 2$ usamos $\operatorname{sen}^2\theta + \cos^2\theta = 1$. $\blacksquare$</p>
+
+                <p>O módulo do jacobiano é o próprio $\rho^2\operatorname{sen}\varphi$, porque $\operatorname{sen}\varphi \ge 0$ em $[0, \pi]$. A
+                    <a href="#fig-5-3-2">Figura 5.3.2</a> mostra a imagem de uma caixa pequena. As três arestas que partem do vértice de coordenadas $(\theta, \rho, \varphi)$ são perpendiculares duas a duas nesse ponto. O segmento radial mede $\Delta\rho$, e os dois
+                    arcos medem $\rho\,\Delta\varphi$ e $\rho\operatorname{sen}\varphi\,\Delta\theta$. O volume é, portanto, aproximadamente o produto
+                    $\rho^2\operatorname{sen}\varphi\,\Delta\theta\,\Delta\rho\,\Delta\varphi$.</p>
+
+                <figure class="lecture-figure" id="fig-5-3-2">
+                    <svg viewBox="0 0 640 330" role="img" aria-label="Figura 5.3.2: imagem de uma caixa pequena em coordenadas esféricas, com os três lados cotados">
+<defs><marker id="seta-5-3-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="230" y1="245" x2="138.7" y2="308.5" class="fig-axis" marker-end="url(#seta-5-3-2)"/>
+<text x="124.7" y="312.5" class="fig-label fig-it">x</text>
+<line x1="230" y1="245" x2="478.2" y2="294.1" class="fig-axis" marker-end="url(#seta-5-3-2)"/>
+<text x="484.2" y="299.1" class="fig-label fig-it">y</text>
+<line x1="230" y1="245" x2="230" y2="15.3" class="fig-axis" marker-end="url(#seta-5-3-2)"/>
+<text x="214" y="23.3" class="fig-label fig-it">z</text>
+<line x1="230" y1="245" x2="258.9" y2="173.2" class="fig-guide"/>
+<line x1="230" y1="245" x2="267.8" y2="228.2" class="fig-guide"/>
+<line x1="230" y1="245" x2="303.3" y2="164.6" class="fig-guide"/>
+<line x1="230" y1="245" x2="325.8" y2="216.9" class="fig-guide"/>
+<path d="M230,37.8 L233,42.3 L236,47.3 L239,52.9 L241.9,59 L244.8,65.6 L247.7,72.7 L250.6,80.2 L253.3,88.3 L256,96.7 L258.7,105.6 L261.2,114.8 L263.7,124.4 L266.1,134.3 L268.4,144.5 L270.6,155 L272.6,165.8 L274.6,176.8 L276.4,187.9 L278.1,199.2 L279.7,210.7 L281.1,222.2 L282.4,233.8 L283.5,245.4 L284.5,257 L285.4,268.6 L286.1,280.1 L286.6,291.6 L287,302.9 L287.3,314 L287.4,325" class="fig-guide"/>
+<path d="M230,37.8 L237.6,41.4 L245.2,45.5 L252.7,50.2 L260.2,55.4 L267.6,61.1 L274.9,67.3 L282.1,74.1 L289.1,81.3 L296,88.9 L302.7,97 L309.2,105.4 L315.5,114.3 L321.5,123.5 L327.3,133 L332.8,142.9 L338.1,153 L343,163.4 L347.7,174 L352,184.8 L355.9,195.8 L359.6,206.9 L362.9,218.1 L365.8,229.3 L368.3,240.7 L370.5,252 L372.2,263.3 L373.6,274.6 L374.6,285.8 L375.2,296.8 L375.4,307.8" class="fig-guide"/>
+<line x1="230" y1="245" x2="287.4" y2="325" class="fig-guide"/>
+<line x1="230" y1="245" x2="375.4" y2="307.8" class="fig-guide"/>
+<path d="M269.1,147.9 L271.3,147.7 L273.5,147.5 L275.7,147.2 L277.8,146.9 L280.0,146.7 L282.1,146.4 L284.3,146.1 L286.4,145.8 L288.5,145.5 L290.6,145.1 L292.7,144.8 L294.8,144.4 L296.8,144.1 L298.9,143.7 L300.9,143.3 L302.9,142.9 L304.9,142.5 L306.9,142.1 L308.8,141.6 L310.8,141.2 L312.7,140.7 L314.6,140.3 L316.5,139.8 L318.4,139.3 L320.2,138.8 L322.0,138.3 L323.8,137.8 L325.6,137.3 L327.4,136.7 L329.1,136.2 L329.1,136.2 L330.4,138.4 L331.6,140.6 L332.8,142.8 L334.0,145.0 L335.2,147.3 L336.3,149.5 L337.5,151.8 L338.6,154.1 L339.7,156.4 L340.8,158.7 L341.9,161.0 L343.0,163.4 L344.1,165.7 L345.1,168.1 L346.1,170.4 L347.2,172.8 L348.1,175.2 L349.1,177.6 L350.1,180.0 L351.0,182.4 L352.0,184.8 L352.9,187.3 L353.8,189.7 L354.7,192.1 L355.5,194.6 L356.4,197.1 L357.2,199.5 L358.0,202.0 L358.8,204.5 L359.6,207.0 L359.6,207.0 L357.3,207.7 L355.0,208.4 L352.7,209.1 L350.3,209.7 L347.9,210.4 L345.5,211.0 L343.1,211.7 L340.6,212.3 L338.1,212.9 L335.6,213.5 L333.1,214.1 L330.5,214.7 L327.9,215.2 L325.3,215.7 L322.7,216.3 L320.0,216.8 L317.4,217.3 L314.7,217.7 L312.0,218.2 L309.3,218.7 L306.5,219.1 L303.7,219.5 L301.0,219.9 L298.2,220.3 L295.4,220.7 L292.5,221.0 L289.7,221.4 L286.9,221.7 L284.0,222.0 L281.1,222.3 L281.1,222.3 L280.8,219.7 L280.5,217.1 L280.2,214.6 L279.8,212.0 L279.5,209.5 L279.2,206.9 L278.8,204.3 L278.5,201.8 L278.1,199.3 L277.7,196.7 L277.4,194.2 L277.0,191.7 L276.6,189.2 L276.2,186.7 L275.8,184.2 L275.4,181.7 L275.0,179.2 L274.6,176.7 L274.1,174.3 L273.7,171.8 L273.3,169.4 L272.8,167.0 L272.4,164.5 L271.9,162.1 L271.5,159.7 L271.0,157.3 L270.5,155.0 L270.1,152.6 L269.6,150.3 L269.1,147.9 Z" class="fig-band" style="opacity: 0.6"/>
+<path d="M269.1,147.9 L271.3,147.7 L273.5,147.5 L275.7,147.2 L277.8,146.9 L280,146.7 L282.1,146.4 L284.3,146.1 L286.4,145.8 L288.5,145.5 L290.6,145.1 L292.7,144.8 L294.8,144.4 L296.8,144.1 L298.9,143.7 L300.9,143.3 L302.9,142.9 L304.9,142.5 L306.9,142.1 L308.8,141.6 L310.8,141.2 L312.7,140.7 L314.6,140.3 L316.5,139.8 L318.4,139.3 L320.2,138.8 L322,138.3 L323.8,137.8 L325.6,137.3 L327.4,136.7 L329.1,136.2 L329.1,136.2 L330.4,138.4 L331.6,140.6 L332.8,142.8 L334,145 L335.2,147.3 L336.3,149.5 L337.5,151.8 L338.6,154.1 L339.7,156.4 L340.8,158.7 L341.9,161 L343,163.4 L344.1,165.7 L345.1,168.1 L346.1,170.4 L347.2,172.8 L348.1,175.2 L349.1,177.6 L350.1,180 L351,182.4 L352,184.8 L352.9,187.3 L353.8,189.7 L354.7,192.1 L355.5,194.6 L356.4,197.1 L357.2,199.5 L358,202 L358.8,204.5 L359.6,207 L359.6,207 L357.3,207.7 L355,208.4 L352.7,209.1 L350.3,209.7 L347.9,210.4 L345.5,211 L343.1,211.7 L340.6,212.3 L338.1,212.9 L335.6,213.5 L333.1,214.1 L330.5,214.7 L327.9,215.2 L325.3,215.7 L322.7,216.3 L320,216.8 L317.4,217.3 L314.7,217.7 L312,218.2 L309.3,218.7 L306.5,219.1 L303.7,219.5 L301,219.9 L298.2,220.3 L295.4,220.7 L292.5,221 L289.7,221.4 L286.9,221.7 L284,222 L281.1,222.3 L281.1,222.3 L280.8,219.7 L280.5,217.1 L280.2,214.6 L279.8,212 L279.5,209.5 L279.2,206.9 L278.8,204.3 L278.5,201.8 L278.1,199.3 L277.7,196.7 L277.4,194.2 L277,191.7 L276.6,189.2 L276.2,186.7 L275.8,184.2 L275.4,181.7 L275,179.2 L274.6,176.7 L274.1,174.3 L273.7,171.8 L273.3,169.4 L272.8,167 L272.4,164.5 L271.9,162.1 L271.5,159.7 L271,157.3 L270.5,155 L270.1,152.6 L269.6,150.3 L269.1,147.9 Z" class="fig-curve"/>
+<path d="M258.9,173.2 L269.1,147.9 L269.1,147.9 L269.6,150.3 L270.1,152.6 L270.5,155.0 L271.0,157.3 L271.5,159.7 L271.9,162.1 L272.4,164.5 L272.8,167.0 L273.3,169.4 L273.7,171.8 L274.1,174.3 L274.6,176.7 L275.0,179.2 L275.4,181.7 L275.8,184.2 L276.2,186.7 L276.6,189.2 L277.0,191.7 L277.4,194.2 L277.7,196.7 L278.1,199.3 L278.5,201.8 L278.8,204.3 L279.2,206.9 L279.5,209.5 L279.8,212.0 L280.2,214.6 L280.5,217.1 L280.8,219.7 L281.1,222.3 L267.8,228.2 L267.6,226.3 L267.3,224.4 L267.1,222.5 L266.8,220.6 L266.6,218.7 L266.3,216.8 L266.1,215.0 L265.8,213.1 L265.6,211.2 L265.3,209.3 L265.0,207.5 L264.7,205.6 L264.4,203.7 L264.2,201.9 L263.9,200.0 L263.6,198.2 L263.3,196.4 L262.9,194.5 L262.6,192.7 L262.3,190.9 L262.0,189.1 L261.7,187.3 L261.3,185.5 L261.0,183.7 L260.7,182.0 L260.3,180.2 L260.0,178.5 L259.6,176.7 L259.3,175.0 L258.9,173.2 Z" class="fig-band" style="opacity: 0.35"/>
+<path d="M258.9,173.2 L269.1,147.9 L269.1,147.9 L269.6,150.3 L270.1,152.6 L270.5,155 L271,157.3 L271.5,159.7 L271.9,162.1 L272.4,164.5 L272.8,167 L273.3,169.4 L273.7,171.8 L274.1,174.3 L274.6,176.7 L275,179.2 L275.4,181.7 L275.8,184.2 L276.2,186.7 L276.6,189.2 L277,191.7 L277.4,194.2 L277.7,196.7 L278.1,199.3 L278.5,201.8 L278.8,204.3 L279.2,206.9 L279.5,209.5 L279.8,212 L280.2,214.6 L280.5,217.1 L280.8,219.7 L281.1,222.3 L267.8,228.2 L267.6,226.3 L267.3,224.4 L267.1,222.5 L266.8,220.6 L266.6,218.7 L266.3,216.8 L266.1,215 L265.8,213.1 L265.6,211.2 L265.3,209.3 L265,207.5 L264.7,205.6 L264.4,203.7 L264.2,201.9 L263.9,200 L263.6,198.2 L263.3,196.4 L262.9,194.5 L262.6,192.7 L262.3,190.9 L262,189.1 L261.7,187.3 L261.3,185.5 L261,183.7 L260.7,182 L260.3,180.2 L260,178.5 L259.6,176.7 L259.3,175 L258.9,173.2 Z" class="fig-curve"/>
+<path d="M267.8,228.2 L269.9,228.0 L272.0,227.8 L274.1,227.5 L276.2,227.3 L278.3,227.0 L280.4,226.7 L282.5,226.5 L284.5,226.2 L286.6,225.9 L288.6,225.5 L290.6,225.2 L292.6,224.9 L294.6,224.5 L296.6,224.1 L298.5,223.8 L300.5,223.4 L302.4,223.0 L304.3,222.6 L306.2,222.2 L308.1,221.7 L309.9,221.3 L311.8,220.8 L313.6,220.4 L315.4,219.9 L317.2,219.4 L318.9,218.9 L320.7,218.4 L322.4,217.9 L324.1,217.4 L325.8,216.9 L359.6,207.0 L357.3,207.7 L355.0,208.4 L352.7,209.1 L350.3,209.7 L347.9,210.4 L345.5,211.0 L343.1,211.7 L340.6,212.3 L338.1,212.9 L335.6,213.5 L333.1,214.1 L330.5,214.7 L327.9,215.2 L325.3,215.7 L322.7,216.3 L320.0,216.8 L317.4,217.3 L314.7,217.7 L312.0,218.2 L309.3,218.7 L306.5,219.1 L303.7,219.5 L301.0,219.9 L298.2,220.3 L295.4,220.7 L292.5,221.0 L289.7,221.4 L286.9,221.7 L284.0,222.0 L281.1,222.3 Z" class="fig-band" style="opacity: 0.8"/>
+<path d="M267.8,228.2 L269.9,228 L272,227.8 L274.1,227.5 L276.2,227.3 L278.3,227 L280.4,226.7 L282.5,226.5 L284.5,226.2 L286.6,225.9 L288.6,225.5 L290.6,225.2 L292.6,224.9 L294.6,224.5 L296.6,224.1 L298.5,223.8 L300.5,223.4 L302.4,223 L304.3,222.6 L306.2,222.2 L308.1,221.7 L309.9,221.3 L311.8,220.8 L313.6,220.4 L315.4,219.9 L317.2,219.4 L318.9,218.9 L320.7,218.4 L322.4,217.9 L324.1,217.4 L325.8,216.9 L359.6,207 L357.3,207.7 L355,208.4 L352.7,209.1 L350.3,209.7 L347.9,210.4 L345.5,211 L343.1,211.7 L340.6,212.3 L338.1,212.9 L335.6,213.5 L333.1,214.1 L330.5,214.7 L327.9,215.2 L325.3,215.7 L322.7,216.3 L320,216.8 L317.4,217.3 L314.7,217.7 L312,218.2 L309.3,218.7 L306.5,219.1 L303.7,219.5 L301,219.9 L298.2,220.3 L295.4,220.7 L292.5,221 L289.7,221.4 L286.9,221.7 L284,222 L281.1,222.3 Z" class="fig-curve"/>
+<path d="M258.9,173.2 L260.5,173.1 L262.1,172.9 L263.8,172.7 L265.4,172.5 L267,172.3 L268.5,172.1 L270.1,171.9 L271.7,171.7 L273.3,171.4 L274.8,171.2 L276.3,170.9 L277.9,170.7 L279.4,170.4 L280.9,170.1 L282.4,169.8 L283.9,169.5 L285.4,169.2 L286.8,168.9 L288.3,168.6 L289.7,168.3 L291.1,167.9 L292.5,167.6 L293.9,167.2 L295.3,166.9 L296.7,166.5 L298,166.1 L299.4,165.8 L300.7,165.4 L302,165 L303.3,164.6" class="fig-guide"/>
+<path d="M303.3,164.6 L304.2,166.2 L305.1,167.8 L306,169.5 L306.9,171.1 L307.7,172.8 L308.6,174.4 L309.4,176.1 L310.3,177.8 L311.1,179.5 L311.9,181.2 L312.7,182.9 L313.5,184.7 L314.3,186.4 L315.1,188.1 L315.8,189.9 L316.6,191.6 L317.3,193.4 L318.1,195.2 L318.8,196.9 L319.5,198.7 L320.2,200.5 L320.8,202.3 L321.5,204.1 L322.1,205.9 L322.8,207.7 L323.4,209.6 L324,211.4 L324.6,213.2 L325.2,215 L325.8,216.9" class="fig-guide"/>
+<line x1="303.3" y1="164.6" x2="329.1" y2="136.2" class="fig-guide"/>
+<text x="256" y="154.6" text-anchor="end" class="fig-label">Δρ</text>
+<text x="355.1" y="174.4" class="fig-label">ρ Δφ</text>
+<text x="326.7" y="236.3" class="fig-label">ρ sen φ Δθ</text>
+</svg>
+                    <div class="plot3d" id="p3d-5-3-2" aria-label="Modelo interativo da imagem, em coordenadas esféricas, de uma caixa de lados Δθ, Δρ e Δφ. Arraste para girar."></div>
+                    <figcaption><strong>Figura 5.3.2.</strong> O elemento de volume em coordenadas esféricas. O arco descrito quando só $\theta$ varia tem raio
+                        $\rho\operatorname{sen}\varphi$, a distância ao eixo $z$. O arco descrito quando só $\varphi$ varia tem raio $\rho$. Na versão interativa, arraste para
+                        girar.</figcaption>
+                </figure>
+
+                <div class="definition-box teorema" id="cor-5-3-4">
+                    <p><strong>Corolário 5.3.4 (Integral tripla em coordenadas esféricas).</strong> Seja $B_{\theta\rho\varphi}$ um conjunto fechado e limitado, com fronteira de conteúdo
+                        nulo, contido no conjunto dado por $0 \le \theta \le 2\pi$, $\rho \ge 0$ e $0 \le \varphi \le \pi$. Seja $B$ a sua imagem por (5.3.2). Se $f$ é integrável
+                        em $B$, então</p>
+                    <p>$$ \begin{aligned} &\iiint_B f(x, y, z)\,dx\,dy\,dz \\
+                    &\quad = \iiint_{B_{\theta\rho\varphi}} f(\rho\operatorname{sen}\varphi\cos\theta,\ \rho\operatorname{sen}\varphi\operatorname{sen}\theta,\ \rho\cos\varphi) \\
+                    &\qquad\qquad {}\cdot \rho^2\operatorname{sen}\varphi\,d\theta\,d\rho\,d\varphi. \end{aligned} \tag{5.3.4} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> A transformação (5.3.2) é de classe $C^1$ em todo o espaço. No interior de $B_{\theta\rho\varphi}$ temos $\rho \gt 0$, $0 \lt \varphi \lt \pi$ e $0 \lt \theta \lt 2\pi$. Nesse interior, o jacobiano é positivo e a transformação é injetora, porque $\rho$ é a distância à origem, $\cos\varphi = \frac z\rho$ determina $\varphi$ em $(0, \pi)$, e o par $(\cos\theta, \operatorname{sen}\theta) = \frac{1}{\rho\operatorname{sen}\varphi}(x, y)$ determina $\theta$ em $(0, 2\pi)$. Basta aplicar o Teorema 5.3.1. $\blacksquare$</p>
+
+                <h2 id="bolas-cascas-e-cones">Bolas, cascas e cones</h2>
+                <p>Uma esfera de centro na origem tem equação $\rho = \text{constante}$. Para $0 \lt \alpha \lt \frac{\pi}{2}$, a equação $\varphi = \alpha$ descreve a folha superior de um cone de vértice na origem e
+                    eixo $z$. Em regiões
+                    limitadas por essas superfícies, os limites de integração costumam ser constantes.</p>
+
+                <div class="definition-box exemplo" id="ex-5-3-5">
+                    <p><strong>Exemplo 5.3.5 (Volume da bola).</strong> Calcule o volume da bola de centro na origem e raio $R$.</p>
+                    <p><em>Solução.</em> A bola é dada por $0 \le \theta \le 2\pi$, $0 \le \rho \le R$ e $0 \le \varphi \le \pi$. Como os limites são constantes e os fatores $\rho^2$ e $\operatorname{sen}\varphi$ dependem de variáveis distintas, podemos integrar separadamente em cada variável:</p>
+                    <p>$$ \begin{aligned} \iiint_B dx\,dy\,dz &= \int_0^{2\pi} d\theta \int_0^R \rho^2\,d\rho \int_0^\pi \operatorname{sen}\varphi\,d\varphi \\ &= 2\pi \cdot \frac{R^3}{3} \cdot 2 = \frac{4\pi R^3}{3}. \end{aligned} $$</p>
+                    <p>No <a href="../[3] - Mudança de Variáveis na Integral Dupla/[03] - Coordenadas Polares.html#ex-4-3-3">Exemplo 4.3.3</a>, calculamos o mesmo volume em coordenadas
+                    polares. Aqui não aparecem raízes quadradas.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-5-3-6">
+                    <p><strong>Exemplo 5.3.6 (Massa de uma casca esférica).</strong> Um sólido ocupa a casca $1 \le x^2 + y^2 + z^2 \le 4$ e tem densidade
+                        $\delta(x, y, z) = z^2$. Calcule a massa.</p>
+                    <p><em>Solução.</em> Na casca, $\rho$ varia de $1$ a $2$, e a densidade é $\rho^2\cos^2\varphi$. Logo</p>
+                    <p>$$ \begin{aligned} M &= \int_0^{2\pi} d\theta \int_1^2 \rho^4\,d\rho \int_0^\pi \cos^2\varphi\operatorname{sen}\varphi\,d\varphi \\
+                        &= 2\pi \cdot \frac{31}{5} \cdot \left[ -\frac{\cos^3\varphi}{3} \right]_0^\pi = 2\pi \cdot \frac{31}{5} \cdot \frac23 = \frac{124\pi}{15}. \end{aligned} $$</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-5-3-7">
+                    <p><strong>Exemplo 5.3.7 (Um cone e uma esfera).</strong> Calcule o volume do sólido $B$ que fica acima do cone $z = \sqrt{x^2 + y^2}$ e dentro da esfera
+                        $x^2 + y^2 + z^2 = 2$.</p>
+                    <p><em>Solução.</em> Em coordenadas esféricas, a condição $z \ge \sqrt{x^2 + y^2}$ fica $\rho\cos\varphi \ge \rho\operatorname{sen}\varphi$. Para $\rho \gt 0$ e
+                        $0 \le \varphi \le \pi$, ela equivale a $0 \le \varphi \le \frac{\pi}{4}$. A condição $x^2 + y^2 + z^2 \le 2$ dá $0 \le \rho \le \sqrt2$, e $\theta$ varia de $0$ a $2\pi$
+                        (<a href="#fig-5-3-3">Figura 5.3.3</a>). O volume é</p>
+                    <p>$$ \begin{aligned} \int_0^{2\pi} d\theta \int_0^{\sqrt2} \rho^2\,d\rho \int_0^{\pi/4} \operatorname{sen}\varphi\,d\varphi &= 2\pi \cdot \frac{2\sqrt2}{3} \left( 1 - \frac{\sqrt2}{2} \right) \\ &= \frac{4\pi(\sqrt2 - 1)}{3} \approx 1{,}735. \end{aligned} $$</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-5-3-3">
+                    <svg viewBox="0 0 640 330" role="img" aria-label="Figura 5.3.3: sólido em forma de cone fechado em cima por um pedaço de esfera">
+<defs><marker id="seta-5-3-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M185.1,146.3 L185.2,141.9 L186.3,137.6 L188.5,133.3 L191.7,129.1 L195.8,125.0 L199.9,121.6 L204.8,117.8 L208.9,114.7 L213.1,111.8 L217.4,109.0 L222.6,105.8 L226.8,103.4 L231.1,101.1 L236.5,98.3 L240.6,96.4 L246.4,93.9 L250.3,92.3 L256.2,90.1 L259.9,88.8 L265.9,87.0 L269.3,86.0 L275.4,84.4 L278.3,83.7 L284.3,82.5 L290.6,81.4 L292.7,81.1 L298.7,80.3 L304.9,79.7 L311.2,79.3 L317.6,79.1 L323.9,79.1 L330.3,79.4 L336.5,79.8 L342.7,80.4 L348.6,81.3 L350.9,81.6 L357.1,82.7 L363.0,84.0 L366.1,84.7 L372.1,86.3 L375.5,87.4 L381.5,89.2 L385.2,90.6 L391.0,92.8 L395.0,94.5 L400.6,97.0 L404.8,98.9 L408.9,101.1 L414.4,104.1 L418.6,106.5 L422.8,109.2 L428.0,112.6 L432.2,115.6 L436.4,118.7 L441.1,122.5 L445.2,125.9 L449.1,130.1 L452.1,134.3 L454.0,138.6 L454.9,142.9 L454.8,147.3 L453.7,151.7 L451.5,156.0 L448.3,160.2 L444.2,164.3 L320.0,270.0 L194.8,163.3 L190.8,159.2 L187.9,155.0 L186.0,150.7 Z" class="fig-band" style="opacity: 0.5"/>
+<line x1="320" y1="270" x2="320" y2="92.7" class="fig-guide"/>
+<line x1="320" y1="270" x2="234.2" y2="329.6" class="fig-axis" marker-end="url(#seta-5-3-3)"/>
+<text x="220.2" y="333.6" class="fig-label fig-it">x</text>
+<line x1="320" y1="270" x2="528.5" y2="311.2" class="fig-axis" marker-end="url(#seta-5-3-3)"/>
+<text x="534.5" y="316.2" class="fig-label fig-it">y</text>
+<line x1="320" y1="92.7" x2="320" y2="46.8" class="fig-axis" marker-end="url(#seta-5-3-3)"/>
+<text x="304" y="54.8" class="fig-label fig-it">z</text>
+<path d="M185.1,146.3 L185.2,141.9 L186.3,137.6 L188.5,133.3 L191.7,129.1 L195.8,125 L199.9,121.6 L204.8,117.8 L208.9,114.7 L213.1,111.8 L217.4,109 L222.6,105.8 L226.8,103.4 L231.1,101.1 L236.5,98.3 L240.6,96.4 L246.4,93.9 L250.3,92.3 L256.2,90.1 L259.9,88.8 L265.9,87 L269.3,86 L275.4,84.4 L278.3,83.7 L284.3,82.5 L290.6,81.4 L292.7,81.1 L298.7,80.3 L304.9,79.7 L311.2,79.3 L317.6,79.1 L323.9,79.1 L330.3,79.4 L336.5,79.8 L342.7,80.4 L348.6,81.3 L350.9,81.6 L357.1,82.7 L363,84 L366.1,84.7 L372.1,86.3 L375.5,87.4 L381.5,89.2 L385.2,90.6 L391,92.8 L395,94.5 L400.6,97 L404.8,98.9 L408.9,101.1 L414.4,104.1 L418.6,106.5 L422.8,109.2 L428,112.6 L432.2,115.6 L436.4,118.7 L441.1,122.5 L445.2,125.9 L449.1,130.1 L452.1,134.3 L454,138.6 L454.9,142.9 L454.8,147.3 L453.7,151.7 L451.5,156 L448.3,160.2 L444.2,164.3 L320,270 L194.8,163.3 L190.8,159.2 L187.9,155 L186,150.7 Z" class="fig-curve"/>
+<path d="M185,144.6 L185.2,147.3 L185.7,149.9 L186.7,152.5 L188,155 L189.6,157.6 L191.6,160.1 L194,162.6 L196.7,165 L199.7,167.4 L203.1,169.7 L206.8,171.9 L210.8,174.1 L215.1,176.1 L219.7,178.1 L224.5,180 L229.7,181.8 L235,183.5 L240.6,185.1 L246.5,186.6 L252.5,188 L258.7,189.2 L265.1,190.4 L271.6,191.4 L278.3,192.3 L285.1,193 L291.9,193.6 L298.9,194.1 L305.9,194.4 L312.9,194.6 L320,194.7 L327.1,194.6 L334.1,194.4 L341.1,194.1 L348.1,193.6 L354.9,193 L361.7,192.3 L368.4,191.4 L374.9,190.4 L381.3,189.2 L387.5,188 L393.5,186.6 L399.4,185.1 L405,183.5 L410.3,181.8 L415.5,180 L420.3,178.1 L424.9,176.1 L429.2,174.1 L433.2,171.9 L436.9,169.7 L440.3,167.4 L443.3,165 L446,162.6 L448.4,160.1 L450.4,157.6 L452,155 L453.3,152.5 L454.3,149.9 L454.8,147.3 L455,144.6" class="fig-curve"/>
+<path d="M455,144.6 L454.8,142 L454.3,139.4 L453.3,136.8 L452,134.2 L450.4,131.7 L448.4,129.2 L446,126.7 L443.3,124.3 L440.3,121.9 L436.9,119.6 L433.2,117.4 L429.2,115.2 L424.9,113.1 L420.3,111.1 L415.5,109.2 L410.3,107.4 L405,105.7 L399.4,104.1 L393.5,102.6 L387.5,101.3 L381.3,100 L374.9,98.9 L368.4,97.9 L361.7,97 L354.9,96.3 L348.1,95.7 L341.1,95.2 L334.1,94.8 L327.1,94.6 L320,94.6 L312.9,94.6 L305.9,94.8 L298.9,95.2 L291.9,95.7 L285.1,96.3 L278.3,97 L271.6,97.9 L265.1,98.9 L258.7,100 L252.5,101.3 L246.5,102.6 L240.6,104.1 L235,105.7 L229.7,107.4 L224.5,109.2 L219.7,111.1 L215.1,113.1 L210.8,115.2 L206.8,117.4 L203.1,119.6 L199.7,121.9 L196.7,124.3 L194,126.7 L191.6,129.2 L189.6,131.7 L188,134.2 L186.7,136.8 L185.7,139.4 L185.2,142 L185,144.6" class="fig-guide"/>
+<text x="429" y="104.4" class="fig-label">x² + y² + z² = 2</text>
+<text x="413" y="202.8" class="fig-label">z = √(x² + y²)</text>
+</svg>
+                    <div class="plot3d" id="p3d-5-3-3" aria-label="Modelo interativo do sólido limitado pelo cone z = √(x² + y²) e pela esfera de raio √2. Arraste para girar."></div>
+                    <figcaption><strong>Figura 5.3.3.</strong> O sólido do Exemplo 5.3.7. O cone encontra a esfera na circunferência de raio $1$ do plano $z = 1$. Na versão interativa,
+                        arraste para girar.</figcaption>
+                </figure>
+
+                <h2 id="densidade-radial">Densidade que só depende da distância ao centro</h2>
+                <p>Tomamos a origem no centro de uma bola de raio $R$. Se a densidade é $\delta(\rho)$, contínua em $[0, R]$, as integrais em $\theta$ e em $\varphi$ dão
+                    $2\pi \cdot 2 = 4\pi$, e a massa se reduz a uma integral simples:</p>
+                <p>$$ M = \int_0^R \delta(\rho)\,4\pi\rho^2\,d\rho. \tag{5.3.5} $$</p>
+                <p>O fator $4\pi\rho^2$ é a área da esfera de raio $\rho$. Uma casca fina de espessura $\Delta\rho$ tem volume aproximadamente igual a $4\pi\rho^2\,\Delta\rho$, e a fórmula
+                    soma as massas dessas cascas.</p>
+
+                <div class="definition-box aplicacao" id="apl-5-3-8">
+                    <p><strong>Aplicação 5.3.8 (Uma bola mais densa por fora).</strong> Uma peça maciça tem a forma de uma bola de raio $R = 0{,}10\ \text{m}$. A densidade cresce
+                        linearmente com a distância ao centro, de $2000\ \text{kg/m}^3$ no centro a $3000\ \text{kg/m}^3$ na superfície. Calcule a massa e a densidade média. (Dados
+                        ilustrativos.)</p>
+                    <p>Sejam $\delta_0$ e $\delta_1$ as densidades no centro e na superfície. Como a densidade cresce linearmente de $\delta_0$ a $\delta_1$ quando $\rho$ vai de $0$ a $R$, temos
+                        $\delta(\rho) = \delta_0 + (\delta_1 - \delta_0)\frac{\rho}{R}$. Por (5.3.5),</p>
+                    <p>$$ M = 4\pi \int_0^R \left( \delta_0\rho^2 + \frac{\delta_1 - \delta_0}{R}\,\rho^3 \right) d\rho
+                        = 4\pi R^3 \left( \frac{\delta_0}{3} + \frac{\delta_1 - \delta_0}{4} \right). $$</p>
+                    <p>Dividindo pelo volume $\frac{4\pi R^3}{3}$, obtemos a densidade média</p>
+                    <p>$$ \delta_{\text{méd}} = \delta_0 + \frac34 (\delta_1 - \delta_0) = 2750\ \text{kg/m}^3. $$</p>
+                    <p>A massa é $M = 2750 \cdot \frac{4\pi}{3} \cdot (0{,}10)^3 \approx 11{,}5\ \text{kg}$. A densidade média está mais perto de $3000$ que de $2000$ porque, entre cascas de mesma espessura, as de raio maior têm mais volume.</p>
+                </div>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seção 5.5.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[04] - Coordenadas Cilíndricas.html">5.4 Coordenadas Cilíndricas</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Cálculo por Redução a Integral Dupla.html" class="page-nav__btn page-nav__btn--prev" title="5.2 Cálculo por Redução a Integral Dupla">
@@ -254,6 +466,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#coordenadas-esfericas">Mudança de Variáveis e Coordenadas Esféricas</a></li>
+                    <li><a href="#mudanca-de-variaveis">Mudança de variáveis</a></li>
+                    <li><a href="#coordenadas-esfericas-definicao">Coordenadas esféricas</a></li>
+                    <li><a href="#bolas-cascas-e-cones">Bolas, cascas e cones</a></li>
+                    <li><a href="#densidade-radial">Densidade que só depende da distância ao centro</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
@@ -288,7 +504,61 @@
         </div>
     </div>
 
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="../../../../../../assets/js/class-lecture.js"></script>
+    <script src="../../calc300-3d.js"></script>
+    <script>
+        // Figuras 5.3.2 (elemento de volume) e 5.3.3 (cone e esfera)
+        (function () {
+            var E = function (t, r, f) { return [r * Math.sin(f) * Math.cos(t), r * Math.sin(f) * Math.sin(t), r * Math.cos(f)]; };
+            var passos = function (a, b, n) {
+                var s = [];
+                for (var k = 0; k <= n; k++) s.push(a + (b - a) * k / n);
+                return s;
+            };
+            // superfície (u, v) -> ponto, com cor única
+            var face = function (us, vs, ponto, cor, opacidade) {
+                var c = [0, 1, 2].map(function (i) { return us.map(function (u) { return vs.map(function (v) { return ponto(u, v)[i]; }); }); });
+                return { type: 'surface', x: c[0], y: c[1], z: c[2], showscale: false, hoverinfo: 'skip', opacity: opacidade,
+                    colorscale: [[0, cor], [1, cor]], contours: { x: { highlight: false }, y: { highlight: false }, z: { highlight: false } },
+                    lighting: { ambient: 0.75, diffuse: 0.4, specular: 0 } };
+            };
+            var curva = CALC300_3D.curva;
+
+            var T = [0.75, 1.2], R = [1.7, 2.3], F = [0.75, 1.1];
+            CALC300_3D.montar('p3d-5-3-2', function (cor) {
+                var ts = passos(T[0], T[1], 12), rs = passos(R[0], R[1], 2), fs = passos(F[0], F[1], 12), s = [];
+                R.forEach(function (r) { s.push(face(ts, fs, function (t, f) { return E(t, r, f); }, cor.guia, 0.5)); });
+                T.forEach(function (t) { s.push(face(rs, fs, function (r, f) { return E(t, r, f); }, cor.guia, 0.5)); });
+                F.forEach(function (f) { s.push(face(ts, rs, function (t, r) { return E(t, r, f); }, cor.guia, 0.5)); });
+                R.forEach(function (r) {
+                    F.forEach(function (f) { s.push(curva(ts.map(function (t) { return E(t, r, f); }), cor.forte, 4)); });
+                    T.forEach(function (t) { s.push(curva(fs.map(function (f) { return E(t, r, f); }), cor.forte, 4)); });
+                });
+                T.forEach(function (t) {
+                    F.forEach(function (f) {
+                        s.push(curva([E(t, R[0], f), E(t, R[1], f)], cor.forte, 4));
+                        s.push(curva([[0, 0, 0], E(t, R[0], f)], cor.guia, 2));
+                    });
+                    s.push(curva(passos(0, Math.PI / 2, 30).map(function (f) { return E(t, R[1], f); }), cor.guia, 2));
+                    s.push(curva([[0, 0, 0], E(t, R[1], Math.PI / 2)], cor.guia, 2));
+                });
+                return s;
+            }, { alcance: 2.5, camera: { x: 1.15, y: 0.75, z: 0.6 } });
+
+            CALC300_3D.montar('p3d-5-3-3', function (cor) {
+                var q = Math.SQRT2, a = Math.PI / 4, ts = passos(0, 2 * Math.PI, 60);
+                var s = [face(ts, passos(0, q, 10), function (t, r) { return E(t, r, a); }, cor.guia, 0.55),
+                    face(ts, passos(0, a, 14), function (t, f) { return E(t, q, f); }, cor.guia, 0.45),
+                    curva(ts.map(function (t) { return E(t, q, a); }), cor.forte, 4)];
+                [0, 1, 2, 3].forEach(function (k) {
+                    var t = k * Math.PI / 2;
+                    s.push(curva([[0, 0, 0], E(t, q, a)].concat(passos(a, 0, 14).map(function (f) { return E(t, q, f); })), cor.forte, 2));
+                });
+                return s;
+            }, { alcance: 1.6, camera: { x: 1.35, y: 0.72, z: 0.55 } });
+        })();
+    </script>
 </body>
 
 </html>

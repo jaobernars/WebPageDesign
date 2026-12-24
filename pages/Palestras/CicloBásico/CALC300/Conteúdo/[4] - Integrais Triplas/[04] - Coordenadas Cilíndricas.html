@@ -230,11 +230,160 @@
             <div class="prose">
 
                 <h1 id="coordenadas-cilindricas">5.4 Coordenadas Cilíndricas</h1>
-                <p class="lead">Coordenadas cilíndricas: coordenadas polares no plano mais a altura, para cilindros, paraboloides e sólidos de revolução.</p>
+                <p class="lead">Como calcular integrais triplas usando coordenadas polares no plano $xy$ e mantendo a coordenada $z$.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="definicao">Definição e jacobiano</h2>
+                <p>No <a href="[02] - Cálculo por Redução a Integral Dupla.html#ex-5-2-3">Exemplo 5.2.3</a>, integramos primeiro em $z$ e depois passamos a coordenadas polares na integral
+                    dupla. Também podemos passar às polares diretamente na integral tripla, mantendo $z$. As <em>coordenadas cilíndricas</em> $(\theta, \rho, z)$ de um ponto $P = (x, y, z)$ são as coordenadas polares
+                    $(\theta, \rho)$ da projeção de $P$ no plano $xy$ e a própria coordenada $z$:</p>
+                <p>$$ x = \rho\cos\theta, \qquad y = \rho\operatorname{sen}\theta, \qquad z = z, \tag{5.4.1} $$</p>
+                <p>com $\rho \ge 0$ e $0 \le \theta \le 2\pi$. A distância de $P$ ao eixo $z$ é $\rho = \sqrt{x^2 + y^2}$. Nos pontos desse eixo, qualquer $\theta$ serve. Nas
+                    <a href="[03] - Mudança de Variáveis e Coordenadas Esféricas.html#coordenadas-esfericas-definicao">coordenadas esféricas</a>, $\rho$ indica a distância à origem.</p>
+
+                <figure class="lecture-figure" id="fig-5-4-1">
+                    <svg viewBox="0 0 640 300" role="img" aria-label="Figura 5.4.1: à esquerda, um ponto P com a distância ao eixo z, o ângulo da projeção e a altura; à direita, a imagem de uma caixa pequena, com os lados cotados">
+<defs><marker id="seta-5-4-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="125" y1="205" x2="43.3" y2="261.8" class="fig-axis" marker-end="url(#seta-5-4-1)"/>
+<text x="29.3" y="265.8" class="fig-label fig-it">x</text>
+<line x1="125" y1="205" x2="283.6" y2="236.4" class="fig-axis" marker-end="url(#seta-5-4-1)"/>
+<text x="289.6" y="241.4" class="fig-label fig-it">y</text>
+<line x1="125" y1="205" x2="125" y2="46.7" class="fig-axis" marker-end="url(#seta-5-4-1)"/>
+<text x="109" y="54.7" class="fig-label fig-it">z</text>
+<line x1="125" y1="205" x2="188.3" y2="252.4" class="fig-curve"/>
+<line x1="188.3" y1="252.4" x2="188.3" y2="143" class="fig-curve"/>
+<line x1="125" y1="95.6" x2="188.3" y2="143" class="fig-guide"/>
+<path d="M101.7,221.2 L103.1,221.5 L104.5,221.7 L105.9,222 L107.4,222.2 L108.8,222.4 L110.3,222.6 L111.8,222.7 L113.4,222.9 L114.9,223 L116.4,223.1 L118,223.2 L119.6,223.3 L121.1,223.3 L122.7,223.4 L124.3,223.4 L125.8,223.4 L127.4,223.4 L129,223.3 L130.5,223.3 L132.1,223.2 L133.6,223.1 L135.2,223 L136.7,222.9 L138.2,222.7 L139.7,222.6 L141.2,222.4 L142.7,222.2 L144.2,222 L145.6,221.7 L147,221.5" class="fig-axis"/>
+<circle cx="188.3" cy="143" r="4" class="fig-arrowhead"/>
+<circle cx="188.3" cy="252.4" r="3" class="fig-arrowhead"/>
+<text x="124" y="236.3" text-anchor="middle" class="fig-label fig-it">θ</text>
+<text x="168" y="227.4" class="fig-label fig-it">ρ</text>
+<text x="198.3" y="201.7" class="fig-label fig-it">z</text>
+<text x="184.3" y="131" class="fig-label">P = (x, y, z)</text>
+<text x="197.3" y="261.4" class="fig-label">P₁</text>
+<text x="111" y="200" class="fig-label fig-it">O</text>
+<line x1="400" y1="215" x2="321.3" y2="269.7" class="fig-axis" marker-end="url(#seta-5-4-1)"/>
+<text x="307.3" y="273.7" class="fig-label fig-it">x</text>
+<line x1="400" y1="215" x2="584.4" y2="251.5" class="fig-axis" marker-end="url(#seta-5-4-1)"/>
+<text x="590.4" y="256.5" class="fig-label fig-it">y</text>
+<line x1="400" y1="215" x2="400" y2="49.1" class="fig-axis" marker-end="url(#seta-5-4-1)"/>
+<text x="384" y="57.1" class="fig-label fig-it">z</text>
+<line x1="400" y1="215" x2="442" y2="273.6" class="fig-guide"/>
+<line x1="400" y1="215" x2="506.5" y2="261" class="fig-guide"/>
+<line x1="429.3" y1="255.9" x2="429.3" y2="181.8" class="fig-guide"/>
+<line x1="442" y1="273.6" x2="442" y2="199.5" class="fig-guide"/>
+<line x1="474.3" y1="247.1" x2="474.3" y2="173" class="fig-guide"/>
+<line x1="506.5" y1="261" x2="506.5" y2="186.9" class="fig-guide"/>
+<path d="M429.3,255.9 L431,255.7 L432.6,255.5 L434.2,255.3 L435.9,255.1 L437.5,254.9 L439.1,254.7 L440.7,254.5 L442.3,254.3 L443.9,254 L445.4,253.8 L447,253.5 L448.6,253.3 L450.1,253 L451.6,252.7 L453.1,252.4 L454.7,252.1 L456.1,251.8 L457.6,251.5 L459.1,251.2 L460.6,250.8 L462,250.5 L463.4,250.1 L464.8,249.8 L466.2,249.4 L467.6,249 L469,248.7 L470.3,248.3 L471.7,247.9 L473,247.5 L474.3,247.1" class="fig-guide"/>
+<path d="M442,273.6 L444.4,273.3 L446.7,273.1 L449.1,272.8 L451.4,272.5 L453.7,272.2 L456,271.9 L458.3,271.6 L460.6,271.3 L462.9,270.9 L465.1,270.6 L467.4,270.2 L469.6,269.8 L471.8,269.4 L474,269 L476.2,268.6 L478.3,268.2 L480.5,267.7 L482.6,267.3 L484.7,266.8 L486.8,266.4 L488.9,265.9 L490.9,265.4 L492.9,264.9 L494.9,264.3 L496.9,263.8 L498.9,263.2 L500.8,262.7 L502.7,262.1 L504.6,261.6 L506.5,261" class="fig-guide"/>
+<path d="M442.0,150.1 L444.4,149.8 L446.7,149.6 L449.1,149.3 L451.4,149.0 L453.7,148.7 L456.0,148.4 L458.3,148.1 L460.6,147.8 L462.9,147.4 L465.1,147.1 L467.4,146.7 L469.6,146.3 L471.8,145.9 L474.0,145.5 L476.2,145.1 L478.3,144.7 L480.5,144.2 L482.6,143.8 L484.7,143.3 L486.8,142.8 L488.9,142.3 L490.9,141.8 L492.9,141.3 L494.9,140.8 L496.9,140.3 L498.9,139.7 L500.8,139.2 L502.7,138.6 L504.6,138.0 L506.5,137.5 L474.3,123.6 L473.0,124.0 L471.7,124.4 L470.3,124.8 L469.0,125.1 L467.6,125.5 L466.2,125.9 L464.8,126.3 L463.4,126.6 L462.0,127.0 L460.6,127.3 L459.1,127.6 L457.6,128.0 L456.1,128.3 L454.7,128.6 L453.1,128.9 L451.6,129.2 L450.1,129.5 L448.6,129.7 L447.0,130.0 L445.4,130.3 L443.9,130.5 L442.3,130.8 L440.7,131.0 L439.1,131.2 L437.5,131.4 L435.9,131.6 L434.2,131.8 L432.6,132.0 L431.0,132.2 L429.3,132.4 Z" class="fig-band" style="opacity: 0.8"/>
+<path d="M442,150.1 L444.4,149.8 L446.7,149.6 L449.1,149.3 L451.4,149 L453.7,148.7 L456,148.4 L458.3,148.1 L460.6,147.8 L462.9,147.4 L465.1,147.1 L467.4,146.7 L469.6,146.3 L471.8,145.9 L474,145.5 L476.2,145.1 L478.3,144.7 L480.5,144.2 L482.6,143.8 L484.7,143.3 L486.8,142.8 L488.9,142.3 L490.9,141.8 L492.9,141.3 L494.9,140.8 L496.9,140.3 L498.9,139.7 L500.8,139.2 L502.7,138.6 L504.6,138 L506.5,137.5 L474.3,123.6 L473,124 L471.7,124.4 L470.3,124.8 L469,125.1 L467.6,125.5 L466.2,125.9 L464.8,126.3 L463.4,126.6 L462,127 L460.6,127.3 L459.1,127.6 L457.6,128 L456.1,128.3 L454.7,128.6 L453.1,128.9 L451.6,129.2 L450.1,129.5 L448.6,129.7 L447,130 L445.4,130.3 L443.9,130.5 L442.3,130.8 L440.7,131 L439.1,131.2 L437.5,131.4 L435.9,131.6 L434.2,131.8 L432.6,132 L431,132.2 L429.3,132.4 Z" class="fig-curve"/>
+<path d="M442.0,150.1 L444.4,149.8 L446.7,149.6 L449.1,149.3 L451.4,149.0 L453.7,148.7 L456.0,148.4 L458.3,148.1 L460.6,147.8 L462.9,147.4 L465.1,147.1 L467.4,146.7 L469.6,146.3 L471.8,145.9 L474.0,145.5 L476.2,145.1 L478.3,144.7 L480.5,144.2 L482.6,143.8 L484.7,143.3 L486.8,142.8 L488.9,142.3 L490.9,141.8 L492.9,141.3 L494.9,140.8 L496.9,140.3 L498.9,139.7 L500.8,139.2 L502.7,138.6 L504.6,138.0 L506.5,137.5 L506.5,186.9 L504.6,187.4 L502.7,188.0 L500.8,188.6 L498.9,189.1 L496.9,189.7 L494.9,190.2 L492.9,190.7 L490.9,191.3 L488.9,191.8 L486.8,192.2 L484.7,192.7 L482.6,193.2 L480.5,193.6 L478.3,194.1 L476.2,194.5 L474.0,194.9 L471.8,195.3 L469.6,195.7 L467.4,196.1 L465.1,196.5 L462.9,196.8 L460.6,197.2 L458.3,197.5 L456.0,197.8 L453.7,198.1 L451.4,198.4 L449.1,198.7 L446.7,199.0 L444.4,199.2 L442.0,199.5 Z" class="fig-band" style="opacity: 0.6"/>
+<path d="M442,150.1 L444.4,149.8 L446.7,149.6 L449.1,149.3 L451.4,149 L453.7,148.7 L456,148.4 L458.3,148.1 L460.6,147.8 L462.9,147.4 L465.1,147.1 L467.4,146.7 L469.6,146.3 L471.8,145.9 L474,145.5 L476.2,145.1 L478.3,144.7 L480.5,144.2 L482.6,143.8 L484.7,143.3 L486.8,142.8 L488.9,142.3 L490.9,141.8 L492.9,141.3 L494.9,140.8 L496.9,140.3 L498.9,139.7 L500.8,139.2 L502.7,138.6 L504.6,138 L506.5,137.5 L506.5,186.9 L504.6,187.4 L502.7,188 L500.8,188.6 L498.9,189.1 L496.9,189.7 L494.9,190.2 L492.9,190.7 L490.9,191.3 L488.9,191.8 L486.8,192.2 L484.7,192.7 L482.6,193.2 L480.5,193.6 L478.3,194.1 L476.2,194.5 L474,194.9 L471.8,195.3 L469.6,195.7 L467.4,196.1 L465.1,196.5 L462.9,196.8 L460.6,197.2 L458.3,197.5 L456,197.8 L453.7,198.1 L451.4,198.4 L449.1,198.7 L446.7,199 L444.4,199.2 L442,199.5 Z" class="fig-curve"/>
+<path d="M429.3,181.8 L442.0,199.5 L442.0,150.1 L429.3,132.4 Z" class="fig-band" style="opacity: 0.35"/>
+<path d="M429.3,181.8 L442,199.5 L442,150.1 L429.3,132.4 Z" class="fig-curve"/>
+<text x="426.7" y="136.2" text-anchor="end" class="fig-label">Δρ</text>
+<text x="515.5" y="166.2" class="fig-label">Δz</text>
+<text x="459.1" y="116.9" text-anchor="middle" class="fig-label">ρ Δθ</text>
+</svg>
+                    <figcaption><strong>Figura 5.4.1.</strong> À esquerda, as coordenadas cilíndricas do ponto $P$, cuja projeção no plano $xy$ é $P_1$. À direita, a imagem de uma caixa
+                        pequena de lados $\Delta\theta$, $\Delta\rho$ e $\Delta z$.</figcaption>
+                </figure>
+
+                <div class="definition-box teorema" id="teo-5-4-1">
+                    <p><strong>Teorema 5.4.1 (Integral tripla em coordenadas cilíndricas).</strong> O jacobiano da transformação (5.4.1) é</p>
+                    <p>$$ \frac{\partial(x, y, z)}{\partial(\theta, \rho, z)} = -\rho. \tag{5.4.2} $$</p>
+                    <p>Seja $B_{\theta\rho z}$ um conjunto fechado e limitado, com fronteira de conteúdo nulo, em que $\rho \ge 0$ e $0 \le \theta \le 2\pi$. Seja $B$ a sua imagem por (5.4.1).
+                        Se $f$ é integrável em $B$, então</p>
+                    <p>$$ \begin{aligned} &\iiint_B f(x, y, z)\,dx\,dy\,dz \\ &\qquad = \iiint_{B_{\theta\rho z}} f(\rho\cos\theta,\ \rho\operatorname{sen}\theta,\ z)\,\rho\,d\theta\,d\rho\,dz. \end{aligned} \tag{5.4.3} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Desenvolvendo o determinante pela terceira linha, obtemos</p>
+                <p>$$ \frac{\partial(x, y, z)}{\partial(\theta, \rho, z)} = \begin{vmatrix} -\rho\operatorname{sen}\theta & \cos\theta & 0 \\
+                    \rho\cos\theta & \operatorname{sen}\theta & 0 \\ 0 & 0 & 1 \end{vmatrix} = -\rho\operatorname{sen}^2\theta - \rho\cos^2\theta = -\rho. $$</p>
+                <p>A transformação é de classe $C^1$ em todo o espaço. No interior de $B_{\theta\rho z}$ temos $\rho \gt 0$ e $0 \lt \theta \lt 2\pi$. Logo o jacobiano não se anula. A transformação é injetora nesse interior, pois $x$ e $y$ determinam $\rho$ e $\theta$, como em coordenadas polares, e $z$ não muda. Como o módulo do jacobiano é $\rho$, o
+                    <a href="[03] - Mudança de Variáveis e Coordenadas Esféricas.html#teo-5-3-1">Teorema 5.3.1</a> dá (5.4.3). $\blacksquare$</p>
+
+                <p>Na <a href="#fig-5-4-1">Figura 5.4.1</a>, à direita, a base do pequeno sólido tem área aproximadamente igual a $\rho\,\Delta\theta\,\Delta\rho$, como vimos em
+                    <a href="../[3] - Mudança de Variáveis na Integral Dupla/[03] - Coordenadas Polares.html">4.3</a>. Multiplicando pela altura $\Delta z$, obtemos o volume aproximado
+                    $\rho\,\Delta\theta\,\Delta\rho\,\Delta z$.</p>
+
+                <div class="definition-box exemplo" id="ex-5-4-2">
+                    <p><strong>Exemplo 5.4.2 (Um cilindro).</strong> Calcule $\iiint_B (x^2 + y^2)\,dx\,dy\,dz$, em que $B$ é o cilindro $x^2 + y^2 \le 4$, $0 \le z \le 3$.</p>
+                    <p><em>Solução.</em> O cilindro é dado por $0 \le \theta \le 2\pi$, $0 \le \rho \le 2$ e $0 \le z \le 3$, e $x^2 + y^2 = \rho^2$. Com o fator $\rho$ do jacobiano, integramos $\rho^3$. Como os limites são constantes,</p>
+                    <p>$$ \begin{aligned} \iiint_B (x^2 + y^2)\,dx\,dy\,dz &= \int_0^{2\pi} d\theta \int_0^2 \rho^3\,d\rho \int_0^3 dz \\ &= 2\pi \cdot 4 \cdot 3 = 24\pi. \end{aligned} $$</p>
+                    <p>Em coordenadas cartesianas, depois de integrar em $z$ e em $y$, teríamos de calcular</p>
+                    <p>$$ 3 \int_{-2}^{2} \left[ 2x^2\sqrt{4 - x^2} + \frac23 (4 - x^2)^{3/2} \right] dx, $$</p>
+                    <p>que se resolve com a substituição $x = 2\operatorname{sen} t$. A conta é bem mais longa.</p>
+                </div>
+
+                <h2 id="solidos-entre-graficos">Limites que dependem de outra variável</h2>
+                <p>Nas condições do <a href="[02] - Cálculo por Redução a Integral Dupla.html#teo-5-2-1">Teorema 5.2.1</a>, se $B$ é dado por $g(x, y) \le z \le h(x, y)$, com $(x, y)$ em $K$,
+                    podemos integrar primeiro em $z$. Para isso, descrevemos $K$ em coordenadas polares e escrevemos os limites de $z$ em função de $\theta$ e $\rho$.</p>
+
+                <div class="definition-box exemplo" id="ex-5-4-3">
+                    <p><strong>Exemplo 5.4.3 (Um cilindro cortado por um plano).</strong> (Adaptado do Exemplo 2 da seção 5.6 do G3.) Calcule o volume do sólido $B$ dado por
+                        $x^2 + y^2 \le 2y$ e $0 \le z \le y$.</p>
+                    <p><em>Solução.</em> A primeira condição fica $\rho^2 \le 2\rho\operatorname{sen}\theta$ e, para $\rho \gt 0$, equivale a $\rho \le 2\operatorname{sen}\theta$. Isso exige $\operatorname{sen}\theta \gt 0$. Tomamos então $0 \le \theta \le \pi$ e $0 \le \rho \le 2\operatorname{sen}\theta$. Nos extremos do intervalo de $\theta$ temos
+                        apenas a origem. A coordenada $z$ varia de $0$ a $\rho\operatorname{sen}\theta$. Logo</p>
+                    <p>$$ \begin{aligned} \iiint_B dx\,dy\,dz &= \int_0^\pi \int_0^{2\operatorname{sen}\theta} \int_0^{\rho\operatorname{sen}\theta} \rho\,dz\,d\rho\,d\theta \\
+                        &= \int_0^\pi \operatorname{sen}\theta \left[ \int_0^{2\operatorname{sen}\theta} \rho^2\,d\rho \right] d\theta = \frac83 \int_0^\pi \operatorname{sen}^4\theta\,d\theta. \end{aligned} $$</p>
+                    <p>De $\operatorname{sen}^2\theta = \frac{1 - \cos 2\theta}{2}$ obtemos $\operatorname{sen}^4\theta = \frac38 - \frac{\cos 2\theta}{2} + \frac{\cos 4\theta}{8}$. As parcelas com $\cos 2\theta$ e $\cos 4\theta$ têm integral zero em $[0, \pi]$, e o volume é $\frac83 \cdot \frac{3\pi}{8} = \pi$.</p>
+                    <p>Também podemos chegar ao resultado pelo valor médio. A base é o disco de centro $(0, 1)$ e raio $1$, de área $\pi$. Por simetria em relação à reta $y = 1$, o valor médio de $y$ nesse
+                        disco é $1$. Como a altura do sólido é $y$, o volume é $1 \cdot \pi = \pi$.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-5-4-4">
+                    <p><strong>Exemplo 5.4.4 (Um paraboloide cortado por um plano horizontal).</strong> (Adaptado do exercício 2(c) da seção 5.4 do G3.) Calcule o volume do sólido $B$ dado por $x^2 + y^2 \le z \le 9$.</p>
+                    <p><em>Solução.</em> Em coordenadas cilíndricas, a condição é $\rho^2 \le z \le 9$. Como $\rho^2 \le 9$ e $\rho \ge 0$, temos $0 \le \rho \le 3$. Integrando primeiro em $z$, obtemos</p>
+                    <p>$$ \int_0^{2\pi} \int_0^3 \int_{\rho^2}^9 \rho\,dz\,d\rho\,d\theta = 2\pi \int_0^3 (9\rho - \rho^3)\,d\rho = 2\pi \cdot \frac{81}{4} = \frac{81\pi}{2}. $$</p>
+                    <p>Também podemos integrar em $z$ por último. Para cada $z$ entre $0$ e $9$, $\rho$ varia de $0$ a $\sqrt z$, e</p>
+                    <p>$$ \int_0^9 \int_0^{2\pi} \int_0^{\sqrt z} \rho\,d\rho\,d\theta\,dz = \int_0^9 \pi z\,dz = \frac{81\pi}{2}. $$</p>
+                    <p>A seção do sólido na altura $z$ é um disco de raio $\sqrt z$ e área $\pi z$.</p>
+                </div>
+
+                <h2 id="cilindricas-ou-esfericas">Cilíndricas ou esféricas</h2>
+                <p>Se o sólido é limitado por esferas de centro na origem e cones circulares retos de vértice na origem e eixo $z$, os limites em coordenadas esféricas costumam ser constantes. Quando aparecem
+                    cilindros ou paraboloides em torno do eixo $z$, em geral é mais simples usar as cilíndricas, mesmo que haja também uma esfera.</p>
+
+                <div class="definition-box exemplo" id="ex-5-4-5">
+                    <p><strong>Exemplo 5.4.5 (Uma bola com um furo).</strong> Uma bola de raio $R$ é atravessada de lado a lado por um furo cilíndrico de raio $a$, com $0 \lt a \lt R$. O eixo do furo passa pelo centro da bola. Calcule
+                        o volume da parte que sobra.</p>
+                    <p><em>Solução.</em> Escolhemos o centro da bola como origem e o eixo do furo como eixo $z$. O sólido é dado por $\rho^2 + z^2 \le R^2$ e $\rho \ge a$ (<a href="#fig-5-4-2">Figura
+                        5.4.2</a>). Para cada $\rho$ entre $a$ e $R$, $z$ varia de $-\sqrt{R^2 - \rho^2}$ a $\sqrt{R^2 - \rho^2}$. O volume é</p>
+                    <p>$$ \begin{aligned} \int_0^{2\pi} \int_a^R 2\rho\sqrt{R^2 - \rho^2}\,d\rho\,d\theta &= 2\pi \left[ -\frac23 (R^2 - \rho^2)^{3/2} \right]_a^R \\
+                        &= \frac{4\pi}{3} (R^2 - a^2)^{3/2}. \end{aligned} $$</p>
+                    <p>A parede do furo, dada por $\rho = a$, tem altura $h = 2\sqrt{R^2 - a^2}$. Substituindo $R^2 - a^2 = \frac{h^2}{4}$, obtemos o volume $\frac{\pi h^3}{6}$. Se os furos têm a mesma altura, o
+                        volume que sobra é o mesmo, ainda que as bolas tenham raios diferentes.</p>
+                    <p>Em coordenadas esféricas, com $\rho$ igual à distância à origem, estar fora do furo significa $\rho\operatorname{sen}\varphi \ge a$. Para $\operatorname{sen}\varphi \ge \frac aR$, $\rho$ varia de $\frac{a}{\operatorname{sen}\varphi}$ a $R$, e o limite inferior depende de $\varphi$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-5-4-2">
+                    <svg viewBox="0 0 640 300" role="img" aria-label="Figura 5.4.2: no semiplano rho maior ou igual a zero, a região entre a reta rho igual a a e a semicircunferência de raio R">
+<defs><marker id="seta-5-4-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M312.5,258.3 L316.2,256.0 L319.9,253.6 L323.5,251.1 L327.0,248.5 L330.3,245.8 L333.6,242.9 L336.8,239.9 L339.9,236.8 L342.9,233.6 L345.8,230.3 L348.5,227.0 L351.1,223.5 L353.6,219.9 L356.0,216.2 L358.3,212.5 L360.4,208.7 L362.3,204.8 L364.2,200.8 L365.9,196.8 L367.5,192.8 L368.9,188.6 L370.2,184.5 L371.3,180.2 L372.3,176.0 L373.1,171.7 L373.8,167.4 L374.3,163.1 L374.7,158.7 L374.9,154.4 L375.0,150.0 L374.9,145.6 L374.7,141.3 L374.3,136.9 L373.8,132.6 L373.1,128.3 L372.3,124.0 L371.3,119.8 L370.2,115.5 L368.9,111.4 L367.5,107.2 L365.9,103.2 L364.2,99.2 L362.3,95.2 L360.4,91.3 L358.3,87.5 L356.0,83.8 L353.6,80.1 L351.1,76.5 L348.5,73.0 L345.8,69.7 L342.9,66.4 L339.9,63.2 L336.8,60.1 L333.6,57.1 L330.3,54.2 L327.0,51.5 L323.5,48.9 L319.9,46.4 L316.2,44.0 L312.5,41.7 Z" class="fig-band"/>
+<line x1="231.2" y1="150" x2="418.8" y2="150" class="fig-axis" marker-end="url(#seta-5-4-2)"/>
+<line x1="250" y1="290" x2="250" y2="6.2" class="fig-axis" marker-end="url(#seta-5-4-2)"/>
+<text x="410.8" y="168" class="fig-label fig-it">ρ</text>
+<text x="234" y="14.2" class="fig-label fig-it">z</text>
+<path d="M312.5,41.7 L310.6,40.7 L308.7,39.6 L306.7,38.6 L304.8,37.7 L302.8,36.7 L300.8,35.8 L298.8,34.9 L296.8,34.1 L294.8,33.3 L292.8,32.5 L290.7,31.8 L288.6,31.1 L286.5,30.5 L284.5,29.8 L282.4,29.3 L280.2,28.7 L278.1,28.2 L276,27.7 L273.9,27.3 L271.7,26.9 L269.6,26.5 L267.4,26.2 L265.2,25.9 L263.1,25.7 L260.9,25.5 L258.7,25.3 L256.5,25.2 L254.4,25.1 L252.2,25 L250,25" class="fig-guide"/>
+<path d="M250,275 L252.2,275 L254.4,274.9 L256.5,274.8 L258.7,274.7 L260.9,274.5 L263.1,274.3 L265.2,274.1 L267.4,273.8 L269.6,273.5 L271.7,273.1 L273.9,272.7 L276,272.3 L278.1,271.8 L280.2,271.3 L282.4,270.7 L284.5,270.2 L286.5,269.5 L288.6,268.9 L290.7,268.2 L292.8,267.5 L294.8,266.7 L296.8,265.9 L298.8,265.1 L300.8,264.2 L302.8,263.3 L304.8,262.3 L306.7,261.4 L308.7,260.4 L310.6,259.3 L312.5,258.3" class="fig-guide"/>
+<path d="M312.5,258.3 L316.2,256 L319.9,253.6 L323.5,251.1 L327,248.5 L330.3,245.8 L333.6,242.9 L336.8,239.9 L339.9,236.8 L342.9,233.6 L345.8,230.3 L348.5,227 L351.1,223.5 L353.6,219.9 L356,216.2 L358.3,212.5 L360.4,208.7 L362.3,204.8 L364.2,200.8 L365.9,196.8 L367.5,192.8 L368.9,188.6 L370.2,184.5 L371.3,180.2 L372.3,176 L373.1,171.7 L373.8,167.4 L374.3,163.1 L374.7,158.7 L374.9,154.4 L375,150 L374.9,145.6 L374.7,141.3 L374.3,136.9 L373.8,132.6 L373.1,128.3 L372.3,124 L371.3,119.8 L370.2,115.5 L368.9,111.4 L367.5,107.2 L365.9,103.2 L364.2,99.2 L362.3,95.2 L360.4,91.3 L358.3,87.5 L356,83.8 L353.6,80.1 L351.1,76.5 L348.5,73 L345.8,69.7 L342.9,66.4 L339.9,63.2 L336.8,60.1 L333.6,57.1 L330.3,54.2 L327,51.5 L323.5,48.9 L319.9,46.4 L316.2,44 L312.5,41.7 Z" class="fig-curve"/>
+<text x="306.5" y="168" text-anchor="end" class="fig-label fig-it">a</text>
+<text x="382" y="168" class="fig-label fig-it">R</text>
+<text x="242" y="168" text-anchor="end" class="fig-label fig-it">O</text>
+<text x="354.5" y="47.7" class="fig-label">ρ² + z² = R²</text>
+<circle cx="312.5" cy="41.7" r="3" class="fig-arrowhead"/>
+<circle cx="312.5" cy="258.3" r="3" class="fig-arrowhead"/>
+</svg>
+                    <figcaption><strong>Figura 5.4.2.</strong> Ao girar em torno do eixo $z$, a região destacada gera o sólido do Exemplo 5.4.5. O segmento vertical, em $\rho = a$, corresponde à parede do
+                        furo.</figcaption>
+                </figure>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seção 5.6 e Exercícios 5.4.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[05] - Centro de Massa e Momento de Inércia.html">5.5 Centro de Massa e Momento de Inércia</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[03] - Mudança de Variáveis e Coordenadas Esféricas.html" class="page-nav__btn page-nav__btn--prev" title="5.3 Mudança de Variáveis e Coordenadas Esféricas">
@@ -254,6 +403,9 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#coordenadas-cilindricas">Coordenadas Cilíndricas</a></li>
+                    <li><a href="#definicao">Definição e jacobiano</a></li>
+                    <li><a href="#solidos-entre-graficos">Limites que dependem de outra variável</a></li>
+                    <li><a href="#cilindricas-ou-esfericas">Cilíndricas ou esféricas</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
