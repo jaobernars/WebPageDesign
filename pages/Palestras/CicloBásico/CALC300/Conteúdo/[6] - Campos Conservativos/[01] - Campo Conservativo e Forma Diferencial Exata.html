@@ -230,11 +230,164 @@
             <div class="prose">
 
                 <h1 id="campo-conservativo">7.1 Campo Conservativo e Forma Diferencial Exata</h1>
-                <p class="lead">Campos que são gradiente de uma função potencial e formas diferenciais exatas: definições e primeiros exemplos.</p>
+                <p class="lead">Como achar uma função potencial de um campo vetorial e como provar que um campo não tem função potencial.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="funcao-potencial">Função potencial</h2>
+                <p>Dada uma função $\varphi$, sabemos calcular $\nabla\varphi$. O problema agora é o inverso: dado um campo $\vec F$, encontrar $\varphi$ tal que $\nabla\varphi = \vec F$. No tópico 7.2 veremos que, se $\vec F$ é contínuo, os valores de $\varphi$ nos extremos de uma curva bastam para calcular a integral de linha de $\vec F$.</p>
+
+                <div class="definition-box" id="def-7-1-1">
+                    <p><strong>Definição 7.1.1 (Campo conservativo).</strong> Um campo vetorial $\vec F : \Omega \to \mathbb{R}^n$, com $\Omega$ aberto do $\mathbb{R}^n$, é <em>conservativo</em> se existe uma função
+                        diferenciável $\varphi : \Omega \to \mathbb{R}$ tal que</p>
+                    <p>$$ \nabla\varphi = \vec F \quad \text{em } \Omega. \tag{7.1.1} $$</p>
+                    <p>Nesse caso, $\varphi$ é uma <em>função potencial</em> de $\vec F$.</p>
+                </div>
+
+                <p>Um campo conservativo é, portanto, um <a href="../[0] - Campos Vetoriais/[02] - Campos Vetoriais.html#def-1-2-5">campo gradiente</a>. A igualdade (7.1.1) tem de valer em todos os pontos de
+                    $\Omega$. Se $\varphi$ é uma função potencial, $\varphi + C$ também é, para qualquer constante $C$.</p>
+                <p>Quando $\Omega$ é todo o plano ou todo o espaço, podemos procurar $\varphi$ do seguinte modo. Integramos uma das componentes de $\vec F$ em relação à variável correspondente. A constante de integração pode depender das outras variáveis, e essa dependência é determinada pelas outras componentes.</p>
+
+                <div class="definition-box exemplo" id="ex-7-1-2">
+                    <p><strong>Exemplo 7.1.2 (Uma função potencial).</strong> Mostre que $\vec F(x, y) = (2xy,\ x^2 + 3y^2)$ é conservativo em $\mathbb{R}^2$.</p>
+                    <p><em>Solução.</em> Procuramos $\varphi$ com</p>
+                    <p>$$ \frac{\partial\varphi}{\partial x} = 2xy \qquad \text{e} \qquad \frac{\partial\varphi}{\partial y} = x^2 + 3y^2. $$</p>
+                    <p>Integrando a primeira igualdade em relação a $x$, com $y$ fixo, obtemos $\varphi(x, y) = x^2 y + g(y)$. Derivando em relação a $y$ e comparando com a segunda igualdade, encontramos</p>
+                    <p>$$ x^2 + g'(y) = x^2 + 3y^2, \qquad \text{ou seja,} \qquad g'(y) = 3y^2. $$</p>
+                    <p>Basta tomar $g(y) = y^3$. A função $\varphi(x, y) = x^2 y + y^3$ tem gradiente $(2xy,\ x^2 + 3y^2)$, e o campo é conservativo.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-7-1-1">
+                    <svg viewBox="0 0 640 320" role="img" aria-label="Figura 7.1.1: curvas de nível 1, 3 e 6 de φ(x, y) = x²y + y³, com setas do gradiente perpendiculares a elas">
+<defs><marker id="seta-7-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="30.9" y1="288" x2="615" y2="288" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<line x1="320" y1="305.7" x2="320" y2="16.6" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<text x="607" y="306" class="fig-label fig-it">x</text>
+<text x="304" y="24.6" class="fig-label fig-it">y</text>
+<path d="M72.2,261.5 L76.3,260.7 L80.5,259.8 L84.6,258.8 L88.7,257.8 L92.8,256.7 L97,255.6 L101.1,254.5 L105.2,253.3 L109.4,252 L113.5,250.7 L117.6,249.3 L121.8,247.8 L125.9,246.3 L130,244.7 L134.1,243.1 L138.3,241.3 L142.4,239.5 L146.5,237.6 L150.7,235.7 L154.8,233.7 L158.9,231.6 L163.1,229.4 L167.2,227.2 L171.3,225 L175.5,222.7 L179.6,220.4 L183.7,218 L187.8,215.6 L192,213.2 L196.1,210.9 L200.2,208.5 L204.4,206.1 L208.5,203.8 L212.6,201.5 L216.8,199.3 L220.9,197.1 L225,195 L229.1,193 L233.3,191 L237.4,189.1 L241.5,187.3 L245.7,185.5 L249.8,183.9 L253.9,182.3 L258.1,180.8 L262.2,179.4 L266.3,178.1 L270.4,176.9 L274.6,175.8 L278.7,174.8 L282.8,173.9 L287,173.1 L291.1,172.4 L295.2,171.7 L299.3,171.2 L303.5,170.8 L307.6,170.4 L311.7,170.2 L315.9,170 L320,170 L324.1,170 L328.3,170.2 L332.4,170.4 L336.5,170.8 L340.6,171.2 L344.8,171.7 L348.9,172.4 L353,173.1 L357.2,173.9 L361.3,174.8 L365.4,175.8 L369.6,176.9 L373.7,178.1 L377.8,179.4 L381.9,180.8 L386.1,182.3 L390.2,183.9 L394.3,185.5 L398.5,187.3 L402.6,189.1 L406.7,191 L410.9,193 L415,195 L419.1,197.1 L423.2,199.3 L427.4,201.5 L431.5,203.8 L435.6,206.1 L439.8,208.5 L443.9,210.9 L448,213.2 L452.2,215.6 L456.3,218 L460.4,220.4 L464.5,222.7 L468.7,225 L472.8,227.2 L476.9,229.4 L481.1,231.6 L485.2,233.7 L489.3,235.7 L493.5,237.6 L497.6,239.5 L501.7,241.3 L505.9,243.1 L510,244.7 L514.1,246.3 L518.2,247.8 L522.4,249.3 L526.5,250.7 L530.6,252 L534.8,253.3 L538.9,254.5 L543,255.6 L547.2,256.7 L551.3,257.8 L555.4,258.8 L559.5,259.8 L563.7,260.7 L567.8,261.5" class="fig-curve"/>
+<text x="575.8" y="266.5" class="fig-label">φ = 1</text>
+<line x1="121.8" y1="247.8" x2="111.6" y2="219.6" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="121.8" cy="247.8" r="2.4" class="fig-arrowhead"/>
+<line x1="229.1" y1="193" x2="216" y2="166" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="229.1" cy="193" r="2.4" class="fig-arrowhead"/>
+<line x1="320" y1="170" x2="320" y2="140" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="320" cy="170" r="2.4" class="fig-arrowhead"/>
+<line x1="410.9" y1="193" x2="424" y2="166" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="410.9" cy="193" r="2.4" class="fig-arrowhead"/>
+<line x1="518.2" y1="247.8" x2="528.4" y2="219.6" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="518.2" cy="247.8" r="2.4" class="fig-arrowhead"/>
+<path d="M72.2,214.3 L76.3,212.3 L80.5,210.3 L84.6,208.2 L88.7,206.1 L92.8,204 L97,201.8 L101.1,199.6 L105.2,197.3 L109.4,195 L113.5,192.7 L117.6,190.4 L121.8,188 L125.9,185.6 L130,183.3 L134.1,180.9 L138.3,178.5 L142.4,176.1 L146.5,173.7 L150.7,171.4 L154.8,169.1 L158.9,166.7 L163.1,164.4 L167.2,162.2 L171.3,160 L175.5,157.8 L179.6,155.6 L183.7,153.5 L187.8,151.5 L192,149.5 L196.1,147.5 L200.2,145.6 L204.4,143.8 L208.5,142 L212.6,140.2 L216.8,138.6 L220.9,137 L225,135.4 L229.1,133.9 L233.3,132.5 L237.4,131.1 L241.5,129.9 L245.7,128.6 L249.8,127.5 L253.9,126.4 L258.1,125.3 L262.2,124.4 L266.3,123.5 L270.4,122.6 L274.6,121.9 L278.7,121.2 L282.8,120.5 L287,120 L291.1,119.5 L295.2,119 L299.3,118.6 L303.5,118.3 L307.6,118.1 L311.7,117.9 L315.9,117.8 L320,117.8 L324.1,117.8 L328.3,117.9 L332.4,118.1 L336.5,118.3 L340.6,118.6 L344.8,119 L348.9,119.5 L353,120 L357.2,120.5 L361.3,121.2 L365.4,121.9 L369.6,122.6 L373.7,123.5 L377.8,124.4 L381.9,125.3 L386.1,126.4 L390.2,127.5 L394.3,128.6 L398.5,129.9 L402.6,131.1 L406.7,132.5 L410.9,133.9 L415,135.4 L419.1,137 L423.2,138.6 L427.4,140.2 L431.5,142 L435.6,143.8 L439.8,145.6 L443.9,147.5 L448,149.5 L452.2,151.5 L456.3,153.5 L460.4,155.6 L464.5,157.8 L468.7,160 L472.8,162.2 L476.9,164.4 L481.1,166.7 L485.2,169.1 L489.3,171.4 L493.5,173.7 L497.6,176.1 L501.7,178.5 L505.9,180.9 L510,183.3 L514.1,185.6 L518.2,188 L522.4,190.4 L526.5,192.7 L530.6,195 L534.8,197.3 L538.9,199.6 L543,201.8 L547.2,204 L551.3,206.1 L555.4,208.2 L559.5,210.3 L563.7,212.3 L567.8,214.3" class="fig-curve"/>
+<text x="575.8" y="219.3" class="fig-label">φ = 3</text>
+<line x1="121.8" y1="188" x2="106.9" y2="162" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="121.8" cy="188" r="2.4" class="fig-arrowhead"/>
+<line x1="229.1" y1="133.9" x2="219.2" y2="105.6" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="229.1" cy="133.9" r="2.4" class="fig-arrowhead"/>
+<line x1="320" y1="117.8" x2="320" y2="87.8" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="320" cy="117.8" r="2.4" class="fig-arrowhead"/>
+<line x1="410.9" y1="133.9" x2="420.8" y2="105.6" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="410.9" cy="133.9" r="2.4" class="fig-arrowhead"/>
+<line x1="518.2" y1="188" x2="533.1" y2="162" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="518.2" cy="188" r="2.4" class="fig-arrowhead"/>
+<path d="M72.2,160.9 L76.3,158.5 L80.5,156.1 L84.6,153.8 L88.7,151.4 L92.8,149 L97,146.6 L101.1,144.2 L105.2,141.9 L109.4,139.5 L113.5,137.2 L117.6,134.9 L121.8,132.6 L125.9,130.4 L130,128.1 L134.1,125.9 L138.3,123.7 L142.4,121.6 L146.5,119.5 L150.7,117.4 L154.8,115.3 L158.9,113.4 L163.1,111.4 L167.2,109.5 L171.3,107.6 L175.5,105.8 L179.6,104 L183.7,102.3 L187.8,100.6 L192,98.9 L196.1,97.3 L200.2,95.8 L204.4,94.3 L208.5,92.9 L212.6,91.5 L216.8,90.1 L220.9,88.8 L225,87.6 L229.1,86.4 L233.3,85.3 L237.4,84.2 L241.5,83.1 L245.7,82.2 L249.8,81.2 L253.9,80.4 L258.1,79.5 L262.2,78.8 L266.3,78.1 L270.4,77.4 L274.6,76.8 L278.7,76.2 L282.8,75.7 L287,75.3 L291.1,74.9 L295.2,74.5 L299.3,74.2 L303.5,74 L307.6,73.8 L311.7,73.7 L315.9,73.6 L320,73.6 L324.1,73.6 L328.3,73.7 L332.4,73.8 L336.5,74 L340.6,74.2 L344.8,74.5 L348.9,74.9 L353,75.3 L357.2,75.7 L361.3,76.2 L365.4,76.8 L369.6,77.4 L373.7,78.1 L377.8,78.8 L381.9,79.5 L386.1,80.4 L390.2,81.2 L394.3,82.2 L398.5,83.1 L402.6,84.2 L406.7,85.3 L410.9,86.4 L415,87.6 L419.1,88.8 L423.2,90.1 L427.4,91.5 L431.5,92.9 L435.6,94.3 L439.8,95.8 L443.9,97.3 L448,98.9 L452.2,100.6 L456.3,102.3 L460.4,104 L464.5,105.8 L468.7,107.6 L472.8,109.5 L476.9,111.4 L481.1,113.4 L485.2,115.3 L489.3,117.4 L493.5,119.5 L497.6,121.6 L501.7,123.7 L505.9,125.9 L510,128.1 L514.1,130.4 L518.2,132.6 L522.4,134.9 L526.5,137.2 L530.6,139.5 L534.8,141.9 L538.9,144.2 L543,146.6 L547.2,149 L551.3,151.4 L555.4,153.8 L559.5,156.1 L563.7,158.5 L567.8,160.9" class="fig-curve"/>
+<text x="575.8" y="165.9" class="fig-label">φ = 6</text>
+<line x1="121.8" y1="132.6" x2="107.3" y2="106.3" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="121.8" cy="132.6" r="2.4" class="fig-arrowhead"/>
+<line x1="229.1" y1="86.4" x2="221" y2="57.5" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="229.1" cy="86.4" r="2.4" class="fig-arrowhead"/>
+<line x1="320" y1="73.6" x2="320" y2="43.6" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="320" cy="73.6" r="2.4" class="fig-arrowhead"/>
+<line x1="410.9" y1="86.4" x2="419" y2="57.5" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="410.9" cy="86.4" r="2.4" class="fig-arrowhead"/>
+<line x1="518.2" y1="132.6" x2="532.7" y2="106.3" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<circle cx="518.2" cy="132.6" r="2.4" class="fig-arrowhead"/>
+</svg>
+                    <figcaption><strong>Figura 7.1.1.</strong> Curvas de nível de $\varphi(x, y) = x^2 y + y^3$ e a direção do campo $\vec F = \nabla\varphi$ em alguns pontos. Como vimos no
+                        <a href="../[0] - Campos Vetoriais/[02] - Campos Vetoriais.html#teo-1-2-6">Teorema 1.2.6</a>, nos pontos em que $\nabla\varphi \ne \vec 0$ o campo é perpendicular à curva de nível e aponta para o lado em que $\varphi$ cresce.</figcaption>
+                </figure>
+
+                <h2 id="condicao-necessaria">O rotacional de um campo conservativo</h2>
+                <p>Para mostrar que um campo não é conservativo, muitas vezes basta calcular o <a href="../[0] - Campos Vetoriais/[03] - Rotacional.html#def-1-3-1">rotacional</a>.</p>
+
+                <div class="definition-box teorema" id="teo-7-1-3">
+                    <p><strong>Teorema 7.1.3.</strong> Seja $\vec F$ um campo vetorial de classe $C^1$ no aberto $\Omega$ do $\mathbb{R}^n$, com $n = 2$ ou $n = 3$. Se $\vec F$ é conservativo, então
+                        $\operatorname{rot}\vec F = \vec 0$ em $\Omega$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Seja $\varphi$ uma função potencial de $\vec F$. As derivadas parciais de $\varphi$ são as componentes de $\vec F$, que são de classe $C^1$. Logo $\varphi$ é de classe
+                    $C^2$ e, pelo <a href="../[0] - Campos Vetoriais/[03] - Rotacional.html#teo-1-3-8">Teorema 1.3.8</a>, $\operatorname{rot}\vec F = \operatorname{rot}(\nabla\varphi) = \vec 0$. $\blacksquare$</p>
+
+                <p>No plano, com $\vec F = (P, Q)$, a condição $\operatorname{rot}\vec F = \vec 0$ é</p>
+                <p>$$ \frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}. \tag{7.1.2} $$</p>
+                <p>No espaço, com $\vec F = (P, Q, R)$, são três igualdades:</p>
+                <p>$$ \frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}, \qquad \frac{\partial P}{\partial z} = \frac{\partial R}{\partial x}, \qquad
+                    \frac{\partial Q}{\partial z} = \frac{\partial R}{\partial y}. \tag{7.1.3} $$</p>
+                <p>Se uma dessas igualdades falha em algum ponto de $\Omega$, o campo não é conservativo.</p>
+
+                <div class="definition-box exemplo" id="ex-7-1-4">
+                    <p><strong>Exemplo 7.1.4 (Teste do rotacional).</strong> Verifique se $\vec F(x, y, z) = (yz,\ xz,\ 2xy)$ é conservativo em $\mathbb{R}^3$.</p>
+                    <p><em>Solução.</em> Temos $P = yz$, $Q = xz$ e $R = 2xy$. A primeira das igualdades (7.1.3) é verdadeira, pois $\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x} = z$. Para a segunda, calculamos</p>
+                    <p>$$ \frac{\partial P}{\partial z} = y, \qquad \frac{\partial R}{\partial x} = 2y. $$</p>
+                    <p>As duas derivadas são diferentes quando $y \ne 0$. Portanto $\vec F$ não é conservativo.</p>
+                </div>
+
+                <p>A recíproca do Teorema 7.1.3 é falsa. Há campos com rotacional nulo em todo o domínio que não são conservativos, e veremos um deles no
+                    <a href="[02] - Independência do Caminho e Função Potencial.html#ex-7-2-4">Exemplo 7.2.4</a>. Quando o rotacional é nulo, podemos procurar uma função potencial ou recorrer aos critérios do tópico
+                    <a href="[03] - Condições para um Campo Ser Conservativo.html">7.3</a>.</p>
+
+                <h2 id="forma-diferencial-exata">Forma diferencial exata</h2>
+                <p>No tópico 6.1, escrevemos a integral de linha de $\vec F = (P, Q)$ na forma <a href="../[5] - Integrais de Linha/[01] - Integral de Linha de um Campo Vetorial.html#notacao-diferencial">$\int_\gamma P\,dx + Q\,dy$</a>.
+                    A expressão $P\,dx + Q\,dy$ chama-se <em>forma diferencial</em>. No espaço, a forma é $P\,dx + Q\,dy + R\,dz$.</p>
+
+                <div class="definition-box" id="def-7-1-5">
+                    <p><strong>Definição 7.1.5 (Forma diferencial exata).</strong> Sejam $P$ e $Q$ funções reais definidas no aberto $\Omega$ do $\mathbb{R}^2$. A forma diferencial $P\,dx + Q\,dy$ é <em>exata</em> em $\Omega$ se
+                        existe uma função diferenciável $\varphi : \Omega \to \mathbb{R}$ cuja diferencial é</p>
+                    <p>$$ d\varphi = P\,dx + Q\,dy. \tag{7.1.4} $$</p>
+                    <p>A função $\varphi$ é uma <em>primitiva</em> da forma. No espaço, a definição é a mesma, com $d\varphi = P\,dx + Q\,dy + R\,dz$.</p>
+                </div>
+
+                <p>Como $d\varphi = \frac{\partial\varphi}{\partial x}\,dx + \frac{\partial\varphi}{\partial y}\,dy$, a igualdade (7.1.4) equivale a $\nabla\varphi = (P, Q)$. Portanto, a forma é exata se, e somente se, o campo $(P, Q)$ é conservativo, e as primitivas da forma são as funções potenciais do campo. O mesmo vale no espaço. Se os coeficientes são de classe $C^1$, toda forma exata satisfaz (7.1.2) no plano ou (7.1.3) no espaço.</p>
+
+                <div class="definition-box exemplo" id="ex-7-1-6">
+                    <p><strong>Exemplo 7.1.6 (Três formas diferenciais).</strong> Verifique se cada forma é exata e, em caso afirmativo, determine uma primitiva.</p>
+                    <p>(a) $y^2\,dx + 2xy\,dy$, em $\mathbb{R}^2$.</p>
+                    <p>(b) $y^2\,dx + xy\,dy$, em $\mathbb{R}^2$.</p>
+                    <p>(c) $(2xy + z)\,dx + x^2\,dy + (x + 2z)\,dz$, em $\mathbb{R}^3$.</p>
+                    <p><em>Solução.</em> (a) A forma é exata, com primitiva $\varphi(x, y) = xy^2$, pois $d(xy^2) = y^2\,dx + 2xy\,dy$.</p>
+                    <p>(b) Com $P = y^2$ e $Q = xy$, temos $\frac{\partial P}{\partial y} = 2y$ e $\frac{\partial Q}{\partial x} = y$. A condição (7.1.2) falha quando $y \ne 0$, e a forma não é exata.</p>
+                    <p>(c) Com $P = 2xy + z$, $Q = x^2$ e $R = x + 2z$, as três igualdades (7.1.3) são verdadeiras:</p>
+                    <p>$$ \frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x} = 2x, \qquad \frac{\partial P}{\partial z} = \frac{\partial R}{\partial x} = 1, \qquad
+                        \frac{\partial Q}{\partial z} = \frac{\partial R}{\partial y} = 0. $$</p>
+                    <p>Para mostrar que a forma é exata, procuramos uma primitiva. De $\frac{\partial\varphi}{\partial x} = 2xy + z$ obtemos</p>
+                    <p>$$ \varphi(x, y, z) = x^2 y + xz + g(y, z). $$</p>
+                    <p>Derivando em relação a $y$ e igualando a $Q$, temos $x^2 + \frac{\partial g}{\partial y} = x^2$. Logo $\frac{\partial g}{\partial y} = 0$, e $g$ só depende de $z$, ou seja, $g(y, z) = h(z)$. Derivando em relação a $z$ e igualando a $R$, temos $x + h'(z) = x + 2z$. Portanto $h'(z) = 2z$, e basta tomar $h(z) = z^2$. A função $\varphi(x, y, z) = x^2 y + xz + z^2$ é uma primitiva, e a forma é exata.</p>
+                </div>
+
+                <h2 id="campos-radiais">Campos radiais</h2>
+                <p>No <a href="../[0] - Campos Vetoriais/[02] - Campos Vetoriais.html#ex-1-2-9">Exemplo 1.2.9</a> vimos que o campo $-X/\|X\|^3$ é o gradiente de $1/\|X\|$. O mesmo cálculo serve para outras potências
+                    da distância.</p>
+
+                <div class="definition-box exemplo" id="ex-7-1-7">
+                    <p><strong>Exemplo 7.1.7 (Potências da distância).</strong> Seja $p$ um número real. Mostre que o campo $\vec F(X) = \dfrac{X}{\|X\|^p}$ é conservativo em $\mathbb{R}^3$ sem a origem.</p>
+                    <p><em>Solução.</em> Escrevemos $X = (x, y, z)$ e $r = \|X\| = \sqrt{x^2 + y^2 + z^2}$. Temos $\frac{\partial r}{\partial x} = \frac{x}{r}$ e, do mesmo modo, $\frac{\partial r}{\partial y} = \frac{y}{r}$ e
+                        $\frac{\partial r}{\partial z} = \frac{z}{r}$. Logo $\nabla r = \frac{X}{r}$. Se $\varphi(X) = u(r)$, com $u$ derivável, a regra da cadeia dá</p>
+                    <p>$$ \nabla\varphi(X) = u'(r)\,\nabla r = u'(r)\,\frac{X}{r}. $$</p>
+                    <p>Para que $\nabla\varphi = \frac{X}{r^p}$, basta que $u'(r) = r^{1 - p}$. Tratamos o caso $p = 2$ à parte, porque nele $u'(r) = \frac1r$. Podemos tomar</p>
+                    <p>$$ u(r) = \frac{r^{2 - p}}{2 - p} \quad (p \ne 2), \qquad u(r) = \ln r \quad (p = 2). $$</p>
+                    <p>Para $p = 3$, encontramos o potencial $-\frac{1}{\|X\|}$ do campo $\frac{X}{\|X\|^3}$.</p>
+                </div>
+
+                <div class="definition-box aplicacao" id="apl-7-1-8">
+                    <p><strong>Aplicação 7.1.8 (Energia potencial gravitacional).</strong> Seja $M$ a massa da Terra. Supomos que ela esteja distribuída com simetria esférica e tomamos o centro da Terra como origem. A força gravitacional sobre um corpo de massa $m$ na posição $X$, fora da Terra, é $\vec F(X) = -GMm\,\frac{X}{\|X\|^3}$, em que $G$ é a constante da gravitação universal. Pelo exemplo anterior, uma função potencial é $\varphi(X) = \frac{GMm}{r}$, com $r = \|X\|$. Em Física, define-se a <em>energia potencial</em> $E_p$ pela relação $\vec F = -\nabla E_p$. Escolhemos a constante de modo que $E_p$ tenda a zero quando $r$ tende a infinito e obtemos</p>
+                    <p>$$ E_p(X) = -\frac{GMm}{r}, \qquad \vec F = -\nabla E_p. \tag{7.1.5} $$</p>
+                    <p>Como $\frac1r$ diminui quando $r$ aumenta, a energia potencial cresce à medida que o corpo se afasta da Terra. Se ele sobe da superfície, onde $r = R$, até a altura $h$, a variação é</p>
+                    <p>$$ \begin{aligned} \Delta E_p &= GMm \left( \frac1R - \frac{1}{R + h} \right) = \frac{GMm\,h}{R\,(R + h)} \\ &= mgh\,\frac{R}{R + h}, \end{aligned} $$</p>
+                    <p>em que $g = \frac{GM}{R^2}$ é o módulo da aceleração da gravidade na superfície. Se $h$ é muito menor que $R$, o fator $\frac{R}{R + h}$ é próximo de $1$ e, portanto, $\Delta E_p \approx mgh$. Em geral, $mgh$ é $\frac{R + h}{R} = 1 + \frac hR$ vezes a variação exata. Para $h = 400\ \text{km}$ e $R = 6370\ \text{km}$, $\frac hR \approx 0{,}063$. Por isso, na
+                        <a href="../[5] - Integrais de Linha/[01] - Integral de Linha de um Campo Vetorial.html#apl-6-1-7">Aplicação 6.1.7</a>, $mgh$ deu um valor cerca de $6\%$ maior que o módulo do trabalho.</p>
+                </div>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seções 7.1 e 7.2.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Independência do Caminho e Função Potencial.html">7.2 Independência do Caminho e Função Potencial</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[06] - 6ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="6ª Lista de Exercícios">
@@ -254,6 +407,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#campo-conservativo">Campo Conservativo e Forma Diferencial Exata</a></li>
+                    <li><a href="#funcao-potencial">Função potencial</a></li>
+                    <li><a href="#condicao-necessaria">O rotacional de um campo conservativo</a></li>
+                    <li><a href="#forma-diferencial-exata">Forma diferencial exata</a></li>
+                    <li><a href="#campos-radiais">Campos radiais</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

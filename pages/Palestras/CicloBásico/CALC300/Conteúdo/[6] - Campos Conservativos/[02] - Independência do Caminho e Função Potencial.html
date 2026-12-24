@@ -230,11 +230,184 @@
             <div class="prose">
 
                 <h1 id="independencia-do-caminho">7.2 Independência do Caminho e Função Potencial</h1>
-                <p class="lead">A integral de um campo conservativo só depende dos extremos, e um campo com essa propriedade sempre tem potencial.</p>
+                <p class="lead">A integral de linha de um campo contínuo só depende dos extremos da curva se, e somente se, o campo tem função potencial.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="integral-de-um-campo-conservativo">A integral de um campo conservativo</h2>
+                <p>Pelo teorema fundamental do cálculo, se $f$ é contínua e $\varphi' = f$ em $[a, b]$, então $\int_a^b f(x)\,dx = \varphi(b) - \varphi(a)$. Para a integral de linha de um
+                    <a href="[01] - Campo Conservativo e Forma Diferencial Exata.html#def-7-1-1">campo conservativo</a> vale uma fórmula parecida, com a função potencial no lugar da primitiva.</p>
+
+                <div class="definition-box teorema" id="teo-7-2-1">
+                    <p><strong>Teorema 7.2.1.</strong> Seja $\vec F$ um campo vetorial contínuo e conservativo no aberto $\Omega$ do $\mathbb{R}^n$, com função potencial $\varphi$. Se $\gamma : [a, b] \to \Omega$ é uma
+                        curva de <a href="../[5] - Integrais de Linha/[02] - Mudança de Parâmetro e Curvas C¹ por Partes.html#def-6-2-4">classe $C^1$ por partes</a>, com $\gamma(a) = A$ e $\gamma(b) = B$, então</p>
+                    <p>$$ \int_\gamma \vec F \cdot d\vec r = \varphi(B) - \varphi(A). \tag{7.2.1} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Suponhamos primeiro que $\gamma$ é de classe $C^1$. Pela regra da cadeia,</p>
+                <p>$$ \frac{d}{dt}\,\varphi(\gamma(t)) = \nabla\varphi(\gamma(t)) \cdot \gamma'(t) = \vec F(\gamma(t)) \cdot \gamma'(t). $$</p>
+                <p>O último membro é uma função contínua de $t$. Pelo teorema fundamental do cálculo,</p>
+                <p>$$ \int_\gamma \vec F \cdot d\vec r = \int_a^b \frac{d}{dt}\,\varphi(\gamma(t))\,dt = \varphi(\gamma(b)) - \varphi(\gamma(a)) = \varphi(B) - \varphi(A). $$</p>
+                <p>Se $\gamma$ é de classe $C^1$ por partes, com divisão $a = t_0 \lt t_1 \lt \dots \lt t_m = b$, aplicamos o que foi provado a cada pedaço e somamos:</p>
+                <p>$$ \int_\gamma \vec F \cdot d\vec r = \sum_{i=1}^{m} \big[ \varphi(\gamma(t_i)) - \varphi(\gamma(t_{i-1})) \big] = \varphi(\gamma(t_m)) - \varphi(\gamma(t_0)), $$</p>
+                <p>porque os valores nos pontos intermediários se cancelam. $\blacksquare$</p>
+
+                <div class="definition-box teorema" id="cor-7-2-2">
+                    <p><strong>Corolário 7.2.2.</strong> Se $\vec F$ é contínuo e conservativo em $\Omega$, então:</p>
+                    <p>(a) a integral de $\vec F$ é a mesma sobre todas as curvas de classe $C^1$ por partes, contidas em $\Omega$, que vão de $A$ a $B$;</p>
+                    <p>(b) $\oint_\gamma \vec F \cdot d\vec r = 0$ para toda curva fechada $\gamma$ de classe $C^1$ por partes contida em $\Omega$.</p>
+                </div>
+
+                <p>O item (a) é consequência da fórmula (7.2.1), em que só aparecem os extremos $A$ e $B$. Se a curva é fechada, $A = B$ e a diferença $\varphi(B) - \varphi(A)$ é zero, o que prova (b). Antes de calcular uma integral de linha pela definição, convém verificar se o
+                    campo tem uma função potencial fácil de achar.</p>
+
+                <div class="definition-box exemplo" id="ex-7-2-3">
+                    <p><strong>Exemplo 7.2.3 (Cálculo com uma função potencial).</strong> Calcule $\int_\gamma 2xy\,dx + (x^2 + 3y^2)\,dy$, em que $\gamma(t) = (\cos \pi t,\ t^3)$, com $0 \le t \le 1$.</p>
+                    <p><em>Solução.</em> Não precisamos integrar em $t$, porque o campo é o do
+                        <a href="[01] - Campo Conservativo e Forma Diferencial Exata.html#ex-7-1-2">Exemplo 7.1.2</a>, com função potencial $\varphi(x, y) = x^2 y + y^3$. A curva vai de $A = (1, 0)$ a
+                        $B = (-1, 1)$, e</p>
+                    <p>$$ \int_\gamma 2xy\,dx + (x^2 + 3y^2)\,dy = \varphi(-1, 1) - \varphi(1, 0) = 2 - 0 = 2. $$</p>
+                    <p>Podemos conferir o resultado com um caminho mais simples, a poligonal que vai de $(1, 0)$ a $(-1, 0)$ e depois a $(-1, 1)$ (<a href="#fig-7-2-1">Figura 7.2.1</a>). No primeiro segmento,
+                        $y = 0$ e $dy = 0$, e a integral é zero. No segundo, como $x = -1$ e $dx = 0$, obtemos $\int_0^1 (1 + 3y^2)\,dy = 2$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-7-2-1">
+                    <svg viewBox="0 0 640 290" role="img" aria-label="Figura 7.2.1: dois caminhos de A = (1, 0) a B = (−1, 1), a curva γ e uma poligonal, e as curvas de nível 0,25, 1 e 2 de φ">
+<defs><marker id="seta-7-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M72.5,239.8 L76.6,239.2 L80.8,238.5 L84.9,237.8 L89,237.1 L93.1,236.4 L97.2,235.6 L101.4,234.8 L105.5,233.9 L109.6,233 L113.8,232 L117.9,231 L122,229.9 L126.1,228.8 L130.3,227.6 L134.4,226.3 L138.5,225 L142.6,223.6 L146.8,222.1 L150.9,220.6 L155,218.9 L159.1,217.2 L163.2,215.4 L167.4,213.6 L171.5,211.6 L175.6,209.6 L179.8,207.5 L183.9,205.3 L188,203.1 L192.1,200.8 L196.2,198.5 L200.4,196.1 L204.5,193.7 L208.6,191.3 L212.8,189 L216.9,186.6 L221,184.3 L225.1,182 L229.2,179.8 L233.4,177.6 L237.5,175.5 L241.6,173.5 L245.8,171.5 L249.9,169.7 L254,167.9 L258.1,166.3 L262.2,164.7 L266.4,163.3 L270.5,161.9 L274.6,160.6 L278.8,159.5 L282.9,158.5 L287,157.5 L291.1,156.7 L295.2,156 L299.4,155.4 L303.5,154.9 L307.6,154.5 L311.8,154.3 L315.9,154.1 L320,154.1 L324.1,154.1 L328.2,154.3 L332.4,154.5 L336.5,154.9 L340.6,155.4 L344.8,156 L348.9,156.7 L353,157.5 L357.1,158.5 L361.2,159.5 L365.4,160.6 L369.5,161.9 L373.6,163.3 L377.8,164.7 L381.9,166.3 L386,167.9 L390.1,169.7 L394.2,171.5 L398.4,173.5 L402.5,175.5 L406.6,177.6 L410.8,179.8 L414.9,182 L419,184.3 L423.1,186.6 L427.2,189 L431.4,191.3 L435.5,193.7 L439.6,196.1 L443.8,198.5 L447.9,200.8 L452,203.1 L456.1,205.3 L460.2,207.5 L464.4,209.6 L468.5,211.6 L472.6,213.6 L476.8,215.4 L480.9,217.2 L485,218.9 L489.1,220.6 L493.2,222.1 L497.4,223.6 L501.5,225 L505.6,226.3 L509.8,227.6 L513.9,228.8 L518,229.9 L522.1,231 L526.2,232 L530.4,233 L534.5,233.9 L538.6,234.8 L542.8,235.6 L546.9,236.4 L551,237.1 L555.1,237.8 L559.2,238.5 L563.4,239.2 L567.5,239.8" class="fig-guide"/>
+<text x="574.5" y="244.8" class="fig-label">φ = 0,25</text>
+<path d="M72.5,189.8 L76.6,188 L80.8,186 L84.9,184.1 L89,182 L93.1,180 L97.2,177.8 L101.4,175.7 L105.5,173.5 L109.6,171.3 L113.8,169 L117.9,166.7 L122,164.4 L126.1,162 L130.3,159.7 L134.4,157.3 L138.5,154.9 L142.6,152.5 L146.8,150.1 L150.9,147.8 L155,145.4 L159.1,143.1 L163.2,140.8 L167.4,138.5 L171.5,136.2 L175.6,134 L179.8,131.8 L183.9,129.7 L188,127.6 L192.1,125.5 L196.2,123.5 L200.4,121.6 L204.5,119.7 L208.6,117.8 L212.8,116.1 L216.9,114.3 L221,112.7 L225.1,111.1 L229.2,109.6 L233.4,108.1 L237.5,106.7 L241.6,105.4 L245.8,104.1 L249.9,102.9 L254,101.8 L258.1,100.7 L262.2,99.7 L266.4,98.8 L270.5,97.9 L274.6,97.2 L278.8,96.4 L282.9,95.8 L287,95.2 L291.1,94.7 L295.2,94.2 L299.4,93.9 L303.5,93.5 L307.6,93.3 L311.8,93.1 L315.9,93 L320,93 L324.1,93 L328.2,93.1 L332.4,93.3 L336.5,93.5 L340.6,93.9 L344.8,94.2 L348.9,94.7 L353,95.2 L357.1,95.8 L361.2,96.4 L365.4,97.2 L369.5,97.9 L373.6,98.8 L377.8,99.7 L381.9,100.7 L386,101.8 L390.1,102.9 L394.2,104.1 L398.4,105.4 L402.5,106.7 L406.6,108.1 L410.8,109.6 L414.9,111.1 L419,112.7 L423.1,114.3 L427.2,116.1 L431.4,117.8 L435.5,119.7 L439.6,121.6 L443.8,123.5 L447.9,125.5 L452,127.6 L456.1,129.7 L460.2,131.8 L464.4,134 L468.5,136.2 L472.6,138.5 L476.8,140.8 L480.9,143.1 L485,145.4 L489.1,147.8 L493.2,150.1 L497.4,152.5 L501.5,154.9 L505.6,157.3 L509.8,159.7 L513.9,162 L518,164.4 L522.1,166.7 L526.2,169 L530.4,171.3 L534.5,173.5 L538.6,175.7 L542.8,177.8 L546.9,180 L551,182 L555.1,184.1 L559.2,186 L563.4,188 L567.5,189.8" class="fig-guide"/>
+<text x="574.5" y="194.8" class="fig-label">φ = 1</text>
+<path d="M72.5,138.9 L76.6,136.6 L80.8,134.2 L84.9,131.8 L89,129.4 L93.1,127.1 L97.2,124.7 L101.4,122.3 L105.5,119.9 L109.6,117.6 L113.8,115.2 L117.9,112.9 L122,110.6 L126.1,108.3 L130.3,106 L134.4,103.8 L138.5,101.5 L142.6,99.4 L146.8,97.2 L150.9,95.1 L155,93 L159.1,91 L163.2,89 L167.4,87 L171.5,85.1 L175.6,83.2 L179.8,81.4 L183.9,79.6 L188,77.9 L192.1,76.2 L196.2,74.5 L200.4,73 L204.5,71.4 L208.6,69.9 L212.8,68.5 L216.9,67.1 L221,65.8 L225.1,64.5 L229.2,63.3 L233.4,62.1 L237.5,61 L241.6,60 L245.8,58.9 L249.9,58 L254,57.1 L258.1,56.2 L262.2,55.5 L266.4,54.7 L270.5,54 L274.6,53.4 L278.8,52.8 L282.9,52.3 L287,51.9 L291.1,51.4 L295.2,51.1 L299.4,50.8 L303.5,50.5 L307.6,50.4 L311.8,50.2 L315.9,50.1 L320,50.1 L324.1,50.1 L328.2,50.2 L332.4,50.4 L336.5,50.5 L340.6,50.8 L344.8,51.1 L348.9,51.4 L353,51.9 L357.1,52.3 L361.2,52.8 L365.4,53.4 L369.5,54 L373.6,54.7 L377.8,55.5 L381.9,56.2 L386,57.1 L390.1,58 L394.2,58.9 L398.4,60 L402.5,61 L406.6,62.1 L410.8,63.3 L414.9,64.5 L419,65.8 L423.1,67.1 L427.2,68.5 L431.4,69.9 L435.5,71.4 L439.6,73 L443.8,74.5 L447.9,76.2 L452,77.9 L456.1,79.6 L460.2,81.4 L464.4,83.2 L468.5,85.1 L472.6,87 L476.8,89 L480.9,91 L485,93 L489.1,95.1 L493.2,97.2 L497.4,99.4 L501.5,101.5 L505.6,103.8 L509.8,106 L513.9,108.3 L518,110.6 L522.1,112.9 L526.2,115.2 L530.4,117.6 L534.5,119.9 L538.6,122.3 L542.8,124.7 L546.9,127.1 L551,129.4 L555.1,131.8 L559.2,134.2 L563.4,136.6 L567.5,138.9" class="fig-guide"/>
+<text x="574.5" y="143.9" class="fig-label">φ = 2</text>
+<line x1="31.2" y1="258" x2="617" y2="258" class="fig-axis" marker-end="url(#seta-7-2-1)"/>
+<line x1="320" y1="277.8" x2="320" y2="10.5" class="fig-axis" marker-end="url(#seta-7-2-1)"/>
+<text x="609" y="276" class="fig-label fig-it">x</text>
+<text x="304" y="18.5" class="fig-label fig-it">y</text>
+<path d="M485,258 L484.9,258 L484.5,258 L483.9,258 L483,258 L481.8,258 L480.4,257.9 L478.8,257.9 L476.9,257.8 L474.8,257.8 L472.4,257.7 L469.8,257.6 L467,257.4 L464,257.3 L460.7,257.1 L457.2,256.9 L453.5,256.7 L449.6,256.4 L445.5,256.1 L441.2,255.8 L436.7,255.4 L432,255 L427.2,254.6 L422.2,254.1 L417,253.5 L411.7,253 L406.2,252.3 L400.6,251.7 L394.9,250.9 L389.1,250.1 L383.1,249.3 L377.1,248.4 L371,247.4 L364.8,246.4 L358.5,245.3 L352.2,244.2 L345.8,243 L339.4,241.7 L332.9,240.3 L326.5,238.9 L320,237.4 L313.5,235.8 L307.1,234.1 L300.6,232.4 L294.2,230.5 L287.8,228.6 L281.5,226.6 L275.2,224.5 L269,222.4 L262.9,220.1 L256.9,217.7 L250.9,215.3 L245.1,212.7 L239.4,210 L233.8,207.3 L228.3,204.4 L223,201.4 L217.8,198.3 L212.8,195.1 L208,191.8 L203.3,188.4 L198.8,184.9 L194.5,181.2 L190.4,177.4 L186.5,173.5 L182.8,169.5 L179.3,165.3 L176,161.1 L173,156.7 L170.2,152.1 L167.6,147.5 L165.2,142.7 L163.1,137.7 L161.2,132.6 L159.6,127.4 L158.2,122 L157,116.5 L156.1,110.9 L155.5,105.1 L155.1,99.1 L155,93" class="fig-curve"/>
+<line x1="240.5" y1="210.6" x2="231.6" y2="206.1" class="fig-curve" marker-end="url(#seta-7-2-1)"/>
+<path d="M485,258 L155,258 L155,93" class="fig-curve"/>
+<line x1="394.2" y1="258" x2="386" y2="258" class="fig-curve" marker-end="url(#seta-7-2-1)"/>
+<line x1="155" y1="192" x2="155" y2="183.8" class="fig-curve" marker-end="url(#seta-7-2-1)"/>
+<circle cx="485" cy="258" r="4" class="fig-arrowhead"/>
+<circle cx="155" cy="93" r="4" class="fig-arrowhead"/>
+<text x="487" y="278" text-anchor="middle" class="fig-label">A = (1, 0)</text>
+<text x="149" y="79" text-anchor="end" class="fig-label">B = (−1, 1)</text>
+<text x="265.6" y="203.6" class="fig-label fig-it">γ</text>
+</svg>
+                    <figcaption><strong>Figura 7.2.1.</strong> Dois caminhos de $A = (1, 0)$ a $B = (-1, 1)$ e, em tracejado, curvas de nível de $\varphi(x, y) = x^2 y + y^3$. Nos dois caminhos, $\varphi$ passa de $0$ a $2$, e
+                        a integral de $\nabla\varphi$ é $2$.</figcaption>
+                </figure>
+
+                <h2 id="rotacional-nulo">Um campo de rotacional nulo que não é conservativo</h2>
+                <p>Pelo <a href="[01] - Campo Conservativo e Forma Diferencial Exata.html#teo-7-1-3">Teorema 7.1.3</a>, um campo conservativo de classe $C^1$ tem rotacional nulo. O exemplo a seguir mostra que a
+                    recíproca é falsa.</p>
+
+                <div class="definition-box exemplo" id="ex-7-2-4">
+                    <p><strong>Exemplo 7.2.4 (Uma volta em torno da origem).</strong> (Adaptado do Exemplo 3 da seção 7.3 do G3.) Seja</p>
+                    <p>$$ \vec F(x, y) = \left( \frac{-y}{x^2 + y^2},\ \frac{x}{x^2 + y^2} \right), \qquad (x, y) \ne (0, 0). $$</p>
+                    <p>Mostre que $\operatorname{rot}\vec F = \vec 0$, mas $\vec F$ não é conservativo em $\mathbb{R}^2 - \{(0, 0)\}$.</p>
+                    <p><em>Solução.</em> Escrevendo $\vec F = (P, Q)$ e aplicando a regra do quociente, obtemos</p>
+                    <p>$$ \begin{aligned} \frac{\partial Q}{\partial x} &= \frac{(x^2 + y^2) - 2x^2}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}, \\ \frac{\partial P}{\partial y} &= \frac{-(x^2 + y^2) + 2y^2}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}. \end{aligned} $$</p>
+                    <p>Portanto o rotacional é nulo. Seja agora $\gamma(t) = (R\cos t, R\operatorname{sen} t)$, com $0 \le t \le 2\pi$ e $R \gt 0$. Sobre a curva, $x^2 + y^2 = R^2$, e</p>
+                    <p>$$ \oint_\gamma \vec F \cdot d\vec r = \int_0^{2\pi} \frac{R^2\operatorname{sen}^2 t + R^2\cos^2 t}{R^2}\,dt = 2\pi. $$</p>
+                    <p>Se $\vec F$ fosse conservativo, a integral seria zero, pelo Corolário 7.2.2(b).</p>
+                </div>
+
+                <p>No semiplano $x \gt 0$, podemos tomar o ângulo polar $\theta$ entre $-\frac\pi2$ e $\frac\pi2$, dado por $\varphi(x, y) = \operatorname{arctg}\frac{y}{x}$. As derivadas parciais dessa função são</p>
+                <p>$$ \frac{\partial\varphi}{\partial x} = \frac{-y/x^2}{1 + y^2/x^2} = \frac{-y}{x^2 + y^2}, \qquad \frac{\partial\varphi}{\partial y} = \frac{1/x}{1 + y^2/x^2} = \frac{x}{x^2 + y^2}. $$</p>
+                <p>Logo, restrito a esse semiplano, o mesmo campo é conservativo. Já em $\mathbb{R}^2 - \{(0, 0)\}$ não há como escolher o ângulo de modo contínuo em todos os pontos: ao longo da circunferência do exemplo, ele aumenta continuamente de $0$ a $2\pi$, e a curva termina no ponto em que começou. A existência de uma função potencial depende, portanto, do domínio. Voltaremos a isso no tópico <a href="[04] - Conjuntos Simplesmente Conexos.html">7.4</a>.</p>
+
+                <h2 id="independencia">Independência do caminho</h2>
+                <p>Para campos contínuos, a recíproca do Corolário 7.2.2(a) também é verdadeira: se a integral só depende dos extremos, o campo tem função potencial. Vamos construir essa função integrando a partir de um ponto fixo, e por isso supomos que dois pontos quaisquer do domínio possam ser ligados por um caminho.</p>
+
+                <div class="definition-box" id="def-7-2-5">
+                    <p><strong>Definição 7.2.5 (Independência do caminho).</strong> Um aberto $\Omega$ do $\mathbb{R}^n$ é <em>conexo por caminhos</em> se dois pontos quaisquer de $\Omega$ podem ser ligados por uma
+                        poligonal contida em $\Omega$. Seja $\vec F$ um campo contínuo num aberto $\Omega$ conexo por caminhos. A integral de linha de $\vec F$ é <em>independente do caminho</em> em $\Omega$ se, para
+                        quaisquer $A$ e $B$ em $\Omega$, ela tem o mesmo valor sobre todas as curvas de classe $C^1$ por partes, contidas em $\Omega$, que vão de $A$ a $B$. Nesse caso, escrevemos</p>
+                    <p>$$ \int_A^B \vec F \cdot d\vec r. $$</p>
+                </div>
+
+                <p>Quando a integral depende do caminho, não basta indicar os extremos. No <a href="../[5] - Integrais de Linha/[01] - Integral de Linha de um Campo Vetorial.html#ex-6-1-5">Exemplo 6.1.5</a>, dois caminhos entre os mesmos
+                    pontos deram $\frac56$ e $\frac{11}{12}$.</p>
+
+                <div class="definition-box teorema" id="teo-7-2-6">
+                    <p><strong>Teorema 7.2.6 (Existência de função potencial).</strong> Seja $\vec F$ um campo vetorial contínuo no aberto $\Omega$ do $\mathbb{R}^n$, conexo por caminhos. Se a integral de linha de
+                        $\vec F$ é independente do caminho em $\Omega$ e $A$ é um ponto de $\Omega$, então a função</p>
+                    <p>$$ \varphi(X) = \int_A^X \vec F \cdot d\vec r \tag{7.2.2} $$</p>
+                    <p>é uma função potencial de $\vec F$ em $\Omega$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Para simplificar a notação, tomamos $n = 3$ e $\vec F = (P, Q, R)$. Em outra dimensão, o argumento é o mesmo para cada coordenada. Seja $X = (x, y, z)$ um ponto de $\Omega$. Como $\Omega$ é aberto, existe uma bola de centro $X$ contida em
+                    $\Omega$. Tomamos $h \ne 0$, com $|h|$ menor que o raio da bola. O segmento de $X$ a $X + h\,\vec i = (x + h, y, z)$ está contido em $\Omega$.</p>
+                <p>Para calcular $\varphi(X + h\,\vec i)$, podemos ir de $A$ a $X$ por uma poligonal contida em $\Omega$ e depois de $X$ a $X + h\,\vec i$ pelo segmento (<a href="#fig-7-2-2">Figura 7.2.2</a>). Logo</p>
+                <p>$$ \varphi(X + h\,\vec i) - \varphi(X) = \int_X^{X + h\,\vec i} \vec F \cdot d\vec r = \int_x^{x + h} P(s, y, z)\,ds. $$</p>
+                <p>Na última igualdade usamos que, sobre o segmento, $y$ e $z$ são constantes e só a parcela $P\,dx$ contribui. Se $h \lt 0$, o segmento é percorrido no sentido decrescente de $x$, e a igualdade continua válida. Dividindo por $h$ e fazendo $h$ tender a zero, obtemos, pelo teorema fundamental do
+                    cálculo,</p>
+                <p>$$ \frac{\partial\varphi}{\partial x}(X) = \lim_{h \to 0} \frac1h \int_x^{x + h} P(s, y, z)\,ds = P(x, y, z), $$</p>
+                <p>pois $P$ é contínua. Com segmentos paralelos aos outros eixos, provamos que $\frac{\partial\varphi}{\partial y} = Q$ e $\frac{\partial\varphi}{\partial z} = R$. Como $P$, $Q$ e $R$ são contínuas,
+                    $\varphi$ é de classe $C^1$ e, portanto, diferenciável, com $\nabla\varphi = \vec F$ em $\Omega$. $\blacksquare$</p>
+
+                <figure class="lecture-figure" id="fig-7-2-2">
+                    <svg viewBox="0 0 640 256" role="img" aria-label="Figura 7.2.2: um caminho de A a X dentro de Ω, seguido de um segmento horizontal de X a X + hi contido numa bola de centro X">
+<defs><marker id="seta-7-2-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M569.1,128 L568.6,133.7 L567,139.5 L564.5,145.4 L561,151.3 L556.6,157.2 L551.4,163.1 L545.4,169 L538.7,174.9 L531.4,180.6 L523.5,186.2 L515.2,191.7 L506.6,196.9 L497.7,201.9 L488.5,206.7 L479.1,211.2 L469.6,215.4 L460,219.3 L450.2,222.9 L440.4,226 L430.5,228.8 L420.4,231.2 L410.1,233.3 L399.7,234.9 L389.1,236.1 L378.2,237 L367.1,237.5 L355.8,237.6 L344.1,237.4 L332.2,236.9 L320,236 L307.6,234.8 L295,233.4 L282.2,231.7 L269.4,229.8 L256.6,227.6 L243.9,225.3 L231.3,222.8 L219,220.1 L207,217.2 L195.5,214.2 L184.4,211.1 L174,207.9 L164.2,204.5 L155.1,201.1 L146.8,197.5 L139.2,193.8 L132.4,190 L126.4,186 L121.1,182 L116.5,177.8 L112.6,173.5 L109.3,169 L106.6,164.4 L104.4,159.6 L102.6,154.7 L101.3,149.6 L100.3,144.4 L99.6,139.1 L99.2,133.6 L99.1,128 L99.2,122.3 L99.6,116.5 L100.3,110.6 L101.3,104.7 L102.6,98.8 L104.4,92.9 L106.6,87 L109.3,81.1 L112.6,75.4 L116.5,69.8 L121.1,64.3 L126.4,59.1 L132.4,54.1 L139.2,49.3 L146.8,44.8 L155.1,40.6 L164.2,36.7 L174,33.1 L184.4,30 L195.4,27.2 L207,24.8 L219,22.7 L231.3,21.1 L243.9,19.9 L256.6,19 L269.4,18.5 L282.2,18.4 L295,18.6 L307.6,19.1 L320,20 L332.2,21.2 L344.1,22.6 L355.8,24.3 L367.1,26.2 L378.2,28.4 L389.1,30.7 L399.7,33.2 L410.1,35.9 L420.4,38.8 L430.5,41.8 L440.4,44.9 L450.2,48.1 L460,51.5 L469.6,54.9 L479.1,58.5 L488.5,62.2 L497.7,66 L506.6,70 L515.2,74 L523.5,78.2 L531.4,82.5 L538.7,87 L545.4,91.6 L551.4,96.4 L556.6,101.3 L561,106.4 L564.5,111.6 L567,116.9 L568.6,122.4 Z" class="fig-guide"/>
+<circle cx="400" cy="112" r="62" class="fig-guide"/>
+<path d="M160,170 L162.8,163.8 L165.6,158.1 L168.5,152.9 L171.5,148.1 L174.6,143.9 L177.7,140.1 L180.8,136.7 L184,133.8 L187.3,131.3 L190.6,129.1 L194,127.3 L197.4,125.9 L200.9,124.7 L204.5,123.9 L208,123.4 L211.7,123.1 L215.4,123.1 L219.1,123.4 L222.9,123.9 L226.7,124.5 L230.5,125.4 L234.4,126.4 L238.3,127.6 L242.3,128.8 L246.3,130.3 L250.4,131.8 L254.4,133.3 L258.6,135 L262.7,136.7 L266.9,138.4 L271.1,140.1 L275.3,141.8 L279.6,143.5 L283.8,145.1 L288.2,146.6 L292.5,148.1 L296.8,149.5 L301.2,150.7 L305.6,151.9 L310,152.8 L314.4,153.6 L318.9,154.2 L323.3,154.6 L327.8,154.8 L332.3,154.7 L336.8,154.3 L341.3,153.7 L345.8,152.8 L350.3,151.5 L354.8,150 L359.3,148.1 L363.8,145.8 L368.4,143.1 L372.9,140 L377.4,136.5 L381.9,132.6 L386.5,128.1 L391,123.3 L395.5,117.9 L400,112" class="fig-curve"/>
+<line x1="279.6" y1="143.5" x2="284.7" y2="145.4" class="fig-curve" marker-end="url(#seta-7-2-2)"/>
+<line x1="400" y1="112" x2="442" y2="112" class="fig-curve" marker-end="url(#seta-7-2-2)"/>
+<circle cx="160" cy="170" r="4" class="fig-arrowhead"/>
+<circle cx="400" cy="112" r="4" class="fig-arrowhead"/>
+<text x="154" y="190" text-anchor="middle" class="fig-label fig-it">A</text>
+<text x="394" y="101" text-anchor="middle" class="fig-label fig-it">X</text>
+<text x="424" y="134" text-anchor="middle" class="fig-label">X + hi</text>
+<text x="330" y="206" class="fig-label">Ω</text>
+</svg>
+                    <figcaption><strong>Figura 7.2.2.</strong> O caminho usado na demonstração do Teorema 7.2.6, no caso $h \gt 0$. Vamos de $A$ a $X$ e depois a $X + h\,\vec i$, por um segmento paralelo ao eixo $x$.</figcaption>
+                </figure>
+
+                <div class="definition-box teorema" id="cor-7-2-7">
+                    <p><strong>Corolário 7.2.7.</strong> Se $\varphi_1$ e $\varphi_2$ são funções potenciais de um mesmo campo contínuo num aberto $\Omega$ conexo por caminhos, então $\varphi_1 - \varphi_2$ é constante em
+                        $\Omega$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Fixamos $A$ em $\Omega$. Para qualquer $X$ em $\Omega$, tomamos uma poligonal de $A$ a $X$ contida em $\Omega$. Pelo Teorema 7.2.1, a integral do campo sobre ela é
+                    $\varphi_1(X) - \varphi_1(A)$ e também $\varphi_2(X) - \varphi_2(A)$. Logo $\varphi_1(X) - \varphi_2(X) = \varphi_1(A) - \varphi_2(A)$ para todo $X$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-7-2-8">
+                    <p><strong>Exemplo 7.2.8 (Potencial por integral de linha).</strong> Use a fórmula (7.2.2) para achar uma função potencial de $\vec F(x, y) = (e^y,\ xe^y + 2y)$ em $\mathbb{R}^2$.</p>
+                    <p><em>Solução.</em> Se o campo for conservativo, podemos calcular a integral por qualquer caminho. Escolhemos a poligonal que vai da origem a $(x, 0)$ e depois a $(x, y)$. No primeiro segmento só a parcela com $dx$ contribui e, no segundo, só a parcela com $dy$:</p>
+                    <p>$$ \begin{aligned} \varphi(x, y) &= \int_0^x e^0\,ds + \int_0^y (xe^s + 2s)\,ds \\ &= x + x(e^y - 1) + y^2 = xe^y + y^2. \end{aligned} $$</p>
+                    <p>Como ainda não sabemos se o campo é conservativo, verificamos o gradiente. Temos $\frac{\partial\varphi}{\partial x} = e^y$ e $\frac{\partial\varphi}{\partial y} = xe^y + 2y$. Logo $\nabla\varphi = \vec F$.</p>
+                </div>
+
+                <h2 id="conservacao-da-energia">Conservação da energia mecânica</h2>
+                <p>Seja $\vec F$ um campo de forças contínuo e conservativo, com <a href="[01] - Campo Conservativo e Forma Diferencial Exata.html#apl-7-1-8">energia potencial</a> $E_p$, isto é, $\vec F = -\nabla E_p$. Então $-E_p$ é uma
+                    função potencial de $\vec F$, e o trabalho de $A$ a $B$ é $E_p(A) - E_p(B)$.</p>
+
+                <div class="definition-box aplicacao" id="apl-7-2-9">
+                    <p><strong>Aplicação 7.2.9 (Conservação da energia mecânica).</strong> (Adaptado do Exemplo 4 da seção 7.3 do G3.) Uma partícula de massa $m$ se move sob a ação de uma única força, dada por um campo contínuo
+                        $\vec F = -\nabla E_p$. A posição $\gamma(t)$ é de classe $C^2$, e $v(t) = \|\gamma'(t)\|$. Entre os instantes $t_0$ e $t$, o trabalho da força é, pelo Teorema 7.2.1,</p>
+                    <p>$$ \int_{t_0}^{t} \vec F(\gamma(s)) \cdot \gamma'(s)\,ds = E_p(\gamma(t_0)) - E_p(\gamma(t)). $$</p>
+                    <p>Pelo <a href="../[5] - Integrais de Linha/[01] - Integral de Linha de um Campo Vetorial.html#teo-6-1-6">Teorema 6.1.6</a>, o mesmo trabalho é $\frac12 m\,v(t)^2 - \frac12 m\,v(t_0)^2$. Igualando
+                        as duas expressões, obtemos</p>
+                    <p>$$ \frac12 m\,v(t)^2 + E_p(\gamma(t)) = \frac12 m\,v(t_0)^2 + E_p(\gamma(t_0)). \tag{7.2.3} $$</p>
+                    <p>A soma da energia cinética com a energia potencial, chamada <em>energia mecânica</em>, é constante durante o movimento. É dessa propriedade que vem o nome <em>campo conservativo</em>.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-7-2-10">
+                    <p><strong>Exemplo 7.2.10 (Velocidade a partir da energia).</strong> Uma partícula de massa $0{,}50\ \text{kg}$ se move no plano $xy$ sob a ação da força $\vec F = -\nabla E_p$, em que
+                        $E_p(x, y) = 2x^2 + y^2$, com $x$ e $y$ em metros e $E_p$ em joules. Ela passa pela origem com velocidade de módulo $4{,}0\ \text{m/s}$. Calcule o módulo da velocidade se ela passar pelo
+                        ponto $(1, 1)$ e determine a região do plano permitida pela conservação da energia.</p>
+                    <p><em>Solução.</em> Na origem, $E_p = 0$, e a energia mecânica é $\frac12 \cdot 0{,}50 \cdot (4{,}0)^2 = 4{,}0\ \text{J}$. Em $(1, 1)$, a energia potencial é $3{,}0\ \text{J}$. Sobra
+                        $1{,}0\ \text{J}$ de energia cinética, e</p>
+                    <p>$$ \frac12 \cdot 0{,}50 \cdot v^2 = 1{,}0, \qquad v = 2{,}0\ \text{m/s}. $$</p>
+                    <p>Como a energia cinética não é negativa, $E_p$ não passa de $4{,}0\ \text{J}$. Logo, qualquer que seja a direção da velocidade na origem, a partícula permanece na região $2x^2 + y^2 \le 4$, limitada por uma elipse. A conservação da energia não garante que todos os pontos dessa região sejam alcançados.</p>
+                </div>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seções 7.3 e 7.4.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[03] - Condições para um Campo Ser Conservativo.html">7.3 Condições para um Campo Ser Conservativo</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Campo Conservativo e Forma Diferencial Exata.html" class="page-nav__btn page-nav__btn--prev" title="7.1 Campo Conservativo e Forma Diferencial Exata">
@@ -254,6 +427,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#independencia-do-caminho">Independência do Caminho e Função Potencial</a></li>
+                    <li><a href="#integral-de-um-campo-conservativo">A integral de um campo conservativo</a></li>
+                    <li><a href="#rotacional-nulo">Um campo de rotacional nulo que não é conservativo</a></li>
+                    <li><a href="#independencia">Independência do caminho</a></li>
+                    <li><a href="#conservacao-da-energia">Conservação da energia mecânica</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
