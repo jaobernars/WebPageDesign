@@ -230,11 +230,488 @@
             <div class="prose">
 
                 <h1 id="integral-dupla">2.1 Somas de Riemann e a Integral Dupla</h1>
-                <p class="lead">Como a ideia da área sob uma curva passa para o volume sob uma superfície: partições, somas de Riemann e a definição de integral dupla.</p>
+                <p class="lead">Como aproximar o volume sob um gráfico por uma soma de volumes de prismas e definir, a partir daí, a integral dupla.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No <a href="../../../CALC100/index.html">Cálculo I</a>, para calcular a área sob o gráfico de uma função contínua $f \ge 0$ em
+                    $[a, b]$, dividimos o intervalo em subintervalos e aproximamos a área por uma soma de áreas de retângulos. Quando o
+                    comprimento do maior subintervalo tende a zero, a soma tende à integral de $f$. Para uma função contínua
+                    $f(x, y) \ge 0$ num retângulo, queremos calcular o volume entre o gráfico e o plano $xy$.</p>
+                <p>Em vez de dividir um intervalo, dividimos um retângulo e construímos um prisma sobre cada parte. Quando a base do
+                    sólido é um disco ou um triângulo, colocamos a base dentro de um retângulo e fazemos a divisão nele.</p>
+
+                <h2 id="particao">Partição de um retângulo</h2>
+
+                <div class="definition-box" id="def-2-1-1">
+                    <p><strong>Definição 2.1.1 (Partição).</strong> Seja $R$ o retângulo $a \le x \le b$, $c \le y \le d$, com $a \lt b$ e
+                        $c \lt d$. Sejam</p>
+                    <p>$$ \begin{aligned} a &= x_0 \lt x_1 \lt \cdots \lt x_n = b, \\ c &= y_0 \lt y_1 \lt \cdots \lt y_m = d \end{aligned} $$</p>
+                    <p>partições de $[a, b]$ e de $[c, d]$. O conjunto $\mathcal{P}$ dos pontos $(x_i, y_j)$, com $0 \le i \le n$ e $0 \le j \le m$, é uma
+                        <em>partição</em> de $R$. Para $1 \le i \le n$ e $1 \le j \le m$, o retângulo $R_{ij}$ é dado por
+                        $x_{i-1} \le x \le x_i$ e $y_{j-1} \le y \le y_j$. Os seus lados medem $\Delta x_i = x_i - x_{i-1}$ e
+                        $\Delta y_j = y_j - y_{j-1}$.</p>
+                </div>
+
+                <p>Os subintervalos podem ter comprimentos diferentes. Indicamos por $\Delta$ o maior dos números
+                    $\Delta x_1, \ldots, \Delta x_n, \Delta y_1, \ldots, \Delta y_m$. Quando $\Delta$ tende a zero, a largura e a altura de
+                    todos os $R_{ij}$ tendem a zero. Não basta que as áreas tendam a zero. Se dividirmos o quadrado $0 \le x \le 1$,
+                    $0 \le y \le 1$ em $n$ faixas verticais iguais, cada faixa terá área $1/n$, mas a altura continuará igual a $1$, e a
+                    função $f(x, y) = y$ ainda variará de $0$ a $1$ em cada uma.</p>
+
+                <figure class="lecture-figure" id="fig-2-1-1">
+                    <svg viewBox="0 0 640 328" role="img" aria-label="Figura 2.1.1: retângulo dividido em doze retângulos de tamanhos diferentes, com um ponto marcado em cada um e o retângulo R₃₂ sombreado">
+<defs><marker id="seta-2-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="70" y1="300" x2="620" y2="300" class="fig-axis" marker-end="url(#seta-2-1-1)"/>
+<line x1="85" y1="315" x2="85" y2="18" class="fig-axis" marker-end="url(#seta-2-1-1)"/>
+<text x="608" y="317" class="fig-label fig-it">x</text>
+<text x="68" y="28" class="fig-label fig-it">y</text>
+<path d="M300,105 h140 v85 h-140 Z" class="fig-band"/>
+<rect x="120" y="45" width="440" height="225" class="fig-shape"/>
+<line x1="215" y1="270" x2="215" y2="45" class="fig-axis"/>
+<line x1="300" y1="270" x2="300" y2="45" class="fig-axis"/>
+<line x1="440" y1="270" x2="440" y2="45" class="fig-axis"/>
+<line x1="120" y1="190" x2="560" y2="190" class="fig-axis"/>
+<line x1="120" y1="105" x2="560" y2="105" class="fig-axis"/>
+<line x1="120" y1="270" x2="120" y2="300" class="fig-guide"/>
+<text x="120" y="318" text-anchor="middle" class="fig-label">a = x₀</text>
+<line x1="215" y1="270" x2="215" y2="300" class="fig-guide"/>
+<text x="215" y="318" text-anchor="middle" class="fig-label">x₁</text>
+<line x1="300" y1="270" x2="300" y2="300" class="fig-guide"/>
+<text x="300" y="318" text-anchor="middle" class="fig-label">x₂</text>
+<line x1="440" y1="270" x2="440" y2="300" class="fig-guide"/>
+<text x="440" y="318" text-anchor="middle" class="fig-label">x₃</text>
+<line x1="560" y1="270" x2="560" y2="300" class="fig-guide"/>
+<text x="560" y="318" text-anchor="middle" class="fig-label">x₄ = b</text>
+<line x1="85" y1="270" x2="120" y2="270" class="fig-guide"/>
+<text x="78" y="275" text-anchor="end" class="fig-label">c = y₀</text>
+<line x1="85" y1="190" x2="120" y2="190" class="fig-guide"/>
+<text x="78" y="195" text-anchor="end" class="fig-label">y₁</text>
+<line x1="85" y1="105" x2="120" y2="105" class="fig-guide"/>
+<text x="78" y="110" text-anchor="end" class="fig-label">y₂</text>
+<line x1="85" y1="45" x2="120" y2="45" class="fig-guide"/>
+<text x="78" y="50" text-anchor="end" class="fig-label">y₃ = d</text>
+<circle cx="148.5" cy="222" r="3.5" class="fig-arrowhead"/>
+<circle cx="186.5" cy="164.5" r="3.5" class="fig-arrowhead"/>
+<circle cx="143.8" cy="84" r="3.5" class="fig-arrowhead"/>
+<circle cx="266" cy="214" r="3.5" class="fig-arrowhead"/>
+<circle cx="261.8" cy="168.8" r="3.5" class="fig-arrowhead"/>
+<circle cx="249" cy="60" r="3.5" class="fig-arrowhead"/>
+<circle cx="342" cy="246" r="3.5" class="fig-arrowhead"/>
+<circle cx="405" cy="147.5" r="3.5" class="fig-arrowhead"/>
+<text x="396" y="151.5" text-anchor="end" class="fig-label">X₃₂</text>
+<circle cx="328" cy="81" r="3.5" class="fig-arrowhead"/>
+<circle cx="500" cy="222" r="3.5" class="fig-arrowhead"/>
+<circle cx="518" cy="160.2" r="3.5" class="fig-arrowhead"/>
+<circle cx="482" cy="63" r="3.5" class="fig-arrowhead"/>
+<text x="432" y="181" text-anchor="end" class="fig-label">R₃₂</text>
+</svg>
+                    <figcaption><strong>Figura 2.1.1.</strong> Uma partição de $R$ com $n = 4$ e $m = 3$ e um ponto $X_{ij}$ escolhido em cada
+                        retângulo $R_{ij}$. Está sombreado o retângulo $R_{32}$, de lados $\Delta x_3$ e $\Delta y_2$.</figcaption>
+                </figure>
+
+                <h2 id="soma-de-riemann">Soma de Riemann</h2>
+                <p>Suponhamos primeiro que $f$ seja contínua e não negativa em $R$. Em cada $R_{ij}$ escolhemos um ponto $X_{ij}$, no interior
+                    ou na borda. O prisma de base $R_{ij}$ e altura $f(X_{ij})$ tem volume $f(X_{ij})\,\Delta x_i\,\Delta y_j$. Somando esses
+                    volumes, obtemos uma aproximação do volume sob o gráfico de $f$ (<a href="#fig-2-1-2">Figura 2.1.2</a>).</p>
+
+                <figure class="lecture-figure" id="fig-2-1-2">
+                    <svg viewBox="0 0 640 330" role="img" aria-label="Figura 2.1.2: à esquerda, uma superfície curva acima de um retângulo do plano; à direita, vinte e cinco prismas de base retangular cujas alturas acompanham a superfície">
+<path d="M143.9,188.8 L45.2,254.9 L186.1,301.2 L284.8,235.1 Z" class="fig-shape"/>
+<line x1="143.9" y1="188.8" x2="143.9" y2="51.5" class="fig-guide"/>
+<line x1="45.2" y1="254.9" x2="45.2" y2="174.6" class="fig-guide"/>
+<line x1="186.1" y1="301.2" x2="186.1" y2="254.4" class="fig-guide"/>
+<line x1="284.8" y1="235.1" x2="284.8" y2="131.3" class="fig-guide"/>
+<path d="M143.9,51.5 L134,53.6 L148.1,54.1 L158,52 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M158,52 L148.1,54.1 L162.2,56.2 L172.1,54.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M172.1,54.1 L162.2,56.2 L176.3,60 L186.1,57.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M186.1,57.9 L176.3,60 L190.4,65.4 L200.2,63.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M200.2,63.4 L190.4,65.4 L204.5,72.6 L214.3,70.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M214.3,70.5 L204.5,72.6 L218.6,81.4 L228.4,79.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M228.4,79.3 L218.6,81.4 L232.6,91.9 L242.5,89.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M242.5,89.8 L232.6,91.9 L246.7,104 L256.6,102 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M256.6,102 L246.7,104 L260.8,117.8 L270.7,115.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M270.7,115.8 L260.8,117.8 L274.9,133.3 L284.8,131.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M134,53.6 L124.1,57.9 L138.2,58.4 L148.1,54.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M148.1,54.1 L138.2,58.4 L152.3,60.5 L162.2,56.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M162.2,56.2 L152.3,60.5 L166.4,64.3 L176.3,60 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M176.3,60 L166.4,64.3 L180.5,69.8 L190.4,65.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M190.4,65.4 L180.5,69.8 L194.6,76.9 L204.5,72.6 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M204.5,72.6 L194.6,76.9 L208.7,85.7 L218.6,81.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M218.6,81.4 L208.7,85.7 L222.8,96.2 L232.6,91.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M232.6,91.9 L222.8,96.2 L236.9,108.4 L246.7,104 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M246.7,104 L236.9,108.4 L251,122.2 L260.8,117.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M260.8,117.8 L251,122.2 L265,137.7 L274.9,133.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M124.1,57.9 L114.3,64.5 L128.4,65 L138.2,58.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M138.2,58.4 L128.4,65 L142.5,67.1 L152.3,60.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M152.3,60.5 L142.5,67.1 L156.6,70.9 L166.4,64.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M166.4,64.3 L156.6,70.9 L170.6,76.4 L180.5,69.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M180.5,69.8 L170.6,76.4 L184.7,83.5 L194.6,76.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M194.6,76.9 L184.7,83.5 L198.8,92.3 L208.7,85.7 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M208.7,85.7 L198.8,92.3 L212.9,102.8 L222.8,96.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M222.8,96.2 L212.9,102.8 L227,115 L236.9,108.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M236.9,108.4 L227,115 L241.1,128.8 L251,122.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M251,122.2 L241.1,128.8 L255.2,144.3 L265,137.7 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M114.3,64.5 L104.4,73.4 L118.5,73.9 L128.4,65 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M128.4,65 L118.5,73.9 L132.6,76 L142.5,67.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M142.5,67.1 L132.6,76 L146.7,79.8 L156.6,70.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M156.6,70.9 L146.7,79.8 L160.8,85.3 L170.6,76.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M170.6,76.4 L160.8,85.3 L174.9,92.4 L184.7,83.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M184.7,83.5 L174.9,92.4 L189,101.2 L198.8,92.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M198.8,92.3 L189,101.2 L203,111.7 L212.9,102.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M212.9,102.8 L203,111.7 L217.1,123.9 L227,115 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M227,115 L217.1,123.9 L231.2,137.7 L241.1,128.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M241.1,128.8 L231.2,137.7 L245.3,153.2 L255.2,144.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M104.4,73.4 L94.6,84.6 L108.6,85.1 L118.5,73.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M118.5,73.9 L108.6,85.1 L122.7,87.2 L132.6,76 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M132.6,76 L122.7,87.2 L136.8,91 L146.7,79.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M146.7,79.8 L136.8,91 L150.9,96.5 L160.8,85.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M160.8,85.3 L150.9,96.5 L165,103.6 L174.9,92.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M174.9,92.4 L165,103.6 L179.1,112.4 L189,101.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M189,101.2 L179.1,112.4 L193.2,122.9 L203,111.7 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M203,111.7 L193.2,122.9 L207.3,135 L217.1,123.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M217.1,123.9 L207.3,135 L221.4,148.8 L231.2,137.7 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M231.2,137.7 L221.4,148.8 L235.4,164.3 L245.3,153.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M94.6,84.6 L84.7,98.1 L98.8,98.5 L108.6,85.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M108.6,85.1 L98.8,98.5 L112.9,100.6 L122.7,87.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M122.7,87.2 L112.9,100.6 L127,104.4 L136.8,91 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M136.8,91 L127,104.4 L141,109.9 L150.9,96.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M150.9,96.5 L141,109.9 L155.1,117 L165,103.6 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M165,103.6 L155.1,117 L169.2,125.8 L179.1,112.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M179.1,112.4 L169.2,125.8 L183.3,136.3 L193.2,122.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M193.2,122.9 L183.3,136.3 L197.4,148.5 L207.3,135 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M207.3,135 L197.4,148.5 L211.5,162.3 L221.4,148.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M221.4,148.8 L211.5,162.3 L225.6,177.8 L235.4,164.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M84.7,98.1 L74.8,113.8 L88.9,114.2 L98.8,98.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M98.8,98.5 L88.9,114.2 L103,116.4 L112.9,100.6 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M112.9,100.6 L103,116.4 L117.1,120.2 L127,104.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M127,104.4 L117.1,120.2 L131.2,125.6 L141,109.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M141,109.9 L131.2,125.6 L145.3,132.8 L155.1,117 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M155.1,117 L145.3,132.8 L159.4,141.6 L169.2,125.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M169.2,125.8 L159.4,141.6 L173.4,152.1 L183.3,136.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M183.3,136.3 L173.4,152.1 L187.5,164.2 L197.4,148.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M197.4,148.5 L187.5,164.2 L201.6,178 L211.5,162.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M211.5,162.3 L201.6,178 L215.7,193.5 L225.6,177.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M74.8,113.8 L65,131.8 L79,132.2 L88.9,114.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M88.9,114.2 L79,132.2 L93.1,134.4 L103,116.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M103,116.4 L93.1,134.4 L107.2,138.2 L117.1,120.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M117.1,120.2 L107.2,138.2 L121.3,143.6 L131.2,125.6 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M131.2,125.6 L121.3,143.6 L135.4,150.8 L145.3,132.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M145.3,132.8 L135.4,150.8 L149.5,159.6 L159.4,141.6 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M159.4,141.6 L149.5,159.6 L163.6,170.1 L173.4,152.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M173.4,152.1 L163.6,170.1 L177.7,182.2 L187.5,164.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M187.5,164.2 L177.7,182.2 L191.8,196 L201.6,178 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M201.6,178 L191.8,196 L205.9,211.5 L215.7,193.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M65,131.8 L55.1,152.1 L69.2,152.5 L79,132.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M79,132.2 L69.2,152.5 L83.3,154.7 L93.1,134.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M93.1,134.4 L83.3,154.7 L97.4,158.5 L107.2,138.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M107.2,138.2 L97.4,158.5 L111.4,163.9 L121.3,143.6 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M121.3,143.6 L111.4,163.9 L125.5,171.1 L135.4,150.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M135.4,150.8 L125.5,171.1 L139.6,179.9 L149.5,159.6 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M149.5,159.6 L139.6,179.9 L153.7,190.3 L163.6,170.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M163.6,170.1 L153.7,190.3 L167.8,202.5 L177.7,182.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M177.7,182.2 L167.8,202.5 L181.9,216.3 L191.8,196 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M191.8,196 L181.9,216.3 L196,231.8 L205.9,211.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M55.1,152.1 L45.2,174.6 L59.3,175.1 L69.2,152.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M69.2,152.5 L59.3,175.1 L73.4,177.2 L83.3,154.7 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M83.3,154.7 L73.4,177.2 L87.5,181 L97.4,158.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M97.4,158.5 L87.5,181 L101.6,186.5 L111.4,163.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M111.4,163.9 L101.6,186.5 L115.7,193.6 L125.5,171.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M125.5,171.1 L115.7,193.6 L129.8,202.4 L139.6,179.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M139.6,179.9 L129.8,202.4 L143.9,212.9 L153.7,190.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M153.7,190.3 L143.9,212.9 L157.9,225.1 L167.8,202.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M167.8,202.5 L157.9,225.1 L172,238.9 L181.9,216.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M181.9,216.3 L172,238.9 L186.1,254.4 L196,231.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M439.1,202 L467.3,211.3 L467.3,65.3 L439.1,56 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M439.1,202 L467.3,211.3 L467.3,65.3 L439.1,56 Z" class="fig-band"/>
+<path d="M487.1,198 L467.3,211.3 L467.3,65.3 L487.1,52.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M458.9,42.8 L439.1,56 L467.3,65.3 L487.1,52.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M467.3,211.3 L495.5,220.5 L495.5,71.2 L467.3,62 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M467.3,211.3 L495.5,220.5 L495.5,71.2 L467.3,62 Z" class="fig-band"/>
+<path d="M515.2,207.3 L495.5,220.5 L495.5,71.2 L515.2,58 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M487.1,48.7 L467.3,62 L495.5,71.2 L515.2,58 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M495.5,220.5 L523.7,229.8 L523.7,83.8 L495.5,74.6 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M495.5,220.5 L523.7,229.8 L523.7,83.8 L495.5,74.6 Z" class="fig-band"/>
+<path d="M543.4,216.6 L523.7,229.8 L523.7,83.8 L543.4,70.6 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M515.2,61.3 L495.5,74.6 L523.7,83.8 L543.4,70.6 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M523.7,229.8 L551.9,239.1 L551.9,103.1 L523.7,93.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M523.7,229.8 L551.9,239.1 L551.9,103.1 L523.7,93.8 Z" class="fig-band"/>
+<path d="M571.6,225.8 L551.9,239.1 L551.9,103.1 L571.6,89.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M543.4,80.6 L523.7,93.8 L551.9,103.1 L571.6,89.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M551.9,239.1 L580,248.3 L580,129.1 L551.9,119.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M551.9,239.1 L580,248.3 L580,129.1 L551.9,119.8 Z" class="fig-band"/>
+<path d="M599.8,235.1 L580,248.3 L580,129.1 L599.8,115.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M571.6,106.6 L551.9,119.8 L580,129.1 L599.8,115.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M419.4,215.2 L447.6,224.5 L447.6,76.2 L419.4,67 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M419.4,215.2 L447.6,224.5 L447.6,76.2 L419.4,67 Z" class="fig-band"/>
+<path d="M467.3,211.3 L447.6,224.5 L447.6,76.2 L467.3,63 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M439.1,53.8 L419.4,67 L447.6,76.2 L467.3,63 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M447.6,224.5 L475.8,233.8 L475.8,82.2 L447.6,72.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M447.6,224.5 L475.8,233.8 L475.8,82.2 L447.6,72.9 Z" class="fig-band"/>
+<path d="M495.5,220.5 L475.8,233.8 L475.8,82.2 L495.5,68.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M467.3,59.7 L447.6,72.9 L475.8,82.2 L495.5,68.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M475.8,233.8 L504,243 L504,94.8 L475.8,85.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M475.8,233.8 L504,243 L504,94.8 L475.8,85.5 Z" class="fig-band"/>
+<path d="M523.7,229.8 L504,243 L504,94.8 L523.7,81.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M495.5,72.3 L475.8,85.5 L504,94.8 L523.7,81.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M504,243 L532.1,252.3 L532.1,114.1 L504,104.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M504,243 L532.1,252.3 L532.1,114.1 L504,104.8 Z" class="fig-band"/>
+<path d="M551.9,239.1 L532.1,252.3 L532.1,114.1 L551.9,100.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M523.7,91.6 L504,104.8 L532.1,114.1 L551.9,100.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M532.1,252.3 L560.3,261.5 L560.3,140 L532.1,130.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M532.1,252.3 L560.3,261.5 L560.3,140 L532.1,130.8 Z" class="fig-band"/>
+<path d="M580,248.3 L560.3,261.5 L560.3,140 L580,126.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M551.9,117.5 L532.1,130.8 L560.3,140 L580,126.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M399.7,228.5 L427.9,237.7 L427.9,96.3 L399.7,87 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M399.7,228.5 L427.9,237.7 L427.9,96.3 L399.7,87 Z" class="fig-band"/>
+<path d="M447.6,224.5 L427.9,237.7 L427.9,96.3 L447.6,83.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M419.4,73.8 L399.7,87 L427.9,96.3 L447.6,83.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M427.9,237.7 L456,247 L456,102.2 L427.9,93 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M427.9,237.7 L456,247 L456,102.2 L427.9,93 Z" class="fig-band"/>
+<path d="M475.8,233.8 L456,247 L456,102.2 L475.8,89 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M447.6,79.7 L427.9,93 L456,102.2 L475.8,89 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M456,247 L484.2,256.2 L484.2,114.8 L456,105.6 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M456,247 L484.2,256.2 L484.2,114.8 L456,105.6 Z" class="fig-band"/>
+<path d="M504,243 L484.2,256.2 L484.2,114.8 L504,101.6 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M475.8,92.3 L456,105.6 L484.2,114.8 L504,101.6 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M484.2,256.2 L512.4,265.5 L512.4,134.1 L484.2,124.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M484.2,256.2 L512.4,265.5 L512.4,134.1 L484.2,124.9 Z" class="fig-band"/>
+<path d="M532.1,252.3 L512.4,265.5 L512.4,134.1 L532.1,120.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M504,111.6 L484.2,124.9 L512.4,134.1 L532.1,120.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M512.4,265.5 L540.6,274.8 L540.6,160.1 L512.4,150.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M512.4,265.5 L540.6,274.8 L540.6,160.1 L512.4,150.8 Z" class="fig-band"/>
+<path d="M560.3,261.5 L540.6,274.8 L540.6,160.1 L560.3,146.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M532.1,137.6 L512.4,150.8 L540.6,160.1 L560.3,146.9 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M380,241.7 L408.1,250.9 L408.1,125.5 L380,116.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M380,241.7 L408.1,250.9 L408.1,125.5 L380,116.2 Z" class="fig-band"/>
+<path d="M427.9,237.7 L408.1,250.9 L408.1,125.5 L427.9,112.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M399.7,103 L380,116.2 L408.1,125.5 L427.9,112.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M408.1,250.9 L436.3,260.2 L436.3,131.4 L408.1,122.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M408.1,250.9 L436.3,260.2 L436.3,131.4 L408.1,122.1 Z" class="fig-band"/>
+<path d="M456,247 L436.3,260.2 L436.3,131.4 L456,118.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M427.9,108.9 L408.1,122.1 L436.3,131.4 L456,118.2 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M436.3,260.2 L464.5,269.5 L464.5,144 L436.3,134.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M436.3,260.2 L464.5,269.5 L464.5,144 L436.3,134.8 Z" class="fig-band"/>
+<path d="M484.2,256.2 L464.5,269.5 L464.5,144 L484.2,130.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M456,121.5 L436.3,134.8 L464.5,144 L484.2,130.8 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M464.5,269.5 L492.7,278.7 L492.7,163.3 L464.5,154 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M464.5,269.5 L492.7,278.7 L492.7,163.3 L464.5,154 Z" class="fig-band"/>
+<path d="M512.4,265.5 L492.7,278.7 L492.7,163.3 L512.4,150.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M484.2,140.8 L464.5,154 L492.7,163.3 L512.4,150.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M492.7,278.7 L520.9,288 L520.9,189.3 L492.7,180 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M492.7,278.7 L520.9,288 L520.9,189.3 L492.7,180 Z" class="fig-band"/>
+<path d="M540.6,274.8 L520.9,288 L520.9,189.3 L540.6,176 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M512.4,166.8 L492.7,180 L520.9,189.3 L540.6,176 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M360.2,254.9 L388.4,264.2 L388.4,163.8 L360.2,154.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M360.2,254.9 L388.4,264.2 L388.4,163.8 L360.2,154.5 Z" class="fig-band"/>
+<path d="M408.1,250.9 L388.4,264.2 L388.4,163.8 L408.1,150.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M380,141.3 L360.2,154.5 L388.4,163.8 L408.1,150.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M388.4,264.2 L416.6,273.4 L416.6,169.7 L388.4,160.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M388.4,264.2 L416.6,273.4 L416.6,169.7 L388.4,160.4 Z" class="fig-band"/>
+<path d="M436.3,260.2 L416.6,273.4 L416.6,169.7 L436.3,156.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M408.1,147.2 L388.4,160.4 L416.6,169.7 L436.3,156.5 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M416.6,273.4 L444.8,282.7 L444.8,182.3 L416.6,173 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M416.6,273.4 L444.8,282.7 L444.8,182.3 L416.6,173 Z" class="fig-band"/>
+<path d="M464.5,269.5 L444.8,282.7 L444.8,182.3 L464.5,169.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M436.3,159.8 L416.6,173 L444.8,182.3 L464.5,169.1 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M444.8,282.7 L472.9,292 L472.9,201.6 L444.8,192.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M444.8,282.7 L472.9,292 L472.9,201.6 L444.8,192.3 Z" class="fig-band"/>
+<path d="M492.7,278.7 L472.9,292 L472.9,201.6 L492.7,188.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M464.5,179.1 L444.8,192.3 L472.9,201.6 L492.7,188.4 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M472.9,292 L501.1,301.2 L501.1,227.6 L472.9,218.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M472.9,292 L501.1,301.2 L501.1,227.6 L472.9,218.3 Z" class="fig-band"/>
+<path d="M520.9,288 L501.1,301.2 L501.1,227.6 L520.9,214.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<path d="M492.7,205.1 L472.9,218.3 L501.1,227.6 L520.9,214.3 Z" class="fig-axis" style="fill: var(--bg-background)"/>
+<text x="225" y="34" class="fig-label">z = f(x, y)</text>
+<text x="182.1" y="321.2" text-anchor="middle" class="fig-label fig-it">R</text>
+<text x="497.1" y="321.2" text-anchor="middle" class="fig-label fig-it">R</text>
+</svg>
+                    <figcaption><strong>Figura 2.1.2.</strong> À esquerda, o gráfico de uma função positiva sobre um retângulo. À direita, os
+                        prismas de uma soma de Riemann com $n = m = 5$, com a altura calculada no centro de cada base.</figcaption>
+                </figure>
+
+                <p>Um conjunto $B \subset \mathbb{R}^2$ é <em>limitado</em> se está contido em algum retângulo $R$. Para tratar uma função $f$
+                    definida em $B$, fazemos uma partição de $R$ e atribuímos o valor zero aos pontos de $R$ que estão fora de $B$. Obtemos assim
+                    a <em>extensão por zero</em> de $f$ a $R$,</p>
+                <p>$$ \bar f(x, y) = \begin{cases} f(x, y), & \text{se } (x, y) \in B, \\ 0, & \text{se } (x, y) \notin B. \end{cases} \tag{2.1.1} $$</p>
+
+                <div class="definition-box" id="def-2-1-2">
+                    <p><strong>Definição 2.1.2 (Soma de Riemann).</strong> Sejam $f : B \to \mathbb{R}$, com $B$ limitado, $R$ um retângulo que
+                        contém $B$, $\mathcal{P}$ uma partição de $R$ e $X_{ij}$ um ponto de $R_{ij}$, para cada $i$ e cada $j$. O número</p>
+                    <p>$$ S = \sum_{i=1}^{n} \sum_{j=1}^{m} \bar f(X_{ij})\,\Delta x_i\,\Delta y_j \tag{2.1.2} $$</p>
+                    <p>é a <em>soma de Riemann</em> de $f$ relativa à partição $\mathcal{P}$ e aos pontos $X_{ij}$.</p>
+                </div>
+
+                <p>Mesmo com a partição fixa, a soma pode mudar quando escolhemos outros pontos $X_{ij}$.</p>
+
+                <div class="definition-box exemplo" id="ex-2-1-3">
+                    <p><strong>Exemplo 2.1.3 (Quatro retângulos).</strong> Seja $f(x, y) = x + 2y$ no retângulo $R$ dado por $0 \le x \le 2$ e
+                        $0 \le y \le 1$. Divida cada lado em duas partes iguais e calcule a soma de Riemann escolhendo em cada $R_{ij}$</p>
+                    <p>(a) o vértice inferior esquerdo; (b) o vértice superior direito.</p>
+                    <p><em>Solução.</em> Cada retângulo tem lados $\Delta x = 1$ e $\Delta y = 1/2$ e área $1/2$.</p>
+                    <p>(a) Nos vértices inferiores esquerdos, temos</p>
+                    <p>$$ \begin{aligned} f(0, 0) &= 0, & f(1, 0) &= 1, \\ f(0, \tfrac12) &= 1, & f(1, \tfrac12) &= 2. \end{aligned} $$</p>
+                    <p>Logo $S = (0 + 1 + 1 + 2) \cdot \tfrac12 = 2$.</p>
+                    <p>(b) Nos vértices superiores direitos,</p>
+                    <p>$$ \begin{aligned} f(1, \tfrac12) &= 2, & f(2, \tfrac12) &= 3, \\ f(1, 1) &= 3, & f(2, 1) &= 4. \end{aligned} $$</p>
+                    <p>Agora $S = (2 + 3 + 3 + 4) \cdot \tfrac12 = 6$.</p>
+                    <p>A função cresce com $x$ e com $y$. Em cada retângulo o seu menor valor está no vértice inferior esquerdo e o maior,
+                        no superior direito. Qualquer outra escolha de pontos, com essa partição, dá uma soma entre $2$ e $6$.</p>
+                </div>
+
+                <p>Quanto diminui a diferença entre as duas somas quando aumentamos o número de divisões?</p>
+
+                <div class="definition-box exemplo" id="ex-2-1-4">
+                    <p><strong>Exemplo 2.1.4 (A mesma função com $n^2$ retângulos).</strong> Com $f$ e $R$ do Exemplo 2.1.3, divida cada
+                        lado em $n$ partes iguais e calcule as duas somas em função de $n$. O que acontece quando $n$ cresce?</p>
+                    <p><em>Solução.</em> Agora $\Delta x = 2/n$, $\Delta y = 1/n$ e cada retângulo tem área $2/n^2$. O vértice superior
+                        direito de $R_{ij}$ é $(2i/n,\ j/n)$, onde $f$ vale $2i/n + 2j/n$. Indicando por $S_n$ a soma de Riemann calculada nesses vértices, temos</p>
+                    <p>$$ S_n = \frac{2}{n^2} \sum_{i=1}^{n} \sum_{j=1}^{n} \frac{2(i + j)}{n}
+                        = \frac{4}{n^3} \sum_{i=1}^{n} \sum_{j=1}^{n} (i + j). $$</p>
+                    <p>Na soma dupla, cada valor de $i$ aparece $n$ vezes, e o mesmo ocorre com $j$. Como
+                        $1 + 2 + \cdots + n = n(n + 1)/2$,</p>
+                    <p>$$ \sum_{i=1}^{n} \sum_{j=1}^{n} (i + j) = 2 \cdot n \cdot \frac{n(n + 1)}{2} = n^2 (n + 1). $$</p>
+                    <p>Portanto,</p>
+                    <p>$$ S_n = \frac{4}{n^3} \cdot n^2 (n + 1) = \frac{4(n + 1)}{n} = 4 + \frac{4}{n}. $$</p>
+                    <p>No vértice inferior esquerdo, $i$ e $j$ são trocados por $i - 1$ e $j - 1$. Como $(i - 1) + (j - 1) = i + j - 2$, subtraímos $2$ de cada um dos $n^2$ termos, e a nova soma é</p>
+                    <p>$$ s_n = \frac{4}{n^3} \left[ n^2(n + 1) - 2n^2 \right] = 4 - \frac{4}{n}. $$</p>
+                    <p>Para $n = 2$ voltamos a $6$ e $2$. Quando $n \to \infty$, as duas somas tendem a $4$. Com outra escolha de pontos a
+                        soma fica entre $s_n$ e $S_n$ e, pelo teorema do confronto, também tende a $4$.</p>
+                </div>
+
+                <h2 id="definicao">A integral dupla</h2>
+                <p>No Exemplo 2.1.4 dividimos cada lado em partes iguais. Para definir a integral dupla, exigimos que as somas tendam ao mesmo
+                    número quando $\Delta$ tende a zero, quaisquer que sejam as divisões dos lados e os pontos escolhidos.</p>
+
+                <div class="definition-box" id="def-2-1-5">
+                    <p><strong>Definição 2.1.5 (Integral dupla).</strong> Seja $f : B \to \mathbb{R}$, com $B \subset \mathbb{R}^2$ limitado, e seja
+                        $R$ um retângulo que contém $B$. Dizemos que $f$ é <em>integrável</em> em $B$ se existe um número real $L$ com a seguinte propriedade: para todo $\varepsilon \gt 0$ existe $\delta \gt 0$ tal que</p>
+                    <p>$$ \left| \sum_{i=1}^{n} \sum_{j=1}^{m} \bar f(X_{ij})\,\Delta x_i\,\Delta y_j - L \right| \lt \varepsilon $$</p>
+                    <p>para toda partição de $R$ com $\Delta \lt \delta$ e para toda escolha dos pontos $X_{ij}$. O número $L$ é a
+                        <em>integral dupla</em> de $f$ sobre $B$, e escreve-se</p>
+                    <p>$$ \iint_B f(x, y)\,dx\,dy = \lim_{\Delta \to 0} \sum_{i=1}^{n} \sum_{j=1}^{m} \bar f(X_{ij})\,\Delta x_i\,\Delta y_j.
+                        \tag{2.1.3} $$</p>
+                </div>
+
+                <p>Para cada $\varepsilon$, o mesmo $\delta$ deve servir para todas as partições com $\Delta \lt \delta$ e para todas as escolhas dos
+                    pontos $X_{ij}$.</p>
+                <p>Se $L$ existe, é único. Suponhamos que $L$ e $L'$ satisfaçam a definição. Dado $\varepsilon \gt 0$, tomamos os números
+                    $\delta$ e $\delta'$ correspondentes e uma soma $S$ de uma partição com $\Delta$ menor do que os dois. Então
+                    $|S - L| \lt \varepsilon$ e $|S - L'| \lt \varepsilon$, e</p>
+                <p>$$ |L - L'| \le |L - S| + |S - L'| \lt 2\varepsilon. $$</p>
+                <p>Como $\varepsilon$ é arbitrário, $L = L'$. Também se demonstra que a escolha do retângulo $R$ que contém $B$ não altera a
+                    existência nem o valor da integral, resultado que usaremos sem demonstração.</p>
+                <p>No tópico <a href="[02] - Conteúdo Nulo e Integrabilidade.html">2.2</a> veremos que toda função contínua num retângulo é
+                    integrável. Quando já se sabe que a integral existe, podemos calculá-la com qualquer sequência de partições em que
+                    $\Delta$ tenda a zero. A função $f(x, y) = x + 2y$ do Exemplo 2.1.4 é contínua em $R$, e nas partições daquele exemplo
+                    $\Delta = 2/n$. Como as somas tendem a $4$,</p>
+                <p>$$ \iint_R (x + 2y)\,dx\,dy = 4. $$</p>
+
+                <div class="definition-box exemplo" id="ex-2-1-6">
+                    <p><strong>Exemplo 2.1.6 (Função constante).</strong> (Adaptado do exemplo da seção 2.2 do G3.) Seja $f(x, y) = -3$ no retângulo $R$ dado por $1 \le x \le 5$ e
+                        $-2 \le y \le 1$. Mostre pela definição que $f$ é integrável em $R$ e calcule a integral.</p>
+                    <p><em>Solução.</em> Em toda partição de $R$ temos $f(X_{ij}) = -3$, qualquer que seja o ponto escolhido em $R_{ij}$. Assim,</p>
+                    <p>$$ \sum_{i=1}^{n} \sum_{j=1}^{m} (-3)\,\Delta x_i\,\Delta y_j
+                        = -3 \left( \sum_{i=1}^{n} \Delta x_i \right) \left( \sum_{j=1}^{m} \Delta y_j \right). $$</p>
+                    <p>A soma das larguras é $5 - 1 = 4$, e a das alturas é $1 - (-2) = 3$. Toda soma de Riemann vale, portanto,
+                        $-3 \cdot 4 \cdot 3 = -36$. Com $L = -36$, a diferença na Definição 2.1.5 é zero para toda partição, e podemos tomar
+                        qualquer $\delta \gt 0$. Logo $f$ é integrável e</p>
+                    <p>$$ \iint_R (-3)\,dx\,dy = -36. $$</p>
+                    <p>O gráfico está abaixo do plano $xy$. O bloco compreendido entre os dois tem volume $36$, e a integral é $-36$.</p>
+                </div>
+
+                <h2 id="area-e-volume">Área e volume</h2>
+                <p>Se $f = 1$ em $B$, a parcela correspondente a $R_{ij}$ vale $\Delta x_i\,\Delta y_j$ quando $X_{ij} \in B$ e zero quando
+                    $X_{ij} \notin B$. A soma é a área total dos retângulos cujos pontos escolhidos pertencem a $B$. Um retângulo que atravessa a
+                    fronteira entra inteiro na soma ou fica de fora, conforme o ponto escolhido. Para uma função não negativa, a soma é o volume
+                    total dos prismas construídos sobre esses retângulos. No limite, chegamos às definições de área e de volume.</p>
+
+                <div class="definition-box" id="def-2-1-7">
+                    <p><strong>Definição 2.1.7 (Área e volume).</strong> Seja $B \subset \mathbb{R}^2$ limitado. Se a função constante $1$ é
+                        integrável em $B$, a <em>área</em> de $B$ é</p>
+                    <p>$$ \text{área de } B = \iint_B dx\,dy. $$</p>
+                    <p>Se $f$ é integrável em $B$ e $f \ge 0$, o <em>volume</em> do conjunto $A$ dos pontos $(x, y, z)$ com $(x, y) \in B$ e
+                        $0 \le z \le f(x, y)$ é</p>
+                    <p>$$ \text{volume de } A = \iint_B f(x, y)\,dx\,dy. $$</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-2-1-8">
+                    <p><strong>Exemplo 2.1.8 (Um disco dentro de um quadrado).</strong> Seja $B$ o disco $x^2 + y^2 \le 1$ e
+                        $f(x, y) = 4 - x^2 - y^2$. Escreva a extensão por zero de $f$ ao quadrado $R$ dado por $-1 \le x \le 1$ e
+                        $-1 \le y \le 1$. Em seguida, calcule a soma de Riemann com cada lado de $R$ dividido em quatro partes iguais e
+                        $X_{ij}$ no centro de $R_{ij}$.</p>
+                    <p><em>Solução.</em> A extensão é</p>
+                    <p>$$ \bar f(x, y) = \begin{cases} 4 - x^2 - y^2, & \text{se } x^2 + y^2 \le 1, \\ 0, & \text{se } x^2 + y^2 \gt 1. \end{cases} $$</p>
+                    <p>Na circunferência, $\bar f = 3$. Nos pontos de fora do disco, por mais próximos que estejam da circunferência,
+                        $\bar f = 0$. A extensão é, portanto, descontínua em toda a circunferência.</p>
+                    <p>Os pequenos quadrados têm lado $1/2$ e área $1/4$. As coordenadas dos centros podem ser $\pm\tfrac14$ ou
+                        $\pm\tfrac34$. Como o valor de $\bar f$ só depende de $x^2 + y^2$, os dezesseis centros da
+                        <a href="#fig-2-1-3">Figura 2.1.3</a> se dividem em três grupos:</p>
+                    <ul>
+                        <li>nos quatro pontos $(\pm\tfrac14, \pm\tfrac14)$, $x^2 + y^2 = \tfrac18$ e $\bar f = \tfrac{31}{8}$;</li>
+                        <li>nos oito pontos em que uma coordenada é $\pm\tfrac14$ e a outra é $\pm\tfrac34$, $x^2 + y^2 = \tfrac58$ e
+                            $\bar f = \tfrac{27}{8}$;</li>
+                        <li>nos quatro pontos $(\pm\tfrac34, \pm\tfrac34)$, $x^2 + y^2 = \tfrac98 \gt 1$. Eles estão fora do disco, e
+                            $\bar f = 0$.</li>
+                    </ul>
+                    <p>A soma de Riemann é</p>
+                    <p>$$ S = \left( 4 \cdot \tfrac{31}{8} + 8 \cdot \tfrac{27}{8} + 4 \cdot 0 \right) \cdot \tfrac14
+                        = \tfrac{85}{2} \cdot \tfrac14 = 10{,}625. $$</p>
+                    <p>Esse número aproxima o volume entre o disco e o gráfico de $f$. Com as coordenadas polares, no tópico <a href="../[3] - Mudança de Variáveis na Integral Dupla/[03] - Coordenadas Polares.html">4.3</a>,
+                        será possível calcular o volume exato, $7\pi/2 \approx 10{,}996$. O erro relativo da aproximação é de cerca de
+                        $3{,}4\%$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-2-1-3">
+                    <svg viewBox="0 0 640 312" role="img" aria-label="Figura 2.1.3: disco de raio 1 dentro de um quadrado dividido em dezesseis quadrados; doze centros estão no disco e os quatro dos cantos estão fora">
+<defs><marker id="seta-2-1-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="145" y1="160" x2="500" y2="160" class="fig-axis" marker-end="url(#seta-2-1-3)"/>
+<line x1="320" y1="305" x2="320" y2="12" class="fig-axis" marker-end="url(#seta-2-1-3)"/>
+<text x="490" y="178" class="fig-label fig-it">x</text>
+<text x="304" y="22" class="fig-label fig-it">y</text>
+<circle cx="320" cy="160" r="122" class="fig-band"/>
+<circle cx="320" cy="160" r="122" class="fig-curve"/>
+<rect x="198" y="38" width="244" height="244" class="fig-shape"/>
+<line x1="259" y1="38" x2="259" y2="282" class="fig-axis"/>
+<line x1="198" y1="99" x2="442" y2="99" class="fig-axis"/>
+<line x1="381" y1="38" x2="381" y2="282" class="fig-axis"/>
+<line x1="198" y1="221" x2="442" y2="221" class="fig-axis"/>
+<circle cx="228.5" cy="251.5" r="4" class="fig-shape"/>
+<circle cx="228.5" cy="190.5" r="4" class="fig-arrowhead"/>
+<circle cx="228.5" cy="129.5" r="4" class="fig-arrowhead"/>
+<circle cx="228.5" cy="68.5" r="4" class="fig-shape"/>
+<circle cx="289.5" cy="251.5" r="4" class="fig-arrowhead"/>
+<circle cx="289.5" cy="190.5" r="4" class="fig-arrowhead"/>
+<circle cx="289.5" cy="129.5" r="4" class="fig-arrowhead"/>
+<circle cx="289.5" cy="68.5" r="4" class="fig-arrowhead"/>
+<circle cx="350.5" cy="251.5" r="4" class="fig-arrowhead"/>
+<circle cx="350.5" cy="190.5" r="4" class="fig-arrowhead"/>
+<circle cx="350.5" cy="129.5" r="4" class="fig-arrowhead"/>
+<circle cx="350.5" cy="68.5" r="4" class="fig-arrowhead"/>
+<circle cx="411.5" cy="251.5" r="4" class="fig-shape"/>
+<circle cx="411.5" cy="190.5" r="4" class="fig-arrowhead"/>
+<circle cx="411.5" cy="129.5" r="4" class="fig-arrowhead"/>
+<circle cx="411.5" cy="68.5" r="4" class="fig-shape"/>
+<text x="448" y="177" class="fig-label">1</text>
+<text x="192" y="177" text-anchor="end" class="fig-label">−1</text>
+<text x="452" y="52" class="fig-label fig-it">R</text>
+<text x="364" y="114" class="fig-label fig-it">B</text>
+</svg>
+                    <figcaption><strong>Figura 2.1.3.</strong> O disco do Exemplo 2.1.8 e a partição do quadrado. Os centros marcados com círculos cheios pertencem ao disco. Nos outros quatro, marcados com círculos vazios,
+                        $\bar f = 0$.</figcaption>
+                </figure>
+
+                <p>Nos quadrados que atravessam a circunferência, a parcela é zero se o ponto escolhido está fora do disco. Se está no disco, ela
+                    é $(4 - x^2 - y^2)/4$, um número entre $3/4$ e $1$. A soma depende dessa escolha. A dependência
+                    desaparece no limite, porque a área total dos retângulos que encontram a circunferência tende a zero com $\Delta$ e, como
+                    $0 \le \bar f \le 4$, a contribuição deles para a soma também tende a zero. No próximo tópico veremos que a circunferência é
+                    um conjunto de <em>conteúdo nulo</em> e que relação isso tem com a existência da integral.</p>
+                <p>No tópico <a href="../[2] - Teorema de Fubini/[01] - Fubini em Retângulos.html">3.1</a> uma integral dupla será calculada por
+                    meio de duas integrais de uma variável.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seções 2.1 e 2.2.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Conteúdo Nulo e Integrabilidade.html">2.2 Conteúdo Nulo e Integrabilidade</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="1ª Lista de Exercícios">
@@ -254,6 +731,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#integral-dupla">Somas de Riemann e a Integral Dupla</a></li>
+                    <li><a href="#particao">Partição de um retângulo</a></li>
+                    <li><a href="#soma-de-riemann">Soma de Riemann</a></li>
+                    <li><a href="#definicao">A integral dupla</a></li>
+                    <li><a href="#area-e-volume">Área e volume</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

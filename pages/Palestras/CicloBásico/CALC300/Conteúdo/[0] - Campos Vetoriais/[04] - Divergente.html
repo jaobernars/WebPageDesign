@@ -230,11 +230,297 @@
             <div class="prose">
 
                 <h1 id="divergente">1.4 Divergente</h1>
-                <p class="lead">O divergente mede quanto um campo se espalha a partir de cada ponto: definição, propriedades e as identidades com gradiente e rotacional.</p>
+                <p class="lead">O divergente de um campo de velocidades, a expansão de um fluido e o laplaciano de uma função.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Na <a href="[02] - Campos Vetoriais.html#fig-1-2-1">Figura 1.2.1</a>, as setas do campo $(x, y)$ apontam para longe da
+                    origem. Se elas representam a velocidade de um fluido, de qualquer retângulo de lados paralelos aos eixos sai mais fluido do
+                    que entra, e uma porção de fluido que acompanha o movimento ocupa uma área cada vez maior.</p>
+                <p>Para um campo de velocidades, o divergente mede, em cada ponto, a diferença entre a saída e a entrada de fluido por unidade
+                    de tempo e de área, no plano, ou de volume, no espaço. Como o rotacional do tópico <a href="[03] - Rotacional.html">1.3</a>,
+                    ele é calculado com as derivadas parciais das componentes. Aplicado ao gradiente de uma função, dá outro operador, o
+                    laplaciano.</p>
+
+                <h2 id="definicao">Definição</h2>
+
+                <div class="definition-box" id="def-1-4-1">
+                    <p><strong>Definição 1.4.1 (Divergente).</strong> Seja $\vec F = (F_1, F_2, \ldots, F_n)$ um campo vetorial no
+                        aberto $\Omega \subset \mathbb{R}^n$, cujas componentes têm derivadas parciais em $\Omega$. O
+                        <em>divergente</em> de $\vec F$ é a função $\operatorname{div}\vec F : \Omega \to \mathbb{R}$ dada por</p>
+                    <p>$$ \operatorname{div}\vec F = \frac{\partial F_1}{\partial x_1} + \frac{\partial F_2}{\partial x_2} + \cdots
+                        + \frac{\partial F_n}{\partial x_n}. $$</p>
+                </div>
+
+                <p>Para os campos $\vec F = (P, Q)$, no plano, e $\vec F = (P, Q, R)$, no espaço, temos, respectivamente,</p>
+                <p>$$ \operatorname{div}\vec F = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}, \qquad
+                    \operatorname{div}\vec F = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}
+                    + \frac{\partial R}{\partial z}. \tag{1.4.1} $$</p>
+                <p>Derivamos $P$ em relação a $x$, $Q$ em relação a $y$ e $R$ em relação a $z$, enquanto no rotacional cada componente é
+                    derivada em relação às outras duas variáveis. Também se escreve $\operatorname{div}\vec F = \nabla \cdot \vec F$, e, como no
+                    tópico 1.3, os operadores de derivação atuam sobre as componentes do campo. O divergente é um número em cada ponto, e o
+                    rotacional, um vetor.</p>
+
+                <div class="definition-box exemplo" id="ex-1-4-2">
+                    <p><strong>Exemplo 1.4.2 (Cálculo pela definição).</strong> Calcule o divergente de
+                        $\vec F(x, y, z) = (x^2 y,\ yz,\ xz^2)$ e os seus valores em $(1, -1, 2)$ e em $(1, -1, 0)$.</p>
+                    <p><em>Solução.</em> Derivamos $P = x^2 y$ em relação a $x$, $Q = yz$ em relação a $y$ e $R = xz^2$ em relação a
+                        $z$, e somamos:</p>
+                    <p>$$ \operatorname{div}\vec F = 2xy + z + 2xz. $$</p>
+                    <p>Em $(1, -1, 2)$ o valor é $-2 + 2 + 4 = 4$, e em $(1, -1, 0)$ é $-2 + 0 + 0 = -2$. Se $\vec F$ é a velocidade de um fluido, veremos que esses valores indicam expansão no primeiro ponto e contração no
+                        segundo.</p>
+                </div>
+
+                <h2 id="interpretacao">O que o divergente mede</h2>
+                <p>Seja $\vec v = (P, Q)$, de classe $C^1$, a velocidade de um fluido que escoa no plano. Tomamos um retângulo de centro
+                    $(x_0, y_0)$, largura $h$ e altura $k$ e queremos calcular a diferença entre a área de fluido que sai dele e a que entra,
+                    por unidade de tempo.</p>
+                <p>No lado direito, a componente vertical da velocidade é paralela ao lado, e só a componente horizontal $P$ faz o fluido
+                    atravessá-lo. Se $P \gt 0$, o fluido sai; se $P \lt 0$, entra. Num intervalo de tempo $\Delta t$ pequeno, a largura da faixa de fluido que atravessa o lado, na altura $y$, é aproximadamente
+                    $|P(x_0 + h/2,\ y)|\,\Delta t$. Contamos a saída com sinal positivo e a entrada com
+                    sinal negativo. Com o valor de $P$ no ponto médio de cada lado, a área que passa por unidade de tempo é aproximadamente
+                    $P(x_0 + h/2,\ y_0)\,k$ no lado direito e $-P(x_0 - h/2,\ y_0)\,k$ no esquerdo. A soma é</p>
+                <p>$$ \left[ P\!\left( x_0 + \tfrac{h}{2},\ y_0 \right) - P\!\left( x_0 - \tfrac{h}{2},\ y_0 \right) \right] k
+                    \approx \frac{\partial P}{\partial x}(x_0, y_0)\,h\,k. $$</p>
+                <p>Repetindo a conta nos lados de cima e de baixo, obtemos aproximadamente
+                    $\dfrac{\partial Q}{\partial y}(x_0, y_0)\,h\,k$. Resta dividir pela área $hk$ e fazer $h$ e $k$ tenderem a zero:</p>
+                <p>$$ \begin{aligned} \lim_{h, k \to 0} \frac{\text{saída} - \text{entrada}}{hk} &= \frac{\partial P}{\partial x}(x_0, y_0)
+                    + \frac{\partial Q}{\partial y}(x_0, y_0) \\ &= \operatorname{div}\vec v\,(x_0, y_0), \end{aligned} \tag{1.4.2} $$</p>
+                <p>em que a saída e a entrada são medidas por unidade de tempo. As aproximações não afetam o limite. De fato, fixamos uma altura $y$ e aplicamos
+                    o teorema do valor médio à função $P(x, y)$ na variável $x$. Obtemos</p>
+                <p>$$ P\!\left( x_0 + \tfrac{h}{2},\ y \right) - P\!\left( x_0 - \tfrac{h}{2},\ y \right) = \frac{\partial P}{\partial x}(\xi, y)\,h, $$</p>
+                <p>com $\xi$ entre $x_0 - h/2$ e $x_0 + h/2$. Como $\partial P/\partial x$ é contínua, os valores $\dfrac{\partial P}{\partial x}(\xi, y)$ ficam
+                    próximos de $\dfrac{\partial P}{\partial x}(x_0, y_0)$ em toda a altura do retângulo quando $h$ e $k$ são pequenos. O mesmo vale
+                    para os lados horizontais.</p>
+                <p><strong>O divergente é, portanto, o limite da diferença entre saída e entrada, por unidade de tempo e de área, quando o
+                    retângulo encolhe em torno do ponto.</strong> No espaço usa-se uma caixa e divide-se pelo volume. Um divergente positivo
+                    indica expansão do fluido perto do ponto, e um divergente negativo, contração. Por analogia, diz-se que o ponto se comporta
+                    como uma <em>fonte</em> ou como um <em>sumidouro</em>. O teorema da divergência, que relaciona o divergente numa região com o
+                    fluxo pela fronteira, será demonstrado no plano no tópico <a href="../[7] - Teorema de Green/[03] - Stokes e Divergência no Plano.html">8.3</a> e no espaço no
+                    capítulo 10.</p>
+                <p>Voltemos aos dois campos da Figura 1.2.1:</p>
+                <p>$$ \operatorname{div}\,(x, y) = 1 + 1 = 2, \qquad \operatorname{div}\,(-y, x) = 0 + 0 = 0. $$</p>
+                <p>No primeiro, a conta feita com os lados do retângulo é exata, porque $P = x$ é constante em cada lado vertical e
+                    $Q = y$ em cada lado horizontal. A <a href="#fig-1-4-1">Figura 1.4.1</a> mostra o caso de um quadrado de lado $h$ e
+                    centro $(a, b)$. Os lados verticais contribuem com
+                    $(a + h/2)\,h - (a - h/2)\,h = h^2$, e os horizontais, com mais $h^2$. O total é $2h^2$. Dividindo pela área $h^2$, obtemos $2$,
+                    qualquer que seja a posição do quadrado.</p>
+
+                <figure class="lecture-figure" id="fig-1-4-1">
+                    <svg viewBox="0 0 640 315" role="img" aria-label="Figura 1.4.1: à esquerda, o campo (x, y) com um pequeno quadrado; à direita, o quadrado ampliado, com o que entra pelos lados esquerdo e de baixo e o que sai pelos lados direito e de cima">
+<defs><marker id="seta-1-4-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="8" y1="160" x2="272" y2="160" class="fig-axis" marker-end="url(#seta-1-4-1)"/>
+<line x1="140" y1="305" x2="140" y2="15" class="fig-axis" marker-end="url(#seta-1-4-1)"/>
+<text x="266" y="177" class="fig-label fig-it">x</text>
+<text x="125" y="23" class="fig-label fig-it">y</text>
+<line x1="40" y1="260" x2="18" y2="282" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="40" y1="210" x2="18" y2="221" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="40" y1="160" x2="18" y2="160" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="40" y1="110" x2="18" y2="99" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="40" y1="60" x2="18" y2="38" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="90" y1="260" x2="79" y2="282" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="90" y1="210" x2="79" y2="221" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="90" y1="160" x2="79" y2="160" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="90" y1="110" x2="79" y2="99" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="90" y1="60" x2="79" y2="38" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="140" y1="260" x2="140" y2="282" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="140" y1="210" x2="140" y2="221" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="140" y1="110" x2="140" y2="99" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="140" y1="60" x2="140" y2="38" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="190" y1="260" x2="201" y2="282" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="190" y1="210" x2="201" y2="221" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="190" y1="160" x2="201" y2="160" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="190" y1="110" x2="201" y2="99" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="190" y1="60" x2="201" y2="38" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="240" y1="260" x2="262" y2="282" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="240" y1="210" x2="262" y2="221" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="240" y1="160" x2="262" y2="160" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="240" y1="110" x2="262" y2="99" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="240" y1="60" x2="262" y2="38" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<rect x="205" y="72" width="26" height="26" class="fig-shape"/>
+<line x1="231" y1="72" x2="396" y2="104" class="fig-guide"/>
+<line x1="231" y1="98" x2="396" y2="216" class="fig-guide"/>
+<path d="M396,104 h112 v112 h-112 Z" class="fig-band"/>
+<rect x="396" y="104" width="112" height="112" class="fig-shape"/>
+<circle cx="452" cy="160" r="3" class="fig-arrowhead"/>
+<text x="452" y="180" text-anchor="middle" class="fig-label">(a, b)</text>
+<line x1="508" y1="160" x2="554" y2="160" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="370" y1="160" x2="396" y2="160" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="452" y1="104" x2="452" y2="58" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<line x1="452" y1="242" x2="452" y2="216" class="fig-curve" marker-end="url(#seta-1-4-1)"/>
+<text x="516" y="134" class="fig-label fig-small">sai</text>
+<text x="516" y="149" class="fig-label fig-small">(a + h/2) h</text>
+<text x="388" y="134" text-anchor="end" class="fig-label fig-small">entra</text>
+<text x="388" y="149" text-anchor="end" class="fig-label fig-small">(a − h/2) h</text>
+<text x="464" y="77" class="fig-label fig-small">sai</text>
+<text x="464" y="92" class="fig-label fig-small">(b + h/2) h</text>
+<text x="464" y="234" class="fig-label fig-small">entra</text>
+<text x="464" y="249" class="fig-label fig-small">(b − h/2) h</text>
+</svg>
+                    <figcaption><strong>Figura 1.4.1.</strong> O campo $\vec F(x, y) = (x, y)$ e um quadrado de lado $h$ e centro
+                        $(a, b)$. Na posição desenhada, o fluido entra pela esquerda e por baixo e sai pela direita e por
+                        cima, onde a velocidade é maior. A saída menos a entrada, por unidade de tempo, é $2h^2$.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-1-4-3">
+                    <p><strong>Exemplo 1.4.3 (Variação da área de uma porção de fluido).</strong> Seja $\vec v(x, y) = (x,\ cy)$, em
+                        que $c$ é constante. No instante $t = 0$, uma porção do fluido ocupa o quadrado de vértices $(1, 1)$, $(2, 1)$,
+                        $(2, 2)$ e $(1, 2)$. Calcule a área $A(t)$ ocupada por ela no instante $t$ e compare $A'(t)/A(t)$ com
+                        $\operatorname{div}\vec v$. Para que valor de $c$ a área não muda?</p>
+                    <p><em>Solução.</em> Uma partícula que está em $(x_0, y_0)$ no instante $0$ satisfaz $x' = x$ e $y' = cy$. Resolvendo as duas equações como no
+                        <a href="[02] - Campos Vetoriais.html#ex-1-2-4">Exemplo 1.2.4</a>, obtemos</p>
+                    <p>$$ x(t) = x_0\,e^{t}, \qquad y(t) = y_0\,e^{ct}. $$</p>
+                    <p>Cada abscissa é multiplicada por $e^t$ e cada ordenada, por $e^{ct}$. O quadrado se transforma num
+                        retângulo de lados $2e^t - e^t = e^t$ e $2e^{ct} - e^{ct} = e^{ct}$, de área</p>
+                    <p>$$ A(t) = e^{(1 + c)\,t}. $$</p>
+                    <p>Derivando e dividindo por $A(t)$, obtemos</p>
+                    <p>$$ \frac{A'(t)}{A(t)} = 1 + c = \operatorname{div}\vec v. $$</p>
+                    <p>O divergente coincide com a taxa de variação da área por unidade de área. A igualdade vale aqui para uma porção de
+                        qualquer tamanho porque o divergente é constante. Num campo qualquer, ela vale no limite, para porções cada vez menores.</p>
+                    <p>A área não muda quando $c = -1$, e o campo é $\vec v = (x, -y)$. Nesse caso o comprimento horizontal é multiplicado por
+                        $e^t$ e o vertical por $e^{-t}$, e o produto dos dois fatores é $1$. Para $c = -2$ temos o campo $(x, -2y)$ do
+                        <a href="[02] - Campos Vetoriais.html#ex-1-2-4">Exemplo 1.2.4</a>. O divergente é $-1$, e a área diminui.</p>
+                </div>
+
+                <div class="definition-box aplicacao" id="apl-1-4-4">
+                    <p><strong>Aplicação 1.4.4 (Fluido incompressível e fonte pontual).</strong> Em muitas situações podemos supor que o volume de uma porção de
+                        água não muda durante o movimento. Se não há fonte nem sumidouro, o volume que entra numa região fixa é igual ao que sai
+                        no mesmo intervalo de tempo, e a velocidade satisfaz</p>
+                    <p>$$ \operatorname{div}\vec v = 0. \tag{1.4.3} $$</p>
+                    <p>Essa é a condição de <em>escoamento incompressível</em>. No caso geral, a densidade $\rho$ e a
+                        velocidade $\vec v$ dependem da posição e do tempo. Se são de classe $C^1$ e não há fontes nem sumidouros de massa, a
+                        conservação da massa leva à equação da continuidade,</p>
+                    <p>$$ \operatorname{div}\,(\rho\vec v) + \frac{\partial \rho}{\partial t} = 0, $$</p>
+                    <p>em que o divergente é calculado só em relação às coordenadas espaciais. Quando $\rho$ é constante, ela se reduz a (1.4.3). A
+                        dedução está no tópico <a href="../[11] - Equação da Continuidade/[01] - O Divergente como Fonte e a Equação da Continuidade.html">12.1</a>.</p>
+                    <p>Suponha agora que a água entre por um furo pequeno, na origem, no espaço entre duas placas horizontais muito
+                        próximas, e se espalhe igualmente em todas as direções, num escoamento que não muda com o tempo.
+                        Seja $d$ a distância entre as placas, $V$ a vazão (volume por unidade de tempo) e $v(r)$ a velocidade média, na espessura
+                        da camada, a uma distância $r$ do furo. A água atravessa uma superfície cilíndrica de área $2\pi r d$, e a vazão é a mesma
+                        para todo $r$:</p>
+                    <p>$$ 2\pi r d\,v(r) = V. $$</p>
+                    <p>Com $m = V/d$, o campo no plano é</p>
+                    <p>$$ \vec v(x, y) = \frac{m}{2\pi}\,\frac{(x, y)}{x^2 + y^2}, \qquad (x, y) \ne (0, 0). $$</p>
+                    <p>A velocidade aponta para fora e tem módulo $m/(2\pi r)$, que diminui com a distância. Para calcular o divergente, deixamos
+                        de lado o fator constante $m/(2\pi)$ e derivamos as duas frações:</p>
+                    <p>$$ \begin{aligned} \frac{\partial}{\partial x}\!\left( \frac{x}{x^2 + y^2} \right) &= \frac{y^2 - x^2}{(x^2 + y^2)^2}, \\
+                        \frac{\partial}{\partial y}\!\left( \frac{y}{x^2 + y^2} \right) &= \frac{x^2 - y^2}{(x^2 + y^2)^2}. \end{aligned} $$</p>
+                    <p>A soma é zero. Fora da origem, a água que entra em cada pequena região sai dela com a mesma vazão. Com
+                        $V = 1{,}2 \times 10^{-4}\ \text{m}^3/\text{s}$ e $d = 1{,}0\ \text{cm}$ (valores
+                        ilustrativos), $m = 1{,}2 \times 10^{-2}\ \text{m}^2/\text{s}$, e a $10\ \text{cm}$ do furo a velocidade é
+                        $m/(2\pi r) \approx 1{,}9 \times 10^{-2}\ \text{m/s}$, cerca de $2\ \text{cm/s}$.</p>
+                </div>
+
+                <h2 id="laplaciano">O laplaciano</h2>
+                <p>O gradiente de uma função real $f$ é um campo vetorial. O divergente desse campo é uma função real, chamada laplaciano de
+                    $f$.</p>
+
+                <div class="definition-box" id="def-1-4-5">
+                    <p><strong>Definição 1.4.5 (Laplaciano).</strong> Seja $f : \Omega \to \mathbb{R}$ uma função com derivadas parciais
+                        até a segunda ordem no aberto $\Omega \subset \mathbb{R}^n$. O <em>laplaciano</em> de $f$ é a função</p>
+                    <p>$$ \nabla^2 f = \operatorname{div}\,(\nabla f) = \frac{\partial^2 f}{\partial x_1^2}
+                        + \frac{\partial^2 f}{\partial x_2^2} + \cdots + \frac{\partial^2 f}{\partial x_n^2}. \tag{1.4.4} $$</p>
+                </div>
+
+                <p>A componente de índice $i$ de $\nabla f$ é $\partial f/\partial x_i$. No divergente ela é derivada mais uma vez em relação a
+                    $x_i$, o que dá a segunda igualdade. Se $\vec F = \nabla f$ e $\operatorname{div}\vec F = 0$, a função potencial satisfaz a
+                    <em>equação de Laplace</em>, $\nabla^2 f = 0$. É o caso do potencial gravitacional nas regiões em que não há massa.</p>
+
+                <div class="definition-box exemplo" id="ex-1-4-6">
+                    <p><strong>Exemplo 1.4.6 (Laplaciano de $1/\|X\|$).</strong> Seja $f(X) = 1/\|X\|$, com $X = (x, y, z) \ne (0, 0, 0)$.
+                        Mostre que $\nabla^2 f = 0$.</p>
+                    <p><em>Solução.</em> Escrevemos $r = \|X\| = (x^2 + y^2 + z^2)^{1/2}$. No <a href="[02] - Campos Vetoriais.html#ex-1-2-9">Exemplo 1.2.9</a> vimos que
+                        $\nabla f = -X/r^3$. Para calcular o divergente desse campo, usamos $\partial r/\partial x = x/r$. Na primeira componente,</p>
+                    <p>$$ \begin{aligned} \frac{\partial}{\partial x}\!\left( -x\,r^{-3} \right) &= -r^{-3} + 3x\,r^{-4} \cdot \frac{x}{r} \\
+                        &= -\frac{1}{r^3} + \frac{3x^2}{r^5}. \end{aligned} $$</p>
+                    <p>As outras duas têm a mesma forma, com $y$ e $z$ no lugar de $x$. Somando as três,</p>
+                    <p>$$ \nabla^2 f = -\frac{3}{r^3} + \frac{3\,(x^2 + y^2 + z^2)}{r^5} = -\frac{3}{r^3} + \frac{3r^2}{r^5} = 0. $$</p>
+                    <p>As setas do campo $-X/\|X\|^3$ apontam para a origem e, mesmo assim, o divergente é nulo em todo o domínio. Numa esfera de raio $r$ e centro na origem, o campo aponta para dentro e tem intensidade constante $1/r^2$. Como a
+                        área da esfera é $4\pi r^2$, o fluxo para dentro é $4\pi$, qualquer que seja o raio. Tudo o que entra por uma esfera maior atravessa também a menor, e
+                        nada se perde entre as duas. A origem, que está fora do domínio, funciona como um sumidouro concentrado num ponto.</p>
+                </div>
+
+                <h2 id="regras">Regras de cálculo</h2>
+
+                <div class="definition-box teorema" id="teo-1-4-7">
+                    <p><strong>Teorema 1.4.7 (Soma e produto).</strong> Sejam $\vec F$ e $\vec G$ campos e $\varphi$ uma função real no
+                        aberto $\Omega \subset \mathbb{R}^3$, com derivadas parciais em $\Omega$, e sejam $a$ e $b$ números reais.
+                        Então</p>
+                    <p>$$ \begin{aligned} \operatorname{div}\,(a\vec F + b\,\vec G) &= a\,\operatorname{div}\vec F
+                        + b\,\operatorname{div}\vec G, \\
+                        \operatorname{div}\,(\varphi\vec F) &= \varphi\,\operatorname{div}\vec F + \nabla\varphi \cdot \vec F. \end{aligned} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> A primeira igualdade resulta da linearidade de cada derivada parcial. Para a segunda, seja
+                    $\vec F = (P, Q, R)$. Pela regra do produto,</p>
+                <p>$$ \begin{aligned} \operatorname{div}\,(\varphi\vec F) &= \frac{\partial (\varphi P)}{\partial x}
+                    + \frac{\partial (\varphi Q)}{\partial y} + \frac{\partial (\varphi R)}{\partial z} \\
+                    &= \varphi \left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}
+                    + \frac{\partial R}{\partial z} \right) \\
+                    &\quad + \left( \frac{\partial \varphi}{\partial x}\,P + \frac{\partial \varphi}{\partial y}\,Q
+                    + \frac{\partial \varphi}{\partial z}\,R \right). \end{aligned} $$</p>
+                <p>O primeiro parêntese é $\operatorname{div}\vec F$ e o segundo é o produto escalar $\nabla\varphi \cdot \vec F$.
+                    $\blacksquare$</p>
+
+                <div class="definition-box teorema" id="teo-1-4-8">
+                    <p><strong>Teorema 1.4.8 (Divergente de um rotacional).</strong> Se $\vec F$ é um campo de classe $C^2$ no aberto
+                        $\Omega \subset \mathbb{R}^3$, então</p>
+                    <p>$$ \operatorname{div}\,(\operatorname{rot}\vec F) = 0 \quad \text{em } \Omega. \tag{1.4.5} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Pela definição de divergente e pela fórmula <a href="[03] - Rotacional.html#def-1-3-1">(1.3.1)</a>,</p>
+                <p>$$ \begin{aligned} \operatorname{div}\,(\operatorname{rot}\vec F)
+                    &= \frac{\partial}{\partial x}\!\left( \frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z} \right)
+                    + \frac{\partial}{\partial y}\!\left( \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x} \right) \\
+                    &\quad + \frac{\partial}{\partial z}\!\left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right). \end{aligned} $$</p>
+                <p>Agrupando as derivadas de $R$, de $P$ e de $Q$, obtemos</p>
+                <p>$$ \begin{aligned} &\left( \frac{\partial^2 R}{\partial x\,\partial y} - \frac{\partial^2 R}{\partial y\,\partial x} \right)
+                    + \left( \frac{\partial^2 P}{\partial y\,\partial z} - \frac{\partial^2 P}{\partial z\,\partial y} \right) \\
+                    &\quad + \left( \frac{\partial^2 Q}{\partial z\,\partial x} - \frac{\partial^2 Q}{\partial x\,\partial z} \right). \end{aligned} $$</p>
+                <p>As componentes são de classe $C^2$ e, pelo teorema de Schwarz, cada parêntese é zero. $\blacksquare$</p>
+
+                <p>Se $\operatorname{div}\vec W \ne 0$ em algum ponto, então $\vec W$ não é o rotacional de nenhum campo de classe
+                    $C^2$.</p>
+
+                <div class="definition-box exemplo" id="ex-1-4-9">
+                    <p><strong>Exemplo 1.4.9 (O divergente como teste).</strong> (a) Verifique a igualdade (1.4.5) para
+                        $\vec F(x, y, z) = (yz^2,\ x^2 z,\ xy^2)$. (b) Existe um campo $\vec F$ de classe $C^2$ em $\mathbb{R}^3$ com
+                        $\operatorname{rot}\vec F = (x, y, z)$?</p>
+                    <p><em>Solução.</em> (a) As componentes do rotacional são</p>
+                    <p>$$ \begin{aligned} \frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z} &= 2xy - x^2, \\
+                        \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x} &= 2yz - y^2, \\
+                        \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} &= 2xz - z^2. \end{aligned} $$</p>
+                    <p>Derivando a primeira em relação a $x$, a segunda em relação a $y$ e a terceira em relação a $z$,</p>
+                    <p>$$ \operatorname{div}\,(\operatorname{rot}\vec F) = (2y - 2x) + (2z - 2y) + (2x - 2z) = 0. $$</p>
+                    <p>(b) Não existe. O divergente de $(x, y, z)$ é $1 + 1 + 1 = 3$ e, pelo Teorema 1.4.8, teria de ser $0$.</p>
+                </div>
+
+                
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Operador</th><th>Aplica-se a</th><th>Resultado</th><th>Relação (classe $C^2$)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>$\nabla f$</td><td>função real</td><td>campo vetorial</td><td>$\operatorname{rot}(\nabla f) = \vec 0$, no plano ou no espaço</td></tr>
+                            <tr><td>$\operatorname{rot}\vec F$</td><td>campo vetorial no plano ou no espaço</td><td>vetor de $\mathbb{R}^3$ em cada ponto</td><td>$\operatorname{div}(\operatorname{rot}\vec F) = 0$, no espaço</td></tr>
+                            <tr><td>$\operatorname{div}\vec F$</td><td>campo vetorial</td><td>função real</td><td>$\operatorname{div}(\nabla f) = \nabla^2 f$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="definition-box observacao" id="obs-1-4-10">
+                    <p><strong>Observação 1.4.10 (O que vem depois).</strong> Até aqui estudamos o fluxo em torno de um ponto. Para calcular o fluxo pela fronteira
+                        de uma região inteira, integra-se o divergente sobre a região. No plano isso exige as integrais duplas, assunto do
+                        capítulo 2. No espaço, o teorema de Gauss, no tópico <a href="../[9] - Fluxo e Teorema de Gauss/[02] - Teorema da Divergência.html">10.2</a>, diz que a integral
+                        do divergente numa região é igual ao fluxo do campo, para fora, pela superfície que a limita.</p>
+                </div>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seção 1.4.</li>
+                </ol>
+                <p>A seguir: <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html">1ª Lista de Exercícios</a>. Próximo
+                    tópico: <a href="../[1] - Integrais Duplas/[01] - Somas de Riemann e a Integral Dupla.html">2.1 Somas de Riemann e a
+                        Integral Dupla</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[03] - Rotacional.html" class="page-nav__btn page-nav__btn--prev" title="1.3 Rotacional">
@@ -254,6 +540,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#divergente">Divergente</a></li>
+                    <li><a href="#definicao">Definição</a></li>
+                    <li><a href="#interpretacao">O que o divergente mede</a></li>
+                    <li><a href="#laplaciano">O laplaciano</a></li>
+                    <li><a href="#regras">Regras de cálculo</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
