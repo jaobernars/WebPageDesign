@@ -51,84 +51,53 @@
 [data-theme="light"] .cor-verde, [data-theme="light"] .prose .cor-verde    { color: #16a34a; }
 [data-theme="light"] .cor-cinza, [data-theme="light"] .prose .cor-cinza    { color: #71717a; }
 
-/* Botões Voltar/Avançar no fim de cada tópico e lista: o mesmo botão da página principal
-   (.cta-button em assets/css/style.css), sem a animação de entrada e sem o trilho da seta. */
+/* Botões "Tópico anterior" e "Próximo tópico" no fim de cada tópico e lista: contorno fino,
+   fundo da própria página e seta discreta (modelo escolhido pelo usuário, 25/12/2026). */
 .page-nav {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
     margin-top: 3rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
 }
 
-.page-nav__btn {
-    --cta-azul: #ffffff;   /* fundo do botão */
-    --cta-ink: var(--bg-background);   /* texto e seta: o tom escuro da própria página */
-    position: relative;
-    isolation: isolate;
+.page-nav__btn,
+.prose .page-nav__btn {
     display: inline-flex;
     align-items: center;
-    height: 2.75rem;
-    overflow: hidden;
-    border-radius: 6px;
-    background-color: var(--cta-azul);
-    color: var(--cta-ink);
-    text-decoration: none;
-}
-
-.page-nav__btn--next {
-    margin-left: auto;     /* fica à direita mesmo quando não há Voltar ao lado */
-}
-
-.page-nav__btn:focus-visible {
-    outline: 2px solid var(--text-primary, #f8fafc);
-    outline-offset: 3px;
-}
-
-.page-nav__shade {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: inherit;
-    background: #000;
-    opacity: 0;
-    mix-blend-mode: multiply;
-    pointer-events: none;
-    transition: opacity 0.3s ease-out;
-}
-
-.page-nav__content {
-    position: relative;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 0.375rem 0.5rem 0.375rem 1.5rem;
-}
-
-.page-nav__btn--prev .page-nav__content {
-    padding: 0.375rem 1.5rem 0.375rem 0.5rem;
-}
-
-.page-nav__label {
-    display: block;
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
+    gap: 1.125rem;
+    height: 2.25rem;
+    padding: 0 0.8125rem;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    background-color: var(--bg-background);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
     font-weight: 500;
     line-height: 1;
     white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.page-nav__btn--next {
+    margin-left: auto;     /* fica à direita mesmo quando não há botão ao lado */
+}
+
+.page-nav__btn:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 3px;
 }
 
 .page-nav__icon {
     display: flex;
     flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 6px;
+    color: var(--text-secondary);
+    transition: color 0.15s ease;
 }
 
 .page-nav__btn--prev .page-nav__icon svg {
@@ -136,29 +105,28 @@
 }
 
 @media (hover: hover) {
-    .page-nav__btn:hover .page-nav__shade { opacity: 0.18; }
+    .page-nav__btn:hover,
+    .prose .page-nav__btn:hover {
+        border-color: var(--text-secondary);
+        background-color: var(--hover-bg);
+    }
+
+    .page-nav__btn:hover .page-nav__icon { color: var(--text-primary); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .page-nav__shade { transition: none; }
+    .page-nav__btn, .page-nav__icon { transition: none; }
 }
 
-/* Tema claro: o botão branco sumiria no fundo branco; inverte as cores. */
-[data-theme="light"] .page-nav {
-    border-top-color: var(--border-color, rgba(15, 23, 42, 0.12));
+/* Celular: aproxima a seta do texto para os dois botões caberem na mesma linha. */
+@media (max-width: 480px) {
+    .page-nav { gap: 0.5rem; }
+    .page-nav__btn, .prose .page-nav__btn { gap: 0.625rem; }
 }
 
-[data-theme="light"] .page-nav__btn {
-    --cta-azul: var(--text-primary);   /* tom do texto da página */
-    --cta-ink: var(--bg-background);
+[data-theme="light"] .page-nav__btn:not(:hover) {
+    border-color: #cbd5e1;
 }
-
-[data-theme="light"] .page-nav__shade {
-    background: #fff;
-    mix-blend-mode: normal;
-}
-
-[data-theme="light"] .page-nav__btn:hover .page-nav__shade { opacity: 0.12; }
 
 /* Menu lateral: as listas de exercícios ficam recolhidas e abrem ao clicar em "Listas de Exercícios"
    (já abertas quando a página atual é uma lista). */
