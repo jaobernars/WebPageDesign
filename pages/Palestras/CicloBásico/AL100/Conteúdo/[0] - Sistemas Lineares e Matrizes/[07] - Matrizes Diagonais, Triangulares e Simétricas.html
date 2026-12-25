@@ -218,11 +218,154 @@
             <div class="prose">
 
                 <h1 id="matrizes-especiais">1.7 Matrizes Diagonais, Triangulares e Simétricas</h1>
-                <p class="lead">Matrizes de forma especial, como elas se comportam no produto e na inversão, e o produto AᵀA.</p>
+                <p class="lead" style="color:red">Matrizes de forma especial, como elas se comportam no produto e na inversão, e o produto AᵀA.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">Alguns tipos de matriz aparecem com frequência e têm contas mais simples do que o caso geral. Neste tópico estudamos três: as diagonais, as triangulares e as simétricas. Para cada um, a pergunta é a mesma: o que acontece com o tipo quando multiplicamos duas matrizes ou calculamos uma inversa? Usamos as regras da transposta e da inversa do <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html">tópico 1.4</a>.</p>
+                <p style="color:red">No fim, vemos que toda matriz $A$, mesmo que não seja quadrada, dá origem a duas matrizes simétricas, $A^TA$ e $AA^T$. Todas as matrizes diagonais, triangulares e simétricas são quadradas.</p>
+
+                <h2 id="diagonais">Matrizes diagonais</h2>
+
+                <div class="definition-box" id="def-1-7-1">
+                    <p style="color:red"><strong>Definição 1.7.1 (Matriz diagonal).</strong> Uma matriz quadrada é <em>diagonal</em> quando todas as entradas fora da diagonal principal são nulas:</p>
+                    <p style="color:red">$$ D = \begin{bmatrix} d_1 & 0 & \cdots & 0 \\ 0 & d_2 & \cdots & 0 \\ \vdots & \vdots & & \vdots \\ 0 & 0 & \cdots & d_n \end{bmatrix}. $$</p>
+                </div>
+
+                <p style="color:red">Os números da diagonal também podem ser zero. No produto de duas matrizes diagonais, só sobram os produtos das entradas correspondentes da diagonal. Por isso, para todo inteiro $k \ge 1$,</p>
+                <p style="color:red">$$ D^k = \begin{bmatrix} d_1^k & 0 & \cdots & 0 \\ 0 & d_2^k & \cdots & 0 \\ \vdots & \vdots & & \vdots \\ 0 & 0 & \cdots & d_n^k \end{bmatrix}. \tag{1.7.1} $$</p>
+                <p style="color:red">Se todos os $d_i$ são diferentes de zero, $D$ é invertível e</p>
+                <p style="color:red">$$ D^{-1} = \begin{bmatrix} 1/d_1 & 0 & \cdots & 0 \\ 0 & 1/d_2 & \cdots & 0 \\ \vdots & \vdots & & \vdots \\ 0 & 0 & \cdots & 1/d_n \end{bmatrix}, \tag{1.7.2} $$</p>
+                <p style="color:red">como se verifica multiplicando as duas. Se algum $d_i$ é zero, $D$ tem uma linha nula. Nesse caso, qualquer produto $DB$ também tem uma linha nula, não pode ser igual a $I$, e $D$ é singular.</p>
+                <p style="color:red">Multiplicar por uma matriz diagonal também é simples. No produto $DA$, a linha $i$ de $A$ fica multiplicada por $d_i$. No produto $AD$, a coluna $j$ de $A$ fica multiplicada por $d_j$.</p>
+
+                <div class="definition-box exemplo" id="ex-1-7-2">
+                    <p style="color:red"><strong>Exemplo 1.7.2 (Contas com uma matriz diagonal).</strong> Calcule $D^5$, $D^{-1}$, $DA$ e $AD$ para</p>
+                    <p style="color:red">$$ D = \begin{bmatrix} 2 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & \frac12 \end{bmatrix}, \qquad A = \begin{bmatrix} 1 & 3 & 4 \\ 2 & 5 & 0 \\ 6 & 1 & 2 \end{bmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> Pelas (1.7.1) e (1.7.2),</p>
+                    <p style="color:red">$$ D^5 = \begin{bmatrix} 32 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & \frac{1}{32} \end{bmatrix}, $$</p>
+                    <p style="color:red">$$ D^{-1} = \begin{bmatrix} \frac12 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 2 \end{bmatrix}. $$</p>
+                    <p style="color:red">Para $DA$, multiplicamos as linhas de $A$ por $2$, $-1$ e $\frac12$. Para $AD$, multiplicamos as colunas pelos mesmos números:</p>
+                    <p style="color:red">$$ DA = \begin{bmatrix} 2 & 6 & 8 \\ -2 & -5 & 0 \\ 3 & \frac12 & 1 \end{bmatrix}, $$</p>
+                    <p style="color:red">$$ AD = \begin{bmatrix} 2 & -3 & 2 \\ 4 & -5 & 0 \\ 12 & -1 & 1 \end{bmatrix}. $$</p>
+                </div>
+
+                <h2 id="triangulares">Matrizes triangulares</h2>
+
+                <div class="definition-box" id="def-1-7-3">
+                    <p style="color:red"><strong>Definição 1.7.3 (Matriz triangular).</strong> Seja $A = [a_{ij}]$ uma matriz quadrada. Ela é <em>triangular superior</em> quando todas as entradas abaixo da diagonal principal são nulas, isto é, $a_{ij} = 0$ para $i \gt j$. É <em>triangular inferior</em> quando todas as entradas acima da diagonal são nulas, isto é, $a_{ij} = 0$ para $i \lt j$. Uma matriz é <em>triangular</em> quando é de um dos dois tipos.</p>
+                </div>
+
+                <p style="color:red">As matrizes diagonais são triangulares dos dois tipos ao mesmo tempo. Uma matriz quadrada em forma escalonada também é triangular superior, pois o pivô de cada linha está à direita do pivô da linha de cima e, assim, a linha $i$ começa com pelo menos $i - 1$ zeros.</p>
+
+                <div class="definition-box teorema" id="teo-1-7-4">
+                    <p style="color:red"><strong>Teorema 1.7.4 (Propriedades das matrizes triangulares).</strong> Valem as seguintes afirmações:</p>
+                    <ol type="a">
+                        <li>A transposta de uma matriz triangular inferior é triangular superior, e a de uma triangular superior é triangular inferior.</li>
+                        <li>O produto de duas matrizes triangulares inferiores é triangular inferior, e o de duas triangulares superiores é triangular superior.</li>
+                        <li>Uma matriz triangular é invertível se, e somente se, todas as entradas da diagonal principal são diferentes de zero.</li>
+                        <li>A inversa de uma matriz triangular inferior invertível é triangular inferior, e a de uma triangular superior invertível é triangular superior.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Demonstração de (a) e (b).</em> (a) A transposição troca a entrada da posição $(i, j)$ com a da posição $(j, i)$. As posições acima da diagonal passam para baixo dela, e vice-versa.</p>
+                <p style="color:red">(b) Sejam $A = [a_{ij}]$ e $B = [b_{ij}]$ triangulares inferiores $n \times n$, e seja $C = AB = [c_{ij}]$. Temos de mostrar que $c_{ij} = 0$ quando $i \lt j$. Por definição,</p>
+                <p style="color:red">$$ c_{ij} = \sum_{k=1}^{n} a_{ik}b_{kj}. $$</p>
+                <p style="color:red">Olhamos cada parcela. Se $k \lt j$, a entrada $b_{kj}$ está acima da diagonal de $B$ e é nula. Se $k \ge j$, então $i \lt j \le k$, a entrada $a_{ik}$ está acima da diagonal de $A$ e é nula. Em todas as parcelas há um fator zero, e $c_{ij} = 0$.</p>
+                <p style="color:red">Se $A$ e $B$ são triangulares superiores, usamos a transposta. Temos $(AB)^T = B^TA^T$, e, pela parte (a), $B^T$ e $A^T$ são triangulares inferiores. Pelo que acabamos de provar, $(AB)^T$ é triangular inferior. Logo, $AB$ é triangular superior. $\blacksquare$</p>
+
+                <p style="color:red"><em>Ideia de (c) e (d).</em> Seja $A$ triangular superior com a diagonal sem zeros. Dividimos cada linha pela sua entrada da diagonal, e a matriz fica escalonada, com um pivô em cada linha. A forma reduzida é então $I$, e $A$ é invertível. Se há um zero na diagonal, falta pivô em alguma linha, e $A$ é singular. Quanto à inversa, depois das divisões só precisamos somar a cada linha múltiplos das linhas de baixo. Aplicadas a $I$, essas operações nunca criam uma entrada abaixo da diagonal, e a inversa é triangular superior. O caso inferior sai pela transposta. O próximo exemplo mostra as contas.</p>
+                <p style="color:red">A demonstração de (b) mostra mais uma coisa. Se $i = j$, só a parcela com $k = i$ pode ser diferente de zero, e $c_{ii} = a_{ii}b_{ii}$. A diagonal do produto é o produto das diagonais, entrada por entrada.</p>
+
+                <div class="definition-box exemplo" id="ex-1-7-5">
+                    <p style="color:red"><strong>Exemplo 1.7.5 (Produto e inversa de triangulares).</strong> Calcule $AB$ e $A^{-1}$ para</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 1 & 2 & -1 \\ 0 & 1 & 3 \\ 0 & 0 & 2 \end{bmatrix}, \qquad B = \begin{bmatrix} 2 & 1 & 0 \\ 0 & -1 & 4 \\ 0 & 0 & 1 \end{bmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> O produto é</p>
+                    <p style="color:red">$$ AB = \begin{bmatrix} 2 & -1 & 7 \\ 0 & -1 & 7 \\ 0 & 0 & 2 \end{bmatrix}. $$</p>
+                    <p style="color:red">A entrada $(1, 3)$, por exemplo, é $1\cdot 0 + 2\cdot 4 + (-1)\cdot 1 = 7$. A diagonal do produto é $1\cdot 2 = 2$, $1\cdot(-1) = -1$ e $2\cdot 1 = 2$, como previsto.</p>
+                    <p style="color:red">A diagonal de $A$ não tem zeros, e $A$ é invertível. Partimos de $[A\ |\ I]$. Com $L_3 \leftarrow \frac12L_3$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|ccc} 1 & 2 & -1 & 1 & 0 & 0 \\ 0 & 1 & 3 & 0 & 1 & 0 \\ 0 & 0 & 1 & 0 & 0 & \frac12 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_2 \leftarrow L_2 - 3L_3$ e $L_1 \leftarrow L_1 + L_3$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|ccc} 1 & 2 & 0 & 1 & 0 & \frac12 \\ 0 & 1 & 0 & 0 & 1 & -\frac32 \\ 0 & 0 & 1 & 0 & 0 & \frac12 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_1 \leftarrow L_1 - 2L_2$, a última entrada da primeira linha é $\frac12 + 3 = \frac72$, e</p>
+                    <p style="color:red">$$ A^{-1} = \begin{bmatrix} 1 & -2 & \frac72 \\ 0 & 1 & -\frac32 \\ 0 & 0 & \frac12 \end{bmatrix}. $$</p>
+                    <p style="color:red">A inversa é triangular superior. A sua diagonal é formada pelos inversos dos números da diagonal de $A$.</p>
+                </div>
+
+                <h2 id="simetricas">Matrizes simétricas</h2>
+
+                <div class="definition-box" id="def-1-7-6">
+                    <p style="color:red"><strong>Definição 1.7.6 (Matriz simétrica).</strong> Uma matriz quadrada $A$ é <em>simétrica</em> quando $A^T = A$, isto é, quando $a_{ij} = a_{ji}$ para todos os $i$ e $j$.</p>
+                </div>
+
+                <p style="color:red">Numa matriz simétrica, a diagonal principal funciona como um espelho: cada entrada é igual à que está na posição refletida. Por exemplo, das matrizes</p>
+                <p style="color:red">$$ \begin{bmatrix} 4 & 1 & -3 \\ 1 & 0 & 5 \\ -3 & 5 & 2 \end{bmatrix} \qquad \text{e} \qquad \begin{bmatrix} 1 & 2 \\ 3 & 1 \end{bmatrix}, $$</p>
+                <p style="color:red">a primeira é simétrica e a segunda não. Toda matriz diagonal é simétrica.</p>
+
+                <div class="definition-box teorema" id="teo-1-7-7">
+                    <p style="color:red"><strong>Teorema 1.7.7 (Operações com matrizes simétricas).</strong> Sejam $A$ e $B$ matrizes simétricas de mesmo tamanho e $k$ um escalar. Então:</p>
+                    <ol type="a">
+                        <li>$A^T$, $A + B$, $A - B$ e $kA$ são simétricas;</li>
+                        <li>$AB$ é simétrica se, e somente se, $AB = BA$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> (a) Como $A^T = A$, a transposta é simétrica. Pelas regras do <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-12">Teorema 1.4.12</a>, $(A \pm B)^T = A^T \pm B^T = A \pm B$ e $(kA)^T = kA^T = kA$.</p>
+                <p style="color:red">(b) Temos $(AB)^T = B^TA^T = BA$. Assim, $(AB)^T = AB$ significa exatamente $BA = AB$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-1-7-8">
+                    <p style="color:red"><strong>Exemplo 1.7.8 (Produtos de matrizes simétricas).</strong> Considere as matrizes simétricas</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 1 & 2 \\ 2 & 3 \end{bmatrix}, \quad B = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}, \quad C = \begin{bmatrix} 0 & 1 \\ 1 & 1 \end{bmatrix}. $$</p>
+                    <p style="color:red">Os produtos $AB$ e $AC$ são simétricos?</p>
+                    <p style="color:red"><em>Solução.</em> Para $A$ e $B$,</p>
+                    <p style="color:red">$$ AB = \begin{bmatrix} 1 & 4 \\ 2 & 6 \end{bmatrix}, \qquad BA = \begin{bmatrix} 1 & 2 \\ 4 & 6 \end{bmatrix}. $$</p>
+                    <p style="color:red">O produto $AB$ não é simétrico, e de fato $AB \ne BA$. Para $A$ e $C$,</p>
+                    <p style="color:red">$$ AC = \begin{bmatrix} 2 & 3 \\ 3 & 5 \end{bmatrix} = CA. $$</p>
+                    <p style="color:red">Essas duas matrizes comutam, e o produto é simétrico.</p>
+                </div>
+
+                <p style="color:red">Uma matriz simétrica pode ser singular, como a matriz nula. Quando é invertível, a inversa também é simétrica.</p>
+
+                <div class="definition-box teorema" id="teo-1-7-9">
+                    <p style="color:red"><strong>Teorema 1.7.9 (Inversa de uma matriz simétrica).</strong> Se $A$ é simétrica e invertível, então $A^{-1}$ é simétrica.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Pelo <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-13">Teorema 1.4.13</a>, a transposta da inversa é a inversa da transposta. Como $A^T = A$,</p>
+                <p style="color:red">$$ (A^{-1})^T = (A^T)^{-1} = A^{-1}. \qquad \blacksquare $$</p>
+
+                <h2 id="ata-e-aat">As matrizes $A^TA$ e $AA^T$</h2>
+
+                <p style="color:red">Seja $A$ uma matriz $m \times n$. A transposta é $n \times m$, e os dois produtos com $A$ existem: $A^TA$ é $n \times n$ e $AA^T$ é $m \times m$.</p>
+
+                <div class="definition-box teorema" id="teo-1-7-10">
+                    <p style="color:red"><strong>Teorema 1.7.10 (Os produtos de uma matriz pela sua transposta).</strong> Valem as seguintes afirmações:</p>
+                    <ol type="a">
+                        <li>Para toda matriz $A$, as matrizes $A^TA$ e $AA^T$ são simétricas.</li>
+                        <li>Se $A$ é quadrada e invertível, então $A^TA$ e $AA^T$ são invertíveis.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> (a) A transposta de um produto é o produto das transpostas na ordem inversa, e $(A^T)^T = A$. Então</p>
+                <p style="color:red">$$ \begin{aligned} (A^TA)^T &= A^T(A^T)^T = A^TA, \\ (AA^T)^T &= (A^T)^TA^T = AA^T. \end{aligned} $$</p>
+                <p style="color:red">(b) Se $A$ é invertível, $A^T$ também é, pelo <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-13">Teorema 1.4.13</a>. Os dois produtos têm fatores invertíveis e, pelo <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-9">Teorema 1.4.9</a>, são invertíveis. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-1-7-11">
+                    <p style="color:red"><strong>Exemplo 1.7.11 (Uma matriz $3 \times 2$).</strong> Calcule $A^TA$ e $AA^T$ para</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \\ -1 & 3 \end{bmatrix} $$</p>
+                    <p style="color:red">e diga se são invertíveis.</p>
+                    <p style="color:red"><em>Solução.</em> O primeiro produto é $2 \times 2$:</p>
+                    <p style="color:red">$$ A^TA = \begin{bmatrix} 1 & 0 & -1 \\ 2 & 1 & 3 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 0 & 1 \\ -1 & 3 \end{bmatrix} = \begin{bmatrix} 2 & -1 \\ -1 & 14 \end{bmatrix}. $$</p>
+                    <p style="color:red">O segundo é $3 \times 3$:</p>
+                    <p style="color:red">$$ AA^T = \begin{bmatrix} 1 & 2 \\ 0 & 1 \\ -1 & 3 \end{bmatrix} \begin{bmatrix} 1 & 0 & -1 \\ 2 & 1 & 3 \end{bmatrix} = \begin{bmatrix} 5 & 2 & 5 \\ 2 & 1 & 3 \\ 5 & 3 & 10 \end{bmatrix}. $$</p>
+                    <p style="color:red">Os dois são simétricos. Pelo <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-7">Teorema 1.4.7</a>, $A^TA$ é invertível, pois $2\cdot 14 - (-1)(-1) = 27 \ne 0$.</p>
+                    <p style="color:red">Já $AA^T$ é singular, e podemos ver isso sem contas. O sistema $A^T\mathbf{x} = \mathbf{0}$ tem duas equações e três incógnitas. Pelo <a href="[02] - Eliminação Gaussiana.html#teo-1-2-9">Teorema 1.2.9</a>, ele tem uma solução $\mathbf{x} \ne \mathbf{0}$. Para essa solução, $AA^T\mathbf{x} = A\mathbf{0} = \mathbf{0}$. O sistema homogêneo de matriz $AA^T$ tem uma solução não trivial e, pelo <a href="[06] - Sistemas Lineares e Matrizes Invertíveis.html#teo-1-6-8">Teorema 1.6.8</a>, $AA^T$ não é invertível.</p>
+                </div>
+
+                <p style="color:red">Na diagonal de $A^TA$ ficam as somas dos quadrados das entradas de cada coluna de $A$. No exemplo, $1 + 0 + 1 = 2$ e $4 + 1 + 9 = 14$. Essa matriz volta no <a href="../[6] - Espaços com Produto Interno/[04] - Melhor Aproximação e Mínimos Quadrados.html">tópico 7.4</a>, no método dos mínimos quadrados, e as matrizes simétricas são o assunto do <a href="../[7] - Diagonalização e Formas Quadráticas/[02] - Diagonalização Ortogonal.html">tópico 8.2</a>. As triangulares voltam já no próximo capítulo, porque o seu determinante é imediato.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 1.7.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html">1ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[06] - Sistemas Lineares e Matrizes Invertíveis.html" class="page-nav__btn page-nav__btn--prev" title="1.6 Sistemas Lineares e Matrizes Invertíveis">
@@ -240,6 +383,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#matrizes-especiais">Matrizes Diagonais, Triangulares e Simétricas</a></li>
+                    <li><a href="#diagonais">Matrizes diagonais</a></li>
+                    <li><a href="#triangulares">Matrizes triangulares</a></li>
+                    <li><a href="#simetricas">Matrizes simétricas</a></li>
+                    <li><a href="#ata-e-aat">As matrizes $A^TA$ e $AA^T$</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

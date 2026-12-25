@@ -218,11 +218,160 @@
             <div class="prose">
 
                 <h1 id="sistemas-e-invertibilidade">1.6 Sistemas Lineares e Matrizes Invertíveis</h1>
-                <p class="lead">Por que um sistema linear não pode ter exatamente duas soluções, e as afirmações equivalentes à invertibilidade de uma matriz.</p>
+                <p class="lead" style="color:red">Por que um sistema linear não pode ter exatamente duas soluções, e as afirmações equivalentes à invertibilidade de uma matriz.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">No <a href="[05] - Matrizes Elementares e o Cálculo da Inversa.html">tópico 1.5</a>, aprendemos a calcular a inversa de uma matriz. Aqui usamos a inversa para resolver sistemas lineares com o mesmo número de equações e de incógnitas. Também pagamos uma dívida do <a href="[01] - Sistemas de Equações Lineares.html#teo-1-1-5">Teorema 1.1.5</a>, que enunciamos sem demonstração: um sistema linear tem nenhuma, uma ou infinitas soluções.</p>
+                <p style="color:red">Depois mostramos que, para uma matriz quadrada, basta conferir um dos produtos $AB = I$ ou $BA = I$, e acrescentamos duas afirmações à lista do <a href="[05] - Matrizes Elementares e o Cálculo da Inversa.html#teo-1-5-6">Teorema 1.5.6</a>. No fim, vemos o que fazer quando a matriz de coeficientes é singular.</p>
+
+                <h2 id="numero-de-solucoes">O número de soluções</h2>
+
+                <p style="color:red">Escrevemos o sistema na forma matricial $A\mathbf{x} = \mathbf{b}$, em que $A$ pode ter qualquer tamanho $m \times n$.</p>
+
+                <div class="definition-box teorema" id="teo-1-6-1">
+                    <p style="color:red"><strong>Teorema 1.6.1 (Nenhuma, uma ou infinitas soluções).</strong> Se um sistema linear $A\mathbf{x} = \mathbf{b}$ tem duas soluções distintas, então ele tem infinitas soluções. Portanto, todo sistema linear tem nenhuma solução, exatamente uma ou infinitas.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Sejam $\mathbf{x}_1$ e $\mathbf{x}_2$ duas soluções distintas, e seja $\mathbf{x}_0 = \mathbf{x}_2 - \mathbf{x}_1$. Como as soluções são distintas, $\mathbf{x}_0 \ne \mathbf{0}$. Além disso,</p>
+                <p style="color:red">$$ A\mathbf{x}_0 = A\mathbf{x}_2 - A\mathbf{x}_1 = \mathbf{b} - \mathbf{b} = \mathbf{0}. $$</p>
+                <p style="color:red">Agora seja $t$ um número real qualquer. Então</p>
+                <p style="color:red">$$ A(\mathbf{x}_1 + t\mathbf{x}_0) = A\mathbf{x}_1 + tA\mathbf{x}_0 = \mathbf{b} + t\mathbf{0} = \mathbf{b}, $$</p>
+                <p style="color:red">e $\mathbf{x}_1 + t\mathbf{x}_0$ também é solução. Como $\mathbf{x}_0$ tem alguma entrada diferente de zero, valores diferentes de $t$ dão matrizes diferentes. Há infinitos valores de $t$ e, portanto, infinitas soluções. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-1-6-2">
+                    <p style="color:red"><strong>Exemplo 1.6.2 (De duas soluções para infinitas).</strong> Verifique que $(1, 1, 0)$ e $(2, 0, -1)$ são soluções do sistema</p>
+                    <p style="color:red">$$ \begin{aligned} x + 2y - z &= 3 \\ 2x - y + 3z &= 1 \end{aligned} $$</p>
+                    <p style="color:red">e obtenha outras a partir delas.</p>
+                    <p style="color:red"><em>Solução.</em> Com $(1, 1, 0)$, as equações dão $1 + 2 - 0 = 3$ e $2 - 1 + 0 = 1$. Com $(2, 0, -1)$, dão $2 + 0 + 1 = 3$ e $4 - 0 - 3 = 1$. As duas ênuplas são soluções. A diferença é</p>
+                    <p style="color:red">$$ \mathbf{x}_0 = \begin{bmatrix} 2 \\ 0 \\ -1 \end{bmatrix} - \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 \\ -1 \\ -1 \end{bmatrix}, $$</p>
+                    <p style="color:red">e, pela demonstração do teorema, para todo $t$ é solução</p>
+                    <p style="color:red">$$ \mathbf{x}_1 + t\mathbf{x}_0 = \begin{bmatrix} 1 + t \\ 1 - t \\ -t \end{bmatrix}. $$</p>
+                    <p style="color:red">Com $t = 3$, por exemplo, temos $(4, -2, -3)$. Conferindo, $4 - 4 + 3 = 3$ e $8 + 2 - 9 = 1$.</p>
+                </div>
+
+                <h2 id="solucao-pela-inversa">A solução pela inversa</h2>
+
+                <p style="color:red">Se $a \ne 0$, a equação $ax = b$ tem a única solução $x = a^{-1}b$. Com matrizes vale o mesmo, desde que $A$ seja invertível. Só é preciso cuidar da ordem: $A^{-1}$ multiplica $\mathbf{b}$ pela esquerda.</p>
+
+                <div class="definition-box teorema" id="teo-1-6-3">
+                    <p style="color:red"><strong>Teorema 1.6.3 (Sistema com matriz invertível).</strong> Se $A$ é uma matriz $n \times n$ invertível, então, para toda matriz $\mathbf{b}$ de tamanho $n \times 1$, o sistema $A\mathbf{x} = \mathbf{b}$ tem exatamente uma solução, que é</p>
+                    <p style="color:red">$$ \mathbf{x} = A^{-1}\mathbf{b}. \tag{1.6.1} $$</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Primeiro verificamos que $A^{-1}\mathbf{b}$ é solução: $A(A^{-1}\mathbf{b}) = (AA^{-1})\mathbf{b} = I\mathbf{b} = \mathbf{b}$. Agora seja $\mathbf{x}$ uma solução qualquer. Multiplicamos os dois lados de $A\mathbf{x} = \mathbf{b}$ por $A^{-1}$, à esquerda, e obtemos $\mathbf{x} = A^{-1}\mathbf{b}$. Logo, não há outra solução. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-1-6-4">
+                    <p style="color:red"><strong>Exemplo 1.6.4 (Um sistema resolvido pela inversa).</strong> Resolva</p>
+                    <p style="color:red">$$ \begin{aligned} x + y + z &= 1 \\ 2x + 3y + z &= 2 \\ x - y + 2z &= 4. \end{aligned} $$</p>
+                    <p style="color:red"><em>Solução.</em> A matriz de coeficientes é a do <a href="[05] - Matrizes Elementares e o Cálculo da Inversa.html#ex-1-5-7">Exemplo 1.5.7</a>, e já temos a sua inversa. Pela (1.6.1),</p>
+                    <p style="color:red">$$ \begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} -7 & 3 & 2 \\ 3 & -1 & -1 \\ 5 & -2 & -1 \end{bmatrix} \begin{bmatrix} 1 \\ 2 \\ 4 \end{bmatrix}. $$</p>
+                    <p style="color:red">As três entradas do produto são</p>
+                    <p style="color:red">$$ \begin{aligned} x &= -7 + 6 + 8 = 7, \\ y &= 3 - 2 - 4 = -3, \\ z &= 5 - 4 - 4 = -3. \end{aligned} $$</p>
+                    <p style="color:red">Conferindo nas equações, $7 - 3 - 3 = 1$, $14 - 9 - 3 = 2$ e $7 + 3 - 6 = 4$.</p>
+                </div>
+
+                <p style="color:red">Para resolver um único sistema, a inversa não economiza contas. Calculá-la já exige escalonar $[A\ |\ I]$, enquanto o escalonamento de $[A\ |\ \mathbf{b}]$ dá a solução direto. A fórmula (1.6.1) é útil quando a inversa já é conhecida e nos argumentos gerais.</p>
+                <p style="color:red">Quando temos vários sistemas com a mesma matriz de coeficientes,</p>
+                <p style="color:red">$$ A\mathbf{x} = \mathbf{b}_1, \quad A\mathbf{x} = \mathbf{b}_2, \quad \dots, \quad A\mathbf{x} = \mathbf{b}_k, $$</p>
+                <p style="color:red">as operações do escalonamento são as mesmas em todos. Podemos fazê-las uma só vez, com todas as colunas de constantes na mesma matriz, $[A\ |\ \mathbf{b}_1\ \ \mathbf{b}_2\ \cdots\ \mathbf{b}_k]$. Esse método serve também para uma matriz $A$ singular ou que não seja quadrada.</p>
+
+                <div class="definition-box exemplo" id="ex-1-6-5">
+                    <p style="color:red"><strong>Exemplo 1.6.5 (Dois sistemas de uma vez).</strong> Resolva $A\mathbf{x} = \mathbf{b}_1$ e $A\mathbf{x} = \mathbf{b}_2$ para</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 1 & 2 & 1 \\ 1 & 3 & 2 \\ 2 & 5 & 4 \end{bmatrix}, \quad \mathbf{b}_1 = \begin{bmatrix} 4 \\ 6 \\ 11 \end{bmatrix}, \quad \mathbf{b}_2 = \begin{bmatrix} 3 \\ 5 \\ 11 \end{bmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> Escrevemos as duas colunas de constantes à direita de $A$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|cc} 1 & 2 & 1 & 4 & 3 \\ 1 & 3 & 2 & 6 & 5 \\ 2 & 5 & 4 & 11 & 11 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_2 \leftarrow L_2 - L_1$ e $L_3 \leftarrow L_3 - 2L_1$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|cc} 1 & 2 & 1 & 4 & 3 \\ 0 & 1 & 1 & 2 & 2 \\ 0 & 1 & 2 & 3 & 5 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_3 \leftarrow L_3 - L_2$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|cc} 1 & 2 & 1 & 4 & 3 \\ 0 & 1 & 1 & 2 & 2 \\ 0 & 0 & 1 & 1 & 3 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_2 \leftarrow L_2 - L_3$ e $L_1 \leftarrow L_1 - L_3$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|cc} 1 & 2 & 0 & 3 & 0 \\ 0 & 1 & 0 & 1 & -1 \\ 0 & 0 & 1 & 1 & 3 \end{array}\right]. $$</p>
+                    <p style="color:red">Por fim, com $L_1 \leftarrow L_1 - 2L_2$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|cc} 1 & 0 & 0 & 1 & 2 \\ 0 & 1 & 0 & 1 & -1 \\ 0 & 0 & 1 & 1 & 3 \end{array}\right]. $$</p>
+                    <p style="color:red">A quarta coluna é a solução do primeiro sistema, $(1, 1, 1)$, e a quinta é a do segundo, $(2, -1, 3)$.</p>
+                </div>
+
+                <h2 id="um-dos-lados">Basta conferir um dos produtos</h2>
+
+                <p style="color:red">Pela <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html#def-1-4-5">Definição 1.4.5</a>, $B$ é a inversa de $A$ quando $AB = I$ e $BA = I$. Para matrizes quadradas, uma das igualdades implica a outra.</p>
+
+                <div class="definition-box teorema" id="teo-1-6-6">
+                    <p style="color:red"><strong>Teorema 1.6.6 (Uma igualdade é suficiente).</strong> Sejam $A$ e $B$ matrizes $n \times n$.</p>
+                    <ol type="a">
+                        <li>Se $BA = I$, então $A$ é invertível e $B = A^{-1}$.</li>
+                        <li>Se $AB = I$, então $A$ é invertível e $B = A^{-1}$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> (a) Suponha que $BA = I$. Primeiro mostramos que $A$ é invertível. Pelo <a href="[05] - Matrizes Elementares e o Cálculo da Inversa.html#teo-1-5-6">Teorema 1.5.6</a>, basta ver que o sistema $A\mathbf{x} = \mathbf{0}$ só tem a solução trivial. Seja $\mathbf{x}$ uma solução. Multiplicando os dois lados por $B$, à esquerda, temos $BA\mathbf{x} = B\mathbf{0}$, ou seja, $I\mathbf{x} = \mathbf{0}$ e $\mathbf{x} = \mathbf{0}$. Logo, $A^{-1}$ existe. Agora multiplicamos $BA = I$ por $A^{-1}$, à direita:</p>
+                <p style="color:red">$$ B = B(AA^{-1}) = (BA)A^{-1} = IA^{-1} = A^{-1}. $$</p>
+                <p style="color:red">(b) Suponha que $AB = I$. Essa é a hipótese da parte (a) com os papéis de $A$ e $B$ trocados. Concluímos que $B$ é invertível e que $A = B^{-1}$. A inversa de uma matriz invertível também é invertível, e a inversa de $B^{-1}$ é $B$. Portanto, $A$ é invertível e $A^{-1} = B$. $\blacksquare$</p>
+
+                <div class="definition-box observacao" id="obs-1-6-7">
+                    <p style="color:red"><strong>Observação 1.6.7.</strong> O teorema só vale para matrizes quadradas. Por exemplo, para</p>
+                    <p style="color:red">$$ B = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}, \qquad A = \begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 0 \end{bmatrix}, $$</p>
+                    <p style="color:red">temos</p>
+                    <p style="color:red">$$ BA = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}, \qquad AB = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}. $$</p>
+                    <p style="color:red">O primeiro produto é $I_2$, mas o segundo não é $I_3$.</p>
+                </div>
+
+                <h2 id="afirmacoes-equivalentes">Mais afirmações equivalentes</h2>
+
+                <p style="color:red">Acrescentamos ao <a href="[05] - Matrizes Elementares e o Cálculo da Inversa.html#teo-1-5-6">Teorema 1.5.6</a> duas afirmações sobre o sistema $A\mathbf{x} = \mathbf{b}$. As quatro primeiras são as mesmas de antes, na mesma ordem.</p>
+
+                <div class="definition-box teorema" id="teo-1-6-8">
+                    <p style="color:red"><strong>Teorema 1.6.8 (Afirmações equivalentes à invertibilidade).</strong> Seja $A$ uma matriz $n \times n$. São equivalentes:</p>
+                    <ol type="a">
+                        <li>$A$ é invertível;</li>
+                        <li>o sistema $A\mathbf{x} = \mathbf{0}$ só tem a solução trivial;</li>
+                        <li>a forma escalonada reduzida por linhas de $A$ é $I_n$;</li>
+                        <li>$A$ é um produto de matrizes elementares;</li>
+                        <li>o sistema $A\mathbf{x} = \mathbf{b}$ é consistente para toda matriz $\mathbf{b}$ de tamanho $n \times 1$;</li>
+                        <li>o sistema $A\mathbf{x} = \mathbf{b}$ tem exatamente uma solução para toda matriz $\mathbf{b}$ de tamanho $n \times 1$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Já sabemos que (a), (b), (c) e (d) são equivalentes. Basta mostrar que (a) ⇒ (f) ⇒ (e) ⇒ (a).</p>
+                <p style="color:red"><strong>(a) ⇒ (f).</strong> É o Teorema 1.6.3.</p>
+                <p style="color:red"><strong>(f) ⇒ (e).</strong> Se há exatamente uma solução para toda $\mathbf{b}$, há pelo menos uma, e o sistema é consistente.</p>
+                <p style="color:red"><strong>(e) ⇒ (a).</strong> Sejam $\mathbf{e}_1, \dots, \mathbf{e}_n$ as colunas de $I_n$. Pela hipótese, cada sistema $A\mathbf{x} = \mathbf{e}_j$ tem pelo menos uma solução. Escolhemos uma e a chamamos de $\mathbf{c}_j$. Seja $C$ a matriz $n \times n$ de colunas $\mathbf{c}_1, \dots, \mathbf{c}_n$. Pelo <a href="[03] - Matrizes e Operações Matriciais.html#teo-1-3-6">Teorema 1.3.6</a>, as colunas de $AC$ são $A\mathbf{c}_1, \dots, A\mathbf{c}_n$, isto é, $\mathbf{e}_1, \dots, \mathbf{e}_n$. Logo, $AC = I_n$ e, pelo Teorema 1.6.6, $A$ é invertível. $\blacksquare$</p>
+
+                <p style="color:red">Comparando (e) e (f), vemos que, para uma matriz quadrada, a existência de solução para toda $\mathbf{b}$ já garante a unicidade. A lista continuará crescendo, a começar pelo <a href="../[1] - Determinantes/[03] - Propriedades dos Determinantes e Regra de Cramer.html">tópico 2.3</a>, com o determinante.</p>
+                <p style="color:red">No <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-9">Teorema 1.4.9</a>, vimos que o produto de matrizes invertíveis é invertível. A recíproca também vale para matrizes quadradas.</p>
+
+                <div class="definition-box teorema" id="teo-1-6-9">
+                    <p style="color:red"><strong>Teorema 1.6.9 (Fatores de um produto invertível).</strong> Sejam $A$ e $B$ matrizes $n \times n$. Se $AB$ é invertível, então $A$ e $B$ são invertíveis.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Seja $C = (AB)^{-1}$. De $C(AB) = I$ vem $(CA)B = I$ e, pelo Teorema 1.6.6 (a), $B$ é invertível. De $(AB)C = I$ vem $A(BC) = I$ e, pelo Teorema 1.6.6 (b), $A$ é invertível. $\blacksquare$</p>
+
+                <h2 id="consistencia">Quando a matriz é singular</h2>
+
+                <p style="color:red">Se $A$ é singular, a afirmação (e) é falsa: existe alguma $\mathbf{b}$ para a qual $A\mathbf{x} = \mathbf{b}$ não tem solução. Para saber quais $\mathbf{b}$ servem, escalonamos a matriz aumentada com as entradas de $\mathbf{b}$ escritas como letras.</p>
+
+                <div class="definition-box exemplo" id="ex-1-6-10">
+                    <p style="color:red"><strong>Exemplo 1.6.10 (Condição de consistência).</strong> Que condição $b_1$, $b_2$ e $b_3$ devem satisfazer para que o sistema seja consistente?</p>
+                    <p style="color:red">$$ \begin{aligned} x + 2y + z &= b_1 \\ 2x + 5y + 4z &= b_2 \\ x + y - z &= b_3 \end{aligned} $$</p>
+                    <p style="color:red"><em>Solução.</em> A matriz de coeficientes é a matriz singular do <a href="[05] - Matrizes Elementares e o Cálculo da Inversa.html#ex-1-5-8">Exemplo 1.5.8</a>. Com $L_2 \leftarrow L_2 - 2L_1$ e $L_3 \leftarrow L_3 - L_1$, a matriz aumentada fica</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 2 & 1 & b_1 \\ 0 & 1 & 2 & b_2 - 2b_1 \\ 0 & -1 & -2 & b_3 - b_1 \end{array}\right], $$</p>
+                    <p style="color:red">e, com $L_3 \leftarrow L_3 + L_2$,</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 2 & 1 & b_1 \\ 0 & 1 & 2 & b_2 - 2b_1 \\ 0 & 0 & 0 & b_3 + b_2 - 3b_1 \end{array}\right]. $$</p>
+                    <p style="color:red">A última linha é a equação $0 = b_3 + b_2 - 3b_1$. O sistema é consistente se, e somente se,</p>
+                    <p style="color:red">$$ b_3 = 3b_1 - b_2. $$</p>
+                    <p style="color:red">As matrizes $\mathbf{b}$ que servem são, portanto, as da forma</p>
+                    <p style="color:red">$$ \mathbf{b} = \begin{bmatrix} b_1 \\ b_2 \\ 3b_1 - b_2 \end{bmatrix} = b_1\begin{bmatrix} 1 \\ 0 \\ 3 \end{bmatrix} + b_2\begin{bmatrix} 0 \\ 1 \\ -1 \end{bmatrix}, $$</p>
+                    <p style="color:red">com $b_1$ e $b_2$ quaisquer.</p>
+                    <p style="color:red">Vejamos dois casos. Para $\mathbf{b} = (1, 0, 0)$, temos $3b_1 - b_2 = 3 \ne 0$, e o sistema é inconsistente. Para $\mathbf{b} = (1, 1, 2)$, a condição vale, pois $3 - 1 = 2$. As duas primeiras linhas dão $y + 2z = -1$ e $x + 2y + z = 1$. Com $z = t$, obtemos $y = -1 - 2t$ e</p>
+                    <p style="color:red">$$ x = 1 - 2(-1 - 2t) - t = 3 + 3t. $$</p>
+                    <p style="color:red">As soluções são infinitas, uma para cada valor de $t$.</p>
+                </div>
+
+                <p style="color:red">Esse exemplo mostra os dois comportamentos possíveis de uma matriz quadrada singular: conforme $\mathbf{b}$, o sistema tem nenhuma ou infinitas soluções, nunca uma só. De fato, como $A$ é singular, $A\mathbf{x} = \mathbf{0}$ tem uma solução $\mathbf{x}_0 \ne \mathbf{0}$, e somar $\mathbf{x}_0$ a uma solução de $A\mathbf{x} = \mathbf{b}$ dá outra solução. O conjunto das $\mathbf{b}$ para as quais há solução volta no <a href="../[4] - Posto e Transformações Matriciais/[01] - Espaço Linha, Espaço Coluna e Espaço Nulo.html">tópico 5.1</a>, com o nome de espaço coluna de $A$.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 1.6.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="[07] - Matrizes Diagonais, Triangulares e Simétricas.html">1.7 Matrizes Diagonais, Triangulares e Simétricas</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[05] - Matrizes Elementares e o Cálculo da Inversa.html" class="page-nav__btn page-nav__btn--prev" title="1.5 Matrizes Elementares e o Cálculo da Inversa">
@@ -240,6 +389,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#sistemas-e-invertibilidade">Sistemas Lineares e Matrizes Invertíveis</a></li>
+                    <li><a href="#numero-de-solucoes">O número de soluções</a></li>
+                    <li><a href="#solucao-pela-inversa">A solução pela inversa</a></li>
+                    <li><a href="#um-dos-lados">Basta conferir um dos produtos</a></li>
+                    <li><a href="#afirmacoes-equivalentes">Mais afirmações equivalentes</a></li>
+                    <li><a href="#consistencia">Quando a matriz é singular</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

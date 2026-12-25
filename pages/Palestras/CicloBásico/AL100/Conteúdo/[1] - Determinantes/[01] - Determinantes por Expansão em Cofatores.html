@@ -218,11 +218,162 @@
             <div class="prose">
 
                 <h1 id="expansao-em-cofatores">2.1 Determinantes por Expansão em Cofatores</h1>
-                <p class="lead">O determinante definido por menores e cofatores, e o cálculo rápido para matrizes triangulares.</p>
+                <p class="lead" style="color:red">O determinante definido por menores e cofatores, e o cálculo rápido para matrizes triangulares.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">No <a href="../[0] - Sistemas Lineares e Matrizes/[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-7">Teorema 1.4.7</a>, vimos que a matriz</p>
+                <p style="color:red">$$ A = \begin{bmatrix} a & b \\ c & d \end{bmatrix} $$</p>
+                <p style="color:red">é invertível se, e somente se, $ad - bc \ne 0$. Esse número é o <em>determinante</em> de $A$. Neste capítulo associamos um número desse tipo a toda matriz quadrada, de qualquer ordem. No <a href="[03] - Propriedades dos Determinantes e Regra de Cramer.html">tópico 2.3</a>, mostraremos que ele também decide se a matriz é invertível.</p>
+                <p style="color:red">Aqui definimos o determinante e aprendemos a calculá-lo pela definição. O determinante de uma matriz de ordem $n$ é calculado a partir de determinantes de ordem $n - 1$, estes a partir de determinantes de ordem $n - 2$, e assim por diante.</p>
+
+                <h2 id="menores-e-cofatores">Menores e cofatores</h2>
+
+                <p style="color:red">Escrevemos $\det(A)$ ou trocamos os colchetes da matriz por barras verticais. Para uma matriz $1 \times 1$, $\det[a] = a$. Para uma matriz $2 \times 2$,</p>
+                <p style="color:red">$$ \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc. \tag{2.1.1} $$</p>
+                <p style="color:red">As barras não indicam módulo: o determinante pode ser negativo. Para passar às ordens maiores, precisamos de dois números associados a cada posição da matriz.</p>
+
+                <div class="definition-box" id="def-2-1-1">
+                    <p style="color:red"><strong>Definição 2.1.1 (Menor e cofator).</strong> Seja $A$ uma matriz $n \times n$, com $n \ge 2$. O <em>menor</em> da entrada $a_{ij}$, denotado por $M_{ij}$, é o determinante da matriz de ordem $n - 1$ que sobra quando retiramos de $A$ a linha $i$ e a coluna $j$. O <em>cofator</em> da entrada $a_{ij}$ é</p>
+                    <p style="color:red">$$ C_{ij} = (-1)^{i+j}M_{ij}. $$</p>
+                </div>
+
+                <p style="color:red">O cofator é igual ao menor ou ao seu oposto. O sinal $(-1)^{i+j}$ só depende da posição: é positivo no canto superior esquerdo e se alterna a cada passo, na horizontal ou na vertical (<a href="#fig-2-1-1">Figura 2.1.1</a>).</p>
+
+                <figure class="lecture-figure" id="fig-2-1-1">
+                    <svg viewBox="0 0 640 230" role="img" aria-label="Quadro quatro por quatro com os sinais mais e menos alternados como num tabuleiro de xadrez, começando por mais no canto superior esquerdo">
+<rect x="234" y="38" width="40" height="40" rx="4" class="fig-band"/>
+<text x="254" y="64" text-anchor="middle" class="fig-label">+</text>
+<text x="298" y="64" text-anchor="middle" class="fig-label">−</text>
+<rect x="322" y="38" width="40" height="40" rx="4" class="fig-band"/>
+<text x="342" y="64" text-anchor="middle" class="fig-label">+</text>
+<text x="386" y="64" text-anchor="middle" class="fig-label">−</text>
+<text x="254" y="108" text-anchor="middle" class="fig-label">−</text>
+<rect x="278" y="82" width="40" height="40" rx="4" class="fig-band"/>
+<text x="298" y="108" text-anchor="middle" class="fig-label">+</text>
+<text x="342" y="108" text-anchor="middle" class="fig-label">−</text>
+<rect x="366" y="82" width="40" height="40" rx="4" class="fig-band"/>
+<text x="386" y="108" text-anchor="middle" class="fig-label">+</text>
+<rect x="234" y="126" width="40" height="40" rx="4" class="fig-band"/>
+<text x="254" y="152" text-anchor="middle" class="fig-label">+</text>
+<text x="298" y="152" text-anchor="middle" class="fig-label">−</text>
+<rect x="322" y="126" width="40" height="40" rx="4" class="fig-band"/>
+<text x="342" y="152" text-anchor="middle" class="fig-label">+</text>
+<text x="386" y="152" text-anchor="middle" class="fig-label">−</text>
+<text x="254" y="196" text-anchor="middle" class="fig-label">−</text>
+<rect x="278" y="170" width="40" height="40" rx="4" class="fig-band"/>
+<text x="298" y="196" text-anchor="middle" class="fig-label">+</text>
+<text x="342" y="196" text-anchor="middle" class="fig-label">−</text>
+<rect x="366" y="170" width="40" height="40" rx="4" class="fig-band"/>
+<text x="386" y="196" text-anchor="middle" class="fig-label">+</text>
+<path d="M232,32 L224,32 L224,216 L232,216" class="fig-axis"/>
+<path d="M408,32 L416,32 L416,216 L408,216" class="fig-axis"/>
+<text x="254" y="22" text-anchor="middle" class="fig-label fig-small">j = 1</text>
+<text x="212" y="63" text-anchor="end" class="fig-label fig-small">i = 1</text>
+<text x="298" y="22" text-anchor="middle" class="fig-label fig-small">j = 2</text>
+<text x="212" y="107" text-anchor="end" class="fig-label fig-small">i = 2</text>
+<text x="342" y="22" text-anchor="middle" class="fig-label fig-small">j = 3</text>
+<text x="212" y="151" text-anchor="end" class="fig-label fig-small">i = 3</text>
+<text x="386" y="22" text-anchor="middle" class="fig-label fig-small">j = 4</text>
+<text x="212" y="195" text-anchor="end" class="fig-label fig-small">i = 4</text>
+</svg>
+                    <figcaption><strong>Figura 2.1.1.</strong> Os sinais $(-1)^{i+j}$ para uma matriz $4 \times 4$. Eles formam um padrão de tabuleiro de xadrez, e a diagonal principal só tem sinais positivos.</figcaption>
+                </figure>
+
+                <p style="color:red">Por exemplo, para a matriz</p>
+                <p style="color:red">$$ A = \begin{bmatrix} 2 & 1 & 3 \\ 4 & 0 & -1 \\ 1 & 5 & 2 \end{bmatrix}, $$</p>
+                <p style="color:red">o menor de $a_{12} = 1$ é o determinante do que sobra sem a primeira linha e a segunda coluna, e o cofator tem o sinal trocado, porque $1 + 2$ é ímpar:</p>
+                <p style="color:red">$$ M_{12} = \begin{vmatrix} 4 & -1 \\ 1 & 2 \end{vmatrix} = 8 + 1 = 9, \qquad C_{12} = -9. $$</p>
+
+                <h2 id="definicao-do-determinante">O determinante</h2>
+
+                <div class="definition-box" id="def-2-1-2">
+                    <p style="color:red"><strong>Definição 2.1.2 (Determinante).</strong> O determinante de uma matriz $A$ de ordem $n \ge 2$ é a soma dos produtos das entradas da primeira linha pelos seus cofatores:</p>
+                    <p style="color:red">$$ \begin{aligned} \det(A) ={}& a_{11}C_{11} + a_{12}C_{12} \\ & + \cdots + a_{1n}C_{1n}. \end{aligned} \tag{2.1.2} $$</p>
+                </div>
+
+                <p style="color:red">Para $n = 2$, temos $C_{11} = d$ e $C_{12} = -c$, e a (2.1.2) dá $ad - bc$, de acordo com a (2.1.1). A escolha da primeira linha não é importante, como diz o próximo teorema.</p>
+
+                <div class="definition-box teorema" id="teo-2-1-3">
+                    <p style="color:red"><strong>Teorema 2.1.3 (Expansão por qualquer linha ou coluna).</strong> Seja $A$ uma matriz $n \times n$, com $n \ge 2$. Para toda linha $i$ e toda coluna $j$,</p>
+                    <p style="color:red">$$ \begin{aligned} \det(A) &= a_{i1}C_{i1} + a_{i2}C_{i2} + \cdots + a_{in}C_{in}, \\ \det(A) &= a_{1j}C_{1j} + a_{2j}C_{2j} + \cdots + a_{nj}C_{nj}. \end{aligned} $$</p>
+                    <p style="color:red">Essas somas são as <em>expansões em cofatores</em> de $\det(A)$ ao longo da linha $i$ e ao longo da coluna $j$.</p>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> No caso $2 \times 2$, a verificação é direta. Pela segunda linha, por exemplo, $C_{21} = -b$ e $C_{22} = a$, e a soma é $-cb + da = ad - bc$. No caso geral, desenvolvendo todos os menores até o fim, qualquer expansão leva à mesma soma de produtos, cada um com uma entrada de cada linha e de cada coluna, e com o mesmo sinal. A demonstração completa é longa e está na seção 3.6 do livro de Nicholson.</p>
+                <p style="color:red">O teorema permite escolher a linha ou a coluna que dá menos contas. Como cada cofator é multiplicado pela sua entrada, não precisamos calcular os cofatores das entradas nulas. Convém, então, expandir pela linha ou coluna com mais zeros.</p>
+
+                <div class="definition-box exemplo" id="ex-2-1-4">
+                    <p style="color:red"><strong>Exemplo 2.1.4 (Um determinante de ordem 3).</strong> Calcule o determinante da matriz</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 2 & 1 & 3 \\ 4 & 0 & -1 \\ 1 & 5 & 2 \end{bmatrix} $$</p>
+                    <p style="color:red">pela segunda linha e confira pela primeira.</p>
+                    <p style="color:red"><em>Solução.</em> A segunda linha tem um zero. Os sinais das suas posições são $-$, $+$ e $-$:</p>
+                    <p style="color:red">$$ \begin{aligned} \det(A) &= -4\begin{vmatrix} 1 & 3 \\ 5 & 2 \end{vmatrix} + 0 - (-1)\begin{vmatrix} 2 & 1 \\ 1 & 5 \end{vmatrix} \\ &= -4(2 - 15) + (10 - 1) \\ &= 52 + 9 = 61. \end{aligned} $$</p>
+                    <p style="color:red">Pela primeira linha, os sinais são $+$, $-$ e $+$:</p>
+                    <p style="color:red">$$ \begin{aligned} \det(A) &= 2\begin{vmatrix} 0 & -1 \\ 5 & 2 \end{vmatrix} - 1\begin{vmatrix} 4 & -1 \\ 1 & 2 \end{vmatrix} + 3\begin{vmatrix} 4 & 0 \\ 1 & 5 \end{vmatrix} \\ &= 2\cdot 5 - 9 + 3\cdot 20 = 61. \end{aligned} $$</p>
+                </div>
+
+                <div class="definition-box observacao" id="obs-2-1-5">
+                    <p style="color:red"><strong>Observação 2.1.5 (Regra prática para a ordem 3).</strong> Desenvolvendo a (2.1.2) para $n = 3$, obtemos seis produtos:</p>
+                    <p style="color:red">$$ \begin{aligned} \det(A) ={}& a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} \\ & - a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}. \end{aligned} $$</p>
+                    <p style="color:red">Para lembrar, repetimos as duas primeiras colunas à direita da matriz. Os produtos positivos estão nas três diagonais que descem para a direita, e os negativos, nas três que descem para a esquerda. Para a matriz do Exemplo 2.1.4,</p>
+                    <p style="color:red">$$ 0 - 1 + 60 - 0 - (-10) - 8 = 61. $$</p>
+                    <p style="color:red">Essa regra só vale para a ordem $3$. Um determinante de ordem $4$ tem $24$ produtos, e as diagonais dariam só $8$.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-2-1-6">
+                    <p style="color:red"><strong>Exemplo 2.1.6 (Um determinante de ordem 4).</strong> Calcule</p>
+                    <p style="color:red">$$ \begin{vmatrix} 1 & 0 & 2 & 0 \\ 0 & 0 & 4 & 1 \\ 3 & 5 & 1 & 2 \\ 2 & 0 & 1 & 3 \end{vmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> Na segunda coluna, só a entrada da posição $(3, 2)$ é diferente de zero. O sinal dessa posição é $(-1)^{3+2} = -1$. Retiramos a terceira linha e a segunda coluna, e o determinante é</p>
+                    <p style="color:red">$$ -5\begin{vmatrix} 1 & 2 & 0 \\ 0 & 4 & 1 \\ 2 & 1 & 3 \end{vmatrix}. $$</p>
+                    <p style="color:red">Expandimos o determinante de ordem $3$ pela primeira linha:</p>
+                    <p style="color:red">$$ \begin{aligned} 1\begin{vmatrix} 4 & 1 \\ 1 & 3 \end{vmatrix} - 2\begin{vmatrix} 0 & 1 \\ 2 & 3 \end{vmatrix} &= (12 - 1) - 2(0 - 2) \\ &= 11 + 4 = 15. \end{aligned} $$</p>
+                    <p style="color:red">O resultado é $-5\cdot 15 = -75$.</p>
+                </div>
+
+                <h2 id="matrizes-triangulares">O determinante de uma matriz triangular</h2>
+
+                <div class="definition-box teorema" id="teo-2-1-7">
+                    <p style="color:red"><strong>Teorema 2.1.7 (Determinante de uma matriz triangular).</strong> Se $A$ é uma matriz triangular $n \times n$, superior ou inferior, então o seu determinante é o produto das entradas da diagonal principal:</p>
+                    <p style="color:red">$$ \det(A) = a_{11}a_{22}\cdots a_{nn}. $$</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Fazemos o caso triangular inferior, por indução em $n$. Para $n = 1$, $\det[a_{11}] = a_{11}$, e a fórmula vale.</p>
+                <p style="color:red">Suponha que a fórmula vale para matrizes triangulares inferiores de ordem $n - 1$, com $n \ge 2$, e seja $A$ triangular inferior de ordem $n$. Na primeira linha de $A$, só $a_{11}$ pode ser diferente de zero. A expansão por essa linha tem uma única parcela:</p>
+                <p style="color:red">$$ \det(A) = a_{11}C_{11} = a_{11}M_{11}. $$</p>
+                <p style="color:red">O menor $M_{11}$ é o determinante da matriz que sobra sem a primeira linha e a primeira coluna. Essa matriz também é triangular inferior, tem ordem $n - 1$ e a sua diagonal é $a_{22}, \dots, a_{nn}$. Pela hipótese de indução, $M_{11} = a_{22}\cdots a_{nn}$. Logo, $\det(A) = a_{11}a_{22}\cdots a_{nn}$.</p>
+                <p style="color:red">Para uma matriz triangular superior, o argumento é o mesmo, com a expansão pela primeira coluna, permitida pelo Teorema 2.1.3. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-2-1-8">
+                    <p style="color:red"><strong>Exemplo 2.1.8 (Uma matriz triangular de ordem 4).</strong> Calcule</p>
+                    <p style="color:red">$$ \begin{vmatrix} 3 & 7 & -1 & 2 \\ 0 & -2 & 5 & 8 \\ 0 & 0 & 4 & 6 \\ 0 & 0 & 0 & -1 \end{vmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> A matriz é triangular superior. O determinante é $3\cdot(-2)\cdot 4\cdot(-1) = 24$. As entradas acima da diagonal não influem no resultado.</p>
+                </div>
+
+                <p style="color:red">O teorema também concorda com o que sabemos sobre a inversa. Pelo <a href="../[0] - Sistemas Lineares e Matrizes/[07] - Matrizes Diagonais, Triangulares e Simétricas.html#teo-1-7-4">Teorema 1.7.4</a>, uma matriz triangular é invertível quando a diagonal não tem zeros, ou seja, quando o determinante é diferente de zero.</p>
+
+                <h2 id="determinante-com-parametro">Um determinante com parâmetro</h2>
+
+                <p style="color:red">Em muitos problemas, as entradas da matriz dependem de um número desconhecido, e queremos os valores para os quais o determinante se anula. O caso mais importante do curso é o da matriz $A - \lambda I$, obtida subtraindo $\lambda$ de cada entrada da diagonal de $A$.</p>
+
+                <div class="definition-box exemplo" id="ex-2-1-9">
+                    <p style="color:red"><strong>Exemplo 2.1.9 (Os valores de $\lambda$ que anulam $\det(A - \lambda I)$).</strong> Seja</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 2 & 3 \\ 4 & 1 \end{bmatrix}. $$</p>
+                    <p style="color:red">Para quais valores de $\lambda$ temos $\det(A - \lambda I) = 0$? O que isso diz sobre o sistema $A\mathbf{x} = \lambda\mathbf{x}$?</p>
+                    <p style="color:red"><em>Solução.</em> Calculamos</p>
+                    <p style="color:red">$$ \begin{aligned} \det(A - \lambda I) &= \begin{vmatrix} 2 - \lambda & 3 \\ 4 & 1 - \lambda \end{vmatrix} \\ &= (2 - \lambda)(1 - \lambda) - 12 \\ &= \lambda^2 - 3\lambda - 10 \\ &= (\lambda - 5)(\lambda + 2). \end{aligned} $$</p>
+                    <p style="color:red">O determinante se anula para $\lambda = 5$ e $\lambda = -2$.</p>
+                    <p style="color:red">O sistema $A\mathbf{x} = \lambda\mathbf{x}$ é o mesmo que $(A - \lambda I)\mathbf{x} = \mathbf{0}$. Para uma matriz $2 \times 2$, determinante nulo significa matriz singular. Nesses dois valores de $\lambda$, e só neles, há soluções $\mathbf{x} \ne \mathbf{0}$. Para $\lambda = 5$, a primeira equação é $-3x + 3y = 0$, e uma solução é $x = y = 1$. De fato,</p>
+                    <p style="color:red">$$ \begin{bmatrix} 2 & 3 \\ 4 & 1 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 5 \\ 5 \end{bmatrix} = 5\begin{bmatrix} 1 \\ 1 \end{bmatrix}. $$</p>
+                </div>
+
+                <p style="color:red">Os números $5$ e $-2$ são os autovalores de $A$, assunto do <a href="../[5] - Autovalores e Autovetores/[01] - Autovalores e Autovetores.html">tópico 6.1</a>.</p>
+                <p style="color:red">A expansão em cofatores funciona bem para matrizes pequenas ou com muitos zeros. Para uma matriz sem zeros, de ordem $n$, ela leva a uma soma de $n!$ produtos, e $10!$ já passa de três milhões. No próximo tópico, usamos o escalonamento para transformar a matriz numa triangular, cujo determinante já sabemos calcular.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 2.1.</li>
+                    <li>NICHOLSON, W. K. <strong>Linear algebra with applications</strong>. Open ed., version 2019, rev. A. Calgary: Lyryx Learning, 2019. Seção 3.6. (Demonstração do Teorema 2.1.3.)</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="[02] - Determinantes por Redução por Linhas.html">2.2 Determinantes por Redução por Linhas</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="1ª Lista de Exercícios">
@@ -240,6 +391,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#expansao-em-cofatores">Determinantes por Expansão em Cofatores</a></li>
+                    <li><a href="#menores-e-cofatores">Menores e cofatores</a></li>
+                    <li><a href="#definicao-do-determinante">O determinante</a></li>
+                    <li><a href="#matrizes-triangulares">O determinante de uma matriz triangular</a></li>
+                    <li><a href="#determinante-com-parametro">Um determinante com parâmetro</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

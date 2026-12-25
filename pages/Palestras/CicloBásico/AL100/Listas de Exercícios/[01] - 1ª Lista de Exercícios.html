@@ -218,13 +218,120 @@
             <div class="prose">
 
                 <h1 id="lista-1">1ª Lista de Exercícios</h1>
-                <p class="lead">Exercícios do Anton, resolvidos passo a passo, sobre o capítulo 1 — Sistemas Lineares e Matrizes.</p>
+                <p class="lead" style="color:red">Exercícios do Anton, resolvidos passo a passo, sobre o capítulo 1 — Sistemas Lineares e Matrizes.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">Os enunciados são do livro de Anton e Rorres (AR), com a indicação do bloco e do número. As soluções são nossas. O primeiro problema trata das soluções de um sistema (tópico 1.1), o segundo e o terceiro, da eliminação (1.2), e o quarto, do produto de matrizes (1.3). Os Problemas 1.5 e 1.6 são sobre inversas (1.4 e 1.5), o 1.7 usa a forma matricial de um sistema (1.6) e o 1.8, as matrizes simétricas (1.7). O último é uma aplicação à química.</p>
 
                 <h2 id="problemas">Problemas</h2>
 
+                <p id="prb-1-1" style="color:red"><strong>Problema 1.1.</strong> (AR, Exercícios 1.1, n.º 7) Em cada parte, determine se o terno ordenado dado é uma solução do sistema linear</p>
+                <p style="color:red">$$ \begin{aligned} 2x_1 - 4x_2 - x_3 &= 1 \\ x_1 - 3x_2 + x_3 &= 1 \\ 3x_1 - 5x_2 - 3x_3 &= 1 \end{aligned} $$</p>
+                <p style="color:red">(a) $(3, 1, 1)$; (b) $(3, -1, 1)$; (c) $(13, 5, 2)$; (d) $\left(\frac{13}{2}, \frac52, 2\right)$; (e) $(17, 7, 5)$.</p>
+                <p style="color:red"><em>Solução.</em> Substituímos cada terno nas três equações. Para ser solução, ele tem de satisfazer todas.</p>
+                <p style="color:red">(a) Os lados esquerdos são $6 - 4 - 1 = 1$, $3 - 3 + 1 = 1$ e $9 - 5 - 3 = 1$. É solução.</p>
+                <p style="color:red">(b) A primeira equação dá $6 + 4 - 1 = 9 \ne 1$. Não é solução, e não precisamos olhar as outras.</p>
+                <p style="color:red">(c) A primeira equação dá $26 - 20 - 2 = 4 \ne 1$. Não é solução.</p>
+                <p style="color:red">(d) Temos $13 - 10 - 2 = 1$, $\frac{13}{2} - \frac{15}{2} + 2 = 1$ e $\frac{39}{2} - \frac{25}{2} - 6 = 1$. É solução.</p>
+                <p style="color:red">(e) Temos $34 - 28 - 5 = 1$, $17 - 21 + 5 = 1$ e $51 - 35 - 15 = 1$. É solução.</p>
+                <p style="color:red">Encontramos três soluções distintas. Pelo <a href="../Conteúdo/[0] - Sistemas Lineares e Matrizes/[06] - Sistemas Lineares e Matrizes Invertíveis.html#teo-1-6-1">Teorema 1.6.1</a>, o sistema tem infinitas.</p>
+
+                <p id="prb-1-2" style="color:red"><strong>Problema 1.2.</strong> (AR, Exercícios 1.2, n.º 5) Resolva o sistema linear por eliminação de Gauss-Jordan.</p>
+                <p style="color:red">$$ \begin{aligned} x_1 + x_2 + 2x_3 &= 8 \\ -x_1 - 2x_2 + 3x_3 &= 1 \\ 3x_1 - 7x_2 + 4x_3 &= 10 \end{aligned} $$</p>
+                <p style="color:red"><em>Solução.</em> Levamos a matriz aumentada à forma escalonada reduzida. Com $L_2 \leftarrow L_2 + L_1$ e $L_3 \leftarrow L_3 - 3L_1$:</p>
+                <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & 2 & 8 \\ -1 & -2 & 3 & 1 \\ 3 & -7 & 4 & 10 \end{array}\right] \to \left[\begin{array}{ccc|c} 1 & 1 & 2 & 8 \\ 0 & -1 & 5 & 9 \\ 0 & -10 & -2 & -14 \end{array}\right]. $$</p>
+                <p style="color:red">Com $L_2 \leftarrow -L_2$ e depois $L_3 \leftarrow L_3 + 10L_2$:</p>
+                <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & 2 & 8 \\ 0 & 1 & -5 & -9 \\ 0 & 0 & -52 & -104 \end{array}\right]. $$</p>
+                <p style="color:red">Com $L_3 \leftarrow -\frac{1}{52}L_3$, a última linha passa a ser $x_3 = 2$. Usamos essa linha para zerar o resto da terceira coluna, com $L_2 \leftarrow L_2 + 5L_3$ e $L_1 \leftarrow L_1 - 2L_3$:</p>
+                <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & 0 & 4 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 1 & 2 \end{array}\right]. $$</p>
+                <p style="color:red">Por fim, com $L_1 \leftarrow L_1 - L_2$:</p>
+                <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 0 & 0 & 3 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 1 & 2 \end{array}\right]. $$</p>
+                <p style="color:red">A solução é $x_1 = 3$, $x_2 = 1$, $x_3 = 2$. Conferindo, $3 + 1 + 4 = 8$, $-3 - 2 + 6 = 1$ e $9 - 7 + 8 = 10$.</p>
+
+                <p id="prb-1-3" style="color:red"><strong>Problema 1.3.</strong> (AR, Exercícios 1.2, n.º 25) Determine os valores de $a$ com os quais o sistema não tem solução, tem exatamente uma solução ou tem uma infinidade de soluções.</p>
+                <p style="color:red">$$ \begin{aligned} x + 2y - 3z &= 4 \\ 3x - y + 5z &= 2 \\ 4x + y + (a^2 - 14)z &= a + 2 \end{aligned} $$</p>
+                <p style="color:red"><em>Solução.</em> Escalonamos como se $a$ fosse um número conhecido. Com $L_2 \leftarrow L_2 - 3L_1$ e $L_3 \leftarrow L_3 - 4L_1$:</p>
+                <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 2 & -3 & 4 \\ 0 & -7 & 14 & -10 \\ 0 & -7 & a^2 - 2 & a - 14 \end{array}\right]. $$</p>
+                <p style="color:red">Com $L_3 \leftarrow L_3 - L_2$:</p>
+                <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 2 & -3 & 4 \\ 0 & -7 & 14 & -10 \\ 0 & 0 & a^2 - 16 & a - 4 \end{array}\right]. $$</p>
+                <p style="color:red">A última linha é a equação</p>
+                <p style="color:red">$$ (a - 4)(a + 4)z = a - 4. $$</p>
+                <p style="color:red">Temos três casos.</p>
+                <p style="color:red">Se $a = 4$, a equação é $0 = 0$. Sobram duas equações com pivôs em $x$ e $y$, a variável $z$ é livre, e há infinitas soluções.</p>
+                <p style="color:red">Se $a = -4$, a equação é $0 = -8$, e o sistema não tem solução.</p>
+                <p style="color:red">Se $a$ é diferente de $4$ e de $-4$, podemos dividir por $a^2 - 16$ e obtemos $z = \frac{1}{a + 4}$. As outras duas equações determinam $y$ e depois $x$, e há exatamente uma solução.</p>
+
+                <p id="prb-1-4" style="color:red"><strong>Problema 1.4.</strong> (AR, Exercícios 1.3, n.º 10(a)) Usando as matrizes</p>
+                <p style="color:red">$$ A = \begin{bmatrix} 3 & -2 & 7 \\ 6 & 5 & 4 \\ 0 & 4 & 9 \end{bmatrix} \quad \text{e} \quad B = \begin{bmatrix} 6 & -2 & 4 \\ 0 & 1 & 3 \\ 7 & 7 & 5 \end{bmatrix} $$</p>
+                <p style="color:red">do Exercício 7, expresse cada vetor coluna de $AB$ como uma combinação linear dos vetores coluna de $A$.</p>
+                <p style="color:red"><em>Solução.</em> Pelo <a href="../Conteúdo/[0] - Sistemas Lineares e Matrizes/[03] - Matrizes e Operações Matriciais.html#teo-1-3-6">Teorema 1.3.6</a>, a coluna $j$ de $AB$ é $A\mathbf{b}_j$, em que $\mathbf{b}_j$ é a coluna $j$ de $B$. Pelo <a href="../Conteúdo/[0] - Sistemas Lineares e Matrizes/[03] - Matrizes e Operações Matriciais.html#teo-1-3-8">Teorema 1.3.8</a>, esse produto é a combinação das colunas de $A$ com coeficientes iguais às entradas de $\mathbf{b}_j$.</p>
+                <p style="color:red">A primeira coluna de $B$ é $(6, 0, 7)$. A primeira coluna de $AB$ é, então,</p>
+                <p style="color:red">$$ 6\begin{bmatrix} 3 \\ 6 \\ 0 \end{bmatrix} + 0\begin{bmatrix} -2 \\ 5 \\ 4 \end{bmatrix} + 7\begin{bmatrix} 7 \\ 4 \\ 9 \end{bmatrix} = \begin{bmatrix} 67 \\ 64 \\ 63 \end{bmatrix}. $$</p>
+                <p style="color:red">Com a segunda coluna de $B$, $(-2, 1, 7)$, temos a segunda coluna de $AB$:</p>
+                <p style="color:red">$$ -2\begin{bmatrix} 3 \\ 6 \\ 0 \end{bmatrix} + 1\begin{bmatrix} -2 \\ 5 \\ 4 \end{bmatrix} + 7\begin{bmatrix} 7 \\ 4 \\ 9 \end{bmatrix} = \begin{bmatrix} 41 \\ 21 \\ 67 \end{bmatrix}. $$</p>
+                <p style="color:red">Com a terceira, $(4, 3, 5)$, temos a terceira:</p>
+                <p style="color:red">$$ 4\begin{bmatrix} 3 \\ 6 \\ 0 \end{bmatrix} + 3\begin{bmatrix} -2 \\ 5 \\ 4 \end{bmatrix} + 5\begin{bmatrix} 7 \\ 4 \\ 9 \end{bmatrix} = \begin{bmatrix} 41 \\ 59 \\ 57 \end{bmatrix}. $$</p>
+
+                <p id="prb-1-5" style="color:red"><strong>Problema 1.5.</strong> (AR, Exercícios 1.4, n.º 25) Mostre que se $p(x) = x^2 - (a + d)x + (ad - bc)$ e</p>
+                <p style="color:red">$$ A = \begin{bmatrix} a & b \\ c & d \end{bmatrix} $$</p>
+                <p style="color:red">então $p(A) = 0$.</p>
+                <p style="color:red"><em>Solução.</em> No polinômio aplicado a uma matriz, o termo constante multiplica a identidade. Temos de mostrar que</p>
+                <p style="color:red">$$ A^2 - (a + d)A + (ad - bc)I = 0. $$</p>
+                <p style="color:red">Calculamos o quadrado:</p>
+                <p style="color:red">$$ A^2 = \begin{bmatrix} a^2 + bc & ab + bd \\ ac + cd & bc + d^2 \end{bmatrix}. $$</p>
+                <p style="color:red">O segundo termo é</p>
+                <p style="color:red">$$ (a + d)A = \begin{bmatrix} a^2 + ad & ab + bd \\ ac + cd & ad + d^2 \end{bmatrix}. $$</p>
+                <p style="color:red">As entradas fora da diagonal são iguais nas duas matrizes. Na diagonal, as diferenças são $bc - ad$ em ambas as posições. Logo,</p>
+                <p style="color:red">$$ A^2 - (a + d)A = \begin{bmatrix} bc - ad & 0 \\ 0 & bc - ad \end{bmatrix} = -(ad - bc)I. $$</p>
+                <p style="color:red">Somando $(ad - bc)I$, obtemos a matriz nula.</p>
+                <p style="color:red">Se $ad - bc \ne 0$, a igualdade também dá a inversa. Passando $A^2 - (a + d)A$ para o outro lado, temos $A\big[(a + d)I - A\big] = (ad - bc)I$. A matriz $(a + d)I - A$ tem entradas $d$, $-b$, $-c$ e $a$, e recuperamos a fórmula do <a href="../Conteúdo/[0] - Sistemas Lineares e Matrizes/[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-7">Teorema 1.4.7</a>.</p>
+
+                <p id="prb-1-6" style="color:red"><strong>Problema 1.6.</strong> (AR, Exercícios 1.5, n.º 28) Encontre todos os valores de $c$, se houver, com os quais a matriz dada é invertível.</p>
+                <p style="color:red">$$ \begin{bmatrix} c & 1 & 0 \\ 1 & c & 1 \\ 0 & 1 & c \end{bmatrix} $$</p>
+                <p style="color:red"><em>Solução.</em> Uma matriz quadrada é invertível quando a sua forma escalonada tem um pivô em cada linha. Não começamos dividindo a primeira linha por $c$, porque $c$ pode ser zero. Trocamos $L_1 \leftrightarrow L_2$, e o primeiro pivô é $1$:</p>
+                <p style="color:red">$$ \begin{bmatrix} 1 & c & 1 \\ c & 1 & 0 \\ 0 & 1 & c \end{bmatrix}. $$</p>
+                <p style="color:red">Com $L_2 \leftarrow L_2 - cL_1$ e depois $L_2 \leftrightarrow L_3$:</p>
+                <p style="color:red">$$ \begin{bmatrix} 1 & c & 1 \\ 0 & 1 - c^2 & -c \\ 0 & 1 & c \end{bmatrix} \to \begin{bmatrix} 1 & c & 1 \\ 0 & 1 & c \\ 0 & 1 - c^2 & -c \end{bmatrix}. $$</p>
+                <p style="color:red">Com $L_3 \leftarrow L_3 - (1 - c^2)L_2$, a última entrada é $-c - (1 - c^2)c = c^3 - 2c$, e ficamos com</p>
+                <p style="color:red">$$ \begin{bmatrix} 1 & c & 1 \\ 0 & 1 & c \\ 0 & 0 & c(c^2 - 2) \end{bmatrix}. $$</p>
+                <p style="color:red">Essa matriz é triangular superior. Pelo <a href="../Conteúdo/[0] - Sistemas Lineares e Matrizes/[07] - Matrizes Diagonais, Triangulares e Simétricas.html#teo-1-7-4">Teorema 1.7.4</a>, ela é invertível se, e somente se, $c(c^2 - 2) \ne 0$. As operações elementares são multiplicações por matrizes invertíveis e não mudam a invertibilidade. A matriz dada é invertível para todo $c$ diferente de $0$, $\sqrt2$ e $-\sqrt2$.</p>
+
+                <p id="prb-1-7" style="color:red"><strong>Problema 1.7.</strong> (AR, Exercícios 1.6, n.º 23) Sejam $A\mathbf{x} = \mathbf{b}$ um sistema de equações lineares consistente arbitrário e $\mathbf{x}_1$ uma solução fixada. Mostre que qualquer solução do sistema pode ser escrita na forma $\mathbf{x} = \mathbf{x}_1 + \mathbf{x}_0$, em que $\mathbf{x}_0$ é a solução de $A\mathbf{x} = \mathbf{0}$. Mostre, também, que qualquer matriz dessa forma é uma solução.</p>
+                <p style="color:red"><em>Solução.</em> No enunciado, $\mathbf{x}_0$ é uma solução qualquer de $A\mathbf{x} = \mathbf{0}$, que pode ter mais de uma.</p>
+                <p style="color:red">Seja $\mathbf{x}$ uma solução de $A\mathbf{x} = \mathbf{b}$. Definimos $\mathbf{x}_0 = \mathbf{x} - \mathbf{x}_1$. Então $\mathbf{x} = \mathbf{x}_1 + \mathbf{x}_0$ e</p>
+                <p style="color:red">$$ A\mathbf{x}_0 = A\mathbf{x} - A\mathbf{x}_1 = \mathbf{b} - \mathbf{b} = \mathbf{0}, $$</p>
+                <p style="color:red">ou seja, $\mathbf{x}_0$ é solução do sistema homogêneo.</p>
+                <p style="color:red">Para a segunda parte, seja $\mathbf{x}_0$ uma solução de $A\mathbf{x} = \mathbf{0}$. Então</p>
+                <p style="color:red">$$ A(\mathbf{x}_1 + \mathbf{x}_0) = A\mathbf{x}_1 + A\mathbf{x}_0 = \mathbf{b} + \mathbf{0} = \mathbf{b}, $$</p>
+                <p style="color:red">e $\mathbf{x}_1 + \mathbf{x}_0$ é solução de $A\mathbf{x} = \mathbf{b}$.</p>
+                <p style="color:red">Na prática, basta conhecer uma solução do sistema e todas as do sistema homogêneo correspondente para ter todas as soluções.</p>
+
+                <p id="prb-1-8" style="color:red"><strong>Problema 1.8.</strong> (AR, Exercícios 1.7, n.º 33) Prove que se $A^TA = A$, então $A$ é simétrica e $A = A^2$.</p>
+                <p style="color:red"><em>Solução.</em> Para o produto $A^TA$ ser igual a $A$, a matriz $A$ tem de ser quadrada. Pelo <a href="../Conteúdo/[0] - Sistemas Lineares e Matrizes/[07] - Matrizes Diagonais, Triangulares e Simétricas.html#teo-1-7-10">Teorema 1.7.10</a>, $A^TA$ é simétrica. Como $A = A^TA$, a matriz $A$ é simétrica, isto é, $A^T = A$. Substituímos essa igualdade na hipótese:</p>
+                <p style="color:red">$$ A = A^TA = AA = A^2. \qquad \blacksquare $$</p>
+
+                <p id="prb-1-9" style="color:red"><strong>Problema 1.9.</strong> (AR, Exercícios 1.8, n.º 9) Escreva uma equação equilibrada para a reação química dada.</p>
+                <p style="color:red">$$ \text{C}_3\text{H}_8 + \text{O}_2 \to \text{CO}_2 + \text{H}_2\text{O} \quad \text{(queima de propano)} $$</p>
+                <p style="color:red"><em>Solução.</em> Procuramos inteiros positivos $x_1$, $x_2$, $x_3$ e $x_4$, os menores possíveis, tais que</p>
+                <p style="color:red">$$ x_1\,\text{C}_3\text{H}_8 + x_2\,\text{O}_2 \to x_3\,\text{CO}_2 + x_4\,\text{H}_2\text{O} $$</p>
+                <p style="color:red">tenha o mesmo número de átomos de cada elemento nos dois lados. Contamos os átomos de carbono, de hidrogênio e de oxigênio:</p>
+                <p style="color:red">$$ \begin{aligned} 3x_1 &= x_3, \\ 8x_1 &= 2x_4, \\ 2x_2 &= 2x_3 + x_4. \end{aligned} $$</p>
+                <p style="color:red">É um sistema homogêneo com três equações e quatro incógnitas. Pelo <a href="../Conteúdo/[0] - Sistemas Lineares e Matrizes/[02] - Eliminação Gaussiana.html#teo-1-2-9">Teorema 1.2.9</a>, ele tem infinitas soluções. Como o lado direito é nulo, basta escalonar a matriz de coeficientes. Com $L_1 \leftarrow \frac13L_1$ e depois $L_2 \leftarrow L_2 - 8L_1$:</p>
+                <p style="color:red">$$ \begin{bmatrix} 3 & 0 & -1 & 0 \\ 8 & 0 & 0 & -2 \\ 0 & 2 & -2 & -1 \end{bmatrix} \to \begin{bmatrix} 1 & 0 & -\frac13 & 0 \\ 0 & 0 & \frac83 & -2 \\ 0 & 2 & -2 & -1 \end{bmatrix}. $$</p>
+                <p style="color:red">Com $L_2 \leftrightarrow L_3$, e depois $L_2 \leftarrow \frac12L_2$ e $L_3 \leftarrow \frac38L_3$:</p>
+                <p style="color:red">$$ \begin{bmatrix} 1 & 0 & -\frac13 & 0 \\ 0 & 1 & -1 & -\frac12 \\ 0 & 0 & 1 & -\frac34 \end{bmatrix}. $$</p>
+                <p style="color:red">Com $L_2 \leftarrow L_2 + L_3$ e $L_1 \leftarrow L_1 + \frac13L_3$:</p>
+                <p style="color:red">$$ \begin{bmatrix} 1 & 0 & 0 & -\frac14 \\ 0 & 1 & 0 & -\frac54 \\ 0 & 0 & 1 & -\frac34 \end{bmatrix}. $$</p>
+                <p style="color:red">A variável $x_4$ é livre. Com $x_4 = t$, a solução geral é</p>
+                <p style="color:red">$$ x_1 = \frac t4, \quad x_2 = \frac{5t}{4}, \quad x_3 = \frac{3t}{4}, \quad x_4 = t. $$</p>
+                <p style="color:red">O menor $t$ positivo que dá só inteiros é $t = 4$, e obtemos $x_1 = 1$, $x_2 = 5$, $x_3 = 3$ e $x_4 = 4$. A equação equilibrada é</p>
+                <p style="color:red">$$ \text{C}_3\text{H}_8 + 5\,\text{O}_2 \to 3\,\text{CO}_2 + 4\,\text{H}_2\text{O}. $$</p>
+                <p style="color:red">Conferindo, há $3$ átomos de carbono, $8$ de hidrogênio e $10$ de oxigênio em cada lado.</p>
+
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Conjuntos de exercícios 1.1 a 1.8.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="../Conteúdo/[1] - Determinantes/[01] - Determinantes por Expansão em Cofatores.html">2.1 Determinantes por Expansão em Cofatores</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../Conteúdo/[0] - Sistemas Lineares e Matrizes/[07] - Matrizes Diagonais, Triangulares e Simétricas.html" class="page-nav__btn page-nav__btn--prev" title="1.7 Matrizes Diagonais, Triangulares e Simétricas">

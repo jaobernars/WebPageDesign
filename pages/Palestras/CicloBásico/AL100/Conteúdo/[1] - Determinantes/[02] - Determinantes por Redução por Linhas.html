@@ -218,11 +218,138 @@
             <div class="prose">
 
                 <h1 id="determinante-por-reducao">2.2 Determinantes por Redução por Linhas</h1>
-                <p class="lead">Como cada operação elementar com linhas altera o determinante, e o cálculo do determinante por escalonamento.</p>
+                <p class="lead" style="color:red">Como cada operação elementar com linhas altera o determinante, e o cálculo do determinante por escalonamento.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">O <a href="[01] - Determinantes por Expansão em Cofatores.html#teo-2-1-7">Teorema 2.1.7</a> dá o determinante de uma matriz triangular sem esforço. O escalonamento, por sua vez, leva qualquer matriz quadrada a uma forma escalonada, que é triangular superior. Falta saber o que acontece com o determinante a cada operação elementar. Respondida essa pergunta, temos um método de cálculo bem mais rápido que a expansão em cofatores.</p>
+                <p style="color:red">As operações são as do <a href="../[0] - Sistemas Lineares e Matrizes/[01] - Sistemas de Equações Lineares.html#def-1-1-8">tópico 1.1</a>: multiplicar uma linha por uma constante não nula, trocar duas linhas e somar a uma linha um múltiplo de outra.</p>
+
+                <h2 id="dois-teoremas-basicos">Linha nula e transposta</h2>
+
+                <div class="definition-box teorema" id="teo-2-2-1">
+                    <p style="color:red"><strong>Teorema 2.2.1 (Linha ou coluna nula).</strong> Se uma matriz quadrada $A$ tem uma linha ou uma coluna só de zeros, então $\det(A) = 0$.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Expandimos o determinante por essa linha ou coluna, o que é permitido pelo <a href="[01] - Determinantes por Expansão em Cofatores.html#teo-2-1-3">Teorema 2.1.3</a>. Cada cofator é multiplicado por zero, e a soma é zero. $\blacksquare$</p>
+
+                <div class="definition-box teorema" id="teo-2-2-2">
+                    <p style="color:red"><strong>Teorema 2.2.2 (Determinante da transposta).</strong> Para toda matriz quadrada $A$, $\det(A^T) = \det(A)$.</p>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> As linhas de $A^T$ são as colunas de $A$. Expandir $\det(A^T)$ pela primeira linha é o mesmo que expandir $\det(A)$ pela primeira coluna, porque os menores correspondentes são determinantes de matrizes transpostas uma da outra, de ordem menor. No caso $2 \times 2$,</p>
+                <p style="color:red">$$ \begin{vmatrix} a & c \\ b & d \end{vmatrix} = ad - cb = \begin{vmatrix} a & b \\ c & d \end{vmatrix}. $$</p>
+                <p style="color:red">Por causa desse teorema, o que vale para as linhas de um determinante vale também para as colunas.</p>
+
+                <h2 id="efeito-das-operacoes">O efeito das operações elementares</h2>
+
+                <div class="definition-box teorema" id="teo-2-2-3">
+                    <p style="color:red"><strong>Teorema 2.2.3 (Operações elementares e determinantes).</strong> Seja $A$ uma matriz $n \times n$.</p>
+                    <ol type="a">
+                        <li>Se $B$ é obtida de $A$ multiplicando uma linha por um número $k$, então $\det(B) = k\det(A)$.</li>
+                        <li>Se $B$ é obtida de $A$ trocando duas linhas, então $\det(B) = -\det(A)$.</li>
+                        <li>Se $B$ é obtida de $A$ somando a uma linha um múltiplo de outra, então $\det(B) = \det(A)$.</li>
+                    </ol>
+                    <p style="color:red">As três afirmações valem também com colunas no lugar de linhas.</p>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> A parte (a) sai da expansão pela linha que foi multiplicada. Os cofatores dessa linha não dependem dela e são os mesmos em $A$ e em $B$. Como cada entrada foi multiplicada por $k$, a soma inteira também foi. Para as outras duas partes, verificamos o caso $2 \times 2$. Trocando as linhas,</p>
+                <p style="color:red">$$ \begin{vmatrix} c & d \\ a & b \end{vmatrix} = cb - da = -\begin{vmatrix} a & b \\ c & d \end{vmatrix}. $$</p>
+                <p style="color:red">Somando $k$ vezes a segunda linha à primeira,</p>
+                <p style="color:red">$$ \begin{aligned} \begin{vmatrix} a + kc & b + kd \\ c & d \end{vmatrix} &= (a + kc)d - (b + kd)c \\ &= ad - bc + k(cd - dc) \\ &= ad - bc. \end{aligned} $$</p>
+                <p style="color:red">Para a ordem $3$, vejamos um caso com números. A matriz do <a href="[01] - Determinantes por Expansão em Cofatores.html#ex-2-1-4">Exemplo 2.1.4</a> tem determinante $61$. Trocamos as duas primeiras linhas e expandimos pela primeira linha da nova matriz:</p>
+                <p style="color:red">$$ \begin{aligned} \begin{vmatrix} 4 & 0 & -1 \\ 2 & 1 & 3 \\ 1 & 5 & 2 \end{vmatrix} &= 4\begin{vmatrix} 1 & 3 \\ 5 & 2 \end{vmatrix} + (-1)\begin{vmatrix} 2 & 1 \\ 1 & 5 \end{vmatrix} \\ &= 4(-13) - 9 = -61. \end{aligned} $$</p>
+                <p style="color:red">Se, na matriz original, fazemos $L_1 \leftarrow L_1 - 2L_3$, a primeira linha passa a ser $0$, $-9$, $-1$, e</p>
+                <p style="color:red">$$ \begin{aligned} \begin{vmatrix} 0 & -9 & -1 \\ 4 & 0 & -1 \\ 1 & 5 & 2 \end{vmatrix} &= 9\begin{vmatrix} 4 & -1 \\ 1 & 2 \end{vmatrix} - \begin{vmatrix} 4 & 0 \\ 1 & 5 \end{vmatrix} \\ &= 81 - 20 = 61. \end{aligned} $$</p>
+
+                <p style="color:red">A parte (a) costuma ser usada da direita para a esquerda: um fator comum a todas as entradas de uma linha pode sair do determinante. O fator sai de uma linha de cada vez. Quando multiplicamos a matriz inteira por $k$, cada uma das $n$ linhas contribui com um fator $k$, e temos</p>
+                <p style="color:red">$$ \det(kA) = k^n\det(A). \tag{2.2.1} $$</p>
+
+                <div class="definition-box exemplo" id="ex-2-2-4">
+                    <p style="color:red"><strong>Exemplo 2.2.4 (O determinante de $2A$).</strong> Calcule $\det(A)$ e $\det(2A)$ para</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 1 & 2 & 0 \\ 3 & 1 & 1 \\ 0 & 2 & -1 \end{bmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> Pela primeira linha,</p>
+                    <p style="color:red">$$ \det(A) = 1(-1 - 2) - 2(-3 - 0) = -3 + 6 = 3. $$</p>
+                    <p style="color:red">A matriz tem ordem $3$. Pela (2.2.1), $\det(2A) = 2^3\cdot 3 = 24$. Conferimos calculando direto:</p>
+                    <p style="color:red">$$ \begin{aligned} \begin{vmatrix} 2 & 4 & 0 \\ 6 & 2 & 2 \\ 0 & 4 & -2 \end{vmatrix} &= 2(-4 - 8) - 4(-12 - 0) \\ &= -24 + 48 = 24. \end{aligned} $$</p>
+                    <p style="color:red">O resultado não é $2\cdot 3 = 6$, um erro comum.</p>
+                </div>
+
+                <h2 id="matrizes-elementares">Determinantes das matrizes elementares</h2>
+
+                <p style="color:red">Uma matriz elementar é obtida da identidade por uma única operação, e $\det(I_n) = 1$. O Teorema 2.2.3, aplicado a $A = I_n$, dá o seguinte.</p>
+
+                <div class="definition-box teorema" id="teo-2-2-5">
+                    <p style="color:red"><strong>Teorema 2.2.5 (Determinante de uma matriz elementar).</strong> Seja $E$ uma matriz elementar $n \times n$.</p>
+                    <ol type="a">
+                        <li>Se $E$ vem da multiplicação de uma linha de $I_n$ por $k \ne 0$, então $\det(E) = k$.</li>
+                        <li>Se $E$ vem da troca de duas linhas de $I_n$, então $\det(E) = -1$.</li>
+                        <li>Se $E$ vem da soma de um múltiplo de uma linha de $I_n$ a outra, então $\det(E) = 1$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red">Nas três matrizes do <a href="../[0] - Sistemas Lineares e Matrizes/[05] - Matrizes Elementares e o Cálculo da Inversa.html#ex-1-5-5">Exemplo 1.5.5</a>, os determinantes são $4$, $-1$ e $1$. O determinante de uma matriz elementar nunca é zero. Usaremos isso no <a href="[03] - Propriedades dos Determinantes e Regra de Cramer.html">tópico 2.3</a>.</p>
+
+                <h2 id="linhas-proporcionais">Linhas ou colunas proporcionais</h2>
+
+                <div class="definition-box teorema" id="teo-2-2-6">
+                    <p style="color:red"><strong>Teorema 2.2.6 (Linhas ou colunas proporcionais).</strong> Se uma matriz quadrada $A$ tem duas linhas proporcionais ou duas colunas proporcionais, então $\det(A) = 0$.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Suponha que a linha $i$ é igual a $k$ vezes a linha $j$, com $i \ne j$. A operação $L_i \leftarrow L_i - kL_j$ não altera o determinante, pelo Teorema 2.2.3 (c), e transforma a linha $i$ numa linha de zeros. Pelo Teorema 2.2.1, o determinante da nova matriz é zero. Logo, $\det(A) = 0$.</p>
+                <p style="color:red">Se são duas colunas proporcionais, $A^T$ tem duas linhas proporcionais, e $\det(A) = \det(A^T) = 0$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-2-2-7">
+                    <p style="color:red"><strong>Exemplo 2.2.7 (Um determinante sem contas).</strong> Calcule</p>
+                    <p style="color:red">$$ \begin{vmatrix} 1 & 5 & -2 \\ 3 & 0 & -6 \\ -4 & 7 & 8 \end{vmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> A terceira coluna é $-2$ vezes a primeira. Pelo Teorema 2.2.6, o determinante é zero.</p>
+                </div>
+
+                <h2 id="calculo-por-escalonamento">O cálculo por escalonamento</h2>
+
+                <p style="color:red">O método é escalonar a matriz e anotar o que cada operação fez com o determinante:</p>
+                <ol>
+                    <li>ao trocar duas linhas, trocamos o sinal;</li>
+                    <li>ao tirar um fator $k$ de uma linha, escrevemos o fator $k$ na frente do determinante;</li>
+                    <li>ao somar a uma linha um múltiplo de outra, não mudamos nada.</li>
+                </ol>
+                <p style="color:red">Quando a matriz fica triangular, multiplicamos a diagonal. Não é preciso que os pivôs sejam iguais a $1$, nem chegar à forma reduzida.</p>
+
+                <div class="definition-box exemplo" id="ex-2-2-8">
+                    <p style="color:red"><strong>Exemplo 2.2.8 (Um determinante de ordem 4 por escalonamento).</strong> Calcule $\det(A)$ para</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 0 & 1 & 2 & -1 \\ 2 & 4 & -2 & 6 \\ 1 & 3 & 0 & 2 \\ 3 & 5 & 1 & 4 \end{bmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> A entrada $(1, 1)$ é zero. Trocamos $L_1 \leftrightarrow L_2$, e o sinal muda:</p>
+                    <p style="color:red">$$ \det(A) = -\begin{vmatrix} 2 & 4 & -2 & 6 \\ 0 & 1 & 2 & -1 \\ 1 & 3 & 0 & 2 \\ 3 & 5 & 1 & 4 \end{vmatrix}. $$</p>
+                    <p style="color:red">Tiramos o fator $2$ da primeira linha:</p>
+                    <p style="color:red">$$ \det(A) = -2\begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & 1 & 2 & -1 \\ 1 & 3 & 0 & 2 \\ 3 & 5 & 1 & 4 \end{vmatrix}. $$</p>
+                    <p style="color:red">As operações $L_3 \leftarrow L_3 - L_1$ e $L_4 \leftarrow L_4 - 3L_1$ não alteram o valor:</p>
+                    <p style="color:red">$$ \det(A) = -2\begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & 1 & 2 & -1 \\ 0 & 1 & 1 & -1 \\ 0 & -1 & 4 & -5 \end{vmatrix}. $$</p>
+                    <p style="color:red">Com $L_3 \leftarrow L_3 - L_2$ e $L_4 \leftarrow L_4 + L_2$:</p>
+                    <p style="color:red">$$ \det(A) = -2\begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & 1 & 2 & -1 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 6 & -6 \end{vmatrix}. $$</p>
+                    <p style="color:red">Com $L_4 \leftarrow L_4 + 6L_3$, a matriz fica triangular:</p>
+                    <p style="color:red">$$ \det(A) = -2\begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & 1 & 2 & -1 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & -6 \end{vmatrix}. $$</p>
+                    <p style="color:red">O produto da diagonal é $1\cdot 1\cdot(-1)\cdot(-6) = 6$, e $\det(A) = -2\cdot 6 = -12$.</p>
+                </div>
+
+                <p style="color:red">Também podemos misturar os dois métodos. Usamos operações do tipo (c) para criar zeros numa linha ou coluna, e em seguida expandimos por ela.</p>
+
+                <div class="definition-box exemplo" id="ex-2-2-9">
+                    <p style="color:red"><strong>Exemplo 2.2.9 (Escalonamento e expansão juntos).</strong> Calcule</p>
+                    <p style="color:red">$$ \begin{vmatrix} 3 & 1 & -2 & 4 \\ 1 & 0 & 2 & -1 \\ 6 & 2 & -3 & 9 \\ -1 & -1 & 5 & -2 \end{vmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> A segunda coluna já tem um zero, e a sua primeira entrada é $1$. Com $L_3 \leftarrow L_3 - 2L_1$ e $L_4 \leftarrow L_4 + L_1$, zeramos as outras duas sem mudar o determinante:</p>
+                    <p style="color:red">$$ \begin{vmatrix} 3 & 1 & -2 & 4 \\ 1 & 0 & 2 & -1 \\ 0 & 0 & 1 & 1 \\ 2 & 0 & 3 & 2 \end{vmatrix}. $$</p>
+                    <p style="color:red">Expandimos pela segunda coluna. A posição $(1, 2)$ tem sinal negativo:</p>
+                    <p style="color:red">$$ -1\begin{vmatrix} 1 & 2 & -1 \\ 0 & 1 & 1 \\ 2 & 3 & 2 \end{vmatrix}. $$</p>
+                    <p style="color:red">Nesse determinante de ordem $3$, fazemos $L_3 \leftarrow L_3 - 2L_1$ e expandimos pela primeira coluna:</p>
+                    <p style="color:red">$$ -\begin{vmatrix} 1 & 2 & -1 \\ 0 & 1 & 1 \\ 0 & -1 & 4 \end{vmatrix} = -\begin{vmatrix} 1 & 1 \\ -1 & 4 \end{vmatrix} = -(4 + 1) = -5. $$</p>
+                </div>
+
+                <p style="color:red">Para matrizes grandes, a diferença entre os métodos é enorme. Numa matriz de ordem $10$ sem zeros, a expansão em cofatores leva a $10! = 3\,628\,800$ produtos. O escalonamento exige cerca de $340$ multiplicações e divisões. É por escalonamento que os programas de computador calculam determinantes.</p>
+                <p style="color:red">O método mostra ainda quando o determinante é zero. As operações elementares multiplicam o determinante por números diferentes de zero. Portanto, $\det(A) = 0$ exatamente quando a matriz triangular obtida tem um zero na diagonal. No próximo tópico, isso se transforma num critério para saber se $A$ é invertível.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 2.2.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="[03] - Propriedades dos Determinantes e Regra de Cramer.html">2.3 Propriedades dos Determinantes e Regra de Cramer</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Determinantes por Expansão em Cofatores.html" class="page-nav__btn page-nav__btn--prev" title="2.1 Determinantes por Expansão em Cofatores">
@@ -240,6 +367,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#determinante-por-reducao">Determinantes por Redução por Linhas</a></li>
+                    <li><a href="#dois-teoremas-basicos">Linha nula e transposta</a></li>
+                    <li><a href="#efeito-das-operacoes">O efeito das operações elementares</a></li>
+                    <li><a href="#matrizes-elementares">Determinantes das matrizes elementares</a></li>
+                    <li><a href="#linhas-proporcionais">Linhas ou colunas proporcionais</a></li>
+                    <li><a href="#calculo-por-escalonamento">O cálculo por escalonamento</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
