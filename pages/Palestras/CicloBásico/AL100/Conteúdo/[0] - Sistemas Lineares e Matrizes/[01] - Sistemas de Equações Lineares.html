@@ -218,11 +218,175 @@
             <div class="prose">
 
                 <h1 id="sistemas-lineares">1.1 Sistemas de Equações Lineares</h1>
-                <p class="lead">O que é um sistema linear, o que significa resolvê-lo e por que ele tem nenhuma, uma ou infinitas soluções; a matriz aumentada e as operações elementares.</p>
+                <p class="lead" style="color:red">O que é um sistema linear, o que significa resolvê-lo e por que ele tem nenhuma, uma ou infinitas soluções; a matriz aumentada e as operações elementares.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">Um sistema linear é um conjunto de equações em que as incógnitas aparecem só multiplicadas por números e somadas. Sistemas assim surgem no balanço das correntes de um circuito, no ajuste de uma reta a dados e em muitos problemas de geometria. Boa parte da álgebra linear nasceu da tentativa de resolvê-los e de entender quando eles têm solução.</p>
+                <p style="color:red">Neste tópico definimos o que é uma solução, vemos no plano por que um sistema pode ter nenhuma, uma ou infinitas soluções e apresentamos as três operações que simplificam um sistema sem mudar o seu conjunto solução. Usamos apenas a álgebra do ensino médio.</p>
+
+                <h2 id="equacoes-lineares">Equações lineares</h2>
+
+                <p style="color:red">No plano, uma reta é descrita por uma equação da forma $ax + by = c$, com $a$ e $b$ não ambos nulos. No espaço, um plano é descrito por $ax + by + cz = d$, com $a$, $b$ e $c$ não todos nulos. A definição geral mantém a mesma forma, com qualquer número de incógnitas.</p>
+
+                <div class="definition-box" id="def-1-1-1">
+                    <p style="color:red"><strong>Definição 1.1.1 (Equação linear).</strong> Uma <em>equação linear</em> nas incógnitas $x_1, x_2, \dots, x_n$ é uma equação que pode ser escrita na forma</p>
+                    <p style="color:red">$$ a_1x_1 + a_2x_2 + \cdots + a_nx_n = b, \tag{1.1.1} $$</p>
+                    <p style="color:red">em que os <em>coeficientes</em> $a_1, \dots, a_n$ e o <em>termo constante</em> $b$ são números reais, e os coeficientes não são todos nulos. Se $b = 0$, a equação é <em>homogênea</em>.</p>
+                </div>
+
+                <p style="color:red">Numa equação linear, cada incógnita aparece na primeira potência, multiplicada por uma constante. Não há produtos de incógnitas, nem incógnitas dentro de raízes, denominadores ou funções como o seno. Com duas ou três incógnitas, costumamos escrever $x$, $y$ e $z$ no lugar de $x_1$, $x_2$ e $x_3$.</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-2">
+                    <p style="color:red"><strong>Exemplo 1.1.2 (Quais equações são lineares?).</strong> Decida se cada equação é linear: (a) $x + \sqrt2\,y = 1$; (b) $xy = 1$; (c) $\operatorname{sen}x + y = 0$; (d) $x_1 - 3x_2 = 5x_3 + 2$.</p>
+                    <p style="color:red"><em>Solução.</em> (a) É linear. A raiz está no coeficiente $\sqrt2$, que é um número, e não na incógnita.</p>
+                    <p style="color:red">(b) Não é linear, porque as incógnitas aparecem multiplicadas uma pela outra.</p>
+                    <p style="color:red">(c) Não é linear, porque $x$ está dentro de um seno.</p>
+                    <p style="color:red">(d) É linear. Passando $5x_3$ para o lado esquerdo, a equação fica $x_1 - 3x_2 - 5x_3 = 2$, que tem a forma (1.1.1).</p>
+                </div>
+
+                <h2 id="sistemas-e-solucoes">Sistemas lineares e as suas soluções</h2>
+
+                <div class="definition-box" id="def-1-1-3">
+                    <p style="color:red"><strong>Definição 1.1.3 (Sistema linear e solução).</strong> Um <em>sistema linear</em> de $m$ equações nas $n$ incógnitas $x_1, \dots, x_n$ é um conjunto de equações</p>
+                    <p style="color:red">$$ \begin{aligned} a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n &= b_1 \\ a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n &= b_2 \\ &\;\;\vdots \\ a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n &= b_m. \end{aligned} \tag{1.1.2} $$</p>
+                    <p style="color:red">Uma <em>solução</em> do sistema é uma sequência ordenada de números $(s_1, s_2, \dots, s_n)$, chamada de <em>ênupla</em>, que satisfaz todas as equações quando pomos $x_1 = s_1$, …, $x_n = s_n$. O conjunto de todas as soluções é o <em>conjunto solução</em>. O sistema é <em>consistente</em> se tem pelo menos uma solução e <em>inconsistente</em> se não tem nenhuma.</p>
+                </div>
+
+                <p style="color:red">O coeficiente $a_{ij}$ tem dois índices: o primeiro diz em que equação ele está, e o segundo, que incógnita ele multiplica. Assim, $a_{12}$ está na primeira equação e multiplica $x_2$.</p>
+
+                <p style="color:red">Num sistema, admitimos também equações com todos os coeficientes nulos, porque elas podem aparecer durante as contas. A equação $0 = 0$ é satisfeita por qualquer ênupla e não impõe condição nenhuma. Já uma equação como $0 = 5$ não é satisfeita por ênupla nenhuma, e um sistema que a contém é inconsistente.</p>
+
+                <p style="color:red">Com duas incógnitas, cada equação linear representa uma reta, e uma solução do sistema é um ponto comum a todas as retas. Duas retas do plano podem se cortar num único ponto, ser paralelas e distintas ou coincidir. O exemplo a seguir mostra os três casos, com a mesma primeira equação.</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-4">
+                    <p style="color:red"><strong>Exemplo 1.1.4 (Os três casos no plano).</strong> Resolva os sistemas:</p>
+                    <p style="color:red">$$ \text{(a)}\ \begin{cases} x + 2y = 4 \\ x - y = 1 \end{cases} \qquad \text{(b)}\ \begin{cases} x + 2y = 4 \\ 2x + 4y = 2 \end{cases} $$</p>
+                    <p style="color:red">$$ \text{(c)}\ \begin{cases} x + 2y = 4 \\ 3x + 6y = 12 \end{cases} $$</p>
+                    <p style="color:red"><em>Solução.</em> Nos três, eliminamos $x$ da segunda equação, subtraindo dela um múltiplo da primeira.</p>
+                    <p style="color:red">(a) Subtraindo a primeira equação da segunda, temos $-3y = -3$, ou seja, $y = 1$. Da primeira, $x = 4 - 2 \cdot 1 = 2$. A única solução é $(2, 1)$, o ponto em que as retas se cortam.</p>
+                    <p style="color:red">(b) Subtraindo da segunda o dobro da primeira, o lado esquerdo se anula e o direito fica $2 - 8 = -6$. Chegamos a $0 = -6$, que é falso para quaisquer $x$ e $y$. O sistema é inconsistente, e as retas são paralelas e distintas.</p>
+                    <p style="color:red">(c) Subtraindo da segunda o triplo da primeira, chegamos a $0 = 0$. A segunda equação não traz condição nova, e resta $x + 2y = 4$. As duas equações representam a mesma reta. Para descrever os seus pontos, damos a $y$ um valor qualquer $t$ e calculamos $x$:</p>
+                    <p style="color:red">$$ x = 4 - 2t, \qquad y = t. $$</p>
+                    <p style="color:red">Cada número real $t$ dá uma solução. Com $t = 0$, temos $(4, 0)$; com $t = 1$, $(2, 1)$. As soluções são infinitas.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-1-1-1">
+                    <svg viewBox="0 0 640 230" role="img" aria-label="Três pares de retas no plano: concorrentes no ponto (2, 1), paralelas e distintas, e coincidentes">
+<defs><marker id="seta-1-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="32" y1="150" x2="197" y2="150" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<line x1="50" y1="189" x2="50" y2="51" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<text x="197" y="166" text-anchor="middle" class="fig-label fig-it">x</text>
+<text x="40" y="57" text-anchor="middle" class="fig-label fig-it">y</text>
+<line x1="32" y1="81" x2="191" y2="160.5" class="fig-curve"/>
+<line x1="41" y1="189" x2="173" y2="57" class="fig-curve"/>
+<circle cx="110" cy="120" r="4" class="fig-arrowhead"/>
+<text x="127" y="122" class="fig-label fig-small">(2, 1)</text>
+<text x="115" y="215" text-anchor="middle" class="fig-label">uma solução</text>
+<line x1="247" y1="150" x2="412" y2="150" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<line x1="265" y1="189" x2="265" y2="51" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<text x="412" y="166" text-anchor="middle" class="fig-label fig-it">x</text>
+<text x="255" y="57" text-anchor="middle" class="fig-label fig-it">y</text>
+<line x1="247" y1="81" x2="406" y2="160.5" class="fig-curve"/>
+<line x1="247" y1="126" x2="367" y2="186" class="fig-curve"/>
+<text x="330" y="215" text-anchor="middle" class="fig-label">nenhuma solução</text>
+<line x1="462" y1="150" x2="627" y2="150" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<line x1="480" y1="189" x2="480" y2="51" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<text x="627" y="166" text-anchor="middle" class="fig-label fig-it">x</text>
+<text x="470" y="57" text-anchor="middle" class="fig-label fig-it">y</text>
+<line x1="462" y1="81" x2="621" y2="160.5" class="fig-curve"/>
+<circle cx="480" cy="90" r="4" class="fig-arrowhead"/>
+<circle cx="510" cy="105" r="4" class="fig-arrowhead"/>
+<circle cx="540" cy="120" r="4" class="fig-arrowhead"/>
+<circle cx="570" cy="135" r="4" class="fig-arrowhead"/>
+<circle cx="600" cy="150" r="4" class="fig-arrowhead"/>
+<text x="545" y="215" text-anchor="middle" class="fig-label">infinitas soluções</text>
+</svg>
+                    <figcaption><strong>Figura 1.1.1.</strong> As retas dos três sistemas do Exemplo 1.1.4. À esquerda, elas se cortam em $(2, 1)$. No centro, são paralelas e não têm ponto comum. À direita, coincidem, e todos os seus pontos são soluções; cinco deles estão marcados.</figcaption>
+                </figure>
+
+                <p style="color:red">A letra $t$ do item (c) é um <em>parâmetro</em>, e as equações que dão as incógnitas em função dele são <em>equações paramétricas</em>. A descrição não é única. Se tivéssemos dado o valor arbitrário a $x$, escreveríamos $x = s$ e $y = 2 - s/2$. As fórmulas são outras, mas o conjunto de pontos é o mesmo.</p>
+
+                <p style="color:red">O que vimos com duas retas vale para qualquer sistema linear, com qualquer número de equações e de incógnitas.</p>
+
+                <div class="definition-box teorema" id="teo-1-1-5">
+                    <p style="color:red"><strong>Teorema 1.1.5 (Número de soluções).</strong> Todo sistema linear tem nenhuma solução, exatamente uma solução ou infinitas soluções.</p>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> No plano, duas retas distintas têm no máximo um ponto comum. Se duas retas têm dois pontos comuns, elas coincidem, e todos os seus pontos são comuns. No caso geral acontece o mesmo: quando um sistema tem duas soluções diferentes, todos os pontos da reta que passa por elas também são soluções. A demonstração está no <a href="[06] - Sistemas Lineares e Matrizes Invertíveis.html">tópico 1.6</a>.</p>
+
+                <p style="color:red">Com três incógnitas, cada equação com algum coeficiente não nulo representa um plano. Três planos podem se cortar num único ponto, ter uma reta em comum, coincidir ou não ter ponto comum a todos. O caso mais simples é o de uma única equação, cujas soluções formam um plano inteiro.</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-6">
+                    <p style="color:red"><strong>Exemplo 1.1.6 (Uma equação em três incógnitas).</strong> Descreva todas as soluções de $x - 2y + 4z = 3$.</p>
+                    <p style="color:red"><em>Solução.</em> Isolamos $x$:</p>
+                    <p style="color:red">$$ x = 3 + 2y - 4z. $$</p>
+                    <p style="color:red">Podemos escolher $y$ e $z$ à vontade, e $x$ fica determinado. Damos a $y$ o valor $s$ e a $z$ o valor $t$:</p>
+                    <p style="color:red">$$ x = 3 + 2s - 4t, \qquad y = s, \qquad z = t. $$</p>
+                    <p style="color:red">São necessários dois parâmetros, um para cada incógnita escolhida livremente. Com $s = t = 0$, temos a solução $(3, 0, 0)$; com $s = t = 1$, a solução $(1, 1, 1)$. Substituindo a segunda na equação, $1 - 2 + 4 = 3$, como deve ser.</p>
+                </div>
+
+                <h2 id="matriz-aumentada">A matriz aumentada</h2>
+
+                <p style="color:red">Ao resolver um sistema, as letras das incógnitas e os sinais de igual são copiados a cada passo sem mudar. O que muda são os números. Se mantemos sempre a mesma ordem das incógnitas, basta escrever os números numa tabela.</p>
+
+                <div class="definition-box" id="def-1-1-7">
+                    <p style="color:red"><strong>Definição 1.1.7 (Matriz aumentada).</strong> A <em>matriz aumentada</em> do sistema (1.1.2) é a tabela</p>
+                    <p style="color:red">$$ \left[\begin{array}{cccc|c} a_{11} & a_{12} & \cdots & a_{1n} & b_1 \\ a_{21} & a_{22} & \cdots & a_{2n} & b_2 \\ \vdots & \vdots & & \vdots & \vdots \\ a_{m1} & a_{m2} & \cdots & a_{mn} & b_m \end{array}\right]. $$</p>
+                    <p style="color:red">Cada linha corresponde a uma equação. Cada coluna à esquerda da barra corresponde a uma incógnita, e a última coluna contém os termos constantes.</p>
+                </div>
+
+                <p style="color:red">A barra vertical só ajuda a leitura. Quando uma incógnita não aparece numa equação, o seu coeficiente é $0$, e esse zero tem de ser escrito na matriz.</p>
+
+                <h2 id="operacoes-elementares">As operações elementares com linhas</h2>
+
+                <p style="color:red">Para resolver um sistema, nós o trocamos por outro mais simples, com as mesmas soluções, e repetimos o processo até que elas fiquem à vista. No Exemplo 1.1.4 somamos a uma equação um múltiplo de outra. Essa e mais duas operações bastam para resolver qualquer sistema linear.</p>
+
+                <div class="definition-box" id="def-1-1-8">
+                    <p style="color:red"><strong>Definição 1.1.8 (Operações elementares com linhas).</strong> As <em>operações elementares</em> com as linhas de uma matriz são:</p>
+                    <ol>
+                        <li>multiplicar uma linha por uma constante $c \neq 0$, o que indicamos por $L_i \leftarrow cL_i$;</li>
+                        <li>trocar duas linhas de lugar, $L_i \leftrightarrow L_j$;</li>
+                        <li>somar a uma linha um múltiplo de outra linha, $L_i \leftarrow L_i + cL_j$, com $i \neq j$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red">Na terceira operação, só a linha $L_i$ muda; a linha $L_j$ fica como estava. Aplicadas à matriz aumentada, essas operações correspondem às mesmas operações com as equações do sistema.</p>
+
+                <div class="definition-box teorema" id="teo-1-1-9">
+                    <p style="color:red"><strong>Teorema 1.1.9 (As operações elementares conservam o conjunto solução).</strong> Se a matriz aumentada de um sistema linear é obtida da de outro por uma sequência finita de operações elementares com linhas, os dois sistemas têm o mesmo conjunto solução.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Basta considerar uma única operação, porque numa sequência o argumento se repete a cada passo.</p>
+                <p style="color:red"><strong>Passo 1.</strong> Toda solução do sistema antigo é solução do novo. Seja $(s_1, \dots, s_n)$ uma solução do sistema antigo. Ela torna verdadeiras todas as igualdades dele. Multiplicar os dois lados de uma igualdade verdadeira por $c$ dá uma igualdade verdadeira. Trocar a ordem das equações não altera nenhuma delas. E somar a uma igualdade verdadeira um múltiplo de outra também dá uma igualdade verdadeira. Nos três casos, a ênupla satisfaz a equação que mudou, e as outras continuam as mesmas.</p>
+                <p style="color:red"><strong>Passo 2.</strong> Toda solução do sistema novo é solução do antigo. Cada operação pode ser desfeita por outra operação elementar: $L_i \leftarrow cL_i$ é desfeita por $L_i \leftarrow \frac1cL_i$, o que é possível porque $c \neq 0$; $L_i \leftrightarrow L_j$ é desfeita por ela mesma; $L_i \leftarrow L_i + cL_j$ é desfeita por $L_i \leftarrow L_i - cL_j$, porque a linha $L_j$ não mudou. O sistema antigo é obtido do novo por uma operação elementar, e o passo 1 se aplica com os papéis trocados.</p>
+                <p style="color:red">Os dois conjuntos solução estão contidos um no outro, e portanto são iguais. $\blacksquare$</p>
+
+                <p style="color:red">A condição $c \neq 0$ na primeira operação é necessária. Multiplicar uma equação por zero a transformaria em $0 = 0$, e a informação que ela trazia se perderia.</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-10">
+                    <p style="color:red"><strong>Exemplo 1.1.10 (Um sistema com três incógnitas).</strong> Resolva o sistema</p>
+                    <p style="color:red">$$ \begin{aligned} x + y + z &= 4 \\ 2x + 3y + z &= 4 \\ x - y + 2z &= 9. \end{aligned} $$</p>
+                    <p style="color:red"><em>Solução.</em> A matriz aumentada é</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & 1 & 4 \\ 2 & 3 & 1 & 4 \\ 1 & -1 & 2 & 9 \end{array}\right]. $$</p>
+                    <p style="color:red">Queremos deixar uma única incógnita em cada equação. Começamos eliminando $x$ das duas últimas linhas, com $L_2 \leftarrow L_2 - 2L_1$ e $L_3 \leftarrow L_3 - L_1$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & 1 & 4 \\ 0 & 1 & -1 & -4 \\ 0 & -2 & 1 & 5 \end{array}\right]. $$</p>
+                    <p style="color:red">Agora usamos a segunda linha para eliminar $y$ da terceira, com $L_3 \leftarrow L_3 + 2L_2$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & 1 & 4 \\ 0 & 1 & -1 & -4 \\ 0 & 0 & -1 & -3 \end{array}\right]. $$</p>
+                    <p style="color:red">Multiplicamos a terceira linha por $-1$, $L_3 \leftarrow -L_3$, e ela passa a dizer que $z = 3$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & 1 & 4 \\ 0 & 1 & -1 & -4 \\ 0 & 0 & 1 & 3 \end{array}\right]. $$</p>
+                    <p style="color:red">Com ela, eliminamos $z$ das linhas de cima: $L_2 \leftarrow L_2 + L_3$ e $L_1 \leftarrow L_1 - L_3$.</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & 0 & 1 \\ 0 & 1 & 0 & -1 \\ 0 & 0 & 1 & 3 \end{array}\right]. $$</p>
+                    <p style="color:red">Falta eliminar $y$ da primeira linha, com $L_1 \leftarrow L_1 - L_2$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 0 & 0 & 2 \\ 0 & 1 & 0 & -1 \\ 0 & 0 & 1 & 3 \end{array}\right]. $$</p>
+                    <p style="color:red">Essa matriz representa o sistema $x = 2$, $y = -1$, $z = 3$. Pelo Teorema 1.1.9, ele tem as mesmas soluções que o original, e a única solução é $(2, -1, 3)$. Conferimos nas três equações: $2 - 1 + 3 = 4$, $4 - 3 + 3 = 4$ e $2 + 1 + 6 = 9$.</p>
+                </div>
+
+                <p style="color:red">No exemplo, escolhemos as operações olhando para os números. No próximo tópico, essa escolha vira um procedimento fixo, que funciona para qualquer sistema linear e mostra em qual dos três casos do Teorema 1.1.5 ele está.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 1.1.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="[02] - Eliminação Gaussiana.html">1.2 Eliminação Gaussiana</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../index.html" class="page-nav__btn page-nav__btn--prev" title="Overview">
@@ -242,6 +406,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#sistemas-lineares">Sistemas de Equações Lineares</a></li>
+                    <li><a href="#equacoes-lineares">Equações lineares</a></li>
+                    <li><a href="#sistemas-e-solucoes">Sistemas lineares e as suas soluções</a></li>
+                    <li><a href="#matriz-aumentada">A matriz aumentada</a></li>
+                    <li><a href="#operacoes-elementares">As operações elementares com linhas</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

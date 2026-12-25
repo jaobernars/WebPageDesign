@@ -218,11 +218,141 @@
             <div class="prose">
 
                 <h1 id="matrizes-elementares">1.5 Matrizes Elementares e o Cálculo da Inversa</h1>
-                <p class="lead">Cada operação elementar com linhas é um produto por uma matriz elementar; daí sai um algoritmo para inverter matrizes.</p>
+                <p class="lead" style="color:red">Cada operação elementar com linhas é um produto por uma matriz elementar; daí sai um algoritmo para inverter matrizes.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">O <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-7">Teorema 1.4.7</a> dá uma fórmula para a inversa de uma matriz $2 \times 2$. Neste tópico obtemos um método para matrizes quadradas de qualquer ordem. A ideia é que cada operação elementar com linhas pode ser feita por uma multiplicação de matrizes. Escalonar uma matriz passa a ser multiplicá-la por uma sequência de matrizes simples, e, quando o escalonamento chega à identidade, o produto dessas matrizes é a inversa.</p>
+                <p style="color:red">No caminho, demonstramos o primeiro teorema do curso que reúne várias condições equivalentes à invertibilidade.</p>
+
+                <h2 id="operacoes-como-produtos">Matrizes elementares</h2>
+
+                <p style="color:red">No <a href="[01] - Sistemas de Equações Lineares.html#teo-1-1-9">Teorema 1.1.9</a>, vimos que toda operação elementar pode ser desfeita por outra. Assim, se uma sequência de operações leva $A$ a $B$, existe outra que leva $B$ de volta a $A$.</p>
+
+                <div class="definition-box" id="def-1-5-1">
+                    <p style="color:red"><strong>Definição 1.5.1 (Matrizes equivalentes por linhas).</strong> Duas matrizes são <em>equivalentes por linhas</em> quando uma delas pode ser obtida da outra por uma sequência finita de operações elementares com linhas.</p>
+                </div>
+
+                <div class="definition-box" id="def-1-5-2">
+                    <p style="color:red"><strong>Definição 1.5.2 (Matriz elementar).</strong> Uma <em>matriz elementar</em> é uma matriz quadrada obtida da identidade por uma única operação elementar com linhas.</p>
+                </div>
+
+                <div class="definition-box teorema" id="teo-1-5-3">
+                    <p style="color:red"><strong>Teorema 1.5.3 (Operações com linhas como produtos).</strong> Seja $E$ a matriz elementar obtida de $I_m$ por uma certa operação com linhas, e seja $A$ uma matriz $m \times n$. Então $EA$ é a matriz que se obtém aplicando essa mesma operação às linhas de $A$.</p>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> A linha $i$ de $EA$ é a linha $i$ de $E$ multiplicada por $A$, ou seja, uma combinação das linhas de $A$ cujos coeficientes são as entradas da linha $i$ de $E$. Quando essa linha de $E$ é igual à da identidade, a linha de $A$ não muda. Quando ela foi alterada por uma operação, os coeficientes reproduzem a operação. Vejamos um caso. A operação $L_3 \leftarrow L_3 - 2L_1$, aplicada a $I_3$, dá</p>
+                <p style="color:red">$$ E = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -2 & 0 & 1 \end{bmatrix}. $$</p>
+                <p style="color:red">Multiplicando por uma matriz qualquer de três linhas, por exemplo</p>
+                <p style="color:red">$$ A = \begin{bmatrix} 1 & 2 & 0 \\ 3 & 1 & 4 \\ 2 & 5 & 1 \end{bmatrix}, \qquad EA = \begin{bmatrix} 1 & 2 & 0 \\ 3 & 1 & 4 \\ 0 & 1 & 1 \end{bmatrix}. $$</p>
+                <p style="color:red">As duas primeiras linhas de $A$ não mudaram, e a terceira passou a $L_3 - 2L_1$: $2 - 2 = 0$, $5 - 4 = 1$ e $1 - 0 = 1$.</p>
+
+                <p style="color:red">A matriz elementar fica sempre à esquerda de $A$. Na prática, é mais rápido operar direto com as linhas. O teorema serve para tirar conclusões gerais, como a seguinte.</p>
+
+                <div class="definition-box teorema" id="teo-1-5-4">
+                    <p style="color:red"><strong>Teorema 1.5.4 (Inversa de uma matriz elementar).</strong> Toda matriz elementar é invertível, e a sua inversa também é uma matriz elementar.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Seja $E$ a matriz obtida de $I$ por uma operação elementar, e seja $F$ a matriz obtida de $I$ pela operação que desfaz a primeira. As duas são matrizes elementares. Pelo Teorema 1.5.3, o produto $FE$ é o resultado de aplicar a segunda operação a $E$. Como ela desfaz a primeira, voltamos à identidade: $FE = I$. A primeira operação também desfaz a segunda, e pelo mesmo motivo $EF = I$. Logo, $E$ é invertível e $E^{-1} = F$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-1-5-5">
+                    <p style="color:red"><strong>Exemplo 1.5.5 (Os três tipos de matriz elementar).</strong> Escreva as matrizes elementares $3 \times 3$ que correspondem a $L_2 \leftarrow 4L_2$, $L_1 \leftrightarrow L_3$ e $L_3 \leftarrow L_3 - 2L_1$, e as suas inversas.</p>
+                    <p style="color:red"><em>Solução.</em> Aplicamos cada operação a $I_3$ para ter a matriz elementar, e a operação que a desfaz para ter a inversa.</p>
+                    <p style="color:red">A operação $L_2 \leftarrow 4L_2$ é desfeita por $L_2 \leftarrow \frac14L_2$:</p>
+                    <p style="color:red">$$ E_1 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & 1 \end{bmatrix}, \qquad E_1^{-1} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \frac14 & 0 \\ 0 & 0 & 1 \end{bmatrix}. $$</p>
+                    <p style="color:red">A troca $L_1 \leftrightarrow L_3$ é desfeita por ela mesma, e a matriz é igual à sua inversa:</p>
+                    <p style="color:red">$$ E_2 = E_2^{-1} = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{bmatrix}. $$</p>
+                    <p style="color:red">A operação $L_3 \leftarrow L_3 - 2L_1$ é desfeita por $L_3 \leftarrow L_3 + 2L_1$:</p>
+                    <p style="color:red">$$ E_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -2 & 0 & 1 \end{bmatrix}, \qquad E_3^{-1} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 2 & 0 & 1 \end{bmatrix}. $$</p>
+                </div>
+
+                <h2 id="afirmacoes-equivalentes">Quando uma matriz é invertível</h2>
+
+                <p style="color:red">O próximo teorema liga quatro assuntos que vimos em separado: inversas, sistemas homogêneos, formas escalonadas e matrizes elementares. Dizer que as afirmações são equivalentes significa que, para uma dada matriz, ou todas são verdadeiras ou todas são falsas.</p>
+
+                <div class="definition-box teorema" id="teo-1-5-6">
+                    <p style="color:red"><strong>Teorema 1.5.6 (Afirmações equivalentes à invertibilidade).</strong> Seja $A$ uma matriz $n \times n$. São equivalentes:</p>
+                    <ol type="a">
+                        <li>$A$ é invertível;</li>
+                        <li>o sistema $A\mathbf{x} = \mathbf{0}$ só tem a solução trivial;</li>
+                        <li>a forma escalonada reduzida por linhas de $A$ é $I_n$;</li>
+                        <li>$A$ é um produto de matrizes elementares.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Provamos que cada afirmação implica a seguinte e que a última implica a primeira. Assim, de qualquer uma delas chegamos a todas as outras.</p>
+                <p style="color:red"><strong>(a) ⇒ (b).</strong> Suponha que $A$ é invertível e seja $\mathbf{x}$ uma solução de $A\mathbf{x} = \mathbf{0}$. Multiplicamos os dois lados por $A^{-1}$, à esquerda. O lado esquerdo fica $A^{-1}A\mathbf{x} = I\mathbf{x} = \mathbf{x}$, e o direito, $A^{-1}\mathbf{0} = \mathbf{0}$. Logo, $\mathbf{x} = \mathbf{0}$.</p>
+                <p style="color:red"><strong>(b) ⇒ (c).</strong> Seja $R$ a forma escalonada reduzida de $A$. A última coluna da matriz aumentada $[A\ |\ \mathbf{0}]$ continua nula durante o escalonamento, e a forma reduzida é $[R\ |\ \mathbf{0}]$. Se $R$ tivesse uma linha nula, teria no máximo $n - 1$ linhas não nulas. Pelo <a href="[02] - Eliminação Gaussiana.html#teo-1-2-8">Teorema 1.2.8</a>, haveria pelo menos uma variável livre e, portanto, soluções não triviais, contra a hipótese. Então $R$ não tem linha nula e, pelo <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-4">Teorema 1.4.4</a>, $R = I_n$.</p>
+                <p style="color:red"><strong>(c) ⇒ (d).</strong> Uma sequência finita de operações elementares leva $A$ a $I_n$. Pelo Teorema 1.5.3, cada operação é a multiplicação, à esquerda, por uma matriz elementar. Existem, portanto, matrizes elementares $E_1, E_2, \dots, E_k$ tais que</p>
+                <p style="color:red">$$ E_k\cdots E_2E_1A = I_n. \tag{1.5.1} $$</p>
+                <p style="color:red">Pelo Teorema 1.5.4, elas são invertíveis. Multiplicamos os dois lados, à esquerda, por $E_k^{-1}$, depois pela inversa da matriz seguinte, e assim por diante até $E_1^{-1}$:</p>
+                <p style="color:red">$$ A = E_1^{-1}E_2^{-1}\cdots E_k^{-1}. \tag{1.5.2} $$</p>
+                <p style="color:red">As inversas também são matrizes elementares, e $A$ é um produto de matrizes elementares.</p>
+                <p style="color:red"><strong>(d) ⇒ (a).</strong> Matrizes elementares são invertíveis. Pelo <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-9">Teorema 1.4.9</a>, um produto de matrizes invertíveis é invertível. $\blacksquare$</p>
+
+                <p style="color:red">Outras condições serão acrescentadas a essa lista ao longo do curso, começando pelo <a href="[06] - Sistemas Lineares e Matrizes Invertíveis.html">tópico 1.6</a>.</p>
+
+                <h2 id="algoritmo-da-inversa">O cálculo da inversa</h2>
+
+                <p style="color:red">A demonstração contém o método. Se $A$ é invertível, a (1.5.2) e a regra da inversa de um produto dão</p>
+                <p style="color:red">$$ A^{-1} = E_k\cdots E_2E_1 = E_k\cdots E_2E_1I_n. \tag{1.5.3} $$</p>
+                <p style="color:red">Comparamos com (1.5.1). As mesmas operações, na mesma ordem, que levam $A$ a $I_n$ levam $I_n$ a $A^{-1}$. Não precisamos escrever as matrizes elementares. Basta pôr $A$ e $I$ lado a lado, numa matriz $[A\ |\ I]$, e escalonar a matriz inteira:</p>
+                <p style="color:red">$$ [A\ |\ I] \ \longrightarrow\ [I\ |\ A^{-1}]. $$</p>
+                <p style="color:red">Também não precisamos saber de antemão se $A$ é invertível. Se não for, a sua forma reduzida não é $I_n$ e, pelo <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-4">Teorema 1.4.4</a>, tem uma linha nula. Quando aparece uma linha nula do lado esquerdo, em qualquer momento das contas, podemos parar: $A$ é singular.</p>
+
+                <div class="definition-box exemplo" id="ex-1-5-7">
+                    <p style="color:red"><strong>Exemplo 1.5.7 (Inversa de uma matriz $3 \times 3$).</strong> Calcule a inversa de</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 1 & 1 & 1 \\ 2 & 3 & 1 \\ 1 & -1 & 2 \end{bmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> É a matriz de coeficientes do <a href="[01] - Sistemas de Equações Lineares.html#ex-1-1-10">Exemplo 1.1.10</a>, e as operações são as mesmas daquele exemplo. Começamos com</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|ccc} 1 & 1 & 1 & 1 & 0 & 0 \\ 2 & 3 & 1 & 0 & 1 & 0 \\ 1 & -1 & 2 & 0 & 0 & 1 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_2 \leftarrow L_2 - 2L_1$ e $L_3 \leftarrow L_3 - L_1$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|ccc} 1 & 1 & 1 & 1 & 0 & 0 \\ 0 & 1 & -1 & -2 & 1 & 0 \\ 0 & -2 & 1 & -1 & 0 & 1 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_3 \leftarrow L_3 + 2L_2$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|ccc} 1 & 1 & 1 & 1 & 0 & 0 \\ 0 & 1 & -1 & -2 & 1 & 0 \\ 0 & 0 & -1 & -5 & 2 & 1 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_3 \leftarrow -L_3$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|ccc} 1 & 1 & 1 & 1 & 0 & 0 \\ 0 & 1 & -1 & -2 & 1 & 0 \\ 0 & 0 & 1 & 5 & -2 & -1 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_2 \leftarrow L_2 + L_3$ e $L_1 \leftarrow L_1 - L_3$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|ccc} 1 & 1 & 0 & -4 & 2 & 1 \\ 0 & 1 & 0 & 3 & -1 & -1 \\ 0 & 0 & 1 & 5 & -2 & -1 \end{array}\right]. $$</p>
+                    <p style="color:red">Por fim, com $L_1 \leftarrow L_1 - L_2$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|ccc} 1 & 0 & 0 & -7 & 3 & 2 \\ 0 & 1 & 0 & 3 & -1 & -1 \\ 0 & 0 & 1 & 5 & -2 & -1 \end{array}\right]. $$</p>
+                    <p style="color:red">O lado esquerdo é a identidade, e o direito é a inversa:</p>
+                    <p style="color:red">$$ A^{-1} = \begin{bmatrix} -7 & 3 & 2 \\ 3 & -1 & -1 \\ 5 & -2 & -1 \end{bmatrix}. $$</p>
+                    <p style="color:red">Vale a pena conferir o produto $AA^{-1}$. A primeira linha, por exemplo, dá $-7 + 3 + 5 = 1$, $3 - 1 - 2 = 0$ e $2 - 1 - 1 = 0$, a primeira linha de $I$. As outras duas também conferem.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-1-5-8">
+                    <p style="color:red"><strong>Exemplo 1.5.8 (Uma matriz singular).</strong> Aplique o método à matriz</p>
+                    <p style="color:red">$$ B = \begin{bmatrix} 1 & 2 & 1 \\ 2 & 5 & 4 \\ 1 & 1 & -1 \end{bmatrix} $$</p>
+                    <p style="color:red">e diga se o sistema $B\mathbf{x} = \mathbf{0}$ tem soluções não triviais.</p>
+                    <p style="color:red"><em>Solução.</em> Partimos de $[B\ |\ I]$ e fazemos $L_2 \leftarrow L_2 - 2L_1$ e $L_3 \leftarrow L_3 - L_1$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|ccc} 1 & 2 & 1 & 1 & 0 & 0 \\ 0 & 1 & 2 & -2 & 1 & 0 \\ 0 & -1 & -2 & -1 & 0 & 1 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_3 \leftarrow L_3 + L_2$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|ccc} 1 & 2 & 1 & 1 & 0 & 0 \\ 0 & 1 & 2 & -2 & 1 & 0 \\ 0 & 0 & 0 & -3 & 1 & 1 \end{array}\right]. $$</p>
+                    <p style="color:red">O lado esquerdo tem uma linha nula, e $B$ é singular. Pelo Teorema 1.5.6, o sistema $B\mathbf{x} = \mathbf{0}$ tem soluções não triviais. Para achar uma, lemos as duas primeiras linhas do lado esquerdo, $x + 2y + z = 0$ e $y + 2z = 0$. Com $z = 1$, temos $y = -2$ e $x = 4 - 1 = 3$. De fato,</p>
+                    <p style="color:red">$$ B\begin{bmatrix} 3 \\ -2 \\ 1 \end{bmatrix} = \begin{bmatrix} 3 - 4 + 1 \\ 6 - 10 + 4 \\ 3 - 2 - 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}. $$</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-1-5-9">
+                    <p style="color:red"><strong>Exemplo 1.5.9 (Uma matriz como produto de elementares).</strong> Escreva como produto de matrizes elementares a matriz</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 2 & 4 \\ 1 & 5 \end{bmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> Levamos $A$ à identidade, anotando as operações. Com $L_1 \leftarrow \frac12L_1$ e depois $L_2 \leftarrow L_2 - L_1$,</p>
+                    <p style="color:red">$$ \begin{bmatrix} 2 & 4 \\ 1 & 5 \end{bmatrix} \to \begin{bmatrix} 1 & 2 \\ 1 & 5 \end{bmatrix} \to \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}. $$</p>
+                    <p style="color:red">Com $L_2 \leftarrow \frac13L_2$ e depois $L_1 \leftarrow L_1 - 2L_2$,</p>
+                    <p style="color:red">$$ \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix} \to \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} \to \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}. $$</p>
+                    <p style="color:red">Pela (1.5.2), $A$ é o produto das matrizes que desfazem essas operações, na ordem em que elas foram feitas. As operações que as desfazem são $L_1 \leftarrow 2L_1$, $L_2 \leftarrow L_2 + L_1$, $L_2 \leftarrow 3L_2$ e $L_1 \leftarrow L_1 + 2L_2$. Portanto,</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 0 & 3 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}. $$</p>
+                    <p style="color:red">Para conferir, multiplicamos da esquerda para a direita. O produto dos dois primeiros fatores é</p>
+                    <p style="color:red">$$ \begin{bmatrix} 2 & 0 \\ 1 & 1 \end{bmatrix}, $$</p>
+                    <p style="color:red">e, incluindo o terceiro e o quarto,</p>
+                    <p style="color:red">$$ \begin{bmatrix} 2 & 0 \\ 1 & 3 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 2 & 4 \\ 1 & 5 \end{bmatrix}. $$</p>
+                    <p style="color:red">A decomposição não é única. Outra sequência de operações daria outros fatores.</p>
+                </div>
+
+                <p style="color:red">No próximo tópico, usamos a inversa para resolver sistemas e completamos a lista do Teorema 1.5.6. As matrizes elementares voltam no <a href="../[1] - Determinantes/[02] - Determinantes por Redução por Linhas.html">tópico 2.2</a>, onde mostram como o determinante muda durante o escalonamento.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 1.5.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="[06] - Sistemas Lineares e Matrizes Invertíveis.html">1.6 Sistemas Lineares e Matrizes Invertíveis</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html" class="page-nav__btn page-nav__btn--prev" title="1.4 Inversas e Propriedades Algébricas das Matrizes">
@@ -242,6 +372,9 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#matrizes-elementares">Matrizes Elementares e o Cálculo da Inversa</a></li>
+                    <li><a href="#operacoes-como-produtos">Matrizes elementares</a></li>
+                    <li><a href="#afirmacoes-equivalentes">Quando uma matriz é invertível</a></li>
+                    <li><a href="#algoritmo-da-inversa">O cálculo da inversa</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

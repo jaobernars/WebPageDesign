@@ -218,11 +218,260 @@
             <div class="prose">
 
                 <h1 id="eliminacao-gaussiana">1.2 Eliminação Gaussiana</h1>
-                <p class="lead">Um algoritmo que resolve qualquer sistema linear: formas escalonadas, eliminação de Gauss e de Gauss-Jordan, e o caso homogêneo.</p>
+                <p class="lead" style="color:red">Um algoritmo que resolve qualquer sistema linear: formas escalonadas, eliminação de Gauss e de Gauss-Jordan, e o caso homogêneo.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">No <a href="[01] - Sistemas de Equações Lineares.html#ex-1-1-10">Exemplo 1.1.10</a>, resolvemos um sistema aplicando operações elementares à matriz aumentada até que cada linha desse o valor de uma incógnita. Neste tópico transformamos aquelas contas num algoritmo. Ele leva qualquer matriz a uma forma padrão, em que se lê se o sistema tem solução e, quando tem, quais são todas elas.</p>
+                <p style="color:red">No fim, aplicamos o método aos sistemas homogêneos, que sempre têm solução, e a um circuito elétrico.</p>
+
+                <h2 id="formas-escalonadas">As formas escalonadas</h2>
+
+                <div class="definition-box" id="def-1-2-1">
+                    <p style="color:red"><strong>Definição 1.2.1 (Forma escalonada e forma escalonada reduzida).</strong> Uma matriz está em <em>forma escalonada por linhas</em> quando:</p>
+                    <ol>
+                        <li>em cada linha não nula, o primeiro número diferente de zero, da esquerda para a direita, é $1$; ele é chamado de <em>pivô</em>;</li>
+                        <li>as linhas nulas, se houver, estão abaixo de todas as outras;</li>
+                        <li>em duas linhas não nulas seguidas, o pivô da linha de baixo está mais à direita que o da linha de cima.</li>
+                    </ol>
+                    <p style="color:red">Ela está em <em>forma escalonada reduzida por linhas</em> quando, além disso, cada coluna que contém um pivô tem zeros em todas as outras posições.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-1-2-1">
+                    <svg viewBox="0 0 640 215" role="img" aria-label="Duas matrizes de quatro linhas e cinco colunas com pivôs nas colunas 1, 3 e 4 e uma escada que passa por baixo dos pivôs; na segunda matriz, as colunas dos pivôs têm zeros também acima deles">
+<path d="M60,21 L52,21 L52,173 L60,173" class="fig-axis"/>
+<path d="M250,21 L258,21 L258,173 L250,173" class="fig-axis"/>
+<path d="M60,25 L60,61 L136,61 L136,97 L174,97 L174,133 L250,133" class="fig-curve"/>
+<rect x="65" y="29" width="28" height="28" rx="4" class="fig-band"/>
+<rect x="141" y="65" width="28" height="28" rx="4" class="fig-band"/>
+<rect x="179" y="101" width="28" height="28" rx="4" class="fig-band"/>
+<text x="79" y="48" text-anchor="middle" class="fig-label">1</text>
+<text x="117" y="51" text-anchor="middle" class="fig-label">*</text>
+<text x="155" y="51" text-anchor="middle" class="fig-label">*</text>
+<text x="193" y="51" text-anchor="middle" class="fig-label">*</text>
+<text x="231" y="51" text-anchor="middle" class="fig-label">*</text>
+<text x="79" y="84" text-anchor="middle" class="fig-label">0</text>
+<text x="117" y="84" text-anchor="middle" class="fig-label">0</text>
+<text x="155" y="84" text-anchor="middle" class="fig-label">1</text>
+<text x="193" y="87" text-anchor="middle" class="fig-label">*</text>
+<text x="231" y="87" text-anchor="middle" class="fig-label">*</text>
+<text x="79" y="120" text-anchor="middle" class="fig-label">0</text>
+<text x="117" y="120" text-anchor="middle" class="fig-label">0</text>
+<text x="155" y="120" text-anchor="middle" class="fig-label">0</text>
+<text x="193" y="120" text-anchor="middle" class="fig-label">1</text>
+<text x="231" y="123" text-anchor="middle" class="fig-label">*</text>
+<text x="79" y="156" text-anchor="middle" class="fig-label">0</text>
+<text x="117" y="156" text-anchor="middle" class="fig-label">0</text>
+<text x="155" y="156" text-anchor="middle" class="fig-label">0</text>
+<text x="193" y="156" text-anchor="middle" class="fig-label">0</text>
+<text x="231" y="156" text-anchor="middle" class="fig-label">0</text>
+<text x="155" y="201" text-anchor="middle" class="fig-label">forma escalonada</text>
+<path d="M390,21 L382,21 L382,173 L390,173" class="fig-axis"/>
+<path d="M580,21 L588,21 L588,173 L580,173" class="fig-axis"/>
+<path d="M390,25 L390,61 L466,61 L466,97 L504,97 L504,133 L580,133" class="fig-curve"/>
+<rect x="395" y="29" width="28" height="28" rx="4" class="fig-band"/>
+<rect x="471" y="65" width="28" height="28" rx="4" class="fig-band"/>
+<rect x="509" y="101" width="28" height="28" rx="4" class="fig-band"/>
+<text x="409" y="48" text-anchor="middle" class="fig-label">1</text>
+<text x="447" y="51" text-anchor="middle" class="fig-label">*</text>
+<text x="485" y="48" text-anchor="middle" class="fig-label">0</text>
+<text x="523" y="48" text-anchor="middle" class="fig-label">0</text>
+<text x="561" y="51" text-anchor="middle" class="fig-label">*</text>
+<text x="409" y="84" text-anchor="middle" class="fig-label">0</text>
+<text x="447" y="84" text-anchor="middle" class="fig-label">0</text>
+<text x="485" y="84" text-anchor="middle" class="fig-label">1</text>
+<text x="523" y="84" text-anchor="middle" class="fig-label">0</text>
+<text x="561" y="87" text-anchor="middle" class="fig-label">*</text>
+<text x="409" y="120" text-anchor="middle" class="fig-label">0</text>
+<text x="447" y="120" text-anchor="middle" class="fig-label">0</text>
+<text x="485" y="120" text-anchor="middle" class="fig-label">0</text>
+<text x="523" y="120" text-anchor="middle" class="fig-label">1</text>
+<text x="561" y="123" text-anchor="middle" class="fig-label">*</text>
+<text x="409" y="156" text-anchor="middle" class="fig-label">0</text>
+<text x="447" y="156" text-anchor="middle" class="fig-label">0</text>
+<text x="485" y="156" text-anchor="middle" class="fig-label">0</text>
+<text x="523" y="156" text-anchor="middle" class="fig-label">0</text>
+<text x="561" y="156" text-anchor="middle" class="fig-label">0</text>
+<text x="485" y="201" text-anchor="middle" class="fig-label">forma escalonada reduzida</text>
+</svg>
+                    <figcaption><strong>Figura 1.2.1.</strong> Os pivôs, destacados, formam uma escada. Abaixo dela só há zeros. Os asteriscos representam números quaisquer. Na forma reduzida, à direita, há zeros também acima dos pivôs.</figcaption>
+                </figure>
+
+                <p style="color:red">A última matriz do <a href="[01] - Sistemas de Equações Lineares.html#ex-1-1-10">Exemplo 1.1.10</a> está em forma escalonada reduzida. A matriz obtida ali depois de $L_3 \leftarrow -L_3$ está em forma escalonada, mas não reduzida: a terceira coluna tem um pivô e outros números diferentes de zero.</p>
+
+                <h2 id="algoritmo">O algoritmo</h2>
+
+                <p style="color:red">Os passos a seguir levam qualquer matriz à forma escalonada reduzida, usando só operações elementares com linhas.</p>
+                <ol>
+                    <li>Localizamos a primeira coluna, da esquerda para a direita, que não é toda nula.</li>
+                    <li>Se o número no topo dessa coluna é zero, trocamos a primeira linha por outra que tenha ali um número $a \neq 0$.</li>
+                    <li>Multiplicamos a primeira linha por $1/a$, e o topo da coluna passa a ser o pivô $1$.</li>
+                    <li>Somamos múltiplos da primeira linha às linhas de baixo, até zerar tudo o que está abaixo do pivô.</li>
+                    <li>Deixamos de lado a primeira linha e repetimos os passos anteriores com as linhas que restam, até que elas acabem ou sejam todas nulas. A matriz está em forma escalonada.</li>
+                    <li>Do último pivô para o primeiro, somamos múltiplos da linha de cada pivô às linhas de cima, até zerar tudo o que está acima dele. A matriz está em forma escalonada reduzida.</li>
+                </ol>
+
+                <p style="color:red">O procedimento completo é a <em>eliminação de Gauss-Jordan</em>. Se paramos no passo 5, temos a <em>eliminação gaussiana</em>. A ordem dos passos pode ser alterada quando isso evita frações, desde que só se usem operações elementares.</p>
+
+                <div class="definition-box teorema" id="teo-1-2-2">
+                    <p style="color:red"><strong>Teorema 1.2.2 (Existência e unicidade da forma reduzida).</strong> Toda matriz pode ser levada à forma escalonada reduzida por uma sequência finita de operações elementares com linhas. A forma escalonada reduzida obtida é sempre a mesma, qualquer que seja a sequência usada.</p>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> A existência vem do algoritmo. Cada repetição dos passos trata pelo menos uma linha, e por isso ele termina. A unicidade é menos evidente, e o Anton só a enuncia; uma demonstração curta está em Yuster (1984). A forma escalonada comum, por outro lado, não é única. Partindo da mesma matriz, sequências diferentes podem levar a formas escalonadas diferentes, mas as posições dos pivôs são sempre as mesmas.</p>
+
+                <div class="definition-box exemplo" id="ex-1-2-3">
+                    <p style="color:red"><strong>Exemplo 1.2.3 (Uma única solução).</strong> Resolva por eliminação de Gauss-Jordan:</p>
+                    <p style="color:red">$$ \begin{aligned} y + 2z &= 0 \\ x + y - z &= 4 \\ 2x - y + 3z &= -3. \end{aligned} $$</p>
+                    <p style="color:red"><em>Solução.</em> A primeira equação não tem $x$, e o coeficiente correspondente é $0$. A matriz aumentada é</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 0 & 1 & 2 & 0 \\ 1 & 1 & -1 & 4 \\ 2 & -1 & 3 & -3 \end{array}\right]. $$</p>
+                    <p style="color:red">O topo da primeira coluna é zero. Fazemos $L_1 \leftrightarrow L_2$, e o pivô já aparece:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & -1 & 4 \\ 0 & 1 & 2 & 0 \\ 2 & -1 & 3 & -3 \end{array}\right]. $$</p>
+                    <p style="color:red">Zeramos o $2$ da primeira coluna com $L_3 \leftarrow L_3 - 2L_1$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & -1 & 4 \\ 0 & 1 & 2 & 0 \\ 0 & -3 & 5 & -11 \end{array}\right]. $$</p>
+                    <p style="color:red">A segunda linha já tem o seu pivô. Zeramos o $-3$ abaixo dele com $L_3 \leftarrow L_3 + 3L_2$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & -1 & 4 \\ 0 & 1 & 2 & 0 \\ 0 & 0 & 11 & -11 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_3 \leftarrow \frac{1}{11}L_3$, chegamos a uma forma escalonada:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & -1 & 4 \\ 0 & 1 & 2 & 0 \\ 0 & 0 & 1 & -1 \end{array}\right]. \tag{1.2.1} $$</p>
+                    <p style="color:red">Agora subimos. Zeramos a terceira coluna acima do pivô, com $L_2 \leftarrow L_2 - 2L_3$ e $L_1 \leftarrow L_1 + L_3$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & 0 & 3 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & -1 \end{array}\right]. $$</p>
+                    <p style="color:red">Por fim, $L_1 \leftarrow L_1 - L_2$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & -1 \end{array}\right]. $$</p>
+                    <p style="color:red">A única solução é $x = 1$, $y = 2$, $z = -1$.</p>
+                </div>
+
+                <p style="color:red">Também podemos parar em (1.2.1) e resolver as equações de baixo para cima, processo chamado de <em>retrossubstituição</em>. A terceira linha dá $z = -1$. A segunda, $y + 2z = 0$, dá $y = 2$. A primeira, $x + y - z = 4$, dá $x = 4 - 2 - 1 = 1$. Em sistemas grandes, resolvidos por computador, esse caminho exige menos operações que o de Gauss-Jordan.</p>
+
+                <h2 id="variaveis-livres">Variáveis líderes e variáveis livres</h2>
+
+                <p style="color:red">Quando a forma escalonada tem menos pivôs que incógnitas, sobram incógnitas às quais podemos dar qualquer valor.</p>
+
+                <div class="definition-box" id="def-1-2-4">
+                    <p style="color:red"><strong>Definição 1.2.4 (Variáveis líderes, variáveis livres e solução geral).</strong> Considere a matriz aumentada de um sistema consistente, em forma escalonada. As incógnitas que correspondem a colunas com pivô são as <em>variáveis líderes</em>; as outras são as <em>variáveis livres</em>. Se o sistema tem infinitas soluções, um conjunto de equações paramétricas que dá todas elas, quando os parâmetros percorrem os números reais, é uma <em>solução geral</em> do sistema.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-1-2-5">
+                    <p style="color:red"><strong>Exemplo 1.2.5 (Uma variável livre).</strong> Resolva o sistema</p>
+                    <p style="color:red">$$ \begin{aligned} x_1 + x_2 + x_3 + x_4 &= 6 \\ 2x_1 + 3x_2 + x_3 + x_4 &= 11 \\ x_1 - x_2 + 3x_3 + 2x_4 &= 6. \end{aligned} $$</p>
+                    <p style="color:red"><em>Solução.</em> Na matriz aumentada, fazemos $L_2 \leftarrow L_2 - 2L_1$ e $L_3 \leftarrow L_3 - L_1$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{cccc|c} 1 & 1 & 1 & 1 & 6 \\ 2 & 3 & 1 & 1 & 11 \\ 1 & -1 & 3 & 2 & 6 \end{array}\right] $$</p>
+                    <p style="color:red">$$ \left[\begin{array}{cccc|c} 1 & 1 & 1 & 1 & 6 \\ 0 & 1 & -1 & -1 & -1 \\ 0 & -2 & 2 & 1 & 0 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_3 \leftarrow L_3 + 2L_2$, a terceira coluna se anula junto com a segunda:</p>
+                    <p style="color:red">$$ \left[\begin{array}{cccc|c} 1 & 1 & 1 & 1 & 6 \\ 0 & 1 & -1 & -1 & -1 \\ 0 & 0 & 0 & -1 & -2 \end{array}\right]. $$</p>
+                    <p style="color:red">O terceiro pivô fica na quarta coluna. Fazemos $L_3 \leftarrow -L_3$ e, em seguida, $L_2 \leftarrow L_2 + L_3$ e $L_1 \leftarrow L_1 - L_3$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{cccc|c} 1 & 1 & 1 & 0 & 4 \\ 0 & 1 & -1 & 0 & 1 \\ 0 & 0 & 0 & 1 & 2 \end{array}\right]. $$</p>
+                    <p style="color:red">Falta $L_1 \leftarrow L_1 - L_2$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{cccc|c} 1 & 0 & 2 & 0 & 3 \\ 0 & 1 & -1 & 0 & 1 \\ 0 & 0 & 0 & 1 & 2 \end{array}\right]. $$</p>
+                    <p style="color:red">Os pivôs estão nas colunas 1, 2 e 4. As variáveis líderes são $x_1$, $x_2$ e $x_4$, e a variável livre é $x_3$. As equações são $x_1 + 2x_3 = 3$, $x_2 - x_3 = 1$ e $x_4 = 2$. Com $x_3 = t$, a solução geral é</p>
+                    <p style="color:red">$$ x_1 = 3 - 2t, \quad x_2 = 1 + t, \quad x_3 = t, \quad x_4 = 2. $$</p>
+                    <p style="color:red">Para conferir, substituímos na terceira equação: $(3 - 2t) - (1 + t) + 3t + 4 = 6$, para todo $t$. As outras duas se conferem do mesmo modo.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-1-2-6">
+                    <p style="color:red"><strong>Exemplo 1.2.6 (Um sistema inconsistente).</strong> Mostre que o sistema não tem solução:</p>
+                    <p style="color:red">$$ \begin{aligned} x + y + 2z &= 1 \\ 2x + 3y + 3z &= 4 \\ 3x + 4y + 5z &= 7. \end{aligned} $$</p>
+                    <p style="color:red"><em>Solução.</em> Com $L_2 \leftarrow L_2 - 2L_1$ e $L_3 \leftarrow L_3 - 3L_1$, a matriz aumentada passa a</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & 2 & 1 \\ 0 & 1 & -1 & 2 \\ 0 & 1 & -1 & 4 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_3 \leftarrow L_3 - L_2$,</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & 2 & 1 \\ 0 & 1 & -1 & 2 \\ 0 & 0 & 0 & 2 \end{array}\right]. $$</p>
+                    <p style="color:red">A última linha é a equação $0x + 0y + 0z = 2$, que nenhum terno $(x, y, z)$ satisfaz. O sistema é inconsistente. A causa se vê no sistema original: somando as duas primeiras equações, temos $3x + 4y + 5z = 5$, o que contradiz a terceira.</p>
+                </div>
+
+                <div class="definition-box observacao" id="obs-1-2-7">
+                    <p style="color:red"><strong>Observação 1.2.7 (Como ler a forma escalonada).</strong> Os três exemplos cobrem todos os casos possíveis. Olhamos para a matriz aumentada em forma escalonada:</p>
+                    <ul>
+                        <li>se há um pivô na última coluna, a sua linha é a equação $0 = 1$, e o sistema é inconsistente;</li>
+                        <li>se não há pivô na última coluna e todas as incógnitas são líderes, a solução é única;</li>
+                        <li>se não há pivô na última coluna e alguma incógnita é livre, há infinitas soluções, porque cada valor da variável livre dá uma solução diferente.</li>
+                    </ul>
+                    <p style="color:red">Com isso, fica justificado o <a href="[01] - Sistemas de Equações Lineares.html#teo-1-1-5">Teorema 1.1.5</a>. No tópico 1.6, damos dele uma demonstração que não depende do escalonamento.</p>
+                </div>
+
+                <h2 id="sistemas-homogeneos">Sistemas homogêneos</h2>
+
+                <p style="color:red">Um sistema linear é <em>homogêneo</em> quando todos os seus termos constantes são nulos. Ele é sempre consistente, porque $x_1 = x_2 = \cdots = x_n = 0$ é uma solução, chamada de <em>solução trivial</em>. A pergunta é se existem outras, as soluções <em>não triviais</em>. Nenhuma operação elementar altera uma coluna de zeros, e por isso a última coluna da matriz aumentada continua nula durante todo o escalonamento.</p>
+
+                <div class="definition-box teorema" id="teo-1-2-8">
+                    <p style="color:red"><strong>Teorema 1.2.8 (Número de variáveis livres).</strong> Se um sistema linear homogêneo tem $n$ incógnitas e a forma escalonada reduzida da sua matriz aumentada tem $r$ linhas não nulas, então o sistema tem $n - r$ variáveis livres.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Cada linha não nula tem exatamente um pivô, e pivôs de linhas diferentes estão em colunas diferentes. Há, portanto, $r$ colunas com pivô. Nenhuma delas é a última, que só tem zeros. Logo, há $r$ variáveis líderes, e as outras $n - r$ incógnitas são livres. $\blacksquare$</p>
+
+                <div class="definition-box teorema" id="teo-1-2-9">
+                    <p style="color:red"><strong>Teorema 1.2.9 (Mais incógnitas que equações).</strong> Todo sistema linear homogêneo com mais incógnitas que equações tem infinitas soluções.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Seja $m$ o número de equações e $n$ o de incógnitas, com $m \lt n$. A forma escalonada reduzida tem $m$ linhas, das quais $r$ não são nulas, e assim $r \le m \lt n$. Pelo Teorema 1.2.8, há $n - r \ge 1$ variáveis livres. O sistema é consistente e tem pelo menos uma variável livre, à qual podemos dar infinitos valores. Cada um deles produz uma solução diferente. $\blacksquare$</p>
+
+                <p style="color:red">O teorema só vale para sistemas homogêneos. O sistema $x + y + z = 1$, $x + y + z = 2$ tem mais incógnitas que equações e não tem solução.</p>
+
+                <div class="definition-box exemplo" id="ex-1-2-10">
+                    <p style="color:red"><strong>Exemplo 1.2.10 (Duas equações e quatro incógnitas).</strong> Resolva o sistema homogêneo</p>
+                    <p style="color:red">$$ \begin{aligned} x_1 + 2x_2 - x_3 + 3x_4 &= 0 \\ 2x_1 + 5x_2 + x_3 + 4x_4 &= 0. \end{aligned} $$</p>
+                    <p style="color:red"><em>Solução.</em> Pelo Teorema 1.2.9, já sabemos que há infinitas soluções. Escrevemos só os coeficientes, porque a última coluna fica nula. Com $L_2 \leftarrow L_2 - 2L_1$ e depois $L_1 \leftarrow L_1 - 2L_2$,</p>
+                    <p style="color:red">$$ \begin{bmatrix} 1 & 2 & -1 & 3 \\ 2 & 5 & 1 & 4 \end{bmatrix} \to \begin{bmatrix} 1 & 2 & -1 & 3 \\ 0 & 1 & 3 & -2 \end{bmatrix} $$</p>
+                    <p style="color:red">$$ \to \begin{bmatrix} 1 & 0 & -7 & 7 \\ 0 & 1 & 3 & -2 \end{bmatrix}. $$</p>
+                    <p style="color:red">São $n = 4$ incógnitas e $r = 2$ linhas não nulas, o que dá $4 - 2 = 2$ variáveis livres, $x_3$ e $x_4$. Com $x_3 = s$ e $x_4 = t$, a solução geral é</p>
+                    <p style="color:red">$$ \begin{aligned} x_1 &= 7s - 7t, & x_2 &= -3s + 2t, \\ x_3 &= s, & x_4 &= t. \end{aligned} $$</p>
+                    <p style="color:red">A solução trivial corresponde a $s = t = 0$.</p>
+                </div>
+
+                <p style="color:red">No <a href="../[3] - Espaços Vetoriais/[02] - Subespaços.html">tópico 4.2</a>, veremos que o conjunto solução de um sistema homogêneo é um subespaço, um conjunto fechado para a soma e para a multiplicação por números.</p>
+
+                <h2 id="circuito">Um circuito com duas malhas</h2>
+
+                <div class="definition-box aplicacao" id="apl-1-2-11">
+                    <p style="color:red"><strong>Aplicação 1.2.11 (As correntes de um circuito).</strong> No circuito da Figura 1.2.2, com valores ilustrativos, duas baterias ideais alimentam o resistor central. Queremos as correntes $I_1$, $I_2$ e $I_3$, com os sentidos indicados.</p>
+                    <p style="color:red">As leis de Kirchhoff dão as equações. No nó de cima, a corrente que chega é igual à que sai: $I_1 + I_2 = I_3$. Em cada malha, a tensão da bateria é igual à soma das quedas $RI$ nos resistores:</p>
+                    <p style="color:red">$$ \begin{aligned} (3\ \Omega)I_1 + (2\ \Omega)I_3 &= 12\ \text{V}, \\ (4\ \Omega)I_2 + (2\ \Omega)I_3 &= 10\ \text{V}. \end{aligned} $$</p>
+                    <p style="color:red">O nó de baixo daria outra vez a primeira equação. Com as correntes em ampères, a matriz aumentada do sistema é</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & -1 & 0 \\ 3 & 0 & 2 & 12 \\ 0 & 4 & 2 & 10 \end{array}\right]. $$</p>
+                    <p style="color:red">Fazemos $L_2 \leftarrow L_2 - 3L_1$, que leva a segunda linha a $[\,0\ \ {-3}\ \ 5\ |\ 12\,]$. Em seguida, $L_2 \leftarrow L_2 + L_3$ dá o pivô $1$ sem frações:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & -1 & 0 \\ 0 & 1 & 7 & 22 \\ 0 & 4 & 2 & 10 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_3 \leftarrow L_3 - 4L_2$, a terceira linha fica $[\,0\ \ 0\ \ {-26}\ |\ {-78}\,]$, e $L_3 \leftarrow -\frac{1}{26}L_3$ dá</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|c} 1 & 1 & -1 & 0 \\ 0 & 1 & 7 & 22 \\ 0 & 0 & 1 & 3 \end{array}\right]. $$</p>
+                    <p style="color:red">Por retrossubstituição, $I_3 = 3\ \text{A}$, $I_2 = 22 - 7 \cdot 3 = 1\ \text{A}$ e $I_1 = I_3 - I_2 = 2\ \text{A}$. As três correntes são positivas, o que confirma os sentidos da figura. A energia também confere: as baterias fornecem $12 \cdot 2 + 10 \cdot 1 = 34\ \text{W}$, e os resistores dissipam $3 \cdot 2^2 + 4 \cdot 1^2 + 2 \cdot 3^2 = 34\ \text{W}$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-1-2-2">
+                    <svg viewBox="0 0 640 280" role="img" aria-label="Circuito com duas malhas: uma bateria de 12 volts em série com um resistor de 3 ohms, à esquerda, e uma bateria de 10 volts em série com um resistor de 4 ohms, à direita, ligadas a um ramo central com um resistor de 2 ohms; as correntes 1 e 2 chegam ao nó de cima e a corrente 3 desce pelo ramo central">
+<defs><marker id="seta-1-2-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="110" y1="60" x2="110" y2="149" class="fig-axis"/>
+<line x1="110" y1="161" x2="110" y2="250" class="fig-axis"/>
+<line x1="92" y1="149" x2="128" y2="149" class="fig-curve"/>
+<line x1="101" y1="161" x2="119" y2="161" class="fig-curve"/>
+<line x1="530" y1="60" x2="530" y2="149" class="fig-axis"/>
+<line x1="530" y1="161" x2="530" y2="250" class="fig-axis"/>
+<line x1="512" y1="149" x2="548" y2="149" class="fig-curve"/>
+<line x1="521" y1="161" x2="539" y2="161" class="fig-curve"/>
+<path d="M110,60 L185,60 L190,52 L200,68 L210,52 L220,68 L230,52 L240,68 L245,60 L320,60" class="fig-axis"/>
+<path d="M320,60 L395,60 L400,52 L410,68 L420,52 L430,68 L440,52 L450,68 L455,60 L530,60" class="fig-axis"/>
+<path d="M320,60 L320,125 L328,130 L312,140 L328,150 L312,160 L328,170 L312,180 L320,185 L320,250" class="fig-axis"/>
+<line x1="110" y1="250" x2="530" y2="250" class="fig-axis"/>
+<circle cx="320" cy="60" r="3.5" class="fig-arrowhead"/>
+<circle cx="320" cy="250" r="3.5" class="fig-arrowhead"/>
+<text x="82" y="160" text-anchor="end" class="fig-label">12 V</text>
+<text x="558" y="160" class="fig-label">10 V</text>
+<text x="86" y="141" text-anchor="middle" class="fig-label">+</text>
+<text x="554" y="141" text-anchor="middle" class="fig-label">+</text>
+<text x="215" y="90" text-anchor="middle" class="fig-label">3 Ω</text>
+<text x="425" y="90" text-anchor="middle" class="fig-label">4 Ω</text>
+<text x="340" y="160" class="fig-label">2 Ω</text>
+<line x1="242" y1="44" x2="282" y2="44" class="fig-axis" marker-end="url(#seta-1-2-2)"/>
+<text x="262" y="34" text-anchor="middle" class="fig-label fig-it">I<tspan dy="4" font-size="10">1</tspan></text>
+<line x1="398" y1="44" x2="358" y2="44" class="fig-axis" marker-end="url(#seta-1-2-2)"/>
+<text x="378" y="34" text-anchor="middle" class="fig-label fig-it">I<tspan dy="4" font-size="10">2</tspan></text>
+<line x1="302" y1="72" x2="302" y2="108" class="fig-axis" marker-end="url(#seta-1-2-2)"/>
+<text x="288" y="96" text-anchor="middle" class="fig-label fig-it">I<tspan dy="4" font-size="10">3</tspan></text>
+</svg>
+                    <figcaption><strong>Figura 1.2.2.</strong> O circuito da Aplicação 1.2.11. Em cada bateria, o traço longo é o terminal positivo. As correntes $I_1$ e $I_2$ chegam ao nó de cima, e $I_3$ sai dele pelo ramo central.</figcaption>
+                </figure>
+
+                <p style="color:red">A física desses circuitos é estudada em <a href="../../../FG300/Conteúdo/[6] - Circuitos/[02] - Circuitos com Mais de uma Malha.html">Física Geral III</a>. Aqui interessa a forma do problema: cada nó e cada malha dão uma equação linear, e o escalonamento resolve o conjunto, seja qual for o tamanho do circuito.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seções 1.2 e 1.8.</li>
+                    <li>YUSTER, T. The reduced row echelon form of a matrix is unique: a simple proof. <strong>Mathematics Magazine</strong>, v. 57, n. 2, p. 93–94, 1984. (Unicidade da forma reduzida, citado pelo Anton.)</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="[03] - Matrizes e Operações Matriciais.html">1.3 Matrizes e Operações Matriciais</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Sistemas de Equações Lineares.html" class="page-nav__btn page-nav__btn--prev" title="1.1 Sistemas de Equações Lineares">
@@ -242,6 +491,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#eliminacao-gaussiana">Eliminação Gaussiana</a></li>
+                    <li><a href="#formas-escalonadas">As formas escalonadas</a></li>
+                    <li><a href="#algoritmo">O algoritmo</a></li>
+                    <li><a href="#variaveis-livres">Variáveis líderes e variáveis livres</a></li>
+                    <li><a href="#sistemas-homogeneos">Sistemas homogêneos</a></li>
+                    <li><a href="#circuito">Um circuito com duas malhas</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

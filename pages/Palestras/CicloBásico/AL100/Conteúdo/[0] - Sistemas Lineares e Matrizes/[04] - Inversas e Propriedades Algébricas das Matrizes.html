@@ -218,11 +218,197 @@
             <div class="prose">
 
                 <h1 id="inversas">1.4 Inversas e Propriedades Algébricas das Matrizes</h1>
-                <p class="lead">As regras da aritmética matricial, o que deixa de valer (o produto não comuta) e a matriz inversa.</p>
+                <p class="lead" style="color:red">As regras da aritmética matricial, o que deixa de valer (o produto não comuta) e a matriz inversa.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">No <a href="[03] - Matrizes e Operações Matriciais.html">tópico 1.3</a>, definimos a soma, o produto por escalar e o produto de matrizes. Agora perguntamos que regras essas operações obedecem. Quase todas as regras da álgebra dos números continuam valendo. Três não valem: a ordem dos fatores não pode ser trocada, um fator comum não pode ser cancelado sem cuidado, e um produto pode ser nulo sem que nenhum dos fatores o seja.</p>
+                <p style="color:red">Depois definimos a matriz inversa, que faz o papel do recíproco $1/a$ de um número, e mostramos como ela se comporta em relação ao produto e à transposta.</p>
+
+                <h2 id="propriedades">As regras que continuam valendo</h2>
+
+                <div class="definition-box teorema" id="teo-1-4-1">
+                    <p style="color:red"><strong>Teorema 1.4.1 (Propriedades das operações com matrizes).</strong> Sejam $a$ e $b$ escalares e $A$, $B$ e $C$ matrizes de tamanhos tais que as operações indicadas estejam definidas. Então:</p>
+                    <ol>
+                        <li>$A + B = B + A$;</li>
+                        <li>$A + (B + C) = (A + B) + C$;</li>
+                        <li>$A(BC) = (AB)C$;</li>
+                        <li>$A(B + C) = AB + AC$ e $(A + B)C = AC + BC$;</li>
+                        <li>$a(B + C) = aB + aC$ e $(a + b)C = aC + bC$;</li>
+                        <li>$a(bC) = (ab)C$;</li>
+                        <li>$a(BC) = (aB)C = B(aC)$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> Para provar cada igualdade, verificamos que os dois lados têm o mesmo tamanho e as mesmas entradas. Quase todas saem direto das regras dos números. A menos evidente é a associatividade do produto, o item 3. Usando duas vezes a regra (1.3.1), a entrada $(i, j)$ de $(AB)C$ é</p>
+                <p style="color:red">$$ \begin{aligned} [(AB)C]_{ij} &= \sum_{l}\Bigl(\sum_{k} a_{ik}b_{kl}\Bigr)c_{lj} \\ &= \sum_{k} a_{ik}\Bigl(\sum_{l} b_{kl}c_{lj}\Bigr) = [A(BC)]_{ij}. \end{aligned} $$</p>
+                <p style="color:red">As somas são finitas, e trocar a ordem delas não altera o resultado.</p>
+
+                <p style="color:red">Por causa dos itens 2 e 3, podemos escrever $A + B + C$ e $ABC$ sem parênteses. No produto, isso permite agrupar os fatores como quisermos, mas não trocar a ordem deles.</p>
+
+                <p style="color:red">A <em>matriz nula</em>, com todas as entradas iguais a zero, é indicada por $0$, ou por $0_{m \times n}$ quando é preciso dizer o tamanho. Ela funciona na soma como o número zero: $A + 0 = A$ e $A - A = 0$. No produto, $0A = 0$ e $A0 = 0$, com matrizes nulas dos tamanhos adequados.</p>
+
+                <h2 id="o-que-deixa-de-valer">O que deixa de valer</h2>
+
+                <p style="color:red">Já vimos, no <a href="[03] - Matrizes e Operações Matriciais.html#ex-1-3-5">Exemplo 1.3.5</a>, que $AB$ e $BA$ podem ser diferentes. Por isso, fórmulas conhecidas mudam. O quadrado de uma soma, por exemplo, é</p>
+                <p style="color:red">$$ (A + B)^2 = (A + B)(A + B) = A^2 + AB + BA + B^2, $$</p>
+                <p style="color:red">e só podemos juntar $AB + BA$ em $2AB$ quando $A$ e $B$ comutam. Outras duas propriedades dos números também falham.</p>
+
+                <div class="definition-box exemplo" id="ex-1-4-2">
+                    <p style="color:red"><strong>Exemplo 1.4.2 (O cancelamento falha).</strong> Mostre que $AB = AC$ para</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}, \quad B = \begin{bmatrix} 3 & 1 \\ 0 & 2 \end{bmatrix}, \quad C = \begin{bmatrix} 1 & 3 \\ 1 & 1 \end{bmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> Calculamos os dois produtos:</p>
+                    <p style="color:red">$$ \begin{aligned} AB &= \begin{bmatrix} 3 + 0 & 1 + 4 \\ 6 + 0 & 2 + 8 \end{bmatrix} = \begin{bmatrix} 3 & 5 \\ 6 & 10 \end{bmatrix}, \\ AC &= \begin{bmatrix} 1 + 2 & 3 + 2 \\ 2 + 4 & 6 + 4 \end{bmatrix} = \begin{bmatrix} 3 & 5 \\ 6 & 10 \end{bmatrix}. \end{aligned} $$</p>
+                    <p style="color:red">Temos $AB = AC$ e $A \neq 0$, mas $B \neq C$. Não podemos cancelar $A$ dos dois lados.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-1-4-3">
+                    <p style="color:red"><strong>Exemplo 1.4.3 (Um produto nulo com fatores não nulos).</strong> Com as matrizes do Exemplo 1.4.2, seja $D = B - C$. Calcule $AD$ e $DA$.</p>
+                    <p style="color:red"><em>Solução.</em> A diferença é</p>
+                    <p style="color:red">$$ D = \begin{bmatrix} 2 & -2 \\ -1 & 1 \end{bmatrix}. $$</p>
+                    <p style="color:red">Pela distributividade, $AD = AB - AC = 0$. O cálculo direto confirma:</p>
+                    <p style="color:red">$$ AD = \begin{bmatrix} 2 - 2 & -2 + 2 \\ 4 - 4 & -4 + 4 \end{bmatrix} = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}. $$</p>
+                    <p style="color:red">O produto é nulo, embora $A$ e $D$ não sejam. Na outra ordem,</p>
+                    <p style="color:red">$$ DA = \begin{bmatrix} 2 - 4 & 4 - 8 \\ -1 + 2 & -2 + 4 \end{bmatrix} = \begin{bmatrix} -2 & -4 \\ 1 & 2 \end{bmatrix}, $$</p>
+                    <p style="color:red">que não é a matriz nula.</p>
+                </div>
+
+                <p style="color:red">As duas falhas têm a mesma origem. A igualdade $AB = AC$ equivale a $A(B - C) = 0$, e dela só poderíamos concluir que $B = C$ se um produto nulo exigisse um fator nulo. Veremos adiante que o cancelamento volta a valer quando $A$ tem inversa.</p>
+
+                <h2 id="identidade">A matriz identidade</h2>
+
+                <p style="color:red">A <em>matriz identidade</em> de ordem $n$ é a matriz quadrada com $1$ na diagonal principal e $0$ nas outras posições. Ela é indicada por $I_n$, ou só por $I$:</p>
+                <p style="color:red">$$ I_2 = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}, \qquad I_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}. $$</p>
+                <p style="color:red">Ela faz o papel do número $1$. Se $A$ é $m \times n$, então $AI_n = A$ e $I_mA = A$. A primeira igualdade vem da regra das colunas: a coluna $j$ de $AI_n$ é a combinação das colunas de $A$ em que só a coluna $j$ tem coeficiente $1$, e as outras têm coeficiente $0$. A segunda se verifica do mesmo modo, com as linhas.</p>
+
+                <p style="color:red">A identidade aparece também no escalonamento.</p>
+
+                <div class="definition-box teorema" id="teo-1-4-4">
+                    <p style="color:red"><strong>Teorema 1.4.4 (Forma reduzida de uma matriz quadrada).</strong> Se $R$ é a forma escalonada reduzida por linhas de uma matriz quadrada $A$ de ordem $n$, então $R$ tem uma linha nula ou $R = I_n$.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Suponha que $R$ não tem linha nula. Então cada uma das $n$ linhas tem um pivô, e os pivôs estão em colunas diferentes, cada vez mais à direita. Como há só $n$ colunas, o pivô da linha $i$ está na coluna $i$, ou seja, na diagonal principal. As outras entradas de cada uma dessas colunas são nulas, porque $R$ está em forma reduzida. Logo, $R = I_n$. $\blacksquare$</p>
+
+                <h2 id="inversa">A matriz inversa</h2>
+
+                <p style="color:red">Um número $a \neq 0$ tem um recíproco $a^{-1}$, que satisfaz $aa^{-1} = a^{-1}a = 1$. A definição para matrizes copia essa propriedade. Como a ordem importa, exigimos as duas igualdades.</p>
+
+                <div class="definition-box" id="def-1-4-5">
+                    <p style="color:red"><strong>Definição 1.4.5 (Matriz invertível).</strong> Uma matriz quadrada $A$ é <em>invertível</em>, ou <em>não singular</em>, se existe uma matriz $B$ de mesmo tamanho tal que</p>
+                    <p style="color:red">$$ AB = BA = I. \tag{1.4.1} $$</p>
+                    <p style="color:red">Nesse caso, $B$ é uma <em>inversa</em> de $A$. Se não existe tal matriz, $A$ é <em>singular</em>.</p>
+                </div>
+
+                <p style="color:red">A matriz nula é singular, porque $0B = 0$ nunca é igual a $I$. Mas há também matrizes singulares diferentes de zero. A matriz $A$ do Exemplo 1.4.2 é uma delas: se tivesse uma inversa, poderíamos multiplicar $AB = AC$ por ela, à esquerda, e concluir que $B = C$, o que é falso.</p>
+
+                <div class="definition-box teorema" id="teo-1-4-6">
+                    <p style="color:red"><strong>Teorema 1.4.6 (Unicidade da inversa).</strong> Se $B$ e $C$ são inversas de $A$, então $B = C$.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Calculamos o produto $BAC$ de dois modos. Como $BA = I$, temos $(BA)C = IC = C$. Como $AC = I$, temos $B(AC) = BI = B$. Pela associatividade, os dois resultados são iguais, e $B = C$. $\blacksquare$</p>
+
+                <p style="color:red">Podemos então falar <em>da</em> inversa de $A$, que indicamos por $A^{-1}$. Ela satisfaz $AA^{-1} = A^{-1}A = I$. Não escrevemos $1/A$ nem $B/A$, porque a divisão de matrizes não está definida: $A^{-1}B$ e $BA^{-1}$ podem ser diferentes.</p>
+
+                <div class="definition-box teorema" id="teo-1-4-7">
+                    <p style="color:red"><strong>Teorema 1.4.7 (Inversa de uma matriz $2 \times 2$).</strong> A matriz</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} a & b \\ c & d \end{bmatrix} $$</p>
+                    <p style="color:red">é invertível se, e somente se, $ad - bc \neq 0$. Nesse caso,</p>
+                    <p style="color:red">$$ A^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}. \tag{1.4.2} $$</p>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> Seja $M$ a matriz que aparece à direita em (1.4.2), sem a fração. Multiplicando, vemos que</p>
+                <p style="color:red">$$ AM = \begin{bmatrix} ad - bc & -ab + ba \\ cd - dc & -cb + da \end{bmatrix} = (ad - bc)I, $$</p>
+                <p style="color:red">e, do mesmo modo, $MA = (ad - bc)I$. Se $ad - bc \neq 0$, basta dividir por esse número. Se $ad - bc = 0$, então $AM = 0$. Caso $A$ tivesse uma inversa, multiplicaríamos essa igualdade por ela e teríamos $M = 0$, ou seja, $a = b = c = d = 0$. Mas então $A$ seria a matriz nula, que é singular.</p>
+
+                <p style="color:red">O número $ad - bc$ é o <em>determinante</em> de $A$. O <a href="../[1] - Determinantes/[01] - Determinantes por Expansão em Cofatores.html">capítulo 2</a> o define para matrizes quadradas de qualquer ordem.</p>
+
+                <div class="definition-box exemplo" id="ex-1-4-8">
+                    <p style="color:red"><strong>Exemplo 1.4.8 (Inversas $2 \times 2$).</strong> Decida se cada matriz é invertível e, se for, calcule a inversa:</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 4 & 3 \\ 2 & 2 \end{bmatrix}, \qquad B = \begin{bmatrix} 2 & 6 \\ 1 & 3 \end{bmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> Para $A$, $ad - bc = 4 \cdot 2 - 3 \cdot 2 = 2$. Como o resultado não é zero, $A$ é invertível. Trocamos de lugar as entradas da diagonal, trocamos o sinal das outras duas e dividimos por $2$:</p>
+                    <p style="color:red">$$ A^{-1} = \frac12\begin{bmatrix} 2 & -3 \\ -2 & 4 \end{bmatrix} = \begin{bmatrix} 1 & -\frac32 \\ -1 & 2 \end{bmatrix}. $$</p>
+                    <p style="color:red">Conferimos o produto:</p>
+                    <p style="color:red">$$ AA^{-1} = \begin{bmatrix} 4 - 3 & -6 + 6 \\ 2 - 2 & -3 + 4 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}. $$</p>
+                    <p style="color:red">Para $B$, $ad - bc = 2 \cdot 3 - 6 \cdot 1 = 0$, e $B$ é singular.</p>
+                </div>
+
+                <h2 id="propriedades-da-inversa">Propriedades da inversa e potências</h2>
+
+                <div class="definition-box teorema" id="teo-1-4-9">
+                    <p style="color:red"><strong>Teorema 1.4.9 (Inversa de um produto).</strong> Se $A$ e $B$ são matrizes invertíveis de mesmo tamanho, então $AB$ é invertível e</p>
+                    <p style="color:red">$$ (AB)^{-1} = B^{-1}A^{-1}. \tag{1.4.3} $$</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Verificamos que $B^{-1}A^{-1}$ satisfaz a definição de inversa de $AB$. Pela associatividade,</p>
+                <p style="color:red">$$ \begin{aligned} (AB)(B^{-1}A^{-1}) &= A(BB^{-1})A^{-1} \\ &= AIA^{-1} = AA^{-1} = I, \\ (B^{-1}A^{-1})(AB) &= B^{-1}(A^{-1}A)B \\ &= B^{-1}IB = B^{-1}B = I. \end{aligned} $$</p>
+                <p style="color:red">Logo, $AB$ é invertível, e a sua inversa, que é única, é $B^{-1}A^{-1}$. $\blacksquare$</p>
+
+                <p style="color:red">A ordem se inverte, como quando desfazemos ações: quem calça a meia e depois o sapato tira primeiro o sapato. Aplicando o teorema várias vezes, vemos que o produto de qualquer número de matrizes invertíveis é invertível e que a sua inversa é o produto das inversas na ordem contrária.</p>
+
+                <p style="color:red">Se $A$ é quadrada, definimos $A^0 = I$ e $A^n = AA\cdots A$, com $n$ fatores. Se $A$ é invertível, definimos também $A^{-n} = (A^{-1})^n$. Todos os fatores são iguais, e valem as leis usuais $A^rA^s = A^{r+s}$ e $(A^r)^s = A^{rs}$.</p>
+
+                <div class="definition-box teorema" id="teo-1-4-10">
+                    <p style="color:red"><strong>Teorema 1.4.10 (Inversa de potências e de múltiplos).</strong> Se $A$ é invertível, $n$ é um inteiro não negativo e $k$ é um escalar não nulo, então:</p>
+                    <ol>
+                        <li>$A^{-1}$ é invertível e $(A^{-1})^{-1} = A$;</li>
+                        <li>$A^n$ é invertível e $(A^n)^{-1} = (A^{-1})^n$;</li>
+                        <li>$kA$ é invertível e $(kA)^{-1} = \frac1k A^{-1}$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> Em cada caso, multiplicamos a matriz pela candidata a inversa e verificamos que o produto é $I$ nas duas ordens. No item 3, por exemplo, $(kA)\bigl(\frac1kA^{-1}\bigr) = \bigl(k\cdot\frac1k\bigr)AA^{-1} = I$. O item 2 é o Teorema 1.4.9 aplicado a $n$ fatores iguais.</p>
+
+                <p style="color:red">Com as potências, podemos calcular um polinômio numa matriz quadrada. Se $p(x) = a_0 + a_1x + \cdots + a_mx^m$, definimos</p>
+                <p style="color:red">$$ p(A) = a_0I + a_1A + \cdots + a_mA^m. \tag{1.4.4} $$</p>
+                <p style="color:red">O termo constante $a_0$ é multiplicado por $I$, porque não se soma um número a uma matriz.</p>
+
+                <div class="definition-box exemplo" id="ex-1-4-11">
+                    <p style="color:red"><strong>Exemplo 1.4.11 (Um polinômio numa matriz).</strong> Calcule $p(A)$ para $p(x) = x^2 - 3x + 2$ e</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 1 & 1 \\ 0 & 3 \end{bmatrix}. $$</p>
+                    <p style="color:red">Compare com $(A - I)(A - 2I)$.</p>
+                    <p style="color:red"><em>Solução.</em> Primeiro, a potência:</p>
+                    <p style="color:red">$$ A^2 = \begin{bmatrix} 1 + 0 & 1 + 3 \\ 0 + 0 & 0 + 9 \end{bmatrix} = \begin{bmatrix} 1 & 4 \\ 0 & 9 \end{bmatrix}. $$</p>
+                    <p style="color:red">Então $p(A) = A^2 - 3A + 2I$ é</p>
+                    <p style="color:red">$$ \begin{bmatrix} 1 - 3 + 2 & 4 - 3 + 0 \\ 0 & 9 - 9 + 2 \end{bmatrix} = \begin{bmatrix} 0 & 1 \\ 0 & 2 \end{bmatrix}. $$</p>
+                    <p style="color:red">Para números, $x^2 - 3x + 2 = (x - 1)(x - 2)$. Para a matriz,</p>
+                    <p style="color:red">$$ \begin{aligned} (A - I)(A - 2I) &= \begin{bmatrix} 0 & 1 \\ 0 & 2 \end{bmatrix}\begin{bmatrix} -1 & 1 \\ 0 & 1 \end{bmatrix} \\ &= \begin{bmatrix} 0 & 1 \\ 0 & 2 \end{bmatrix}. \end{aligned} $$</p>
+                    <p style="color:red">Os dois resultados coincidem. A fatoração funciona porque só envolve $A$ e $I$, que comutam: $(A - I)(A - 2I) = A^2 - 2A - A + 2I$.</p>
+                </div>
+
+                <h2 id="propriedades-da-transposta">Propriedades da transposta</h2>
+
+                <div class="definition-box teorema" id="teo-1-4-12">
+                    <p style="color:red"><strong>Teorema 1.4.12 (Propriedades da transposta).</strong> Se os tamanhos permitem as operações indicadas e $k$ é um escalar, então:</p>
+                    <ol>
+                        <li>$(A^T)^T = A$;</li>
+                        <li>$(A + B)^T = A^T + B^T$;</li>
+                        <li>$(kA)^T = kA^T$;</li>
+                        <li>$(AB)^T = B^TA^T$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> Os três primeiros itens se veem trocando linhas por colunas. O quarto se verifica com os índices:</p>
+                <p style="color:red">$$ \begin{aligned} [(AB)^T]_{ij} &= (AB)_{ji} = \sum_k a_{jk}b_{ki} \\ &= \sum_k (B^T)_{ik}(A^T)_{kj} = [B^TA^T]_{ij}. \end{aligned} $$</p>
+                <p style="color:red">Também aqui a ordem se inverte. Os tamanhos já mostravam que isso era necessário: se $A$ é $m \times r$ e $B$ é $r \times n$, então $B^TA^T$ está definido, com tamanhos $(n \times r)(r \times m)$, mas $A^TB^T$ em geral não está.</p>
+
+                <div class="definition-box teorema" id="teo-1-4-13">
+                    <p style="color:red"><strong>Teorema 1.4.13 (Inversa da transposta).</strong> Se $A$ é invertível, então $A^T$ também é, e</p>
+                    <p style="color:red">$$ (A^T)^{-1} = (A^{-1})^T. \tag{1.4.5} $$</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Mostramos que $(A^{-1})^T$ satisfaz a definição de inversa de $A^T$. Pelo item 4 do Teorema 1.4.12, e porque $I^T = I$,</p>
+                <p style="color:red">$$ \begin{aligned} A^T(A^{-1})^T &= (A^{-1}A)^T = I^T = I, \\ (A^{-1})^TA^T &= (AA^{-1})^T = I^T = I. \end{aligned} $$</p>
+                <p style="color:red">Logo, $A^T$ é invertível, com inversa $(A^{-1})^T$. $\blacksquare$</p>
+
+                <p style="color:red">Com a matriz $A$ do Exemplo 1.4.8, por exemplo, a fórmula (1.4.2) aplicada a $A^T$ dá</p>
+                <p style="color:red">$$ (A^T)^{-1} = \begin{bmatrix} 4 & 2 \\ 3 & 2 \end{bmatrix}^{-1} = \begin{bmatrix} 1 & -1 \\ -\frac32 & 2 \end{bmatrix}, $$</p>
+                <p style="color:red">que é a transposta de $A^{-1}$.</p>
+
+                <p style="color:red">A fórmula (1.4.2) só serve para matrizes $2 \times 2$. No próximo tópico, obtemos um método que decide se uma matriz quadrada de qualquer ordem é invertível e, em caso afirmativo, calcula a inversa por escalonamento.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 1.4.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="[05] - Matrizes Elementares e o Cálculo da Inversa.html">1.5 Matrizes Elementares e o Cálculo da Inversa</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[03] - Matrizes e Operações Matriciais.html" class="page-nav__btn page-nav__btn--prev" title="1.3 Matrizes e Operações Matriciais">
@@ -242,6 +428,12 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#inversas">Inversas e Propriedades Algébricas das Matrizes</a></li>
+                    <li><a href="#propriedades">As regras que continuam valendo</a></li>
+                    <li><a href="#o-que-deixa-de-valer">O que deixa de valer</a></li>
+                    <li><a href="#identidade">A matriz identidade</a></li>
+                    <li><a href="#inversa">A matriz inversa</a></li>
+                    <li><a href="#propriedades-da-inversa">Propriedades da inversa e potências</a></li>
+                    <li><a href="#propriedades-da-transposta">Propriedades da transposta</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

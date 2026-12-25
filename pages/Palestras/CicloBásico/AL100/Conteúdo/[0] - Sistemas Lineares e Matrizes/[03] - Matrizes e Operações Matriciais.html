@@ -218,11 +218,213 @@
             <div class="prose">
 
                 <h1 id="operacoes-matriciais">1.3 Matrizes e Operações Matriciais</h1>
-                <p class="lead">Soma, multiplicação por escalar e produto de matrizes; o sistema linear escrito como Ax = b; transposta e traço.</p>
+                <p class="lead" style="color:red">Soma, multiplicação por escalar e produto de matrizes; o sistema linear escrito como Ax = b; transposta e traço.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">Até aqui, uma matriz foi só um modo de abreviar um sistema. Neste tópico ela passa a ser um objeto com o qual fazemos contas. Definimos a soma, a multiplicação por um número e o produto de matrizes. A definição do produto parece estranha à primeira vista, mas é ela que permite escrever um sistema linear inteiro como uma única equação, $A\mathbf{x} = \mathbf{b}$.</p>
+                <p style="color:red">No fim, apresentamos duas operações que não têm análogo entre os números: a transposta e o traço.</p>
+
+                <h2 id="matrizes">Matrizes</h2>
+
+                <div class="definition-box" id="def-1-3-1">
+                    <p style="color:red"><strong>Definição 1.3.1 (Matriz).</strong> Uma <em>matriz</em> é uma tabela retangular de números, chamados de <em>entradas</em>. Uma matriz com $m$ linhas e $n$ colunas tem tamanho $m \times n$. A entrada da linha $i$ e da coluna $j$ de $A$ é indicada por $a_{ij}$ ou $(A)_{ij}$, e escrevemos</p>
+                    <p style="color:red">$$ A = [a_{ij}] = \begin{bmatrix} a_{11} & a_{12} & \cdots & a_{1n} \\ a_{21} & a_{22} & \cdots & a_{2n} \\ \vdots & \vdots & & \vdots \\ a_{m1} & a_{m2} & \cdots & a_{mn} \end{bmatrix}. $$</p>
+                    <p style="color:red">Uma matriz $n \times n$ é <em>quadrada</em> de ordem $n$, e as entradas $a_{11}, a_{22}, \dots, a_{nn}$ formam a sua <em>diagonal principal</em>.</p>
+                </div>
+
+                <p style="color:red">No tamanho e nos índices, o número da linha vem sempre antes do da coluna. Uma matriz com uma só coluna é um <em>vetor coluna</em>, e uma com uma só linha é um <em>vetor linha</em>. Vamos indicá-los por letras minúsculas em negrito, como $\mathbf{x}$ e $\mathbf{b}$. Os números, para diferenciá-los das matrizes, são chamados de <em>escalares</em>. Neste capítulo, eles são reais.</p>
+
+                <div class="definition-box" id="def-1-3-2">
+                    <p style="color:red"><strong>Definição 1.3.2 (Igualdade, soma e multiplicação por escalar).</strong> Duas matrizes são <em>iguais</em> quando têm o mesmo tamanho e as mesmas entradas nas mesmas posições. Se $A$ e $B$ têm o mesmo tamanho e $c$ é um escalar, a soma, a diferença e o múltiplo escalar são calculados entrada por entrada:</p>
+                    <p style="color:red">$$ \begin{aligned} (A + B)_{ij} &= a_{ij} + b_{ij}, \\ (A - B)_{ij} &= a_{ij} - b_{ij}, \\ (cA)_{ij} &= c\,a_{ij}. \end{aligned} $$</p>
+                    <p style="color:red">Matrizes de tamanhos diferentes não podem ser somadas nem subtraídas.</p>
+                </div>
+
+                <p style="color:red">Por exemplo, com</p>
+                <p style="color:red">$$ A = \begin{bmatrix} 3 & 0 & 1 \\ -1 & 2 & 5 \end{bmatrix}, \qquad B = \begin{bmatrix} 1 & 4 & -2 \\ 0 & 6 & 3 \end{bmatrix}, $$</p>
+                <p style="color:red">temos</p>
+                <p style="color:red">$$ A + B = \begin{bmatrix} 4 & 4 & -1 \\ -1 & 8 & 8 \end{bmatrix}, \qquad 2A - B = \begin{bmatrix} 5 & -4 & 4 \\ -2 & -2 & 7 \end{bmatrix}. $$</p>
+
+                <h2 id="produto">O produto de matrizes</h2>
+
+                <p style="color:red">Seria possível multiplicar matrizes entrada por entrada, como na soma, mas esse produto teria pouca relação com os sistemas lineares. A definição útil combina as linhas da primeira matriz com as colunas da segunda.</p>
+
+                <div class="definition-box" id="def-1-3-3">
+                    <p style="color:red"><strong>Definição 1.3.3 (Produto de matrizes).</strong> Se $A$ é uma matriz $m \times r$ e $B$ é uma matriz $r \times n$, o <em>produto</em> $AB$ é a matriz $m \times n$ cujas entradas são</p>
+                    <p style="color:red">$$ \begin{aligned} (AB)_{ij} &= a_{i1}b_{1j} + \cdots + a_{ir}b_{rj} \\ &= \sum_{k=1}^{r} a_{ik}b_{kj}. \end{aligned} \tag{1.3.1} $$</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-1-3-1">
+                    <svg viewBox="0 0 640 235" role="img" aria-label="Produto de uma matriz A de quatro linhas e três colunas por uma matriz B de três linhas e quatro colunas; a linha i de A e a coluna j de B, destacadas, produzem a entrada da linha i e coluna j de AB">
+<path d="M51,48 L44,48 L44,192 L51,192" class="fig-axis"/>
+<path d="M151,48 L158,48 L158,192 L151,192" class="fig-axis"/>
+<path d="M263,65 L256,65 L256,175 L263,175" class="fig-axis"/>
+<path d="M397,65 L404,65 L404,175 L397,175" class="fig-axis"/>
+<path d="M471,48 L464,48 L464,192 L471,192" class="fig-axis"/>
+<path d="M605,48 L612,48 L612,192 L605,192" class="fig-axis"/>
+<rect x="51" y="89" width="100" height="28" rx="4" class="fig-band"/>
+<rect x="333" y="70" width="28" height="100" rx="4" class="fig-band"/>
+<rect x="539" y="89" width="32" height="28" rx="4" class="fig-band"/>
+<circle cx="67" cy="69" r="2" class="fig-arrowhead"/>
+<circle cx="101" cy="69" r="2" class="fig-arrowhead"/>
+<circle cx="135" cy="69" r="2" class="fig-arrowhead"/>
+<text x="67" y="107" text-anchor="middle" class="fig-label fig-it">a<tspan dy="4" font-size="10">i1</tspan></text>
+<text x="101" y="107" text-anchor="middle" class="fig-label fig-it">a<tspan dy="4" font-size="10">i2</tspan></text>
+<text x="135" y="107" text-anchor="middle" class="fig-label fig-it">a<tspan dy="4" font-size="10">i3</tspan></text>
+<circle cx="67" cy="137" r="2" class="fig-arrowhead"/>
+<circle cx="101" cy="137" r="2" class="fig-arrowhead"/>
+<circle cx="135" cy="137" r="2" class="fig-arrowhead"/>
+<circle cx="67" cy="171" r="2" class="fig-arrowhead"/>
+<circle cx="101" cy="171" r="2" class="fig-arrowhead"/>
+<circle cx="135" cy="171" r="2" class="fig-arrowhead"/>
+<circle cx="279" cy="86" r="2" class="fig-arrowhead"/>
+<circle cx="313" cy="86" r="2" class="fig-arrowhead"/>
+<text x="347" y="90" text-anchor="middle" class="fig-label fig-it">b<tspan dy="4" font-size="10">1j</tspan></text>
+<circle cx="381" cy="86" r="2" class="fig-arrowhead"/>
+<circle cx="279" cy="120" r="2" class="fig-arrowhead"/>
+<circle cx="313" cy="120" r="2" class="fig-arrowhead"/>
+<text x="347" y="124" text-anchor="middle" class="fig-label fig-it">b<tspan dy="4" font-size="10">2j</tspan></text>
+<circle cx="381" cy="120" r="2" class="fig-arrowhead"/>
+<circle cx="279" cy="154" r="2" class="fig-arrowhead"/>
+<circle cx="313" cy="154" r="2" class="fig-arrowhead"/>
+<text x="347" y="158" text-anchor="middle" class="fig-label fig-it">b<tspan dy="4" font-size="10">3j</tspan></text>
+<circle cx="381" cy="154" r="2" class="fig-arrowhead"/>
+<circle cx="487" cy="69" r="2" class="fig-arrowhead"/>
+<circle cx="521" cy="69" r="2" class="fig-arrowhead"/>
+<circle cx="555" cy="69" r="2" class="fig-arrowhead"/>
+<circle cx="589" cy="69" r="2" class="fig-arrowhead"/>
+<circle cx="487" cy="103" r="2" class="fig-arrowhead"/>
+<circle cx="521" cy="103" r="2" class="fig-arrowhead"/>
+<text x="555" y="107" text-anchor="middle" class="fig-label fig-it">c<tspan dy="4" font-size="10">ij</tspan></text>
+<circle cx="589" cy="103" r="2" class="fig-arrowhead"/>
+<circle cx="487" cy="137" r="2" class="fig-arrowhead"/>
+<circle cx="521" cy="137" r="2" class="fig-arrowhead"/>
+<circle cx="555" cy="137" r="2" class="fig-arrowhead"/>
+<circle cx="589" cy="137" r="2" class="fig-arrowhead"/>
+<circle cx="487" cy="171" r="2" class="fig-arrowhead"/>
+<circle cx="521" cy="171" r="2" class="fig-arrowhead"/>
+<circle cx="555" cy="171" r="2" class="fig-arrowhead"/>
+<circle cx="589" cy="171" r="2" class="fig-arrowhead"/>
+<text x="434" y="126" text-anchor="middle" class="fig-label">=</text>
+<text x="101" y="222" text-anchor="middle" class="fig-label fig-it">A</text>
+<text x="330" y="222" text-anchor="middle" class="fig-label fig-it">B</text>
+<text x="538" y="222" text-anchor="middle" class="fig-label fig-it">AB</text>
+<text x="36" y="108" text-anchor="end" class="fig-label fig-small">linha i</text>
+<text x="347" y="55" text-anchor="middle" class="fig-label fig-small">coluna j</text>
+</svg>
+                    <figcaption><strong>Figura 1.3.1.</strong> A entrada $c_{ij}$ de $AB$ usa só a linha $i$ de $A$ e a coluna $j$ de $B$: multiplicamos as entradas correspondentes e somamos os resultados. Aqui, $A$ é $4 \times 3$, $B$ é $3 \times 4$ e $AB$ é $4 \times 4$.</figcaption>
+                </figure>
+
+                <p style="color:red">O produto só está definido quando o número de colunas de $A$ é igual ao número de linhas de $B$. Para conferir, escrevemos os tamanhos lado a lado, $(m \times r)(r \times n)$. Os dois números de dentro têm de ser iguais, e os de fora dão o tamanho do resultado.</p>
+
+                <div class="definition-box exemplo" id="ex-1-3-4">
+                    <p style="color:red"><strong>Exemplo 1.3.4 (Um produto calculado de dois modos).</strong> Calcule $AB$ para</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{bmatrix}, \qquad B = \begin{bmatrix} 2 & 1 \\ 0 & -1 \\ 1 & 4 \end{bmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> Os tamanhos são $2 \times 3$ e $3 \times 2$, e o produto é $2 \times 2$. Pela regra (1.3.1),</p>
+                    <p style="color:red">$$ \begin{aligned} (AB)_{11} &= 1 \cdot 2 + 0 \cdot 0 + 2 \cdot 1 = 4, \\ (AB)_{12} &= 1 \cdot 1 + 0 \cdot (-1) + 2 \cdot 4 = 9, \\ (AB)_{21} &= -1 \cdot 2 + 3 \cdot 0 + 1 \cdot 1 = -1, \\ (AB)_{22} &= -1 \cdot 1 + 3 \cdot (-1) + 1 \cdot 4 = 0. \end{aligned} $$</p>
+                    <p style="color:red">Portanto,</p>
+                    <p style="color:red">$$ AB = \begin{bmatrix} 4 & 9 \\ -1 & 0 \end{bmatrix}. $$</p>
+                    <p style="color:red">O segundo modo monta $AB$ coluna por coluna. A primeira coluna é a soma das colunas de $A$ multiplicadas pelos números $2$, $0$ e $1$, que são as entradas da primeira coluna de $B$:</p>
+                    <p style="color:red">$$ 2\begin{bmatrix} 1 \\ -1 \end{bmatrix} + 0\begin{bmatrix} 0 \\ 3 \end{bmatrix} + 1\begin{bmatrix} 2 \\ 1 \end{bmatrix} = \begin{bmatrix} 4 \\ -1 \end{bmatrix}. $$</p>
+                    <p style="color:red">A segunda usa os números $1$, $-1$ e $4$ da segunda coluna de $B$:</p>
+                    <p style="color:red">$$ 1\begin{bmatrix} 1 \\ -1 \end{bmatrix} - 1\begin{bmatrix} 0 \\ 3 \end{bmatrix} + 4\begin{bmatrix} 2 \\ 1 \end{bmatrix} = \begin{bmatrix} 9 \\ 0 \end{bmatrix}. $$</p>
+                    <p style="color:red">O resultado é o mesmo. O Teorema 1.3.8, mais adiante, explica por quê.</p>
+                </div>
+
+                <p style="color:red">No exemplo, $BA$ também está definido, mas é uma matriz $3 \times 3$. A ordem dos fatores importa, mesmo quando os dois produtos têm o mesmo tamanho.</p>
+
+                <div class="definition-box exemplo" id="ex-1-3-5">
+                    <p style="color:red"><strong>Exemplo 1.3.5 (A ordem dos fatores).</strong> (a) Calcule $AB$ e $BA$ para</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}, \qquad B = \begin{bmatrix} 1 & 0 \\ 3 & 1 \end{bmatrix}. $$</p>
+                    <p style="color:red">(b) Se $C$ é uma matriz $2 \times 3$, quais dos produtos $AC$ e $CA$ estão definidos?</p>
+                    <p style="color:red"><em>Solução.</em> (a) Pela regra linha-coluna,</p>
+                    <p style="color:red">$$ \begin{aligned} AB &= \begin{bmatrix} 1 + 6 & 0 + 2 \\ 0 + 3 & 0 + 1 \end{bmatrix} = \begin{bmatrix} 7 & 2 \\ 3 & 1 \end{bmatrix}, \\ BA &= \begin{bmatrix} 1 + 0 & 2 + 0 \\ 3 + 0 & 6 + 1 \end{bmatrix} = \begin{bmatrix} 1 & 2 \\ 3 & 7 \end{bmatrix}. \end{aligned} $$</p>
+                    <p style="color:red">Os dois produtos são diferentes: $AB \neq BA$.</p>
+                    <p style="color:red">(b) Em $AC$, os tamanhos são $(2 \times 2)(2 \times 3)$. Os números de dentro coincidem, e $AC$ é $2 \times 3$. Em $CA$, são $(2 \times 3)(2 \times 2)$. Os números de dentro são $3$ e $2$, e $CA$ não está definido.</p>
+                </div>
+
+                <p style="color:red">Há matrizes para as quais $AB = BA$, e nesse caso dizemos que elas <em>comutam</em>. O que não podemos é trocar a ordem sem verificar.</p>
+
+                <h2 id="colunas-e-linhas">O produto por colunas e por linhas</h2>
+
+                <p style="color:red">Uma matriz pode ser dividida em blocos por cortes horizontais e verticais. As divisões mais úteis são as que separam as colunas ou as linhas.</p>
+
+                <div class="definition-box teorema" id="teo-1-3-6">
+                    <p style="color:red"><strong>Teorema 1.3.6 (Colunas e linhas de um produto).</strong> Seja $A$ uma matriz $m \times r$ e $B$ uma matriz $r \times n$. Se $\mathbf{b}_1, \dots, \mathbf{b}_n$ são as colunas de $B$, então</p>
+                    <p style="color:red">$$ \begin{aligned} AB &= A\,[\,\mathbf{b}_1\ \ \mathbf{b}_2\ \cdots\ \mathbf{b}_n\,] \\ &= [\,A\mathbf{b}_1\ \ A\mathbf{b}_2\ \cdots\ A\mathbf{b}_n\,]. \end{aligned} \tag{1.3.2} $$</p>
+                    <p style="color:red">Se $\mathbf{a}_1, \dots, \mathbf{a}_m$ são as linhas de $A$, então a linha $i$ de $AB$ é $\mathbf{a}_iB$.</p>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> Em (1.3.1), a entrada $(AB)_{ij}$ usa, de $B$, só a coluna $j$. Com $j$ fixo e $i$ variando, essas entradas são as do produto $A\mathbf{b}_j$. Do mesmo modo, com $i$ fixo, só entra a linha $i$ de $A$. O teorema permite calcular uma única coluna ou uma única linha de um produto sem calcular o resto.</p>
+
+                <div class="definition-box" id="def-1-3-7">
+                    <p style="color:red"><strong>Definição 1.3.7 (Combinação linear).</strong> Se $A_1, A_2, \dots, A_r$ são matrizes de mesmo tamanho e $c_1, c_2, \dots, c_r$ são escalares, a matriz</p>
+                    <p style="color:red">$$ c_1A_1 + c_2A_2 + \cdots + c_rA_r $$</p>
+                    <p style="color:red">é uma <em>combinação linear</em> de $A_1, \dots, A_r$ com <em>coeficientes</em> $c_1, \dots, c_r$.</p>
+                </div>
+
+                <div class="definition-box teorema" id="teo-1-3-8">
+                    <p style="color:red"><strong>Teorema 1.3.8 ($A\mathbf{x}$ é uma combinação linear das colunas de $A$).</strong> Seja $A$ uma matriz $m \times n$ com colunas $\mathbf{c}_1, \dots, \mathbf{c}_n$, e seja $\mathbf{x}$ o vetor coluna de entradas $x_1, \dots, x_n$. Então</p>
+                    <p style="color:red">$$ A\mathbf{x} = x_1\mathbf{c}_1 + x_2\mathbf{c}_2 + \cdots + x_n\mathbf{c}_n. \tag{1.3.3} $$</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> O produto $A\mathbf{x}$ é uma matriz $m \times 1$. Pela regra (1.3.1), a sua entrada da linha $i$ é $a_{i1}x_1 + a_{i2}x_2 + \cdots + a_{in}x_n$. Escrevemos o vetor inteiro e separamos as parcelas:</p>
+                <p style="color:red">$$ \begin{aligned} A\mathbf{x} &= \begin{bmatrix} a_{11}x_1 + \cdots + a_{1n}x_n \\ \vdots \\ a_{m1}x_1 + \cdots + a_{mn}x_n \end{bmatrix} \\ &= x_1\begin{bmatrix} a_{11} \\ \vdots \\ a_{m1} \end{bmatrix} + \cdots + x_n\begin{bmatrix} a_{1n} \\ \vdots \\ a_{mn} \end{bmatrix}. \end{aligned} $$</p>
+                <p style="color:red">Os vetores da última linha são as colunas de $A$, e temos (1.3.3). $\blacksquare$</p>
+
+                <p style="color:red">Juntando os dois teoremas, a coluna $j$ de $AB$ é $A\mathbf{b}_j$, uma combinação linear das colunas de $A$ cujos coeficientes são as entradas da coluna $j$ de $B$. Foi isso que usamos no Exemplo 1.3.4.</p>
+
+                <h2 id="equacao-matricial">Um sistema linear como equação matricial</h2>
+
+                <p style="color:red">Considere de novo o sistema geral de $m$ equações e $n$ incógnitas (1.1.2), do <a href="[01] - Sistemas de Equações Lineares.html#def-1-1-3">tópico 1.1</a>. O lado esquerdo da equação $i$ é $a_{i1}x_1 + \cdots + a_{in}x_n$, que é a entrada $i$ do produto $A\mathbf{x}$. Se juntamos os termos constantes num vetor $\mathbf{b}$, as $m$ equações se resumem a uma igualdade entre dois vetores coluna:</p>
+                <p style="color:red">$$ A\mathbf{x} = \mathbf{b}. \tag{1.3.4} $$</p>
+                <p style="color:red">A matriz $A$, de tamanho $m \times n$, é a <em>matriz de coeficientes</em> do sistema. A matriz aumentada é a que resulta de juntar a $A$ a coluna $\mathbf{b}$, e a escrevemos $[A\ |\ \mathbf{b}]$.</p>
+
+                <div class="definition-box exemplo" id="ex-1-3-9">
+                    <p style="color:red"><strong>Exemplo 1.3.9 (Três modos de escrever um sistema).</strong> Escreva o sistema do <a href="[01] - Sistemas de Equações Lineares.html#ex-1-1-10">Exemplo 1.1.10</a> como equação matricial e como combinação linear de colunas.</p>
+                    <p style="color:red"><em>Solução.</em> As equações são $x + y + z = 4$, $2x + 3y + z = 4$ e $x - y + 2z = 9$. Na forma (1.3.4),</p>
+                    <p style="color:red">$$ \begin{bmatrix} 1 & 1 & 1 \\ 2 & 3 & 1 \\ 1 & -1 & 2 \end{bmatrix} \begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} 4 \\ 4 \\ 9 \end{bmatrix}. $$</p>
+                    <p style="color:red">Pelo Teorema 1.3.8, o lado esquerdo é uma combinação linear das colunas:</p>
+                    <p style="color:red">$$ x\begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix} + y\begin{bmatrix} 1 \\ 3 \\ -1 \end{bmatrix} + z\begin{bmatrix} 1 \\ 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 4 \\ 4 \\ 9 \end{bmatrix}. $$</p>
+                    <p style="color:red">Resolver o sistema é achar os coeficientes que produzem a coluna da direita. Já sabemos que eles são $2$, $-1$ e $3$, e de fato</p>
+                    <p style="color:red">$$ 2\begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix} - \begin{bmatrix} 1 \\ 3 \\ -1 \end{bmatrix} + 3\begin{bmatrix} 1 \\ 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 2 - 1 + 3 \\ 4 - 3 + 3 \\ 2 + 1 + 6 \end{bmatrix} = \begin{bmatrix} 4 \\ 4 \\ 9 \end{bmatrix}. $$</p>
+                </div>
+
+                <p style="color:red">Em geral, o sistema $A\mathbf{x} = \mathbf{b}$ é consistente exatamente quando $\mathbf{b}$ é uma combinação linear das colunas de $A$. Voltamos a essa ideia no <a href="../[4] - Posto e Transformações Matriciais/[01] - Espaço Linha, Espaço Coluna e Espaço Nulo.html">tópico 5.1</a>.</p>
+
+                <h2 id="transposta-e-traco">A transposta e o traço</h2>
+
+                <div class="definition-box" id="def-1-3-10">
+                    <p style="color:red"><strong>Definição 1.3.10 (Transposta e traço).</strong> A <em>transposta</em> de uma matriz $A$, de tamanho $m \times n$, é a matriz $A^T$, de tamanho $n \times m$, cujas colunas são as linhas de $A$, na mesma ordem:</p>
+                    <p style="color:red">$$ (A^T)_{ij} = (A)_{ji}. \tag{1.3.5} $$</p>
+                    <p style="color:red">O <em>traço</em> de uma matriz quadrada $A$ de ordem $n$ é a soma das entradas da diagonal principal:</p>
+                    <p style="color:red">$$ \operatorname{tr}(A) = a_{11} + a_{22} + \cdots + a_{nn}. \tag{1.3.6} $$</p>
+                </div>
+
+                <p style="color:red">Numa matriz quadrada, transpor é refletir as entradas em torno da diagonal principal, que não se altera. O traço não está definido para matrizes que não são quadradas.</p>
+
+                <div class="definition-box exemplo" id="ex-1-3-11">
+                    <p style="color:red"><strong>Exemplo 1.3.11 (Transposta e traço).</strong> (a) Determine $D^T$ e $\operatorname{tr}(D)$ para</p>
+                    <p style="color:red">$$ D = \begin{bmatrix} 2 & -1 & 0 \\ 4 & 3 & 5 \\ 1 & 6 & -2 \end{bmatrix}. $$</p>
+                    <p style="color:red">(b) Compare $\operatorname{tr}(AB)$ e $\operatorname{tr}(BA)$ para as matrizes do Exemplo 1.3.5.</p>
+                    <p style="color:red"><em>Solução.</em> (a) A primeira linha de $D$ vira a primeira coluna de $D^T$, e assim por diante:</p>
+                    <p style="color:red">$$ D^T = \begin{bmatrix} 2 & 4 & 1 \\ -1 & 3 & 6 \\ 0 & 5 & -2 \end{bmatrix}. $$</p>
+                    <p style="color:red">O traço é $\operatorname{tr}(D) = 2 + 3 + (-2) = 3$, igual ao de $D^T$, que tem a mesma diagonal.</p>
+                    <p style="color:red">(b) No Exemplo 1.3.5, $AB$ tem diagonal $7, 1$, e $BA$ tem diagonal $1, 7$. Os dois traços valem $8$, embora $AB \neq BA$.</p>
+                </div>
+
+                <div class="definition-box observacao" id="obs-1-3-12">
+                    <p style="color:red"><strong>Observação 1.3.12.</strong> A igualdade do item (b) não é coincidência. Se $A$ é $m \times n$ e $B$ é $n \times m$, os produtos $AB$ e $BA$ são matrizes quadradas, e</p>
+                    <p style="color:red">$$ \begin{aligned} \operatorname{tr}(AB) &= \sum_{i=1}^{m}\sum_{k=1}^{n} a_{ik}b_{ki} \\ &= \sum_{k=1}^{n}\sum_{i=1}^{m} b_{ki}a_{ik} = \operatorname{tr}(BA). \end{aligned} $$</p>
+                    <p style="color:red">Só trocamos a ordem das somas e a dos fatores, que são números. Por outro lado, o traço do produto não é o produto dos traços: no mesmo exemplo, $\operatorname{tr}(A)\operatorname{tr}(B) = 2 \cdot 2 = 4$.</p>
+                </div>
+
+                <p style="color:red">No próximo tópico, reunimos as regras que essas operações obedecem e definimos a inversa de uma matriz, que permite resolver $A\mathbf{x} = \mathbf{b}$ de modo parecido com o que se faz com a equação $ax = b$ entre números.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 1.3.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="[04] - Inversas e Propriedades Algébricas das Matrizes.html">1.4 Inversas e Propriedades Algébricas das Matrizes</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Eliminação Gaussiana.html" class="page-nav__btn page-nav__btn--prev" title="1.2 Eliminação Gaussiana">
@@ -242,6 +444,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#operacoes-matriciais">Matrizes e Operações Matriciais</a></li>
+                    <li><a href="#matrizes">Matrizes</a></li>
+                    <li><a href="#produto">O produto de matrizes</a></li>
+                    <li><a href="#colunas-e-linhas">O produto por colunas e por linhas</a></li>
+                    <li><a href="#equacao-matricial">Um sistema linear como equação matricial</a></li>
+                    <li><a href="#transposta-e-traco">A transposta e o traço</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
