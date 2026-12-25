@@ -218,11 +218,231 @@
             <div class="prose">
 
                 <h1 id="propriedades-dos-determinantes">2.3 Propriedades dos Determinantes e Regra de Cramer</h1>
-                <p class="lead">O determinante do produto, o determinante como teste de invertibilidade, a matriz adjunta e a regra de Cramer.</p>
+                <p class="lead" style="color:red">O determinante do produto, o determinante como teste de invertibilidade, a matriz adjunta e a regra de Cramer.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">Já sabemos calcular determinantes. Neste tópico vemos para que servem. Primeiro provamos que uma matriz quadrada é invertível exatamente quando o seu determinante é diferente de zero, e que o determinante de um produto é o produto dos determinantes. As duas demonstrações usam o efeito das operações elementares, visto no <a href="[02] - Determinantes por Redução por Linhas.html#teo-2-2-3">Teorema 2.2.3</a>.</p>
+                <p style="color:red">Depois usamos os cofatores para escrever uma fórmula para a inversa e outra, a regra de Cramer, para a solução de um sistema. Em todo o tópico, as matrizes são quadradas.</p>
+
+                <h2 id="somas">Determinantes e somas</h2>
+
+                <p style="color:red">O determinante de uma soma, em geral, não é a soma dos determinantes. Com $A = B = I_2$, por exemplo, $\det(A) + \det(B) = 2$, mas $\det(A + B) = \det(2I_2) = 4$. Há uma regra para somas quando as matrizes só diferem em uma linha.</p>
+
+                <div class="definition-box teorema" id="teo-2-3-1">
+                    <p style="color:red"><strong>Teorema 2.3.1 (Soma em uma linha).</strong> Sejam $A$, $B$ e $C$ matrizes $n \times n$ iguais em todas as linhas, exceto na linha $r$. Se a linha $r$ de $C$ é a soma das linhas $r$ de $A$ e de $B$, então</p>
+                    <p style="color:red">$$ \det(C) = \det(A) + \det(B). $$</p>
+                    <p style="color:red">O mesmo vale para colunas.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Expandimos os três determinantes pela linha $r$. Os cofatores dessa linha dependem só das outras linhas, que são iguais nas três matrizes. Chamamos esses cofatores comuns de $C_{r1}, \dots, C_{rn}$. Então</p>
+                <p style="color:red">$$ \begin{aligned} \det(C) &= \sum_{j=1}^{n}(a_{rj} + b_{rj})C_{rj} \\ &= \sum_{j=1}^{n}a_{rj}C_{rj} + \sum_{j=1}^{n}b_{rj}C_{rj} \\ &= \det(A) + \det(B). \end{aligned} $$</p>
+                <p style="color:red">Para colunas, expandimos pela coluna em que as matrizes diferem. $\blacksquare$</p>
+
+                <h2 id="teste-de-invertibilidade">O teste de invertibilidade</h2>
+
+                <p style="color:red">Começamos com um caso particular da regra do produto, em que o primeiro fator é uma matriz elementar.</p>
+
+                <div class="definition-box teorema" id="teo-2-3-2">
+                    <p style="color:red"><strong>Teorema 2.3.2 (Produto por uma matriz elementar).</strong> Se $E$ é uma matriz elementar $n \times n$ e $B$ é uma matriz $n \times n$, então $\det(EB) = \det(E)\det(B)$.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Pelo <a href="../[0] - Sistemas Lineares e Matrizes/[05] - Matrizes Elementares e o Cálculo da Inversa.html#teo-1-5-3">Teorema 1.5.3</a>, $EB$ é o resultado de aplicar a $B$ a operação que gerou $E$. Comparamos o efeito dessa operação, dado pelo <a href="[02] - Determinantes por Redução por Linhas.html#teo-2-2-3">Teorema 2.2.3</a>, com o valor de $\det(E)$, dado pelo <a href="[02] - Determinantes por Redução por Linhas.html#teo-2-2-5">Teorema 2.2.5</a>:</p>
+                <ul>
+                    <li>se a operação multiplica uma linha por $k$, então $\det(EB) = k\det(B)$ e $\det(E) = k$;</li>
+                    <li>se troca duas linhas, então $\det(EB) = -\det(B)$ e $\det(E) = -1$;</li>
+                    <li>se soma a uma linha um múltiplo de outra, então $\det(EB) = \det(B)$ e $\det(E) = 1$.</li>
+                </ul>
+                <p style="color:red">Nos três casos, $\det(EB) = \det(E)\det(B)$. $\blacksquare$</p>
+
+                <p style="color:red">Se há vários fatores elementares, aplicamos o teorema a um de cada vez:</p>
+                <p style="color:red">$$ \begin{aligned} &\det(E_1E_2\cdots E_kB) \\ &\quad = \det(E_1)\det(E_2)\cdots\det(E_k)\det(B). \end{aligned} \tag{2.3.1} $$</p>
+
+                <div class="definition-box teorema" id="teo-2-3-3">
+                    <p style="color:red"><strong>Teorema 2.3.3 (Determinante e invertibilidade).</strong> Uma matriz quadrada $A$ é invertível se, e somente se, $\det(A) \ne 0$.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Seja $R$ a forma escalonada reduzida de $A$. Existem matrizes elementares tais que $R = E_k\cdots E_2E_1A$. Pela (2.3.1),</p>
+                <p style="color:red">$$ \det(R) = \det(E_k)\cdots\det(E_1)\det(A). $$</p>
+                <p style="color:red">O determinante de uma matriz elementar nunca é zero. Portanto, $\det(R)$ e $\det(A)$ são os dois nulos ou os dois diferentes de zero.</p>
+                <p style="color:red">Se $A$ é invertível, então $R = I$, pelo <a href="../[0] - Sistemas Lineares e Matrizes/[06] - Sistemas Lineares e Matrizes Invertíveis.html#teo-1-6-8">Teorema 1.6.8</a>. Logo, $\det(R) = 1$ e $\det(A) \ne 0$.</p>
+                <p style="color:red">Se $A$ é singular, então $R \ne I$ e, pelo <a href="../[0] - Sistemas Lineares e Matrizes/[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-4">Teorema 1.4.4</a>, $R$ tem uma linha nula. Logo, $\det(R) = 0$ e $\det(A) = 0$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-4">
+                    <p style="color:red"><strong>Exemplo 2.3.4 (Uma matriz com parâmetro).</strong> Para quais valores de $k$ a matriz é invertível?</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 1 & k & 2 \\ 0 & 1 & k \\ 1 & 4 & 5 \end{bmatrix} $$</p>
+                    <p style="color:red"><em>Solução.</em> Expandimos pela primeira coluna, que tem um zero:</p>
+                    <p style="color:red">$$ \begin{aligned} \det(A) &= 1\begin{vmatrix} 1 & k \\ 4 & 5 \end{vmatrix} + 1\begin{vmatrix} k & 2 \\ 1 & k \end{vmatrix} \\ &= (5 - 4k) + (k^2 - 2) \\ &= k^2 - 4k + 3 \\ &= (k - 1)(k - 3). \end{aligned} $$</p>
+                    <p style="color:red">O determinante só se anula para $k = 1$ e $k = 3$. A matriz é invertível para todos os outros valores de $k$.</p>
+                </div>
+
+                <h2 id="determinante-do-produto">O determinante de um produto</h2>
+
+                <div class="definition-box teorema" id="teo-2-3-5">
+                    <p style="color:red"><strong>Teorema 2.3.5 (Determinante de um produto).</strong> Se $A$ e $B$ são matrizes $n \times n$, então</p>
+                    <p style="color:red">$$ \det(AB) = \det(A)\det(B). $$</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Separamos dois casos.</p>
+                <p style="color:red"><strong>Caso 1: $A$ é singular.</strong> Pelo <a href="../[0] - Sistemas Lineares e Matrizes/[06] - Sistemas Lineares e Matrizes Invertíveis.html#teo-1-6-9">Teorema 1.6.9</a>, $AB$ também é singular, pois, se fosse invertível, $A$ também seria. Pelo Teorema 2.3.3, $\det(A) = 0$ e $\det(AB) = 0$. Os dois lados da igualdade são nulos.</p>
+                <p style="color:red"><strong>Caso 2: $A$ é invertível.</strong> Então $A$ é um produto de matrizes elementares, $A = E_1E_2\cdots E_k$, e $AB = E_1E_2\cdots E_kB$. Pela (2.3.1),</p>
+                <p style="color:red">$$ \det(AB) = \det(E_1)\cdots\det(E_k)\det(B). $$</p>
+                <p style="color:red">A mesma (2.3.1), com $B = I$, mostra que $\det(E_1)\cdots\det(E_k) = \det(A)$. Logo, $\det(AB) = \det(A)\det(B)$. $\blacksquare$</p>
+
+                <p style="color:red">Uma consequência é que $\det(AB) = \det(BA)$, mesmo quando $AB \ne BA$. Outra é o determinante da inversa.</p>
+
+                <div class="definition-box teorema" id="teo-2-3-6">
+                    <p style="color:red"><strong>Teorema 2.3.6 (Determinante da inversa).</strong> Se $A$ é invertível, então</p>
+                    <p style="color:red">$$ \det(A^{-1}) = \frac{1}{\det(A)}. $$</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> De $A^{-1}A = I$ e do Teorema 2.3.5 vem $\det(A^{-1})\det(A) = \det(I) = 1$. Como $\det(A) \ne 0$, podemos dividir por ele. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-7">
+                    <p style="color:red"><strong>Exemplo 2.3.7 (Um determinante sem conhecer as matrizes).</strong> Sejam $A$ e $B$ matrizes $3 \times 3$ com $\det(A) = -2$ e $\det(B) = 5$. Calcule $\det(A^2B^TA^{-1})$ e $\det(2A)$.</p>
+                    <p style="color:red"><em>Solução.</em> O determinante do produto é o produto dos determinantes. Usamos também $\det(A^2) = \det(A)^2$ e $\det(B^T) = \det(B)$:</p>
+                    <p style="color:red">$$ \begin{aligned} \det(A^2B^TA^{-1}) &= \det(A)^2\,\det(B)\,\frac{1}{\det(A)} \\ &= 4\cdot 5\cdot\left(-\frac12\right) = -10. \end{aligned} $$</p>
+                    <p style="color:red">No segundo, as matrizes têm ordem $3$, e cada linha contribui com um fator $2$. Pela fórmula (2.2.1) do <a href="[02] - Determinantes por Redução por Linhas.html#efeito-das-operacoes">tópico 2.2</a>, $\det(2A) = 2^3\cdot(-2) = -16$.</p>
+                </div>
+
+                <h2 id="adjunta">A adjunta e a inversa</h2>
+
+                <p style="color:red">O <a href="../[0] - Sistemas Lineares e Matrizes/[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-7">Teorema 1.4.7</a> dá uma fórmula para a inversa de uma matriz $2 \times 2$. Com os cofatores, obtemos uma fórmula para qualquer ordem.</p>
+
+                <div class="definition-box" id="def-2-3-8">
+                    <p style="color:red"><strong>Definição 2.3.8 (Adjunta).</strong> Seja $A$ uma matriz $n \times n$, com $n \ge 2$, e seja $C_{ij}$ o cofator de $a_{ij}$. A matriz $[C_{ij}]$ é a <em>matriz de cofatores</em> de $A$. A sua transposta é a <em>adjunta</em> de $A$, denotada por $\operatorname{adj}(A)$:</p>
+                    <p style="color:red">$$ \operatorname{adj}(A) = \begin{bmatrix} C_{11} & C_{21} & \cdots & C_{n1} \\ C_{12} & C_{22} & \cdots & C_{n2} \\ \vdots & \vdots & & \vdots \\ C_{1n} & C_{2n} & \cdots & C_{nn} \end{bmatrix}. $$</p>
+                </div>
+
+                <div class="definition-box teorema" id="teo-2-3-9">
+                    <p style="color:red"><strong>Teorema 2.3.9 (Inversa pela adjunta).</strong> Para toda matriz $A$ de ordem $n \ge 2$,</p>
+                    <p style="color:red">$$ A\operatorname{adj}(A) = \det(A)\,I. \tag{2.3.2} $$</p>
+                    <p style="color:red">Se $A$ é invertível, então</p>
+                    <p style="color:red">$$ A^{-1} = \frac{1}{\det(A)}\operatorname{adj}(A). \tag{2.3.3} $$</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> A entrada $(i, j)$ de $A\operatorname{adj}(A)$ é a linha $i$ de $A$ multiplicada pela coluna $j$ da adjunta, que contém os cofatores da linha $j$ de $A$:</p>
+                <p style="color:red">$$ a_{i1}C_{j1} + a_{i2}C_{j2} + \cdots + a_{in}C_{jn}. $$</p>
+                <p style="color:red"><strong>Se $i = j$</strong>, essa soma é a expansão de $\det(A)$ pela linha $i$. As entradas da diagonal do produto são todas iguais a $\det(A)$.</p>
+                <p style="color:red"><strong>Se $i \ne j$</strong>, consideramos a matriz $A'$ obtida de $A$ trocando a linha $j$ por uma cópia da linha $i$. Os cofatores da linha $j$ não dependem dessa linha e são os mesmos em $A$ e em $A'$. Expandindo $\det(A')$ pela linha $j$, obtemos a soma acima. Mas $A'$ tem duas linhas iguais e, pelo <a href="[02] - Determinantes por Redução por Linhas.html#teo-2-2-6">Teorema 2.2.6</a>, $\det(A') = 0$. As entradas fora da diagonal são nulas, o que prova a (2.3.2).</p>
+                <p style="color:red">Se $A$ é invertível, $\det(A) \ne 0$. Dividindo a (2.3.2) por $\det(A)$, temos</p>
+                <p style="color:red">$$ A\left[\frac{1}{\det(A)}\operatorname{adj}(A)\right] = I. $$</p>
+                <p style="color:red">Pelo <a href="../[0] - Sistemas Lineares e Matrizes/[06] - Sistemas Lineares e Matrizes Invertíveis.html#teo-1-6-6">Teorema 1.6.6</a>, a matriz entre colchetes é $A^{-1}$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-10">
+                    <p style="color:red"><strong>Exemplo 2.3.10 (Uma inversa pela adjunta).</strong> Calcule a inversa de</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 1 & 2 & 0 \\ 3 & 1 & 1 \\ 0 & 2 & -1 \end{bmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> No <a href="[02] - Determinantes por Redução por Linhas.html#ex-2-2-4">Exemplo 2.2.4</a>, calculamos $\det(A) = 3$. Os cofatores da primeira linha são</p>
+                    <p style="color:red">$$ \begin{aligned} C_{11} &= \begin{vmatrix} 1 & 1 \\ 2 & -1 \end{vmatrix} = -3, \\ C_{12} &= -\begin{vmatrix} 3 & 1 \\ 0 & -1 \end{vmatrix} = 3, \\ C_{13} &= \begin{vmatrix} 3 & 1 \\ 0 & 2 \end{vmatrix} = 6. \end{aligned} $$</p>
+                    <p style="color:red">Os da segunda linha são</p>
+                    <p style="color:red">$$ \begin{aligned} C_{21} &= -\begin{vmatrix} 2 & 0 \\ 2 & -1 \end{vmatrix} = 2, \\ C_{22} &= \begin{vmatrix} 1 & 0 \\ 0 & -1 \end{vmatrix} = -1, \\ C_{23} &= -\begin{vmatrix} 1 & 2 \\ 0 & 2 \end{vmatrix} = -2, \end{aligned} $$</p>
+                    <p style="color:red">e os da terceira,</p>
+                    <p style="color:red">$$ \begin{aligned} C_{31} &= \begin{vmatrix} 2 & 0 \\ 1 & 1 \end{vmatrix} = 2, \\ C_{32} &= -\begin{vmatrix} 1 & 0 \\ 3 & 1 \end{vmatrix} = -1, \\ C_{33} &= \begin{vmatrix} 1 & 2 \\ 3 & 1 \end{vmatrix} = -5. \end{aligned} $$</p>
+                    <p style="color:red">Na adjunta, os cofatores de cada linha de $A$ ficam numa coluna. Pela (2.3.3),</p>
+                    <p style="color:red">$$ A^{-1} = \frac13\begin{bmatrix} -3 & 2 & 2 \\ 3 & -1 & -1 \\ 6 & -2 & -5 \end{bmatrix}. $$</p>
+                    <p style="color:red">Para conferir, a primeira linha de $A$ multiplicada pelas colunas da adjunta dá $-3 + 6 = 3$, $2 - 2 = 0$ e $2 - 2 = 0$, a primeira linha de $3I$.</p>
+                </div>
+
+                <h2 id="regra-de-cramer">A regra de Cramer</h2>
+
+                <div class="definition-box teorema" id="teo-2-3-11">
+                    <p style="color:red"><strong>Teorema 2.3.11 (Regra de Cramer).</strong> Seja $A\mathbf{x} = \mathbf{b}$ um sistema de $n$ equações e $n$ incógnitas com $\det(A) \ne 0$. Então o sistema tem uma única solução, dada por</p>
+                    <p style="color:red">$$ x_j = \frac{\det(A_j)}{\det(A)}, \quad j = 1, 2, \dots, n, $$</p>
+                    <p style="color:red">em que $A_j$ é a matriz obtida de $A$ trocando a coluna $j$ por $\mathbf{b}$.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Se $n = 1$, o sistema é $a_{11}x_1 = b_1$, e a fórmula dá $x_1 = b_1/a_{11}$. Seja $n \ge 2$. Como $\det(A) \ne 0$, a matriz $A$ é invertível, e a única solução é $\mathbf{x} = A^{-1}\mathbf{b}$, pelo <a href="../[0] - Sistemas Lineares e Matrizes/[06] - Sistemas Lineares e Matrizes Invertíveis.html#teo-1-6-3">Teorema 1.6.3</a>. Pela (2.3.3),</p>
+                <p style="color:red">$$ \mathbf{x} = \frac{1}{\det(A)}\operatorname{adj}(A)\,\mathbf{b}. $$</p>
+                <p style="color:red">A linha $j$ da adjunta contém os cofatores da coluna $j$ de $A$. Portanto,</p>
+                <p style="color:red">$$ x_j = \frac{b_1C_{1j} + b_2C_{2j} + \cdots + b_nC_{nj}}{\det(A)}. $$</p>
+                <p style="color:red">As matrizes $A$ e $A_j$ só diferem na coluna $j$, e por isso têm os mesmos cofatores nessa coluna. O numerador é a expansão de $\det(A_j)$ pela coluna $j$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-12">
+                    <p style="color:red"><strong>Exemplo 2.3.12 (Um sistema pela regra de Cramer).</strong> Resolva</p>
+                    <p style="color:red">$$ \begin{aligned} x + y + z &= 4 \\ 2x - y + z &= 8 \\ x + 2y - z &= -3. \end{aligned} $$</p>
+                    <p style="color:red"><em>Solução.</em> Expandindo pela primeira linha, o determinante da matriz de coeficientes é</p>
+                    <p style="color:red">$$ \begin{aligned} \det(A) &= \begin{vmatrix} 1 & 1 & 1 \\ 2 & -1 & 1 \\ 1 & 2 & -1 \end{vmatrix} \\ &= (1 - 2) - (-2 - 1) + (4 + 1) = 7. \end{aligned} $$</p>
+                    <p style="color:red">Trocamos a primeira coluna pelos termos constantes:</p>
+                    <p style="color:red">$$ \begin{aligned} \det(A_1) &= \begin{vmatrix} 4 & 1 & 1 \\ 8 & -1 & 1 \\ -3 & 2 & -1 \end{vmatrix} \\ &= 4(1 - 2) - (-8 + 3) + (16 - 3) = 14. \end{aligned} $$</p>
+                    <p style="color:red">Trocamos a segunda:</p>
+                    <p style="color:red">$$ \begin{aligned} \det(A_2) &= \begin{vmatrix} 1 & 4 & 1 \\ 2 & 8 & 1 \\ 1 & -3 & -1 \end{vmatrix} \\ &= (-8 + 3) - 4(-2 - 1) + (-6 - 8) \\ &= -7. \end{aligned} $$</p>
+                    <p style="color:red">E a terceira:</p>
+                    <p style="color:red">$$ \begin{aligned} \det(A_3) &= \begin{vmatrix} 1 & 1 & 4 \\ 2 & -1 & 8 \\ 1 & 2 & -3 \end{vmatrix} \\ &= (3 - 16) - (-6 - 8) + 4(4 + 1) = 21. \end{aligned} $$</p>
+                    <p style="color:red">A solução é $x = \frac{14}{7} = 2$, $y = \frac{-7}{7} = -1$ e $z = \frac{21}{7} = 3$. Conferindo, $2 - 1 + 3 = 4$, $4 + 1 + 3 = 8$ e $2 - 2 - 3 = -3$.</p>
+                </div>
+
+                <p style="color:red">Para sistemas grandes, o escalonamento é muito mais rápido, porque a regra de Cramer pede $n + 1$ determinantes. A regra é útil em sistemas pequenos, quando só interessa uma das incógnitas, e para estudar como a solução depende dos coeficientes. A inversa pela adjunta tem a mesma limitação.</p>
+
+                <div class="definition-box aplicacao" id="apl-2-3-13">
+                    <p style="color:red"><strong>Aplicação 2.3.13 (As forças numa treliça).</strong> Uma pequena ponte tem o suporte da <a href="#fig-2-3-1">Figura 2.3.1</a>: três barras de $3\ \text{m}$, $4\ \text{m}$ e $5\ \text{m}$, ligadas por pinos nos nós $A$, $B$ e $C$. O apoio em $A$ é fixo. O apoio em $B$ desliza na horizontal e só exerce força vertical. O nó $C$ recebe uma carga de $10\ \text{kN}$, para baixo. O peso das barras é desprezado, e os valores são ilustrativos. Calcule as forças nas barras.</p>
+                    <p style="color:red"><em>Solução.</em> Sejam $T_1$, $T_2$ e $T_3$ as forças nas barras $AC$, $BC$ e $AB$, em $\text{kN}$. Supomos que cada barra puxa os nós das suas pontas (tração). Se o resultado for negativo, a barra empurra os nós (compressão).</p>
+                    <p style="color:red">As barras formam um triângulo retângulo em $C$. A barra $AC$ faz com a horizontal um ângulo de cosseno $\frac35$ e seno $\frac45$. Na barra $BC$, o cosseno é $\frac45$ e o seno é $\frac35$. Em equilíbrio, a soma das forças em cada nó é zero. Com o sentido positivo para a direita e para cima, temos, no nó $C$,</p>
+                    <p style="color:red">$$ \begin{aligned} -\tfrac35T_1 + \tfrac45T_2 &= 0 & &\text{(horizontal)}, \\ -\tfrac45T_1 - \tfrac35T_2 - 10 &= 0 & &\text{(vertical)}, \end{aligned} $$</p>
+                    <p style="color:red">e, na horizontal do nó $B$,</p>
+                    <p style="color:red">$$ -\tfrac45T_2 - T_3 = 0. $$</p>
+                    <p style="color:red">Multiplicamos a primeira equação por $5$ e as outras duas por $-5$:</p>
+                    <p style="color:red">$$ \begin{aligned} -3T_1 + 4T_2 &= 0 \\ 4T_1 + 3T_2 &= -50 \\ 4T_2 + 5T_3 &= 0. \end{aligned} $$</p>
+                    <p style="color:red">Expandimos o determinante dos coeficientes pela terceira coluna:</p>
+                    <p style="color:red">$$ \det(A) = \begin{vmatrix} -3 & 4 & 0 \\ 4 & 3 & 0 \\ 0 & 4 & 5 \end{vmatrix} = 5(-9 - 16) = -125. $$</p>
+                    <p style="color:red">Os outros três são</p>
+                    <p style="color:red">$$ \begin{aligned} \det(A_1) &= \begin{vmatrix} 0 & 4 & 0 \\ -50 & 3 & 0 \\ 0 & 4 & 5 \end{vmatrix} = 5\cdot 200 = 1000, \\ \det(A_2) &= \begin{vmatrix} -3 & 0 & 0 \\ 4 & -50 & 0 \\ 0 & 0 & 5 \end{vmatrix} = 750, \\ \det(A_3) &= \begin{vmatrix} -3 & 4 & 0 \\ 4 & 3 & -50 \\ 0 & 4 & 0 \end{vmatrix} = -600. \end{aligned} $$</p>
+                    <p style="color:red">Dividindo por $-125$,</p>
+                    <p style="color:red">$$ T_1 = -8\ \text{kN}, \quad T_2 = -6\ \text{kN}, \quad T_3 = 4{,}8\ \text{kN}. $$</p>
+                    <p style="color:red">As duas barras inclinadas estão comprimidas, com $8\ \text{kN}$ e $6\ \text{kN}$. A barra horizontal está tracionada, com $4{,}8\ \text{kN}$: ela impede que os apoios se afastem.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-2-3-1">
+                    <svg viewBox="0 0 640 310" role="img" aria-label="Triângulo de três barras com a base AB horizontal de 5 metros, o nó C acima dela, a barra AC de 3 metros, a barra BC de 4 metros, uma carga de 10 quilonewtons para baixo em C, apoio fixo em A e apoio deslizante em B">
+<defs><marker id="seta-2-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="140" y1="248" x2="269.6" y2="75.2" class="fig-curve"/>
+<line x1="269.6" y1="75.2" x2="500" y2="248" class="fig-curve"/>
+<line x1="140" y1="248" x2="500" y2="248" class="fig-curve"/>
+<path d="M140,252 L126,276 L154,276 Z" class="fig-axis"/>
+<line x1="116" y1="276" x2="164" y2="276" class="fig-axis"/>
+<circle cx="492" cy="268" r="7" class="fig-axis"/>
+<circle cx="508" cy="268" r="7" class="fig-axis"/>
+<line x1="482" y1="259" x2="518" y2="259" class="fig-axis"/>
+<line x1="500" y1="252" x2="500" y2="259" class="fig-axis"/>
+<line x1="476" y1="276" x2="524" y2="276" class="fig-axis"/>
+<circle cx="140" cy="248" r="5" class="fig-arrowhead"/>
+<circle cx="500" cy="248" r="5" class="fig-arrowhead"/>
+<circle cx="269.6" cy="75.2" r="5" class="fig-arrowhead"/>
+<line x1="269.6" y1="17.2" x2="269.6" y2="66.2" class="fig-axis" marker-end="url(#seta-2-3-1)"/>
+<text x="281.6" y="39.2" class="fig-label">10 kN</text>
+<text x="118" y="252" text-anchor="middle" class="fig-label fig-it">A</text>
+<text x="522" y="252" text-anchor="middle" class="fig-label fig-it">B</text>
+<text x="249.6" y="73.2" text-anchor="middle" class="fig-label fig-it">C</text>
+<text x="192.8" y="157.6" text-anchor="end" class="fig-label">3 m</text>
+<text x="396.8" y="153.6" class="fig-label">4 m</text>
+<text x="320" y="272" text-anchor="middle" class="fig-label">5 m</text>
+</svg>
+                    <figcaption><strong>Figura 2.3.1.</strong> A treliça da Aplicação 2.3.13. As barras $AC$, $BC$ e $AB$ têm as forças $T_1$, $T_2$ e $T_3$. Os círculos sob o nó $B$ indicam o apoio que desliza.</figcaption>
+                </figure>
+
+                <h2 id="afirmacoes-equivalentes">A lista de afirmações equivalentes</h2>
+
+                <p style="color:red">Acrescentamos o Teorema 2.3.3 à lista do <a href="../[0] - Sistemas Lineares e Matrizes/[06] - Sistemas Lineares e Matrizes Invertíveis.html#teo-1-6-8">Teorema 1.6.8</a>.</p>
+
+                <div class="definition-box teorema" id="teo-2-3-14">
+                    <p style="color:red"><strong>Teorema 2.3.14 (Afirmações equivalentes à invertibilidade).</strong> Seja $A$ uma matriz $n \times n$. São equivalentes:</p>
+                    <ol type="a">
+                        <li>$A$ é invertível;</li>
+                        <li>o sistema $A\mathbf{x} = \mathbf{0}$ só tem a solução trivial;</li>
+                        <li>a forma escalonada reduzida por linhas de $A$ é $I_n$;</li>
+                        <li>$A$ é um produto de matrizes elementares;</li>
+                        <li>o sistema $A\mathbf{x} = \mathbf{b}$ é consistente para toda matriz $\mathbf{b}$ de tamanho $n \times 1$;</li>
+                        <li>o sistema $A\mathbf{x} = \mathbf{b}$ tem exatamente uma solução para toda matriz $\mathbf{b}$ de tamanho $n \times 1$;</li>
+                        <li>$\det(A) \ne 0$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red">As seis primeiras são equivalentes pelo Teorema 1.6.8, e (a) equivale a (g) pelo Teorema 2.3.3.</p>
+                <p style="color:red">Com isso, completamos também um resultado do capítulo anterior, do qual só demos a ideia. No <a href="../[0] - Sistemas Lineares e Matrizes/[07] - Matrizes Diagonais, Triangulares e Simétricas.html#teo-1-7-4">Teorema 1.7.4</a>, afirmamos que uma matriz triangular é invertível se, e somente se, a diagonal não tem zeros. O determinante de uma triangular é o produto da diagonal, e esse produto só é diferente de zero quando todos os fatores são.</p>
+                <p style="color:red">A equivalência entre (b) e (g) é a que mais usaremos: o sistema $A\mathbf{x} = \mathbf{0}$ tem soluções não triviais exatamente quando $\det(A) = 0$. É assim que encontraremos os autovalores no <a href="../[5] - Autovalores e Autovetores/[01] - Autovalores e Autovetores.html">tópico 6.1</a>. Antes disso, os determinantes de ordem $3$ aparecem no <a href="../[2] - Espaços Vetoriais Euclidianos/[05] - Produto Vetorial.html">tópico 3.5</a>, no produto vetorial.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 2.3.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="../../Listas de Exercícios/[02] - 2ª Lista de Exercícios.html">2ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Determinantes por Redução por Linhas.html" class="page-nav__btn page-nav__btn--prev" title="2.2 Determinantes por Redução por Linhas">
@@ -240,6 +460,12 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#propriedades-dos-determinantes">Propriedades dos Determinantes e Regra de Cramer</a></li>
+                    <li><a href="#somas">Determinantes e somas</a></li>
+                    <li><a href="#teste-de-invertibilidade">O teste de invertibilidade</a></li>
+                    <li><a href="#determinante-do-produto">O determinante de um produto</a></li>
+                    <li><a href="#adjunta">A adjunta e a inversa</a></li>
+                    <li><a href="#regra-de-cramer">A regra de Cramer</a></li>
+                    <li><a href="#afirmacoes-equivalentes">A lista de afirmações equivalentes</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
