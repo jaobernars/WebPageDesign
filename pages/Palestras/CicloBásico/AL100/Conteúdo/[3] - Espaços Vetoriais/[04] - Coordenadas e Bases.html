@@ -218,11 +218,200 @@
             <div class="prose">
 
                 <h1 id="bases">4.4 Coordenadas e Bases</h1>
-                <p class="lead">Bases como sistemas de coordenadas: a representação única de cada vetor e o vetor de coordenadas.</p>
+                <p class="lead" style="color:red">As bases de um espaço vetorial e as coordenadas de um vetor em relação a uma base, em Rⁿ, em espaços de polinômios e em espaços de matrizes.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">Localizamos um ponto do plano com dois números, que medimos em dois eixos perpendiculares. A escolha dos eixos, porém, é nossa. Se usarmos dois vetores não paralelos quaisquer como referência, cada ponto do plano continuará determinado por dois números, embora os números sejam outros.</p>
+                <p style="color:red">Neste tópico, estendemos essa ideia a outros espaços vetoriais. Os vetores de referência formarão uma base, e os números serão as coordenadas do vetor nessa base. Com elas, muitas perguntas sobre polinômios e matrizes se transformam em perguntas sobre $\mathbb{R}^n$, como adiantamos no <a href="[01] - Espaços Vetoriais Reais.html">tópico 4.1</a> ao comparar $P_2$ com $\mathbb{R}^3$.</p>
+
+                <h2 id="base">Bases</h2>
+
+                <p style="color:red">Para que os vetores de referência sirvam para descrever todo o espaço, eles precisam gerá-lo. Também não queremos vetores dispensáveis, e por isso exigimos que sejam independentes.</p>
+
+                <div class="definition-box" id="def-4-4-1">
+                    <p style="color:red"><strong>Definição 4.4.1 (Base).</strong> Seja $V$ um espaço vetorial. Um conjunto finito $S = \{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n\}$ de vetores de $V$ é uma <em>base</em> de $V$ se:</p>
+                    <ol type="a">
+                        <li>$S$ é linearmente independente;</li>
+                        <li>$S$ gera $V$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red">Já conhecemos algumas bases, chamadas de <em>bases canônicas</em>:</p>
+                <ul>
+                    <li>em $\mathbb{R}^n$, os vetores $\mathbf{e}_1, \dots, \mathbf{e}_n$, que são independentes (<a href="[03] - Independência Linear.html">tópico 4.3</a>) e geram o espaço, pela equação (3.2.3);</li>
+                    <li>em $P_n$, os polinômios $1, x, \dots, x^n$, que geram $P_n$ e também são independentes, como vimos no <a href="[03] - Independência Linear.html">tópico 4.3</a>;</li>
+                    <li>em $M_{mn}$, as $mn$ matrizes que têm uma entrada igual a $1$ e as outras iguais a $0$.</li>
+                </ul>
+
+                <p style="color:red">No caso das matrizes, a combinação linear das $mn$ matrizes é a matriz cujas entradas são os coeficientes. Assim, toda matriz de $M_{mn}$ pode ser escrita desse modo, e a matriz nula só aparece quando todos os coeficientes são nulos.</p>
+                <p style="color:red">Em $\mathbb{R}^n$, há muitas outras bases, e podemos reconhecê-las por um determinante.</p>
+
+                <div class="definition-box teorema" id="teo-4-4-2">
+                    <p style="color:red"><strong>Teorema 4.4.2 ($n$ vetores de $\mathbb{R}^n$).</strong> Seja $A$ a matriz $n \times n$ cujas colunas são os vetores $\mathbf{v}_1, \dots, \mathbf{v}_n$ de $\mathbb{R}^n$. Então $\{\mathbf{v}_1, \dots, \mathbf{v}_n\}$ é uma base de $\mathbb{R}^n$ se, e somente se, $\det(A) \ne 0$.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Pelo <a href="../[0] - Sistemas Lineares e Matrizes/[03] - Matrizes e Operações Matriciais.html#teo-1-3-8">Teorema 1.3.8</a>, a combinação linear $k_1\mathbf{v}_1 + \cdots + k_n\mathbf{v}_n$ é o produto $A\mathbf{k}$, em que $\mathbf{k}$ é a coluna dos coeficientes. Os vetores são independentes quando $A\mathbf{k} = \mathbf{0}$ só tem a solução trivial e geram $\mathbb{R}^n$ quando $A\mathbf{k} = \mathbf{b}$ é consistente para todo $\mathbf{b}$. O <a href="../[1] - Determinantes/[03] - Propriedades dos Determinantes e Regra de Cramer.html#teo-2-3-14">Teorema 2.3.14</a> diz que cada uma dessas condições equivale a $\det(A) \ne 0$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-4-4-3">
+                    <p style="color:red"><strong>Exemplo 4.4.3 (Uma base de $\mathbb{R}^2$).</strong> Mostre que $\mathbf{u}_1 = (2, 1)$ e $\mathbf{u}_2 = (-1, 1)$ formam uma base de $\mathbb{R}^2$ e escreva $\mathbf{v} = (3, 3)$ como combinação linear desses vetores.</p>
+                    <p style="color:red"><em>Solução.</em> O determinante da matriz com colunas $\mathbf{u}_1$ e $\mathbf{u}_2$ é</p>
+                    <p style="color:red">$$ \begin{vmatrix} 2 & -1 \\ 1 & 1 \end{vmatrix} = 2 + 1 = 3 \ne 0. $$</p>
+                    <p style="color:red">Pelo Teorema 4.4.2, $\{\mathbf{u}_1, \mathbf{u}_2\}$ é uma base. Para escrever $\mathbf{v}$, resolvemos $c_1(2, 1) + c_2(-1, 1) = (3, 3)$, isto é,</p>
+                    <p style="color:red">$$ \begin{aligned} 2c_1 - c_2 &= 3 \\ c_1 + c_2 &= 3. \end{aligned} $$</p>
+                    <p style="color:red">Somando as equações, temos $3c_1 = 6$. Logo, $c_1 = 2$, $c_2 = 1$ e $\mathbf{v} = 2\mathbf{u}_1 + \mathbf{u}_2$.</p>
+                </div>
+
+                <p style="color:red">Num subespaço, o caminho costuma ser outro. Escrevemos um vetor qualquer do subespaço, com os parâmetros separados, e verificamos se os geradores que aparecem são independentes.</p>
+
+                <div class="definition-box exemplo" id="ex-4-4-4">
+                    <p style="color:red"><strong>Exemplo 4.4.4 (Matrizes de traço nulo).</strong> Encontre uma base do subespaço $W$ de $M_{22}$ formado pelas matrizes de traço zero.</p>
+                    <p style="color:red"><em>Solução.</em> O conjunto $W$ é um subespaço, porque a matriz nula tem traço zero e, se $\operatorname{tr}(A) = \operatorname{tr}(B) = 0$, então $\operatorname{tr}(A + B) = 0$ e $\operatorname{tr}(kA) = 0$. Numa matriz de traço zero, o segundo elemento da diagonal é o oposto do primeiro. Assim, toda matriz de $W$ tem a forma</p>
+                    <p style="color:red">$$ \begin{aligned} \begin{bmatrix} a & b \\ c & -a \end{bmatrix} &= a\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} + b\begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix} \\ &\quad + c\begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix}. \end{aligned} $$</p>
+                    <p style="color:red">As três matrizes do lado direito estão em $W$ e geram o subespaço. Elas são independentes, porque a combinação só é a matriz nula se $a = b = c = 0$. Portanto, formam uma base de $W$.</p>
+                </div>
+
+                <h2 id="dimensao-finita">Quando existe uma base</h2>
+
+                <p style="color:red">A definição de base usa conjuntos finitos. Por isso, só podem ter base os espaços que admitem um número finito de geradores.</p>
+
+                <div class="definition-box" id="def-4-4-5">
+                    <p style="color:red"><strong>Definição 4.4.5 (Espaço de dimensão finita).</strong> Um espaço vetorial tem <em>dimensão finita</em> se é gerado por um conjunto finito de vetores. Caso contrário, tem <em>dimensão infinita</em>.</p>
+                </div>
+
+                <div class="definition-box teorema" id="teo-4-4-6">
+                    <p style="color:red"><strong>Teorema 4.4.6 (Existência de base).</strong> Seja $V \ne \{\mathbf{0}\}$ um espaço vetorial gerado por um conjunto finito $S$. Então existe uma base de $V$ formada por vetores de $S$. Em particular, todo espaço vetorial não nulo de dimensão finita tem uma base.</p>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> Se $S$ é independente, já é uma base. Se é dependente, tem pelo menos dois vetores, porque um único vetor dependente seria $\mathbf{0}$ e só geraria $\{\mathbf{0}\}$. Então algum vetor de $S$ é combinação linear dos outros (<a href="[03] - Independência Linear.html#teo-4-3-3">Teorema 4.3.3</a>) e pode ser retirado sem alterar o espaço gerado. Repetimos o procedimento enquanto o conjunto for dependente. Como $S$ é finito, em algum momento chegamos a um conjunto independente que ainda gera $V$. O Axler demonstra o resultado na seção 2B.</p>
+
+                <p style="color:red">O espaço $\{\mathbf{0}\}$ não tem base no sentido da Definição 4.4.1, porque seu único conjunto não vazio de vetores é $\{\mathbf{0}\}$, que é dependente. Alguns autores consideram que o conjunto vazio é uma base desse espaço.</p>
+                <p style="color:red">O espaço $\mathbb{R}^\infty$ das sequências e o espaço $C(-\infty, \infty)$ das funções contínuas têm dimensão infinita e, portanto, não têm uma base finita. A justificativa está no <a href="[05] - Dimensão.html">tópico 4.5</a>.</p>
+
+                <h2 id="coordenadas">Coordenadas</h2>
+
+                <p style="color:red">Toda base gera o espaço, e por isso cada vetor é combinação linear dos vetores da base. A independência garante que só há um modo de escrever essa combinação.</p>
+
+                <div class="definition-box teorema" id="teo-4-4-7">
+                    <p style="color:red"><strong>Teorema 4.4.7 (Unicidade da representação).</strong> Seja $S = \{\mathbf{v}_1, \dots, \mathbf{v}_n\}$ uma base de um espaço vetorial $V$. Para cada vetor $\mathbf{v}$ de $V$, existe uma única escolha de escalares $c_1, \dots, c_n$ tal que</p>
+                    <p style="color:red">$$ \mathbf{v} = c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_n\mathbf{v}_n. \tag{4.4.1} $$</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Os escalares existem porque $S$ gera $V$. Para a unicidade, suponha que também $\mathbf{v} = k_1\mathbf{v}_1 + \cdots + k_n\mathbf{v}_n$. Subtraindo essa igualdade de (4.4.1), temos</p>
+                <p style="color:red">$$ \mathbf{0} = (c_1 - k_1)\mathbf{v}_1 + \cdots + (c_n - k_n)\mathbf{v}_n. $$</p>
+                <p style="color:red">Como $S$ é linearmente independente, todos os coeficientes são nulos, isto é, $c_i = k_i$ para cada $i$. As duas representações são a mesma. $\blacksquare$</p>
+
+                <div class="definition-box" id="def-4-4-8">
+                    <p style="color:red"><strong>Definição 4.4.8 (Coordenadas).</strong> Seja $S = \{\mathbf{v}_1, \dots, \mathbf{v}_n\}$ uma base de $V$, com os vetores numa ordem fixada. Os escalares $c_1, \dots, c_n$ de (4.4.1) são as <em>coordenadas</em> de $\mathbf{v}$ em relação à base $S$. O <em>vetor de coordenadas</em> de $\mathbf{v}$ é</p>
+                    <p style="color:red">$$ (\mathbf{v})_S = (c_1, c_2, \dots, c_n). $$</p>
+                    <p style="color:red">A matriz coluna com as mesmas entradas é denotada por $[\mathbf{v}]_S$.</p>
+                </div>
+
+                <p style="color:red">A ordem dos vetores da base faz parte da informação. Se trocamos dois vetores de posição, as coordenadas correspondentes também trocam. Sempre que falarmos em coordenadas, a base estará na ordem em que foi escrita.</p>
+                <p style="color:red">Em $\mathbb{R}^n$, as coordenadas na base canônica são os próprios componentes do vetor. Em outra base, são outros números. No Exemplo 4.4.3, com $S = \{\mathbf{u}_1, \mathbf{u}_2\}$, o vetor $\mathbf{v} = (3, 3)$ tem $(\mathbf{v})_S = (2, 1)$.</p>
+
+                <figure class="lecture-figure" id="fig-4-4-1">
+                    <svg viewBox="0 0 640 264" role="img" aria-label="O vetor v = (3, 3) desenhado duas vezes. À esquerda, sobre a malha quadrada da base canônica, com três passos e1 e três passos e2. À direita, sobre a malha de paralelogramos da base u1 = (2, 1), u2 = (−1, 1), com dois passos u1 e um passo u2">
+<defs><marker id="seta-4-4-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="45" y1="229.4" x2="45" y2="15.2" class="fig-guide"/>
+<line x1="19.8" y1="200" x2="280.2" y2="200" class="fig-axis"/>
+<line x1="87" y1="229.4" x2="87" y2="15.2" class="fig-axis"/>
+<line x1="19.8" y1="158" x2="280.2" y2="158" class="fig-guide"/>
+<line x1="129" y1="229.4" x2="129" y2="15.2" class="fig-guide"/>
+<line x1="19.8" y1="116" x2="280.2" y2="116" class="fig-guide"/>
+<line x1="171" y1="229.4" x2="171" y2="15.2" class="fig-guide"/>
+<line x1="19.8" y1="74" x2="280.2" y2="74" class="fig-guide"/>
+<line x1="213" y1="229.4" x2="213" y2="15.2" class="fig-guide"/>
+<line x1="19.8" y1="32" x2="280.2" y2="32" class="fig-guide"/>
+<line x1="255" y1="229.4" x2="255" y2="15.2" class="fig-guide"/>
+<line x1="87" y1="200" x2="213" y2="200" class="fig-curve fig-dashed"/>
+<line x1="213" y1="200" x2="213" y2="74" class="fig-curve fig-dashed"/>
+<circle cx="129" cy="200" r="2.5" class="fig-arrowhead"/>
+<circle cx="171" cy="200" r="2.5" class="fig-arrowhead"/>
+<circle cx="213" cy="200" r="2.5" class="fig-arrowhead"/>
+<circle cx="213" cy="158" r="2.5" class="fig-arrowhead"/>
+<circle cx="213" cy="116" r="2.5" class="fig-arrowhead"/>
+<line x1="87" y1="200" x2="213" y2="74" class="fig-curve" marker-end="url(#seta-4-4-1)"/>
+<line x1="87" y1="200" x2="129" y2="200" class="fig-curve" marker-end="url(#seta-4-4-1)"/>
+<line x1="87" y1="200" x2="87" y2="158" class="fig-curve" marker-end="url(#seta-4-4-1)"/>
+<circle cx="87" cy="200" r="3" class="fig-arrowhead"/>
+<text font-weight="700" x="219" y="66" text-anchor="middle" class="fig-label">v</text>
+<text font-weight="700" x="129" y="219" text-anchor="middle" class="fig-label">e<tspan dy="4" font-size="10">1</tspan></text>
+<text font-weight="700" x="74" y="159" text-anchor="middle" class="fig-label">e<tspan dy="4" font-size="10">2</tspan></text>
+<text x="150" y="252" text-anchor="middle" class="fig-label">(a) coordenadas (3, 3)</text>
+<line x1="474.2" y1="229.4" x2="600.2" y2="166.4" class="fig-guide"/>
+<line x1="348.2" y1="229.4" x2="600.2" y2="103.4" class="fig-axis"/>
+<line x1="436.4" y1="229.4" x2="339.8" y2="132.8" class="fig-axis"/>
+<line x1="339.8" y1="170.6" x2="600.2" y2="40.4" class="fig-guide"/>
+<line x1="562.4" y1="229.4" x2="348.2" y2="15.2" class="fig-guide"/>
+<line x1="339.8" y1="107.6" x2="524.6" y2="15.2" class="fig-guide"/>
+<line x1="600.2" y1="141.2" x2="474.2" y2="15.2" class="fig-guide"/>
+<line x1="339.8" y1="44.6" x2="398.6" y2="15.2" class="fig-guide"/>
+<line x1="407" y1="200" x2="575" y2="116" class="fig-curve fig-dashed"/>
+<line x1="575" y1="116" x2="533" y2="74" class="fig-curve fig-dashed"/>
+<circle cx="491" cy="158" r="2.5" class="fig-arrowhead"/>
+<circle cx="575" cy="116" r="2.5" class="fig-arrowhead"/>
+<line x1="407" y1="200" x2="533" y2="74" class="fig-curve" marker-end="url(#seta-4-4-1)"/>
+<line x1="407" y1="200" x2="491" y2="158" class="fig-curve" marker-end="url(#seta-4-4-1)"/>
+<line x1="407" y1="200" x2="365" y2="158" class="fig-curve" marker-end="url(#seta-4-4-1)"/>
+<circle cx="407" cy="200" r="3" class="fig-arrowhead"/>
+<text font-weight="700" x="539" y="66" text-anchor="middle" class="fig-label">v</text>
+<text font-weight="700" x="497" y="177" text-anchor="middle" class="fig-label">u<tspan dy="4" font-size="10">1</tspan></text>
+<text font-weight="700" x="352" y="159" text-anchor="middle" class="fig-label">u<tspan dy="4" font-size="10">2</tspan></text>
+<text x="470" y="252" text-anchor="middle" class="fig-label">(b) coordenadas (2, 1)</text>
+</svg>
+                    <figcaption><strong>Figura 4.4.1.</strong> O vetor $\mathbf{v} = (3, 3)$ do Exemplo 4.4.3 em duas bases. (a) Na base canônica, andamos $3$ unidades na direção de $\mathbf{e}_1$ e $3$ na de $\mathbf{e}_2$. (b) Na base $S = \{\mathbf{u}_1, \mathbf{u}_2\}$, a malha é formada por paralelogramos, e chegamos ao mesmo ponto com dois passos $\mathbf{u}_1$ e um passo $\mathbf{u}_2$. O vetor é o mesmo, mas as coordenadas mudam.</figcaption>
+                </figure>
+
+                <p style="color:red">Em $P_n$, as coordenadas de um polinômio na base canônica são os coeficientes, em ordem crescente de grau. No próximo exemplo, a base é outra.</p>
+
+                <div class="definition-box exemplo" id="ex-4-4-9">
+                    <p style="color:red"><strong>Exemplo 4.4.9 (Coordenadas de um polinômio).</strong> Mostre que $S = \{1, 1 + x, 1 + x + x^2\}$ é uma base de $P_2$ e calcule o vetor de coordenadas de $p(x) = 2 + 3x - x^2$ em relação a $S$.</p>
+                    <p style="color:red"><em>Solução.</em> Em vez de tratar da independência e da geração em separado, tomamos um polinômio qualquer $a_0 + a_1x + a_2x^2$ e procuramos $c_1$, $c_2$ e $c_3$ tais que</p>
+                    <p style="color:red">$$ \begin{aligned} &c_1 + c_2(1 + x) + c_3(1 + x + x^2) \\ &\quad = a_0 + a_1x + a_2x^2. \end{aligned} $$</p>
+                    <p style="color:red">Igualamos os coeficientes de mesmo grau:</p>
+                    <p style="color:red">$$ \begin{aligned} c_1 + c_2 + c_3 &= a_0 \\ c_2 + c_3 &= a_1 \\ c_3 &= a_2. \end{aligned} $$</p>
+                    <p style="color:red">O sistema é triangular e tem exatamente uma solução para cada escolha de $a_0$, $a_1$ e $a_2$. Portanto, $S$ gera $P_2$. Quando $a_0 = a_1 = a_2 = 0$, a única solução é a trivial, e $S$ também é independente. Logo, $S$ é uma base.</p>
+                    <p style="color:red">Para $p$, temos $a_0 = 2$, $a_1 = 3$ e $a_2 = -1$. De baixo para cima, $c_3 = -1$, $c_2 = 3 + 1 = 4$ e $c_1 = 2 - 4 + 1 = -1$. Assim,</p>
+                    <p style="color:red">$$ (p)_S = (-1, 4, -1). $$</p>
+                    <p style="color:red">De fato, $-1 + 4(1 + x) - (1 + x + x^2) = 2 + 3x - x^2$.</p>
+                </div>
+
+                <h2 id="coordenadas-e-operacoes">Trabalhar com as coordenadas</h2>
+
+                <p style="color:red">Fixada uma base com $n$ vetores, cada vetor de $V$ corresponde a uma única ênupla de $\mathbb{R}^n$, e cada ênupla é o vetor de coordenadas de um único vetor de $V$. O teorema a seguir mostra que essa correspondência também respeita as operações.</p>
+
+                <div class="definition-box teorema" id="teo-4-4-10">
+                    <p style="color:red"><strong>Teorema 4.4.10 (Coordenadas e operações).</strong> Seja $S$ uma base de $V$ com $n$ vetores. Para quaisquer $\mathbf{u}$ e $\mathbf{v}$ em $V$ e qualquer escalar $k$:</p>
+                    <ol type="a">
+                        <li>$(\mathbf{u} + \mathbf{v})_S = (\mathbf{u})_S + (\mathbf{v})_S$ e $(k\mathbf{u})_S = k(\mathbf{u})_S$;</li>
+                        <li>$(\mathbf{u})_S = (0, \dots, 0)$ se, e somente se, $\mathbf{u} = \mathbf{0}$;</li>
+                        <li>vetores $\mathbf{w}_1, \dots, \mathbf{w}_r$ de $V$ são linearmente independentes se, e somente se, $(\mathbf{w}_1)_S, \dots, (\mathbf{w}_r)_S$ são linearmente independentes em $\mathbb{R}^n$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> (a) Se $\mathbf{u} = c_1\mathbf{v}_1 + \cdots + c_n\mathbf{v}_n$ e $\mathbf{v} = d_1\mathbf{v}_1 + \cdots + d_n\mathbf{v}_n$, então</p>
+                <p style="color:red">$$ \begin{aligned} \mathbf{u} + \mathbf{v} &= (c_1 + d_1)\mathbf{v}_1 + \cdots + (c_n + d_n)\mathbf{v}_n, \\ k\mathbf{u} &= (kc_1)\mathbf{v}_1 + \cdots + (kc_n)\mathbf{v}_n. \end{aligned} $$</p>
+                <p style="color:red">Pela unicidade da representação, os coeficientes à direita são as coordenadas de $\mathbf{u} + \mathbf{v}$ e de $k\mathbf{u}$.</p>
+                <p style="color:red">(b) Os coeficientes todos nulos dão $\mathbf{u} = \mathbf{0}$. Pela unicidade, essa é a única representação do vetor nulo.</p>
+                <p style="color:red">(c) Aplicando (a) várias vezes, vemos que o vetor de coordenadas de $k_1\mathbf{w}_1 + \cdots + k_r\mathbf{w}_r$ é $k_1(\mathbf{w}_1)_S + \cdots + k_r(\mathbf{w}_r)_S$. Por (b), uma dessas combinações é nula se, e somente se, a outra também é. As duas equações têm, portanto, as mesmas soluções $k_1, \dots, k_r$. $\blacksquare$</p>
+
+                <p style="color:red">Isso explica a semelhança entre $P_2$ e $\mathbb{R}^3$. Na base canônica, as coordenadas de $a_0 + a_1x + a_2x^2$ são $(a_0, a_1, a_2)$, e as contas com polinômios são as mesmas contas com ternos de números. Também podemos usar matrizes e determinantes para decidir se polinômios são independentes.</p>
+
+                <div class="definition-box exemplo" id="ex-4-4-11">
+                    <p style="color:red"><strong>Exemplo 4.4.11 (Polinômios testados pelas coordenadas).</strong> Verifique se $p_1 = 1 + x - x^2$, $p_2 = 2 - x + x^2$ e $p_3 = 1 - 2x + 2x^2$ são linearmente independentes.</p>
+                    <p style="color:red"><em>Solução.</em> Na base canônica de $P_2$, os vetores de coordenadas são $(1, 1, -1)$, $(2, -1, 1)$ e $(1, -2, 2)$. Com eles nas colunas, calculamos</p>
+                    <p style="color:red">$$ \begin{vmatrix} 1 & 2 & 1 \\ 1 & -1 & -2 \\ -1 & 1 & 2 \end{vmatrix} = 0, $$</p>
+                    <p style="color:red">pois a terceira linha é a segunda multiplicada por $-1$. Os vetores de coordenadas são dependentes em $\mathbb{R}^3$. Pelo item (c) do Teorema 4.4.10, os polinômios também são.</p>
+                    <p style="color:red">Para encontrar uma relação entre eles, basta trabalhar com os ternos: $(2, -1, 1) - (1, 1, -1) = (1, -2, 2)$. Portanto, $p_3 = p_2 - p_1$.</p>
+                </div>
+
+                <p style="color:red">Todas as bases que encontramos em $\mathbb{R}^2$ têm dois vetores, e as de $P_2$ têm três. No próximo tópico, veremos que o número de vetores não depende da base escolhida.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 4.4.</li>
+                    <li>AXLER, S. <strong>Linear algebra done right</strong>. 4. ed. Cham: Springer, 2024. Seção 2B.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="[05] - Dimensão.html">4.5 Dimensão</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[03] - Independência Linear.html" class="page-nav__btn page-nav__btn--prev" title="4.3 Independência Linear">
@@ -240,6 +429,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#bases">Coordenadas e Bases</a></li>
+                    <li><a href="#base">Bases</a></li>
+                    <li><a href="#dimensao-finita">Quando existe uma base</a></li>
+                    <li><a href="#coordenadas">Coordenadas</a></li>
+                    <li><a href="#coordenadas-e-operacoes">Trabalhar com as coordenadas</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

@@ -218,11 +218,201 @@
             <div class="prose">
 
                 <h1 id="mudanca-de-base">4.6 Mudança de Base</h1>
-                <p class="lead">Como as coordenadas de um vetor mudam quando se troca a base, e a matriz de transição.</p>
+                <p class="lead" style="color:red">Como as coordenadas de um vetor mudam quando trocamos a base, com a matriz de transição, o cálculo por escalonamento e a rotação dos eixos.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">Uma base que simplifica um problema pode complicar outro. Para estudar um bloco num plano inclinado, por exemplo, é melhor usar um eixo ao longo do plano e outro perpendicular a ele, mesmo que as forças tenham sido dadas nas direções horizontal e vertical. Precisamos, então, de um modo de passar das coordenadas em uma base para as coordenadas em outra.</p>
+                <p style="color:red">Neste tópico, mostramos que essa passagem é feita pela multiplicação por uma matriz, a matriz de transição. Como as coordenadas serão multiplicadas por matrizes, vamos escrevê-las em colunas, com a notação $[\mathbf{v}]_B$ do <a href="[04] - Coordenadas e Bases.html">tópico 4.4</a>.</p>
+
+                <h2 id="matriz-de-transicao">A matriz de transição</h2>
+
+                <p style="color:red">Comecemos com um espaço de dimensão $2$. Sejam $B = \{\mathbf{u}_1, \mathbf{u}_2\}$ a base em que conhecemos as coordenadas de $\mathbf{v}$ e $B' = \{\mathbf{u}_1', \mathbf{u}_2'\}$ a base em que queremos calculá-las. Escrevemos os vetores de $B$ em termos dos de $B'$:</p>
+                <p style="color:red">$$ \begin{aligned} \mathbf{u}_1 &= a\mathbf{u}_1' + b\mathbf{u}_2', \\ \mathbf{u}_2 &= c\mathbf{u}_1' + d\mathbf{u}_2'. \end{aligned} $$</p>
+                <p style="color:red">Se $\mathbf{v} = k_1\mathbf{u}_1 + k_2\mathbf{u}_2$, basta substituir essas expressões e reunir os termos:</p>
+                <p style="color:red">$$ \begin{aligned} \mathbf{v} &= k_1(a\mathbf{u}_1' + b\mathbf{u}_2') + k_2(c\mathbf{u}_1' + d\mathbf{u}_2') \\ &= (ak_1 + ck_2)\mathbf{u}_1' + (bk_1 + dk_2)\mathbf{u}_2'. \end{aligned} $$</p>
+                <p style="color:red">As coordenadas de $\mathbf{v}$ em $B'$ são $ak_1 + ck_2$ e $bk_1 + dk_2$, isto é,</p>
+                <p style="color:red">$$ [\mathbf{v}]_{B'} = \begin{bmatrix} a & c \\ b & d \end{bmatrix}\begin{bmatrix} k_1 \\ k_2 \end{bmatrix} = \begin{bmatrix} a & c \\ b & d \end{bmatrix}[\mathbf{v}]_B. $$</p>
+                <p style="color:red">A primeira coluna da matriz contém as coordenadas de $\mathbf{u}_1$ em $B'$, e a segunda, as de $\mathbf{u}_2$. O mesmo acontece em qualquer dimensão finita.</p>
+
+                <div class="definition-box" id="def-4-6-1">
+                    <p style="color:red"><strong>Definição 4.6.1 (Matriz de transição).</strong> Sejam $B = \{\mathbf{u}_1, \dots, \mathbf{u}_n\}$ e $B'$ bases de um espaço vetorial $V$. A <em>matriz de transição</em> de $B$ para $B'$ é a matriz $n \times n$ cujas colunas são os vetores de coordenadas dos vetores de $B$ em relação a $B'$:</p>
+                    <p style="color:red">$$ P_{B\to B'} = \bigl[\,[\mathbf{u}_1]_{B'}\ \ [\mathbf{u}_2]_{B'}\ \cdots\ [\mathbf{u}_n]_{B'}\,\bigr]. $$</p>
+                </div>
+
+                <p style="color:red">Para não confundir as duas direções, lembre que a seta vai da base antiga para a nova e que as colunas são os vetores da base <em>antiga</em> escritos na base <em>nova</em>.</p>
+
+                <div class="definition-box teorema" id="teo-4-6-2">
+                    <p style="color:red"><strong>Teorema 4.6.2 (Mudança de coordenadas).</strong> Se $B$ e $B'$ são bases de $V$, então, para todo $\mathbf{v}$ em $V$,</p>
+                    <p style="color:red">$$ [\mathbf{v}]_{B'} = P_{B\to B'}[\mathbf{v}]_B. \tag{4.6.1} $$</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Seja $\mathbf{v} = k_1\mathbf{u}_1 + \cdots + k_n\mathbf{u}_n$. As coordenadas respeitam a soma e a multiplicação por escalar (<a href="[04] - Coordenadas e Bases.html#teo-4-4-10">Teorema 4.4.10</a>). Portanto,</p>
+                <p style="color:red">$$ [\mathbf{v}]_{B'} = k_1[\mathbf{u}_1]_{B'} + \cdots + k_n[\mathbf{u}_n]_{B'}. $$</p>
+                <p style="color:red">O lado direito é a combinação linear das colunas de $P_{B\to B'}$ com os coeficientes $k_1, \dots, k_n$, que são as entradas de $[\mathbf{v}]_B$. Pelo <a href="../[0] - Sistemas Lineares e Matrizes/[03] - Matrizes e Operações Matriciais.html#teo-1-3-8">Teorema 1.3.8</a>, essa combinação é o produto $P_{B\to B'}[\mathbf{v}]_B$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-4-6-3">
+                    <p style="color:red"><strong>Exemplo 4.6.3 (Duas bases de $\mathbb{R}^2$).</strong> Sejam $B = \{\mathbf{u}_1, \mathbf{u}_2\}$ e $B' = \{\mathbf{u}_1', \mathbf{u}_2'\}$, com $\mathbf{u}_1 = (3, 4)$, $\mathbf{u}_2 = (2, 3)$, $\mathbf{u}_1' = (1, 1)$ e $\mathbf{u}_2' = (1, 2)$. Encontre $P_{B\to B'}$ e use essa matriz para calcular $[\mathbf{v}]_{B'}$ quando $[\mathbf{v}]_B = \begin{bmatrix} 2 \\ -1 \end{bmatrix}$.</p>
+                    <p style="color:red"><em>Solução.</em> Precisamos das coordenadas de $\mathbf{u}_1$ e $\mathbf{u}_2$ na base $B'$. De $a(1, 1) + b(1, 2) = (3, 4)$ vem $a + b = 3$ e $a + 2b = 4$. Assim, $b = 1$, $a = 2$ e $\mathbf{u}_1 = 2\mathbf{u}_1' + \mathbf{u}_2'$. Do mesmo modo, $\mathbf{u}_2 = \mathbf{u}_1' + \mathbf{u}_2'$. Colocamos essas coordenadas nas colunas:</p>
+                    <p style="color:red">$$ P_{B\to B'} = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}. $$</p>
+                    <p style="color:red">Pelo Teorema 4.6.2,</p>
+                    <p style="color:red">$$ [\mathbf{v}]_{B'} = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}\begin{bmatrix} 2 \\ -1 \end{bmatrix} = \begin{bmatrix} 3 \\ 1 \end{bmatrix}. $$</p>
+                    <p style="color:red">Para conferir, calculamos $\mathbf{v}$ nas duas bases. Em $B$, temos $2(3, 4) - (2, 3) = (4, 5)$. Em $B'$, temos $3(1, 1) + (1, 2) = (4, 5)$.</p>
+                </div>
+
+                <p style="color:red">Para voltar de $B'$ para $B$, não é preciso refazer a conta com os papéis trocados.</p>
+
+                <div class="definition-box teorema" id="teo-4-6-4">
+                    <p style="color:red"><strong>Teorema 4.6.4 (Inversa da matriz de transição).</strong> Sejam $B$ e $B'$ bases de $V$. A matriz $P_{B\to B'}$ é invertível, e a sua inversa é a matriz de transição na outra direção:</p>
+                    <p style="color:red">$$ \bigl(P_{B\to B'}\bigr)^{-1} = P_{B'\to B}. $$</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Sejam $P = P_{B\to B'}$ e $Q = P_{B'\to B}$. Para todo $\mathbf{v}$ em $V$, aplicamos o Teorema 4.6.2 duas vezes:</p>
+                <p style="color:red">$$ QP[\mathbf{v}]_B = Q[\mathbf{v}]_{B'} = [\mathbf{v}]_B. $$</p>
+                <p style="color:red">Tomamos $\mathbf{v} = \mathbf{u}_j$, o $j$-ésimo vetor de $B$. A coluna $[\mathbf{u}_j]_B$ tem $1$ na posição $j$ e $0$ nas outras. O produto de $QP$ por essa coluna é a coluna $j$ de $QP$. A igualdade diz, portanto, que a coluna $j$ de $QP$ é igual à coluna $j$ da identidade. Como isso vale para todo $j$, temos $QP = I$. As matrizes são quadradas e, pelo <a href="../[0] - Sistemas Lineares e Matrizes/[06] - Sistemas Lineares e Matrizes Invertíveis.html#teo-1-6-6">Teorema 1.6.6</a>, $P$ é invertível e $P^{-1} = Q$. $\blacksquare$</p>
+
+                <p style="color:red">No Exemplo 4.6.3, a fórmula da inversa de uma matriz $2 \times 2$ dá</p>
+                <p style="color:red">$$ P_{B'\to B} = \begin{bmatrix} 1 & -1 \\ -1 & 2 \end{bmatrix}. $$</p>
+                <p style="color:red">A primeira coluna diz que $\mathbf{u}_1' = \mathbf{u}_1 - \mathbf{u}_2$. De fato, $(3, 4) - (2, 3) = (1, 1)$.</p>
+
+                <h2 id="calculo-por-escalonamento">O cálculo por escalonamento</h2>
+
+                <p style="color:red">Para encontrar $P_{B\to B'}$ em $\mathbb{R}^n$, resolvemos um sistema para cada vetor de $B$. Todos têm a mesma matriz de coeficientes, formada pelos vetores de $B'$, e podem ser resolvidos juntos, como no <a href="../[0] - Sistemas Lineares e Matrizes/[06] - Sistemas Lineares e Matrizes Invertíveis.html#ex-1-6-5">Exemplo 1.6.5</a>. Também denotamos por $B$ e $B'$ as matrizes que têm os vetores das bases nas colunas, na ordem dada. Os $n$ sistemas são a equação matricial $B'P = B$. Como $B'$ é invertível (<a href="[04] - Coordenadas e Bases.html#teo-4-4-2">Teorema 4.4.2</a>), o escalonamento leva a</p>
+                <p style="color:red">$$ [\,B' \mid B\,] \longrightarrow [\,I \mid P_{B\to B'}\,]. $$</p>
+                <p style="color:red">A base nova fica à esquerda, e a antiga, à direita.</p>
+
+                <div class="definition-box exemplo" id="ex-4-6-5">
+                    <p style="color:red"><strong>Exemplo 4.6.5 (Uma transição em $\mathbb{R}^3$).</strong> Encontre a matriz de transição de $B = \{(1, 1, 0), (2, 1, 1), (1, 2, 2)\}$ para $B' = \{(1, 0, 1), (0, 1, 1), (1, 1, 1)\}$.</p>
+                    <p style="color:red"><em>Solução.</em> Colocamos os vetores de $B'$ nas três primeiras colunas e os de $B$ nas três últimas:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|ccc} 1 & 0 & 1 & 1 & 2 & 1 \\ 0 & 1 & 1 & 1 & 1 & 2 \\ 1 & 1 & 1 & 0 & 1 & 2 \end{array}\right]. $$</p>
+                    <p style="color:red">Com $L_3 \leftarrow L_3 - L_1$ e depois $L_3 \leftarrow L_3 - L_2$, zeramos as entradas da terceira linha que estão abaixo dos pivôs:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|ccc} 1 & 0 & 1 & 1 & 2 & 1 \\ 0 & 1 & 1 & 1 & 1 & 2 \\ 0 & 0 & -1 & -2 & -2 & -1 \end{array}\right]. $$</p>
+                    <p style="color:red">Multiplicamos a terceira linha por $-1$ e fazemos $L_1 \leftarrow L_1 - L_3$ e $L_2 \leftarrow L_2 - L_3$:</p>
+                    <p style="color:red">$$ \left[\begin{array}{ccc|ccc} 1 & 0 & 0 & -1 & 0 & 0 \\ 0 & 1 & 0 & -1 & -1 & 1 \\ 0 & 0 & 1 & 2 & 2 & 1 \end{array}\right]. $$</p>
+                    <p style="color:red">A matriz de transição está à direita:</p>
+                    <p style="color:red">$$ P_{B\to B'} = \begin{bmatrix} -1 & 0 & 0 \\ -1 & -1 & 1 \\ 2 & 2 & 1 \end{bmatrix}. $$</p>
+                    <p style="color:red">Conferimos uma das colunas. A segunda diz que $(2, 1, 1) = -(0, 1, 1) + 2(1, 1, 1)$, e a conta confirma.</p>
+                </div>
+
+                <p style="color:red">Quando a base nova é a canônica, $B' = I$ e não há nada a escalonar.</p>
+
+                <div class="definition-box teorema" id="teo-4-6-6">
+                    <p style="color:red"><strong>Teorema 4.6.6 (Transição para a base canônica).</strong> Seja $B = \{\mathbf{u}_1, \dots, \mathbf{u}_n\}$ uma base de $\mathbb{R}^n$ e seja $S$ a base canônica. Com os vetores escritos em colunas,</p>
+                    <p style="color:red">$$ P_{B\to S} = [\,\mathbf{u}_1\ \ \mathbf{u}_2\ \cdots\ \mathbf{u}_n\,]. $$</p>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> As coordenadas de um vetor de $\mathbb{R}^n$ na base canônica são os próprios componentes. Assim, $[\mathbf{u}_j]_S = \mathbf{u}_j$, e as colunas da matriz de transição são os próprios vetores de $B$.</p>
+
+                <p style="color:red">Reciprocamente, toda matriz invertível $n \times n$ é a matriz de transição da base formada pelas suas colunas para a base canônica.</p>
+                <p style="color:red">Em outros espaços, procedemos do mesmo modo. Em $P_1$, por exemplo, escrevemos cada vetor da base antiga em termos dos vetores da nova.</p>
+
+                <div class="definition-box exemplo" id="ex-4-6-7">
+                    <p style="color:red"><strong>Exemplo 4.6.7 (Uma mudança de base em $P_1$).</strong> Encontre a matriz de transição de $B = \{1, x\}$ para $B' = \{1 + x, 1 - x\}$ e as coordenadas de $p(x) = 3 - 5x$ em $B'$.</p>
+                    <p style="color:red"><em>Solução.</em> A soma dos vetores de $B'$ é $2$, e a diferença entre o primeiro e o segundo é $2x$. Portanto,</p>
+                    <p style="color:red">$$ \begin{aligned} 1 &= \tfrac12(1 + x) + \tfrac12(1 - x), \\ x &= \tfrac12(1 + x) - \tfrac12(1 - x). \end{aligned} $$</p>
+                    <p style="color:red">Os coeficientes de cada linha formam uma coluna da matriz:</p>
+                    <p style="color:red">$$ P_{B\to B'} = \begin{bmatrix} \tfrac12 & \tfrac12 \\ \tfrac12 & -\tfrac12 \end{bmatrix}. $$</p>
+                    <p style="color:red">Como $[p]_B$ tem entradas $3$ e $-5$,</p>
+                    <p style="color:red">$$ [p]_{B'} = \begin{bmatrix} \tfrac12 & \tfrac12 \\ \tfrac12 & -\tfrac12 \end{bmatrix}\begin{bmatrix} 3 \\ -5 \end{bmatrix} = \begin{bmatrix} -1 \\ 4 \end{bmatrix}. $$</p>
+                    <p style="color:red">De fato, $-(1 + x) + 4(1 - x) = 3 - 5x$.</p>
+                </div>
+
+                <h2 id="rotacao-dos-eixos">Rotação dos eixos</h2>
+
+                <p style="color:red">Uma mudança de base muito usada no plano é a que gira os eixos em torno da origem, sem alterar a unidade de medida.</p>
+
+                <div class="definition-box exemplo" id="ex-4-6-8">
+                    <p style="color:red"><strong>Exemplo 4.6.8 (Eixos girados de um ângulo $\theta$).</strong> Giramos os eixos $x$ e $y$ de um ângulo $\theta$, no sentido anti-horário, e chamamos os novos eixos de $x'$ e $y'$. Encontre as coordenadas $(x', y')$ de um ponto em termos das coordenadas $(x, y)$.</p>
+                    <p style="color:red"><em>Solução.</em> A base antiga é a canônica, $S = \{\mathbf{e}_1, \mathbf{e}_2\}$. A nova é $B = \{\mathbf{u}_1, \mathbf{u}_2\}$, em que $\mathbf{u}_1$ e $\mathbf{u}_2$ são os vetores unitários dos eixos girados:</p>
+                    <p style="color:red">$$ \begin{aligned} \mathbf{u}_1 &= (\cos\theta, \operatorname{sen}\theta), \\ \mathbf{u}_2 &= (-\operatorname{sen}\theta, \cos\theta). \end{aligned} $$</p>
+                    <p style="color:red">Pelo Teorema 4.6.6, a transição de $B$ para $S$ tem esses vetores nas colunas:</p>
+                    <p style="color:red">$$ P_{B\to S} = \begin{bmatrix} \cos\theta & -\operatorname{sen}\theta \\ \operatorname{sen}\theta & \cos\theta \end{bmatrix}. $$</p>
+                    <p style="color:red">Queremos a transição de $S$ para $B$, que é a inversa. O determinante é $\cos^2\theta + \operatorname{sen}^2\theta = 1$, e a fórmula da inversa $2 \times 2$ dá</p>
+                    <p style="color:red">$$ P_{S\to B} = \begin{bmatrix} \cos\theta & \operatorname{sen}\theta \\ -\operatorname{sen}\theta & \cos\theta \end{bmatrix}. $$</p>
+                    <p style="color:red">Assim,</p>
+                    <p style="color:red">$$ \begin{aligned} x' &= x\cos\theta + y\operatorname{sen}\theta, \\ y' &= -x\operatorname{sen}\theta + y\cos\theta. \end{aligned} \tag{4.6.2} $$</p>
+                    <p style="color:red">Para $\theta = 30^\circ$ e o ponto $A = (2, 3)$, por exemplo, $x' = \sqrt3 + \frac32 \approx 3{,}23$ e $y' = -1 + \frac{3\sqrt3}{2} \approx 1{,}60$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-4-6-1">
+                    <svg viewBox="0 0 640 305" role="img" aria-label="Eixos x e y e eixos x′ e y′ girados de 30 graus no sentido anti-horário. O ponto A tem projeções 2 e 3 nos eixos x e y e, aproximadamente, 3,23 e 1,60 nos eixos x′ e y′">
+<defs><marker id="seta-4-6-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="188" y1="265" x2="522.8" y2="265" class="fig-axis" marker-end="url(#seta-4-6-1)"/>
+<line x1="250" y1="296" x2="250" y2="23.2" class="fig-axis" marker-end="url(#seta-4-6-1)"/>
+<line x1="196.3" y1="296" x2="491.6" y2="125.5" class="fig-axis" marker-end="url(#seta-4-6-1)"/>
+<line x1="265.5" y1="291.8" x2="144.6" y2="82.4" class="fig-axis" marker-end="url(#seta-4-6-1)"/>
+<text x="522.8" y="283" text-anchor="middle" class="fig-label fig-it">x</text>
+<text x="263" y="31.2" text-anchor="middle" class="fig-label fig-it">y</text>
+<text x="503.6" y="129.5" text-anchor="middle" class="fig-label fig-it">x′</text>
+<text x="133.6" y="88.4" text-anchor="middle" class="fig-label fig-it">y′</text>
+<line x1="374" y1="79" x2="374" y2="265" class="fig-axis fig-dashed"/>
+<line x1="374" y1="79" x2="250" y2="79" class="fig-axis fig-dashed"/>
+<line x1="374" y1="79" x2="423.5" y2="164.8" class="fig-curve fig-dashed"/>
+<line x1="374" y1="79" x2="200.5" y2="179.2" class="fig-curve fig-dashed"/>
+<circle cx="374" cy="265" r="2.5" class="fig-arrowhead"/>
+<circle cx="250" cy="79" r="2.5" class="fig-arrowhead"/>
+<circle cx="423.5" cy="164.8" r="2.5" class="fig-arrowhead"/>
+<circle cx="200.5" cy="179.2" r="2.5" class="fig-arrowhead"/>
+<line x1="250" y1="265" x2="303.7" y2="234" class="fig-curve" marker-end="url(#seta-4-6-1)"/>
+<line x1="250" y1="265" x2="219" y2="211.3" class="fig-curve" marker-end="url(#seta-4-6-1)"/>
+<circle cx="374" cy="79" r="4" class="fig-arrowhead"/>
+<circle cx="250" cy="265" r="3" class="fig-arrowhead"/>
+<text font-weight="700" x="297.7" y="224" text-anchor="middle" class="fig-label">u<tspan dy="4" font-size="10">1</tspan></text>
+<text font-weight="700" x="205" y="213.3" text-anchor="middle" class="fig-label">u<tspan dy="4" font-size="10">2</tspan></text>
+<text x="386" y="73" text-anchor="middle" class="fig-label fig-it">A</text>
+<text x="374" y="283" text-anchor="middle" class="fig-label">2</text>
+<text x="258" y="73" class="fig-label">3</text>
+<text x="431.5" y="182.8" class="fig-label">3,23</text>
+<text x="192.5" y="187.2" text-anchor="end" class="fig-label">1,60</text>
+<path d="M300.0,265.0 A50,50 0 0 0 293.3,240.0" class="fig-axis"/>
+<text x="307" y="256" class="fig-label">30°</text>
+</svg>
+                    <figcaption><strong>Figura 4.6.1.</strong> O ponto $A = (2, 3)$ do Exemplo 4.6.8 e os eixos girados de $30^\circ$. As linhas tracejadas mostram as coordenadas nos dois sistemas: $(2, 3)$ nos eixos $x$ e $y$ e, aproximadamente, $(3{,}23; 1{,}60)$ nos eixos $x'$ e $y'$. O ponto não se move. O que muda é a base.</figcaption>
+                </figure>
+
+                <p style="color:red">Nesse caso, a inversa de $P_{B\to S}$ é a transposta. Isso acontece porque os vetores da base são unitários e ortogonais. No <a href="../[7] - Diagonalização e Formas Quadráticas/[01] - Matrizes Ortogonais.html">tópico 8.1</a>, estudaremos as matrizes com essa propriedade.</p>
+
+                <div class="definition-box aplicacao" id="apl-4-6-9">
+                    <p style="color:red"><strong>Aplicação 4.6.9 (Forças num plano inclinado).</strong> Um bloco de massa $m = 10\ \text{kg}$ está sobre um plano sem atrito, inclinado de $30^\circ$ em relação à horizontal. Uma força horizontal de $60\ \text{N}$ empurra o bloco contra o plano, no sentido da subida. Com $g = 9{,}8\ \text{m/s}^2$, calcule a força normal e a aceleração do bloco (valores ilustrativos).</p>
+                    <p style="color:red"><em>Solução.</em> Usamos o eixo $x$ na horizontal, no sentido do empurrão, e o eixo $y$ na vertical, para cima. O peso tem módulo $10\cdot 9{,}8 = 98\ \text{N}$. Na base canônica, o peso e o empurrão são</p>
+                    <p style="color:red">$$ \mathbf{P} = (0, -98)\ \text{N}, \qquad \mathbf{F} = (60, 0)\ \text{N}. $$</p>
+                    <p style="color:red">A normal e a aceleração têm direções simples na base $B = \{\mathbf{t}, \mathbf{n}\}$, em que $\mathbf{t}$ é o vetor unitário que sobe ao longo do plano, e $\mathbf{n}$, o vetor unitário perpendicular ao plano, voltado para cima. Essa é a base canônica girada de $30^\circ$. Pelas fórmulas (4.6.2), com $\cos 30^\circ \approx 0{,}866$ e $\operatorname{sen} 30^\circ = 0{,}5$, as coordenadas das forças em $B$ são, em newtons,</p>
+                    <p style="color:red">$$ \begin{aligned} (\mathbf{P})_B &\approx (-49{,}0;\ -84{,}9), \\ (\mathbf{F})_B &\approx (52{,}0;\ -30{,}0). \end{aligned} $$</p>
+                    <p style="color:red">O bloco não se move na direção de $\mathbf{n}$. A normal $\mathbf{N}$ tem só essa componente e precisa equilibrar as outras duas:</p>
+                    <p style="color:red">$$ N \approx 84{,}9 + 30{,}0 = 114{,}9\ \text{N}. $$</p>
+                    <p style="color:red">Na direção de $\mathbf{t}$, a força resultante é $52{,}0 - 49{,}0 = 3{,}0\ \text{N}$. A aceleração é de cerca de $0{,}30\ \text{m/s}^2$, no sentido da subida.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-4-6-2">
+                    <svg viewBox="0 0 640 290" role="img" aria-label="Bloco sobre um plano inclinado de 30 graus que sobe para a direita. Do centro do bloco saem o peso P, para baixo, o empurrão F, horizontal para a direita, e a normal N, perpendicular ao plano. Ao lado, a base formada por t, que sobe ao longo do plano, e n, perpendicular a ele">
+<defs><marker id="seta-4-6-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M90,270 L462.4,55 L462.4,270 Z" class="fig-band"/>
+<path d="M90,270 L462.4,55 L462.4,270 Z" class="fig-axis"/>
+<path d="M148,270 A58,58 0 0 0 140.2,241.0" class="fig-axis"/>
+<text x="156" y="259" class="fig-label">30°</text>
+<path d="M271,165.5 L316,139.5 L298,108.3 L253,134.3 Z" class="fig-shape"/>
+<line x1="284.5" y1="136.9" x2="284.5" y2="239.8" class="fig-curve" marker-end="url(#seta-4-6-2)"/>
+<line x1="284.5" y1="136.9" x2="347.5" y2="136.9" class="fig-curve" marker-end="url(#seta-4-6-2)"/>
+<line x1="284.5" y1="136.9" x2="224.2" y2="32.4" class="fig-curve" marker-end="url(#seta-4-6-2)"/>
+<circle cx="284.5" cy="136.9" r="3" class="fig-arrowhead"/>
+<text font-weight="700" x="301.5" y="235.8" text-anchor="middle" class="fig-label">P</text>
+<text font-weight="700" x="359.5" y="141.9" text-anchor="middle" class="fig-label">F</text>
+<text font-weight="700" x="210.2" y="40.4" text-anchor="middle" class="fig-label">N</text>
+<line x1="130" y1="130" x2="173.3" y2="105" class="fig-curve" marker-end="url(#seta-4-6-2)"/>
+<line x1="130" y1="130" x2="105" y2="86.7" class="fig-curve" marker-end="url(#seta-4-6-2)"/>
+<circle cx="130" cy="130" r="3" class="fig-arrowhead"/>
+<text font-weight="700" x="182.3" y="108" text-anchor="middle" class="fig-label">t</text>
+<text font-weight="700" x="94" y="91.7" text-anchor="middle" class="fig-label">n</text>
+</svg>
+                    <figcaption><strong>Figura 4.6.2.</strong> As forças da Aplicação 4.6.9. O peso $\mathbf{P}$ é vertical, e o empurrão $\mathbf{F}$ é horizontal. A normal $\mathbf{N}$ tem a direção de $\mathbf{n}$. Na base $\{\mathbf{t}, \mathbf{n}\}$, a normal tem uma única coordenada não nula, e a aceleração, que é paralela a $\mathbf{t}$, também.</figcaption>
+                </figure>
+
+                <p style="color:red">Na base canônica, a normal e a aceleração teriam, cada uma, duas componentes desconhecidas ligadas pelo ângulo do plano. Com a base $\{\mathbf{t}, \mathbf{n}\}$, cada equação tem uma só incógnita.</p>
+                <p style="color:red">A mudança de base voltará no <a href="../[8] - Transformações Lineares/[05] - Semelhança.html">tópico 9.5</a>, para comparar as matrizes que representam uma mesma transformação em bases diferentes.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 4.6.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="../../Listas de Exercícios/[04] - 4ª Lista de Exercícios.html">4ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[05] - Dimensão.html" class="page-nav__btn page-nav__btn--prev" title="4.5 Dimensão">
@@ -240,6 +430,9 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#mudanca-de-base">Mudança de Base</a></li>
+                    <li><a href="#matriz-de-transicao">A matriz de transição</a></li>
+                    <li><a href="#calculo-por-escalonamento">O cálculo por escalonamento</a></li>
+                    <li><a href="#rotacao-dos-eixos">Rotação dos eixos</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

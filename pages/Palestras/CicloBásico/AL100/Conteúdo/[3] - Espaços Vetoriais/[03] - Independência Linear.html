@@ -218,11 +218,189 @@
             <div class="prose">
 
                 <h1 id="independencia-linear">4.3 Independência Linear</h1>
-                <p class="lead">Quando nenhum vetor de um conjunto é combinação dos outros: definição, interpretação geométrica e o wronskiano.</p>
+                <p class="lead" style="color:red">Quando algum vetor de um conjunto é combinação linear dos outros, como verificar isso em Rⁿ e em P₂ e como usar o wronskiano para funções.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">No <a href="[02] - Subespaços.html">tópico 4.2</a>, vimos que acrescentar $\mathbf{b} = 2\mathbf{v}_1 + \mathbf{v}_2$ aos geradores $\mathbf{v}_1$ e $\mathbf{v}_2$ não altera o plano gerado. O vetor $\mathbf{b}$ é dispensável, porque já é uma combinação linear dos outros dois. Neste tópico, aprendemos a reconhecer se um conjunto tem vetores dispensáveis.</p>
+                <p style="color:red">Para isso, basta estudar uma única equação, em que uma combinação linear dos vetores é igualada ao vetor nulo. Em $\mathbb{R}^n$, essa equação é um sistema linear homogêneo, que já sabemos resolver. Para funções, usamos também um determinante formado com as derivadas.</p>
+
+                <h2 id="definicao">Vetores independentes e dependentes</h2>
+
+                <p style="color:red">Dados $\mathbf{v}_1, \dots, \mathbf{v}_r$, a equação $k_1\mathbf{v}_1 + \cdots + k_r\mathbf{v}_r = \mathbf{0}$ sempre tem a solução em que todos os coeficientes são iguais a zero, chamada de <em>solução trivial</em>. Queremos saber se existem outras.</p>
+
+                <div class="definition-box" id="def-4-3-1">
+                    <p style="color:red"><strong>Definição 4.3.1 (Independência linear).</strong> Os vetores $\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r$ de um espaço vetorial são <em>linearmente independentes</em> se a equação</p>
+                    <p style="color:red">$$ k_1\mathbf{v}_1 + k_2\mathbf{v}_2 + \cdots + k_r\mathbf{v}_r = \mathbf{0} \tag{4.3.1} $$</p>
+                    <p style="color:red">só tem a solução trivial $k_1 = k_2 = \cdots = k_r = 0$. Se a equação tem alguma solução em que nem todos os coeficientes são nulos, os vetores são <em>linearmente dependentes</em>.</p>
+                </div>
+
+                <p style="color:red">Também dizemos que o conjunto $S = \{\mathbf{v}_1, \dots, \mathbf{v}_r\}$ é linearmente independente ou dependente. Se um vetor aparece repetido na lista, digamos $\mathbf{v}_1 = \mathbf{v}_2$, os vetores são dependentes, pois $\mathbf{v}_1 - \mathbf{v}_2 = \mathbf{0}$.</p>
+                <p style="color:red">Os vetores canônicos de $\mathbb{R}^n$ são linearmente independentes. De fato, $k_1\mathbf{e}_1 + \cdots + k_n\mathbf{e}_n$ é o vetor $(k_1, \dots, k_n)$, que só é nulo quando todos os $k_i$ são iguais a zero.</p>
+                <p style="color:red">Para outros vetores de $\mathbb{R}^n$, igualamos os componentes dos dois lados de (4.3.1). O resultado é um sistema homogêneo $A\mathbf{k} = \mathbf{0}$, em que as colunas de $A$ são os vetores dados e $\mathbf{k}$ é a coluna dos coeficientes (<a href="../[0] - Sistemas Lineares e Matrizes/[03] - Matrizes e Operações Matriciais.html#teo-1-3-8">Teorema 1.3.8</a>). Os vetores são independentes se, e somente se, esse sistema só tem a solução trivial.</p>
+
+                <div class="definition-box exemplo" id="ex-4-3-2">
+                    <p style="color:red"><strong>Exemplo 4.3.2 (Três vetores de $\mathbb{R}^3$).</strong> Sejam $\mathbf{v}_1 = (1, 2, 0)$, $\mathbf{v}_2 = (0, 1, 1)$ e $\mathbf{v}_3 = (2, 3, -1)$. (a) Verifique se os três vetores são linearmente independentes. (b) Faça o mesmo depois de trocar $\mathbf{v}_3$ por $\mathbf{w} = (2, 3, 1)$.</p>
+                    <p style="color:red"><em>Solução.</em> (a) Colocamos os vetores nas colunas de uma matriz e aplicamos $L_2 \leftarrow L_2 - 2L_1$ e depois $L_3 \leftarrow L_3 - L_2$:</p>
+                    <p style="color:red">$$ \begin{aligned} &\begin{bmatrix} 1 & 0 & 2 \\ 2 & 1 & 3 \\ 0 & 1 & -1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 & 0 & 2 \\ 0 & 1 & -1 \\ 0 & 1 & -1 \end{bmatrix} \\ &\longrightarrow \begin{bmatrix} 1 & 0 & 2 \\ 0 & 1 & -1 \\ 0 & 0 & 0 \end{bmatrix}. \end{aligned} $$</p>
+                    <p style="color:red">A variável $k_3$ é livre, e o sistema tem soluções não triviais. Portanto, os vetores são linearmente dependentes. Com $k_3 = 1$, as duas primeiras linhas dão $k_1 = -2$ e $k_2 = 1$, ou seja,</p>
+                    <p style="color:red">$$ -2\mathbf{v}_1 + \mathbf{v}_2 + \mathbf{v}_3 = \mathbf{0}. $$</p>
+                    <p style="color:red">(b) Com $\mathbf{w}$ no lugar de $\mathbf{v}_3$, só muda o último elemento da terceira coluna. As mesmas operações levam a</p>
+                    <p style="color:red">$$ \begin{bmatrix} 1 & 0 & 2 \\ 0 & 1 & -1 \\ 0 & 0 & 2 \end{bmatrix}. $$</p>
+                    <p style="color:red">A última linha dá $2k_3 = 0$. Assim, $k_3 = 0$ e, pelas outras duas, $k_1 = k_2 = 0$. Os vetores $\mathbf{v}_1$, $\mathbf{v}_2$ e $\mathbf{w}$ são linearmente independentes.</p>
+                </div>
+
+                <p style="color:red">Quando há $n$ vetores em $\mathbb{R}^n$, a matriz $A$ é quadrada e podemos usar o determinante: os vetores são independentes se, e somente se, $\det(A) \ne 0$ (<a href="../[1] - Determinantes/[03] - Propriedades dos Determinantes e Regra de Cramer.html#teo-2-3-14">Teorema 2.3.14</a>). No exemplo, os determinantes são $0$ e $2$.</p>
+
+                <h2 id="dependencia-e-combinacoes">Dependência e combinações lineares</h2>
+
+                <p style="color:red">No item (a) do exemplo, a relação entre os vetores pode ser escrita como $\mathbf{v}_3 = 2\mathbf{v}_1 - \mathbf{v}_2$. Um dos vetores é combinação linear dos outros, e isso acontece em todo conjunto dependente com dois ou mais vetores.</p>
+
+                <div class="definition-box teorema" id="teo-4-3-3">
+                    <p style="color:red"><strong>Teorema 4.3.3 (Dependência e combinações lineares).</strong> Sejam $\mathbf{v}_1, \dots, \mathbf{v}_r$ vetores de um espaço vetorial, com $r \ge 2$. Eles são linearmente dependentes se, e somente se, pelo menos um deles é combinação linear dos outros. De modo equivalente, são linearmente independentes se, e somente se, nenhum deles é combinação linear dos outros.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Suponha que os vetores sejam dependentes. Então existem escalares, nem todos nulos, que satisfazem (4.3.1). Seja $k_j$ um coeficiente diferente de zero. Passamos os outros termos para o lado direito e dividimos por $k_j$. O resultado expressa $\mathbf{v}_j$ como combinação linear dos demais vetores, com coeficientes $-k_i/k_j$.</p>
+                <p style="color:red">Reciprocamente, suponha que um dos vetores, digamos $\mathbf{v}_j$, seja combinação linear dos outros. Passando $\mathbf{v}_j$ para o outro lado dessa igualdade, chegamos a uma combinação linear dos $r$ vetores que é igual a $\mathbf{0}$ e em que o coeficiente de $\mathbf{v}_j$ é $-1$. Essa é uma solução não trivial de (4.3.1), e os vetores são dependentes.</p>
+                <p style="color:red">A segunda afirmação resulta da primeira quando negamos os dois lados. $\blacksquare$</p>
+
+                <p style="color:red">A demonstração também diz quais vetores podem ser isolados: os que aparecem com coeficiente diferente de zero em alguma relação (4.3.1). No Exemplo 4.3.2(a), os três coeficientes são diferentes de zero, e cada um dos vetores é combinação linear dos outros dois.</p>
+                <p style="color:red">Isso responde à pergunta sobre os geradores dispensáveis. Se um vetor de $S$ é combinação linear dos outros, podemos retirá-lo sem alterar $\operatorname{ger}(S)$, pelo <a href="[02] - Subespaços.html#teo-4-2-9">Teorema 4.2.9</a>. Se $S$ tem dois ou mais vetores e eles são independentes, nenhum é dispensável: quando retiramos $\mathbf{v}_j$, os vetores que restam não geram $\mathbf{v}_j$, e o subespaço gerado fica menor.</p>
+
+                <div class="definition-box teorema" id="teo-4-3-4">
+                    <p style="color:red"><strong>Teorema 4.3.4 (Conjuntos com o vetor nulo e conjuntos pequenos).</strong> Num espaço vetorial:</p>
+                    <ol type="a">
+                        <li>todo conjunto finito que contém $\mathbf{0}$ é linearmente dependente;</li>
+                        <li>um único vetor $\mathbf{v}$ é linearmente independente se, e somente se, $\mathbf{v} \ne \mathbf{0}$;</li>
+                        <li>dois vetores são linearmente independentes se, e somente se, nenhum deles é múltiplo escalar do outro.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> (a) Damos o coeficiente $1$ ao vetor $\mathbf{0}$ e o coeficiente $0$ aos outros. A combinação linear é igual a $\mathbf{0}$, e nem todos os coeficientes são nulos.</p>
+                <p style="color:red">(b) Se $\mathbf{v} = \mathbf{0}$, o conjunto é dependente pelo item (a). Se $\mathbf{v} \ne \mathbf{0}$ e $k\mathbf{v} = \mathbf{0}$, então $k = 0$, pelo item (d) do <a href="[01] - Espaços Vetoriais Reais.html#teo-4-1-7">Teorema 4.1.7</a>.</p>
+                <p style="color:red">(c) Uma combinação linear de um único vetor é um múltiplo dele. Basta, portanto, aplicar o Teorema 4.3.3 com $r = 2$. $\blacksquare$</p>
+
+                <p style="color:red">Em $\mathbb{R}^2$ e em $\mathbb{R}^3$, esses resultados têm um significado geométrico. Desenhamos os vetores a partir da origem. Dois vetores são independentes quando não estão numa mesma reta. Três vetores de $\mathbb{R}^3$ são independentes quando não estão num mesmo plano, pois o determinante da matriz formada por eles é o produto misto, que se anula exatamente quando os vetores são coplanares (<a href="../[2] - Espaços Vetoriais Euclidianos/[05] - Produto Vetorial.html#teo-3-5-11">Teorema 3.5.11</a>).</p>
+
+                <figure class="lecture-figure" id="fig-4-3-1">
+                    <svg viewBox="0 0 640 208" role="img" aria-label="Três painéis com o plano gerado por v1 = (1, 2, 0) e v2 = (0, 1, 1). Em (a), só v1 e v2. Em (b), também v3 = 2 v1 − v2, contido no plano, com o paralelogramo tracejado de lados 2 v1 e −v2. Em (c), o vetor w = (2, 3, 1), com a ponta fora do plano, ligada a ele por um segmento perpendicular tracejado">
+<defs><marker id="seta-4-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M-4.1,98.5 L136,167.9 L202.9,100.4 L62.7,31 Z" class="fig-band"/>
+<path d="M-4.1,98.5 L136,167.9 L202.9,100.4 L62.7,31 Z" class="fig-guide"/>
+<line x1="50" y1="82" x2="104" y2="108.8" class="fig-curve" marker-end="url(#seta-4-3-1)"/>
+<line x1="50" y1="82" x2="90.1" y2="74" class="fig-curve" marker-end="url(#seta-4-3-1)"/>
+<text font-weight="700" x="106" y="125.8" text-anchor="middle" class="fig-label">v<tspan dy="4" font-size="10">1</tspan></text>
+<text font-weight="700" x="85.1" y="65" text-anchor="middle" class="fig-label">v<tspan dy="4" font-size="10">2</tspan></text>
+<circle cx="50" cy="82" r="3" class="fig-arrowhead"/>
+<text x="44" y="76" text-anchor="end" class="fig-label fig-it">O</text>
+<text x="107" y="196" text-anchor="middle" class="fig-label">(a) independentes</text>
+<path d="M209.9,98.5 L350,167.9 L416.9,100.4 L276.7,31 Z" class="fig-band"/>
+<path d="M209.9,98.5 L350,167.9 L416.9,100.4 L276.7,31 Z" class="fig-guide"/>
+<line x1="318" y1="108.8" x2="372.1" y2="135.5" class="fig-axis fig-dashed"/>
+<line x1="372.1" y1="135.5" x2="331.9" y2="143.5" class="fig-axis fig-dashed"/>
+<line x1="264" y1="82" x2="223.9" y2="90" class="fig-axis fig-dashed"/>
+<line x1="223.9" y1="90" x2="331.9" y2="143.5" class="fig-axis fig-dashed"/>
+<line x1="264" y1="82" x2="331.9" y2="143.5" class="fig-curve" marker-end="url(#seta-4-3-1)"/>
+<text font-weight="700" x="324.9" y="159.5" text-anchor="middle" class="fig-label">v<tspan dy="4" font-size="10">3</tspan></text>
+<line x1="264" y1="82" x2="318" y2="108.8" class="fig-curve" marker-end="url(#seta-4-3-1)"/>
+<line x1="264" y1="82" x2="304.1" y2="74" class="fig-curve" marker-end="url(#seta-4-3-1)"/>
+<text font-weight="700" x="328" y="102.8" text-anchor="middle" class="fig-label">v<tspan dy="4" font-size="10">1</tspan></text>
+<text font-weight="700" x="299.1" y="65" text-anchor="middle" class="fig-label">v<tspan dy="4" font-size="10">2</tspan></text>
+<circle cx="264" cy="82" r="3" class="fig-arrowhead"/>
+<text x="258" y="76" text-anchor="end" class="fig-label fig-it">O</text>
+<text x="321" y="196" text-anchor="middle" class="fig-label">(b) dependentes</text>
+<path d="M423.9,98.5 L564,167.9 L630.9,100.4 L490.7,31 Z" class="fig-band"/>
+<path d="M423.9,98.5 L564,167.9 L630.9,100.4 L490.7,31 Z" class="fig-guide"/>
+<line x1="576.8" y1="95.3" x2="576.8" y2="112.3" class="fig-axis fig-dashed"/>
+<circle cx="576.8" cy="112.3" r="2.5" class="fig-arrowhead"/>
+<line x1="478" y1="82" x2="576.8" y2="95.3" class="fig-curve" marker-end="url(#seta-4-3-1)"/>
+<text font-weight="700" x="578.8" y="86.3" text-anchor="middle" class="fig-label">w</text>
+<line x1="478" y1="82" x2="532" y2="108.8" class="fig-curve" marker-end="url(#seta-4-3-1)"/>
+<line x1="478" y1="82" x2="518.1" y2="74" class="fig-curve" marker-end="url(#seta-4-3-1)"/>
+<text font-weight="700" x="528" y="125.8" text-anchor="middle" class="fig-label">v<tspan dy="4" font-size="10">1</tspan></text>
+<text font-weight="700" x="513.1" y="65" text-anchor="middle" class="fig-label">v<tspan dy="4" font-size="10">2</tspan></text>
+<circle cx="478" cy="82" r="3" class="fig-arrowhead"/>
+<text x="472" y="76" text-anchor="end" class="fig-label fig-it">O</text>
+<text x="535" y="196" text-anchor="middle" class="fig-label">(c) independentes</text>
+</svg>
+                    <figcaption><strong>Figura 4.3.1.</strong> Os vetores do Exemplo 4.3.2. (a) Os vetores independentes $\mathbf{v}_1$ e $\mathbf{v}_2$ geram um plano. (b) O vetor $\mathbf{v}_3 = 2\mathbf{v}_1 - \mathbf{v}_2$ está nesse plano, e os três são dependentes. (c) O vetor $\mathbf{w}$ tem a ponta fora do plano, e $\mathbf{v}_1$, $\mathbf{v}_2$ e $\mathbf{w}$ são independentes. O segmento tracejado de (c) mede a distância da ponta de $\mathbf{w}$ ao plano.</figcaption>
+                </figure>
+
+                <p style="color:red">No plano, não há três vetores independentes e, no espaço, não há quatro. O próximo teorema generaliza essas afirmações para $\mathbb{R}^n$.</p>
+
+                <div class="definition-box teorema" id="teo-4-3-5">
+                    <p style="color:red"><strong>Teorema 4.3.5 (Mais de $n$ vetores em $\mathbb{R}^n$).</strong> Se $r \gt n$, quaisquer $r$ vetores de $\mathbb{R}^n$ são linearmente dependentes.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Sejam $\mathbf{v}_1, \dots, \mathbf{v}_r$ vetores de $\mathbb{R}^n$ e $A$ a matriz que tem esses vetores nas colunas. A equação (4.3.1) é o sistema homogêneo $A\mathbf{k} = \mathbf{0}$, com $n$ equações, uma para cada componente, e $r$ incógnitas. Como há mais incógnitas do que equações, o sistema tem infinitas soluções (<a href="../[0] - Sistemas Lineares e Matrizes/[02] - Eliminação Gaussiana.html#teo-1-2-9">Teorema 1.2.9</a>). Logo, existe uma solução não trivial. $\blacksquare$</p>
+
+                <p style="color:red">O teorema só trata do caso $r \gt n$. Com $n$ vetores ou menos, as duas situações são possíveis, e precisamos resolver o sistema.</p>
+
+                <h2 id="polinomios-e-funcoes">Polinômios e outras funções</h2>
+
+                <p style="color:red">Em $P_n$, a equação (4.3.1) é uma igualdade entre polinômios. Um polinômio não nulo de grau no máximo $n$ tem no máximo $n$ raízes reais. Por isso, um polinômio que vale zero para todo $x$ tem todos os coeficientes iguais a zero. Em particular, os polinômios $1, x, x^2, \dots, x^n$ são linearmente independentes, pois $k_0 + k_1x + \cdots + k_nx^n$ só é o polinômio nulo quando todos os $k_i$ são nulos.</p>
+
+                <div class="definition-box exemplo" id="ex-4-3-6">
+                    <p style="color:red"><strong>Exemplo 4.3.6 (Três polinômios de $P_2$).</strong> Mostre que $1 - x$, $1 + x$ e $x^2$ são linearmente independentes em $P_2$.</p>
+                    <p style="color:red"><em>Solução.</em> Suponha que</p>
+                    <p style="color:red">$$ k_1(1 - x) + k_2(1 + x) + k_3x^2 = 0 $$</p>
+                    <p style="color:red">para todo $x$. Reunindo os termos de mesmo grau, temos</p>
+                    <p style="color:red">$$ (k_1 + k_2) + (-k_1 + k_2)x + k_3x^2 = 0. $$</p>
+                    <p style="color:red">Os três coeficientes desse polinômio são nulos: $k_1 + k_2 = 0$, $-k_1 + k_2 = 0$ e $k_3 = 0$. Somando as duas primeiras equações, vemos que $2k_2 = 0$. Assim, $k_2 = 0$ e $k_1 = 0$. Só existe a solução trivial, e os polinômios são independentes.</p>
+                </div>
+
+                <p style="color:red">Em $F(-\infty, \infty)$, a equação (4.3.1) exige que $k_1f_1(x) + \cdots + k_rf_r(x) = 0$ para <em>todo</em> $x$, com os mesmos coeficientes. Uma identidade trigonométrica pode revelar uma relação desse tipo.</p>
+
+                <div class="definition-box exemplo" id="ex-4-3-7">
+                    <p style="color:red"><strong>Exemplo 4.3.7 (Uma oscilação que depende de outras duas).</strong> Verifique se $\operatorname{sen} x$, $\cos x$ e $\operatorname{sen}\left(x + \frac{\pi}{3}\right)$ são linearmente independentes. Verifique também se as duas primeiras são.</p>
+                    <p style="color:red"><em>Solução.</em> Pela fórmula do seno da soma,</p>
+                    <p style="color:red">$$ \begin{aligned} \operatorname{sen}\left(x + \tfrac{\pi}{3}\right) &= \cos\tfrac{\pi}{3}\operatorname{sen} x + \operatorname{sen}\tfrac{\pi}{3}\cos x \\ &= \tfrac12\operatorname{sen} x + \tfrac{\sqrt3}{2}\cos x. \end{aligned} $$</p>
+                    <p style="color:red">A igualdade vale para todo $x$. A terceira função é combinação linear das outras duas, e as três são dependentes.</p>
+                    <p style="color:red">Agora suponha que $k_1\operatorname{sen} x + k_2\cos x = 0$ para todo $x$. Em particular, a igualdade vale em $x = 0$, o que dá $k_2 = 0$, e em $x = \frac{\pi}{2}$, o que dá $k_1 = 0$. Logo, $\operatorname{sen} x$ e $\cos x$ são independentes.</p>
+                </div>
+
+                <h2 id="wronskiano">O wronskiano</h2>
+
+                <p style="color:red">Escolher valores de $x$, como no exemplo anterior, nem sempre é prático. Se as funções têm derivadas de ordem suficiente, podemos obter mais equações derivando a própria relação. O determinante que surge desse sistema tem um nome.</p>
+
+                <div class="definition-box" id="def-4-3-8">
+                    <p style="color:red"><strong>Definição 4.3.8 (Wronskiano).</strong> Sejam $f_1, f_2, \dots, f_n$ funções com derivadas até a ordem $n - 1$ em $(-\infty, \infty)$. O <em>wronskiano</em> dessas funções é o determinante</p>
+                    <p style="color:red">$$ W(x) = \begin{vmatrix} f_1(x) & \cdots & f_n(x) \\ f_1'(x) & \cdots & f_n'(x) \\ \vdots & & \vdots \\ f_1^{(n-1)}(x) & \cdots & f_n^{(n-1)}(x) \end{vmatrix}. $$</p>
+                </div>
+
+                <p style="color:red">O nome vem do matemático polonês Józef Hoene-Wroński.</p>
+
+                <div class="definition-box teorema" id="teo-4-3-9">
+                    <p style="color:red"><strong>Teorema 4.3.9 (Wronskiano não nulo em um ponto).</strong> Sejam $f_1, \dots, f_n$ funções com derivadas até a ordem $n - 1$ em $(-\infty, \infty)$. Se existe um ponto $x_0$ em que $W(x_0) \ne 0$, então $f_1, \dots, f_n$ são linearmente independentes.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Suponha que $k_1f_1(x) + \cdots + k_nf_n(x) = 0$ para todo $x$. Os dois lados são funções iguais e, portanto, têm as mesmas derivadas. Derivamos $n - 1$ vezes e fazemos $x = x_0$ em cada igualdade:</p>
+                <p style="color:red">$$ \begin{aligned} k_1f_1(x_0) + \cdots + k_nf_n(x_0) &= 0 \\ k_1f_1'(x_0) + \cdots + k_nf_n'(x_0) &= 0 \\ &\;\;\vdots \\ k_1f_1^{(n-1)}(x_0) + \cdots + k_nf_n^{(n-1)}(x_0) &= 0. \end{aligned} $$</p>
+                <p style="color:red">Esse é um sistema homogêneo de $n$ equações nas $n$ incógnitas $k_1, \dots, k_n$. O determinante da matriz de coeficientes é $W(x_0)$, que é diferente de zero. Pelo <a href="../[1] - Determinantes/[03] - Propriedades dos Determinantes e Regra de Cramer.html#teo-2-3-14">Teorema 2.3.14</a>, o sistema só tem a solução trivial. Portanto, $k_1 = \cdots = k_n = 0$, e as funções são independentes. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-4-3-10">
+                    <p style="color:red"><strong>Exemplo 4.3.10 (Três exponenciais).</strong> Mostre que $e^{-x}$, $e^x$ e $e^{2x}$ são linearmente independentes.</p>
+                    <p style="color:red"><em>Solução.</em> Na primeira linha do wronskiano ficam as funções e, nas seguintes, as derivadas de ordem $1$ e $2$. Cada coluna tem um fator comum, $e^{-x}$, $e^x$ ou $e^{2x}$, que sai do determinante. O produto dos três é $e^{2x}$:</p>
+                    <p style="color:red">$$ \begin{aligned} W(x) &= \begin{vmatrix} e^{-x} & e^x & e^{2x} \\ -e^{-x} & e^x & 2e^{2x} \\ e^{-x} & e^x & 4e^{2x} \end{vmatrix} \\ &= e^{2x}\begin{vmatrix} 1 & 1 & 1 \\ -1 & 1 & 2 \\ 1 & 1 & 4 \end{vmatrix}. \end{aligned} $$</p>
+                    <p style="color:red">Com $L_2 \leftarrow L_2 + L_1$ e $L_3 \leftarrow L_3 - L_1$, o último determinante fica triangular:</p>
+                    <p style="color:red">$$ \begin{vmatrix} 1 & 1 & 1 \\ 0 & 2 & 3 \\ 0 & 0 & 3 \end{vmatrix} = 6. $$</p>
+                    <p style="color:red">Assim, $W(x) = 6e^{2x}$, que é diferente de zero para todo $x$. Pelo Teorema 4.3.9, as funções são independentes.</p>
+                </div>
+
+                <p style="color:red">Os números $-1$, $1$ e $2$, que multiplicam $x$ nos expoentes, aparecem na segunda linha do determinante, e os quadrados deles, na terceira. É o determinante de Vandermonde do <a href="../../Listas de Exercícios/[02] - 2ª Lista de Exercícios.html#prb-2-5">Problema 2.5</a>, que só se anula quando há números repetidos. Por isso, três exponenciais $e^{ax}$, $e^{bx}$ e $e^{cx}$ com $a$, $b$ e $c$ distintos são sempre independentes. No <a href="../[5] - Autovalores e Autovetores/[04] - Sistemas de Equações Diferenciais Lineares.html">tópico 6.4</a>, exponenciais como essas formarão as soluções de sistemas de equações diferenciais.</p>
+
+                <div class="definition-box observacao" id="obs-4-3-11">
+                    <p style="color:red"><strong>Observação 4.3.11 (A recíproca é falsa).</strong> Se $W(x) = 0$ para todo $x$, o Teorema 4.3.9 não permite concluir nada. As funções podem ser dependentes ou independentes. Considere $f_1(x) = x^2$ e $f_2(x) = x|x|$. A segunda vale $x^2$ para $x \ge 0$ e $-x^2$ para $x \lt 0$, e a derivada dela é $2|x|$, inclusive em $x = 0$. Portanto,</p>
+                    <p style="color:red">$$ W(x) = \begin{vmatrix} x^2 & x|x| \\ 2x & 2|x| \end{vmatrix} = 2x^2|x| - 2x^2|x| = 0 $$</p>
+                    <p style="color:red">para todo $x$. As funções, porém, são independentes. Se $k_1x^2 + k_2x|x| = 0$ para todo $x$, então $x = 1$ dá $k_1 + k_2 = 0$, e $x = -1$ dá $k_1 - k_2 = 0$. Logo, $k_1 = k_2 = 0$.</p>
+                </div>
+
+                <p style="color:red">Um conjunto de geradores independentes não tem vetores dispensáveis. No próximo tópico, usaremos conjuntos desse tipo para dar coordenadas aos vetores de um espaço vetorial.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 4.3.</li>
+                    <li>AXLER, S. <strong>Linear algebra done right</strong>. 4. ed. Cham: Springer, 2024. Seção 2A.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="[04] - Coordenadas e Bases.html">4.4 Coordenadas e Bases</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Subespaços.html" class="page-nav__btn page-nav__btn--prev" title="4.2 Subespaços">
@@ -240,6 +418,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#independencia-linear">Independência Linear</a></li>
+                    <li><a href="#definicao">Vetores independentes e dependentes</a></li>
+                    <li><a href="#dependencia-e-combinacoes">Dependência e combinações lineares</a></li>
+                    <li><a href="#polinomios-e-funcoes">Polinômios e outras funções</a></li>
+                    <li><a href="#wronskiano">O wronskiano</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
