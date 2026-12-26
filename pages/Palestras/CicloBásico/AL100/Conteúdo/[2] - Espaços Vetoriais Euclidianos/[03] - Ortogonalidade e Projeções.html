@@ -218,11 +218,164 @@
             <div class="prose">
 
                 <h1 id="ortogonalidade">3.3 Ortogonalidade e Projeções</h1>
-                <p class="lead">Vetores ortogonais, a projeção ortogonal de um vetor sobre outro e o teorema de Pitágoras no Rⁿ.</p>
+                <p class="lead" style="color:red">Vetores perpendiculares, a decomposição de um vetor em projeção e componente ortogonal, e fórmulas de distância.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">Pela <a href="[02] - Norma, Produto Escalar e Distância.html#def-3-2-9">Definição 3.2.9</a>, o ângulo entre dois vetores não nulos é reto quando o cosseno é zero, ou seja, quando $\mathbf{u}\cdot\mathbf{v} = 0$. Em qualquer $\mathbb{R}^n$, basta calcular o produto escalar para verificar se dois vetores são perpendiculares.</p>
+                <p style="color:red">Usamos esse critério para escrever equações de retas e planos. Depois separamos um vetor em duas partes, uma paralela e outra perpendicular a uma direção dada. Essa decomposição dá as fórmulas de distância de um ponto a uma reta e a um plano.</p>
+
+                <h2 id="vetores-ortogonais">Vetores ortogonais</h2>
+
+                <div class="definition-box" id="def-3-3-1">
+                    <p style="color:red"><strong>Definição 3.3.1 (Vetores ortogonais).</strong> Dois vetores $\mathbf{u}$ e $\mathbf{v}$ de $\mathbb{R}^n$ são <em>ortogonais</em> (ou perpendiculares) se $\mathbf{u}\cdot\mathbf{v} = 0$. Um conjunto de vetores é <em>ortogonal</em> se quaisquer dois vetores distintos do conjunto são ortogonais. Se, além disso, todos os vetores são unitários, o conjunto é <em>ortonormal</em>.</p>
+                </div>
+
+                <p style="color:red">Pela definição, o vetor nulo é ortogonal a todos os vetores. Em $\mathbb{R}^4$, os vetores $(1, 2, -1, 1)$ e $(3, -1, 2, 1)$ são ortogonais, pois o produto escalar entre eles é $3 - 2 - 2 + 1 = 0$. Os vetores canônicos $\mathbf{e}_1, \dots, \mathbf{e}_n$ formam um conjunto ortonormal.</p>
+
+                <h2 id="retas-e-planos">Retas e planos dados por um ponto e uma normal</h2>
+
+                <p style="color:red">Um vetor não nulo $\mathbf{n}$ perpendicular a uma reta ou a um plano é chamado de <em>normal</em>. Um ponto e uma normal determinam uma única reta no plano ou um único plano no espaço.</p>
+                <p style="color:red">Seja $P_0$ um ponto da reta ou do plano. Um ponto $P$ está na reta ou no plano exatamente quando o vetor $\overrightarrow{P_0P}$ é ortogonal a $\mathbf{n}$:</p>
+                <p style="color:red">$$ \mathbf{n}\cdot\overrightarrow{P_0P} = 0. \tag{3.3.1} $$</p>
+                <p style="color:red">Para uma reta do plano, com $\mathbf{n} = (a, b)$, $P_0(x_0, y_0)$ e $P(x, y)$, essa equação é</p>
+                <p style="color:red">$$ a(x - x_0) + b(y - y_0) = 0. \tag{3.3.2} $$</p>
+                <p style="color:red">Para um plano no espaço, com $\mathbf{n} = (a, b, c)$, $P_0(x_0, y_0, z_0)$ e $P(x, y, z)$, obtemos</p>
+                <p style="color:red">$$ a(x - x_0) + b(y - y_0) + c(z - z_0) = 0. \tag{3.3.3} $$</p>
+                <p style="color:red">Essas são as <em>equações ponto-normal</em>. Ao abrir os parênteses e reunir os termos constantes, obtemos as equações do teorema a seguir. No sentido inverso, os coeficientes das incógnitas nos dão uma normal à reta ou ao plano.</p>
+
+                <div class="definition-box teorema" id="teo-3-3-2">
+                    <p style="color:red"><strong>Teorema 3.3.2 (Normal de uma reta e de um plano).</strong> Valem as afirmações:</p>
+                    <ol type="a">
+                        <li>se $a$ e $b$ não são ambos nulos, a equação $ax + by + c = 0$ representa uma reta de $\mathbb{R}^2$ com normal $\mathbf{n} = (a, b)$;</li>
+                        <li>se $a$, $b$ e $c$ não são todos nulos, a equação $ax + by + cz + d = 0$ representa um plano de $\mathbb{R}^3$ com normal $\mathbf{n} = (a, b, c)$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> Pelo menos uma incógnita tem coeficiente diferente de zero. Podemos, portanto, atribuir zero às demais e resolver a equação para essa incógnita. No item (b), por exemplo, se $a \ne 0$, obtemos o ponto $\left(-\frac da, 0, 0\right)$. Para qualquer solução $(x_0, y_0, z_0)$, temos $d = -ax_0 - by_0 - cz_0$. Substituindo esse valor de $d$ na equação, chegamos a (3.3.3). O mesmo argumento no item (a) leva a (3.3.2).</p>
+
+                <div class="definition-box exemplo" id="ex-3-3-3">
+                    <p style="color:red"><strong>Exemplo 3.3.3 (Um plano por um ponto).</strong> Encontre uma equação do plano que passa por $P_0(1, -2, 4)$ e tem normal $\mathbf{n} = (3, 1, -2)$. O ponto $Q(0, 1, 4)$ está nesse plano?</p>
+                    <p style="color:red"><em>Solução.</em> Pela (3.3.3),</p>
+                    <p style="color:red">$$ 3(x - 1) + (y + 2) - 2(z - 4) = 0. $$</p>
+                    <p style="color:red">Ao abrir os parênteses, somamos os termos constantes e obtemos $-3 + 2 + 8 = 7$. Assim, a equação fica</p>
+                    <p style="color:red">$$ 3x + y - 2z + 7 = 0. $$</p>
+                    <p style="color:red">Ao substituir as coordenadas de $Q$ na equação, obtemos $0 + 1 - 8 + 7 = 0$. Logo, o ponto está no plano.</p>
+                </div>
+
+                <p style="color:red">Se a constante é zero, a reta ou o plano passa pela origem, e a equação é $\mathbf{n}\cdot\mathbf{x} = 0$, em que $\mathbf{x}$ é o vetor das incógnitas. Em um sistema homogêneo, podemos escrever cada equação dessa forma usando o vetor dos coeficientes. Quando esse vetor é nulo, a equação vale para qualquer escolha das incógnitas. Voltaremos a isso no <a href="[04] - A Geometria dos Sistemas Lineares.html">tópico 3.4</a>.</p>
+
+                <h2 id="projecoes">Projeções ortogonais</h2>
+
+                <p style="color:red">Queremos decompor um vetor $\mathbf{u}$ em duas partes, uma paralela a um vetor não nulo $\mathbf{a}$ e outra ortogonal a ele. No plano, desenhamos os dois vetores a partir do mesmo ponto. Pela extremidade de $\mathbf{u}$, traçamos uma perpendicular à reta que contém $\mathbf{a}$ (<a href="#fig-3-3-1">Figura 3.3.1</a>). A interseção das duas retas marca o fim da parte paralela e o início da parte ortogonal. Em $\mathbb{R}^n$, usamos o produto escalar para obter essa decomposição.</p>
+
+                <div class="definition-box teorema" id="teo-3-3-4">
+                    <p style="color:red"><strong>Teorema 3.3.4 (Teorema da projeção).</strong> Sejam $\mathbf{u}$ e $\mathbf{a}$ vetores de $\mathbb{R}^n$, com $\mathbf{a} \ne \mathbf{0}$. Então $\mathbf{u}$ se escreve de um único modo como $\mathbf{u} = \mathbf{w}_1 + \mathbf{w}_2$, em que $\mathbf{w}_1$ é um múltiplo escalar de $\mathbf{a}$ e $\mathbf{w}_2$ é ortogonal a $\mathbf{a}$.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> <strong>Unicidade.</strong> Suponhamos que existam $\mathbf{w}_1 = k\mathbf{a}$ e $\mathbf{w}_2$ como no enunciado. Calculamos o produto escalar de cada lado da igualdade $\mathbf{u} = k\mathbf{a} + \mathbf{w}_2$ com $\mathbf{a}$ e usamos $\mathbf{w}_2\cdot\mathbf{a} = 0$ para obter</p>
+                <p style="color:red">$$ \mathbf{u}\cdot\mathbf{a} = k\lVert\mathbf{a}\rVert^2 + \mathbf{w}_2\cdot\mathbf{a} = k\lVert\mathbf{a}\rVert^2. $$</p>
+                <p style="color:red">Como $\lVert\mathbf{a}\rVert \ne 0$, o único valor possível de $k$ é</p>
+                <p style="color:red">$$ k = \frac{\mathbf{u}\cdot\mathbf{a}}{\lVert\mathbf{a}\rVert^2}. $$</p>
+                <p style="color:red">O valor de $k$ determina os dois vetores $\mathbf{w}_1 = k\mathbf{a}$ e $\mathbf{w}_2 = \mathbf{u} - k\mathbf{a}$.</p>
+                <p style="color:red"><strong>Existência.</strong> Tomamos esse valor de $k$ e definimos $\mathbf{w}_1 = k\mathbf{a}$ e $\mathbf{w}_2 = \mathbf{u} - k\mathbf{a}$. A soma dos dois é $\mathbf{u}$. Falta ver que $\mathbf{w}_2$ é ortogonal a $\mathbf{a}$:</p>
+                <p style="color:red">$$ \begin{aligned} \mathbf{w}_2\cdot\mathbf{a} &= \mathbf{u}\cdot\mathbf{a} - k\lVert\mathbf{a}\rVert^2 \\ &= \mathbf{u}\cdot\mathbf{a} - \mathbf{u}\cdot\mathbf{a} = 0. \qquad \blacksquare \end{aligned} $$</p>
+
+                <div class="definition-box" id="def-3-3-5">
+                    <p style="color:red"><strong>Definição 3.3.5 (Projeção ortogonal).</strong> Com as hipóteses do teorema, o vetor</p>
+                    <p style="color:red">$$ \operatorname{proj}_{\mathbf{a}}\mathbf{u} = \frac{\mathbf{u}\cdot\mathbf{a}}{\lVert\mathbf{a}\rVert^2}\,\mathbf{a} \tag{3.3.4} $$</p>
+                    <p style="color:red">é a <em>projeção ortogonal</em> de $\mathbf{u}$ sobre $\mathbf{a}$. O vetor $\mathbf{u} - \operatorname{proj}_{\mathbf{a}}\mathbf{u}$ é o <em>componente de $\mathbf{u}$ ortogonal a $\mathbf{a}$</em>.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-3-3-1">
+                    <svg viewBox="0 0 640 250" role="img" aria-label="O vetor u e o vetor a saem do mesmo ponto. A projeção w1 fica sobre a reta de a, e o vetor w2, perpendicular a essa reta, vai da ponta de w1 à ponta de u">
+<defs><marker id="seta-3-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="61.1" y1="225.4" x2="559.9" y2="119.4" class="fig-guide"/>
+<line x1="110" y1="215" x2="471.9" y2="138.1" class="fig-axis" marker-end="url(#seta-3-3-1)"/>
+<line x1="110" y1="215" x2="335" y2="167.2" class="fig-curve" marker-end="url(#seta-3-3-1)"/>
+<line x1="335" y1="167.2" x2="307.9" y2="40" class="fig-curve" marker-end="url(#seta-3-3-1)"/>
+<line x1="110" y1="215" x2="307.9" y2="40" class="fig-curve" marker-end="url(#seta-3-3-1)"/>
+<path d="M321.3,170.1 L318.4,156.4 L332.1,153.5" class="fig-axis"/>
+<text font-weight="700" x="461.8" y="162.7" text-anchor="middle" class="fig-label">a</text>
+<text font-weight="700" x="232.4" y="213.5" text-anchor="middle" class="fig-label">w<tspan dy="4" font-size="10">1</tspan></text>
+<text font-weight="700" x="335.8" y="103.6" class="fig-label">w<tspan dy="4" font-size="10">2</tspan></text>
+<text font-weight="700" x="198.2" y="110.4" text-anchor="middle" class="fig-label">u</text>
+</svg>
+                    <figcaption><strong>Figura 3.3.1.</strong> A decomposição de $\mathbf{u}$. O vetor $\mathbf{w}_1 = \operatorname{proj}_{\mathbf{a}}\mathbf{u}$ está na reta de $\mathbf{a}$, e $\mathbf{w}_2 = \mathbf{u} - \mathbf{w}_1$ é perpendicular a ela.</figcaption>
+                </figure>
+
+                <p style="color:red">O comprimento e o sentido de $\mathbf{a}$ não alteram a projeção. Se trocamos $\mathbf{a}$ por $c\mathbf{a}$, com $c \ne 0$, o lado direito da (3.3.4) passa a ser $\frac{c(\mathbf{u}\cdot\mathbf{a})}{c^2\lVert\mathbf{a}\rVert^2}\,c\mathbf{a}$. Os dois fatores $c$ se cancelam com o $c^2$ do denominador, e o vetor é o mesmo.</p>
+                <p style="color:red">Pelo item (c) do <a href="[02] - Norma, Produto Escalar e Distância.html#teo-3-2-2">Teorema 3.2.2</a>, a norma de um múltiplo escalar é o módulo do escalar vezes a norma do vetor. Assim, a norma da projeção é $\frac{|\mathbf{u}\cdot\mathbf{a}|}{\lVert\mathbf{a}\rVert^2}\lVert\mathbf{a}\rVert$. Simplificando, obtemos</p>
+                <p style="color:red">$$ \lVert\operatorname{proj}_{\mathbf{a}}\mathbf{u}\rVert = \frac{|\mathbf{u}\cdot\mathbf{a}|}{\lVert\mathbf{a}\rVert}. \tag{3.3.5} $$</p>
+                <p style="color:red">Se $\mathbf{u} \ne \mathbf{0}$ e $\theta$ é o ângulo entre $\mathbf{u}$ e $\mathbf{a}$, essa norma é $\lVert\mathbf{u}\rVert\,|\cos\theta|$.</p>
+
+                <div class="definition-box exemplo" id="ex-3-3-6">
+                    <p style="color:red"><strong>Exemplo 3.3.6 (Uma decomposição em $\mathbb{R}^3$).</strong> Escreva $\mathbf{u} = (5, -1, 4)$ como a soma da projeção sobre $\mathbf{a} = (1, 1, 2)$ e do componente ortogonal a $\mathbf{a}$.</p>
+                    <p style="color:red"><em>Solução.</em> Temos $\mathbf{u}\cdot\mathbf{a} = 5 - 1 + 8 = 12$ e $\lVert\mathbf{a}\rVert^2 = 1 + 1 + 4 = 6$. Pela (3.3.4),</p>
+                    <p style="color:red">$$ \operatorname{proj}_{\mathbf{a}}\mathbf{u} = \frac{12}{6}(1, 1, 2) = (2, 2, 4). $$</p>
+                    <p style="color:red">O componente ortogonal é</p>
+                    <p style="color:red">$$ \mathbf{u} - \operatorname{proj}_{\mathbf{a}}\mathbf{u} = (5, -1, 4) - (2, 2, 4) = (3, -3, 0). $$</p>
+                    <p style="color:red">Conferimos com o produto escalar: $(3, -3, 0)\cdot(1, 1, 2) = 3 - 3 + 0 = 0$.</p>
+                </div>
+
+                <div class="definition-box aplicacao" id="apl-3-3-7">
+                    <p style="color:red"><strong>Aplicação 3.3.7 (O trabalho de uma força constante).</strong> Uma pessoa empurra uma caixa por uma rampa reta. A força é horizontal, $\mathbf{F} = (50, 0)\ \text{N}$, e o deslocamento é $\mathbf{d} = (4, 3)\ \text{m}$. Calcule o trabalho realizado pela força e determine o componente dela na direção do deslocamento. Os valores são ilustrativos.</p>
+                    <p style="color:red"><em>Solução.</em> O trabalho de uma força constante é $W = \mathbf{F}\cdot\mathbf{d}$. Substituindo os valores, obtemos</p>
+                    <p style="color:red">$$ W = 50\cdot 4 + 0\cdot 3 = 200\ \text{J}. $$</p>
+                    <p style="color:red">Para encontrar o componente paralelo à rampa, projetamos a força sobre o vetor deslocamento. Como $\lVert\mathbf{d}\rVert^2 = (16 + 9)\ \text{m}^2 = 25\ \text{m}^2$,</p>
+                    <p style="color:red">$$ \operatorname{proj}_{\mathbf{d}}\mathbf{F} = \frac{200}{25}(4, 3) = (32, 24)\ \text{N}. $$</p>
+                    <p style="color:red">O componente perpendicular à rampa é $(50, 0) - (32, 24) = (18, -24)\ \text{N}$. Esse componente pressiona a caixa contra a rampa e realiza trabalho nulo, pois $18\cdot 4 - 24\cdot 3 = 0$.</p>
+                    <p style="color:red">Só o componente paralelo à rampa contribui para o trabalho da força aplicada. Como ele tem o mesmo sentido do deslocamento, basta multiplicar a norma da projeção, $\sqrt{32^2 + 24^2} = 40\ \text{N}$, pela distância percorrida, $5\ \text{m}$. Obtemos novamente $40\cdot 5 = 200\ \text{J}$.</p>
+                </div>
+
+                <h2 id="pitagoras">O teorema de Pitágoras no Rⁿ</h2>
+
+                <div class="definition-box teorema" id="teo-3-3-8">
+                    <p style="color:red"><strong>Teorema 3.3.8 (Teorema de Pitágoras).</strong> Se $\mathbf{u}$ e $\mathbf{v}$ são vetores ortogonais de $\mathbb{R}^n$, então</p>
+                    <p style="color:red">$$ \lVert\mathbf{u} + \mathbf{v}\rVert^2 = \lVert\mathbf{u}\rVert^2 + \lVert\mathbf{v}\rVert^2. $$</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Pela (3.2.7) do <a href="[02] - Norma, Produto Escalar e Distância.html">tópico 3.2</a>,</p>
+                <p style="color:red">$$ \lVert\mathbf{u} + \mathbf{v}\rVert^2 = \lVert\mathbf{u}\rVert^2 + 2\,\mathbf{u}\cdot\mathbf{v} + \lVert\mathbf{v}\rVert^2. $$</p>
+                <p style="color:red">Como $\mathbf{u}\cdot\mathbf{v} = 0$, o termo do meio desaparece. $\blacksquare$</p>
+
+                <p style="color:red">As duas partes de $\mathbf{u}$ no teorema da projeção são ortogonais. Por isso, $\lVert\mathbf{u}\rVert^2 = \lVert\mathbf{w}_1\rVert^2 + \lVert\mathbf{w}_2\rVert^2$. Como o último termo é não negativo, a projeção nunca é mais longa que o vetor original. No Exemplo 3.3.6, a igualdade fica $42 = 24 + 18$.</p>
+
+                <h2 id="distancias">Distância de um ponto a uma reta e a um plano</h2>
+
+                <p style="color:red">A distância de um ponto a uma reta ou a um plano é o menor comprimento de um segmento que liga o ponto à reta ou ao plano. Para calculá-la, usamos a projeção sobre a normal $\mathbf{n}$.</p>
+
+                <div class="definition-box teorema" id="teo-3-3-9">
+                    <p style="color:red"><strong>Teorema 3.3.9 (Fórmulas de distância).</strong> Suponha que $a$ e $b$ não sejam ambos nulos em (a) e que $a$, $b$ e $c$ não sejam todos nulos em (b). Então:</p>
+                    <ol type="a">
+                        <li>em $\mathbb{R}^2$, a distância do ponto $P_0(x_0, y_0)$ à reta $ax + by + c = 0$ é $$ D = \frac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}; $$</li>
+                        <li>em $\mathbb{R}^3$, a distância do ponto $P_0(x_0, y_0, z_0)$ ao plano $ax + by + cz + d = 0$ é $$ D = \frac{|ax_0 + by_0 + cz_0 + d|}{\sqrt{a^2 + b^2 + c^2}}. $$</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> Tratamos o caso do plano; o da reta é igual, com uma coordenada a menos. Seja $H$ o pé da perpendicular traçada de $P_0$ ao plano, e seja $Q(x_1, y_1, z_1)$ um ponto qualquer do plano. Escrevemos $\overrightarrow{QP_0} = \overrightarrow{QH} + \overrightarrow{HP_0}$. Na soma, o primeiro vetor é ortogonal à normal $\mathbf{n} = (a, b, c)$ porque liga dois pontos do plano. O segundo é paralelo à normal por construção. Pelo teorema de Pitágoras, $\lVert\overrightarrow{QP_0}\rVert \ge \lVert\overrightarrow{HP_0}\rVert$, e a igualdade só ocorre quando $Q = H$. A distância procurada é, então, $\lVert\overrightarrow{HP_0}\rVert$. Pelo Teorema 3.3.4, $\overrightarrow{HP_0}$ é a projeção de $\overrightarrow{QP_0}$ sobre $\mathbf{n}$. Pela (3.3.5),</p>
+                <p style="color:red">$$ D = \frac{|\overrightarrow{QP_0}\cdot\mathbf{n}|}{\lVert\mathbf{n}\rVert}. $$</p>
+                <p style="color:red">Antes de tomar o módulo, desenvolvemos o produto escalar e obtemos</p>
+                <p style="color:red">$$ \begin{aligned} &a(x_0 - x_1) + b(y_0 - y_1) + c(z_0 - z_1) \\ &\quad = ax_0 + by_0 + cz_0 - (ax_1 + by_1 + cz_1). \end{aligned} $$</p>
+                <p style="color:red">Como $Q$ está no plano, temos $ax_1 + by_1 + cz_1 = -d$. Ao substituir a expressão entre parênteses por esse valor, obtemos a fórmula, que independe da escolha de $Q$.</p>
+
+                <div class="definition-box exemplo" id="ex-3-3-10">
+                    <p style="color:red"><strong>Exemplo 3.3.10 (Distância de um ponto a um plano).</strong> Calcule a distância do ponto $(2, 3, -1)$ ao plano $2x - y + 2z = 5$.</p>
+                    <p style="color:red"><em>Solução.</em> Para aplicar a fórmula, passamos o termo constante para o lado esquerdo e obtemos $2x - y + 2z - 5 = 0$. Assim,</p>
+                    <p style="color:red">$$ D = \frac{|2\cdot 2 - 3 + 2\cdot(-1) - 5|}{\sqrt{4 + 1 + 4}} = \frac{|-6|}{3} = 2. $$</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-3-3-11">
+                    <p style="color:red"><strong>Exemplo 3.3.11 (Distância entre dois planos paralelos).</strong> Mostre que os planos $x - 4y + 8z = 2$ e $2x - 8y + 16z = -14$ são paralelos e calcule a distância entre eles.</p>
+                    <p style="color:red"><em>Solução.</em> As normais são $(1, -4, 8)$ e $(2, -8, 16)$. A segunda é o dobro da primeira, e os planos têm a mesma direção. Dividindo a segunda equação por $2$, temos $x - 4y + 8z = -7$. Os dois planos não têm ponto comum, porque $x - 4y + 8z$ não pode ser igual a $2$ e a $-7$ ao mesmo tempo. Logo, são paralelos.</p>
+                    <p style="color:red">Todos os pontos do primeiro plano estão à mesma distância do segundo. Escolhemos um ponto fácil. Com $y = z = 0$ na primeira equação, temos $(2, 0, 0)$. A distância desse ponto ao plano $x - 4y + 8z + 7 = 0$ é $$ D = \frac{|2 + 7|}{\sqrt{1 + 16 + 64}} = \frac99 = 1. $$</p>
+                </div>
+
+                <p style="color:red">No <a href="../[6] - Espaços com Produto Interno/[03] - Processo de Gram-Schmidt e Decomposição QR.html">tópico 7.3</a>, veremos como projetar um vetor sobre um subespaço. No próximo tópico, usamos vetores e normais para descrever as soluções de um sistema linear.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 3.3.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="[04] - A Geometria dos Sistemas Lineares.html">3.4 A Geometria dos Sistemas Lineares</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Norma, Produto Escalar e Distância.html" class="page-nav__btn page-nav__btn--prev" title="3.2 Norma, Produto Escalar e Distância">
@@ -240,6 +393,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#ortogonalidade">Ortogonalidade e Projeções</a></li>
+                    <li><a href="#vetores-ortogonais">Vetores ortogonais</a></li>
+                    <li><a href="#retas-e-planos">Retas e planos dados por um ponto e uma normal</a></li>
+                    <li><a href="#projecoes">Projeções ortogonais</a></li>
+                    <li><a href="#pitagoras">O teorema de Pitágoras no Rⁿ</a></li>
+                    <li><a href="#distancias">Distância de um ponto a uma reta e a um plano</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

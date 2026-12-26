@@ -218,11 +218,186 @@
             <div class="prose">
 
                 <h1 id="produto-vetorial">3.5 Produto Vetorial</h1>
-                <p class="lead">O produto vetorial no espaço, suas propriedades, áreas de paralelogramos e o produto misto.</p>
+                <p class="lead" style="color:red">O produto vetorial em R³, com o qual encontramos vetores normais e calculamos áreas e volumes.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">No <a href="[04] - A Geometria dos Sistemas Lineares.html#ex-3-4-5">Exemplo 3.4.5</a>, resolvemos um sistema de duas equações para encontrar uma normal ao plano. Podemos obter a mesma normal pelo produto vetorial dos dois vetores que usamos para descrever o plano. Em $\mathbb{R}^3$, o produto vetorial de dois vetores é ortogonal a ambos. Sua norma é a área do paralelogramo que eles determinam.</p>
+                <p style="color:red">O produto escalar é um número e está definido em qualquer $\mathbb{R}^n$. O produto vetorial é um vetor, e aqui só o definimos em $\mathbb{R}^3$. Neste tópico, demonstramos as propriedades principais dessa operação e a combinamos com o produto escalar para calcular volumes.</p>
+
+                <h2 id="definicao">Definição</h2>
+
+                <div class="definition-box" id="def-3-5-1">
+                    <p style="color:red"><strong>Definição 3.5.1 (Produto vetorial).</strong> Sejam $\mathbf{u} = (u_1, u_2, u_3)$ e $\mathbf{v} = (v_1, v_2, v_3)$ vetores de $\mathbb{R}^3$. O <em>produto vetorial</em> de $\mathbf{u}$ por $\mathbf{v}$ é o vetor</p>
+                    <p style="color:red">$$ \begin{aligned} \mathbf{u}\times\mathbf{v} = (&u_2v_3 - u_3v_2, \\ &u_3v_1 - u_1v_3, \\ &u_1v_2 - u_2v_1). \end{aligned} \tag{3.5.1} $$</p>
+                </div>
+
+                <p style="color:red">Para recuperar a fórmula, colocamos os vetores canônicos na primeira linha de um determinante e fazemos a expansão por essa linha:</p>
+                <p style="color:red">$$ \begin{aligned} \mathbf{u}\times\mathbf{v} &= \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ u_1 & u_2 & u_3 \\ v_1 & v_2 & v_3 \end{vmatrix} \\ &= \begin{vmatrix} u_2 & u_3 \\ v_2 & v_3 \end{vmatrix}\mathbf{i} - \begin{vmatrix} u_1 & u_3 \\ v_1 & v_3 \end{vmatrix}\mathbf{j} + \begin{vmatrix} u_1 & u_2 \\ v_1 & v_2 \end{vmatrix}\mathbf{k}. \end{aligned} \tag{3.5.2} $$</p>
+                <p style="color:red">A notação é simbólica, porque a primeira linha contém vetores, e não números. O sinal negativo no termo de $\mathbf{j}$ é o do cofator $C_{12}$.</p>
+
+                <div class="definition-box exemplo" id="ex-3-5-2">
+                    <p style="color:red"><strong>Exemplo 3.5.2 (Um produto vetorial).</strong> Calcule $\mathbf{u}\times\mathbf{v}$ para $\mathbf{u} = (2, 1, -1)$ e $\mathbf{v} = (1, 3, 2)$. Verifique que o resultado é ortogonal a $\mathbf{u}$ e a $\mathbf{v}$.</p>
+                    <p style="color:red"><em>Solução.</em> Pela (3.5.2),</p>
+                    <p style="color:red">$$ \begin{aligned} \mathbf{u}\times\mathbf{v} &= \begin{vmatrix} 1 & -1 \\ 3 & 2 \end{vmatrix}\mathbf{i} - \begin{vmatrix} 2 & -1 \\ 1 & 2 \end{vmatrix}\mathbf{j} + \begin{vmatrix} 2 & 1 \\ 1 & 3 \end{vmatrix}\mathbf{k} \\ &= 5\mathbf{i} - 5\mathbf{j} + 5\mathbf{k} = (5, -5, 5). \end{aligned} $$</p>
+                    <p style="color:red">Os produtos escalares são</p>
+                    <p style="color:red">$$ \begin{aligned} (2, 1, -1)\cdot(5, -5, 5) &= 10 - 5 - 5 = 0, \\ (1, 3, 2)\cdot(5, -5, 5) &= 5 - 15 + 10 = 0. \end{aligned} $$</p>
+                    <p style="color:red">Verificar a ortogonalidade ajuda a detectar erros de sinal. Se invertermos o sinal dos três componentes, porém, os dois produtos escalares continuarão iguais a zero.</p>
+                </div>
+
+                <h2 id="propriedades">Propriedades</h2>
+
+                <div class="definition-box teorema" id="teo-3-5-3">
+                    <p style="color:red"><strong>Teorema 3.5.3 (Relações com o produto escalar).</strong> Se $\mathbf{u}$, $\mathbf{v}$ e $\mathbf{w}$ são vetores de $\mathbb{R}^3$, então:</p>
+                    <ol type="a">
+                        <li>$\mathbf{u}\cdot(\mathbf{u}\times\mathbf{v}) = 0$;</li>
+                        <li>$\mathbf{v}\cdot(\mathbf{u}\times\mathbf{v}) = 0$;</li>
+                        <li>$\lVert\mathbf{u}\times\mathbf{v}\rVert^2 = \lVert\mathbf{u}\rVert^2\,\lVert\mathbf{v}\rVert^2 - (\mathbf{u}\cdot\mathbf{v})^2$ (identidade de Lagrange);</li>
+                        <li>$\mathbf{u}\times(\mathbf{v}\times\mathbf{w}) = (\mathbf{u}\cdot\mathbf{w})\mathbf{v} - (\mathbf{u}\cdot\mathbf{v})\mathbf{w}$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> (a) Pela (3.5.1),</p>
+                <p style="color:red">$$ \begin{aligned} \mathbf{u}\cdot(\mathbf{u}\times\mathbf{v}) &= u_1(u_2v_3 - u_3v_2) + u_2(u_3v_1 - u_1v_3) \\ &\quad + u_3(u_1v_2 - u_2v_1). \end{aligned} $$</p>
+                <p style="color:red">Quando abrimos os parênteses, cada produto aparece duas vezes com sinais opostos. Por exemplo, o termo $u_1u_2v_3$ da primeira parcela e o termo $-u_2u_1v_3$ da segunda se anulam. Assim, a soma é zero.</p>
+                <p style="color:red">(b) A conta é a mesma, com $v_1$, $v_2$ e $v_3$ no lugar dos fatores $u_1$, $u_2$ e $u_3$ que estão fora dos parênteses.</p>
+                <p style="color:red">(c) Ao desenvolver o lado direito, subtraímos $(\mathbf{u}\cdot\mathbf{v})^2$ de $(u_1^2 + u_2^2 + u_3^2)(v_1^2 + v_2^2 + v_3^2)$. Os termos $u_i^2v_i^2$ aparecem nas duas expressões e se cancelam. Para cada par de índices $i \lt j$, restam os termos</p>
+                <p style="color:red">$$ u_i^2v_j^2 + u_j^2v_i^2 - 2u_iv_iu_jv_j = (u_iv_j - u_jv_i)^2. $$</p>
+                <p style="color:red">Somando os quadrados correspondentes aos pares $(2, 3)$, $(1, 3)$ e $(1, 2)$, obtemos</p>
+                <p style="color:red">$$ \begin{aligned} (u_2v_3 - u_3v_2)^2 &+ (u_1v_3 - u_3v_1)^2 \\ &+ (u_1v_2 - u_2v_1)^2 = \lVert\mathbf{u}\times\mathbf{v}\rVert^2. \end{aligned} $$</p>
+                <p style="color:red">(d) Comparamos os componentes dos dois lados. Para o primeiro, usamos a (3.5.1) duas vezes:</p>
+                <p style="color:red">$$ \begin{aligned} &u_2(v_1w_2 - v_2w_1) - u_3(v_3w_1 - v_1w_3) \\ &\quad = (u_2w_2 + u_3w_3)v_1 - (u_2v_2 + u_3v_3)w_1. \end{aligned} $$</p>
+                <p style="color:red">Somando e subtraindo $u_1w_1v_1$, obtemos $(\mathbf{u}\cdot\mathbf{w})v_1 - (\mathbf{u}\cdot\mathbf{v})w_1$, o primeiro componente do lado direito. Os outros dois são análogos. $\blacksquare$</p>
+
+                <div class="definition-box teorema" id="teo-3-5-4">
+                    <p style="color:red"><strong>Teorema 3.5.4 (Propriedades algébricas).</strong> Se $\mathbf{u}$, $\mathbf{v}$ e $\mathbf{w}$ são vetores de $\mathbb{R}^3$ e $k$ é um escalar, então:</p>
+                    <ol type="a">
+                        <li>$\mathbf{u}\times\mathbf{v} = -(\mathbf{v}\times\mathbf{u})$;</li>
+                        <li>$\mathbf{u}\times(\mathbf{v} + \mathbf{w}) = \mathbf{u}\times\mathbf{v} + \mathbf{u}\times\mathbf{w}$;</li>
+                        <li>$(\mathbf{u} + \mathbf{v})\times\mathbf{w} = \mathbf{u}\times\mathbf{w} + \mathbf{v}\times\mathbf{w}$;</li>
+                        <li>$k(\mathbf{u}\times\mathbf{v}) = (k\mathbf{u})\times\mathbf{v} = \mathbf{u}\times(k\mathbf{v})$;</li>
+                        <li>$\mathbf{u}\times\mathbf{0} = \mathbf{0}\times\mathbf{u} = \mathbf{0}$;</li>
+                        <li>$\mathbf{u}\times\mathbf{u} = \mathbf{0}$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> Em (a), inverter a ordem de $\mathbf{u}$ e $\mathbf{v}$ permuta as duas linhas de cada determinante $2 \times 2$ da (3.5.2). Por isso, os três determinantes mudam de sinal. Os itens (b), (c) e (d) decorrem da (3.5.1), em que cada componente é a diferença de dois produtos, cada um com um fator de $\mathbf{u}$ e outro de $\mathbf{v}$. Em (e), cada determinante tem uma linha nula. Em (f), as duas linhas são iguais.</p>
+
+                <p style="color:red">Para os vetores canônicos, a (3.5.1) dá</p>
+                <p style="color:red">$$ \mathbf{i}\times\mathbf{j} = \mathbf{k}, \quad \mathbf{j}\times\mathbf{k} = \mathbf{i}, \quad \mathbf{k}\times\mathbf{i} = \mathbf{j}. \tag{3.5.3} $$</p>
+                <p style="color:red">Se trocamos a ordem dos fatores, o resultado muda de sinal: $\mathbf{j}\times\mathbf{i} = -\mathbf{k}$.</p>
+                <p style="color:red">O produto vetorial também não é associativo. Por exemplo, $(\mathbf{i}\times\mathbf{i})\times\mathbf{j} = \mathbf{0}\times\mathbf{j} = \mathbf{0}$, mas $\mathbf{i}\times(\mathbf{i}\times\mathbf{j}) = \mathbf{i}\times\mathbf{k} = -\mathbf{j}$. Por isso, não podemos escrever $\mathbf{u}\times\mathbf{v}\times\mathbf{w}$ sem parênteses.</p>
+
+                <h2 id="area">Direção, sentido e área</h2>
+
+                <p style="color:red">Se $\mathbf{u}$ e $\mathbf{v}$ não são paralelos, o vetor $\mathbf{u}\times\mathbf{v}$ é perpendicular ao plano que os contém. A <em>regra da mão direita</em> indica em qual dos dois sentidos o produto vetorial aponta. Desenhamos os vetores a partir do mesmo ponto e curvamos os dedos da mão direita no sentido da rotação que leva a direção de $\mathbf{u}$ à de $\mathbf{v}$ pelo menor ângulo. O polegar estendido aponta no sentido de $\mathbf{u}\times\mathbf{v}$ (<a href="#fig-3-5-1">Figura 3.5.1</a>). A regra supõe a orientação usual dos eixos $x$, $y$ e $z$, em que ela dá $\mathbf{i}\times\mathbf{j} = \mathbf{k}$.</p>
+
+                <figure class="lecture-figure" id="fig-3-5-1">
+                    <svg viewBox="0 0 640 330" role="img" aria-label="Paralelogramo de lados u e v, que saem do mesmo ponto. O vetor u × v sai desse ponto, perpendicular ao paralelogramo, e um arco com seta mostra a rotação de u para v pelo ângulo theta">
+<defs><marker id="seta-3-5-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M300,215 L204.7,261.2 L332,285.3 L427.2,239.1 Z" class="fig-band"/>
+<line x1="204.7" y1="261.2" x2="332" y2="285.3" class="fig-axis fig-dashed"/>
+<line x1="427.2" y1="239.1" x2="332" y2="285.3" class="fig-axis fig-dashed"/>
+<line x1="300" y1="215" x2="204.7" y2="261.2" class="fig-axis" marker-end="url(#seta-3-5-1)"/>
+<line x1="300" y1="215" x2="427.2" y2="239.1" class="fig-axis" marker-end="url(#seta-3-5-1)"/>
+<line x1="300" y1="215" x2="300" y2="51.1" class="fig-curve" marker-end="url(#seta-3-5-1)"/>
+<path d="M262.4,233.2 L265.2,234.1 L268.1,235 L271.2,235.7 L274.4,236.4 L277.6,237 L281,237.5 L284.4,237.9 L287.8,238.3 L291.4,238.5 L294.9,238.7 L298.5,238.8 L302,238.8 L305.6,238.7 L309.2,238.5 L312.7,238.2 L316.1,237.9 L319.5,237.4 L322.9,236.9 L326.1,236.3 L329.2,235.6 L332.3,234.8 L335.2,234 L338,233.1 L340.6,232.1 L343.1,231.1 L345.5,230 L347.6,228.8 L349.6,227.6 L351.4,226.4" class="fig-axis"/>
+<line x1="349.6" y1="227.6" x2="353" y2="225.1" class="fig-axis" marker-end="url(#seta-3-5-1)"/>
+<path d="M291.5,219.1 L291.5,207 L300,202.9" class="fig-guide"/>
+<path d="M312,217.3 L312,205.2 L300,202.9" class="fig-guide"/>
+<text font-weight="700" x="192.7" y="267.2" text-anchor="end" class="fig-label">u</text>
+<text font-weight="700" x="439.2" y="241.1" class="fig-label">v</text>
+<text font-weight="700" x="312" y="63.1" class="fig-label">u × v</text>
+<text x="316.5" y="251.4" text-anchor="middle" class="fig-label fig-it">θ</text>
+</svg>
+                    <figcaption><strong>Figura 3.5.1.</strong> O paralelogramo determinado por $\mathbf{u}$ e $\mathbf{v}$ e o vetor $\mathbf{u}\times\mathbf{v}$, perpendicular a ele. O arco mostra a rotação de $\mathbf{u}$ para $\mathbf{v}$. Se os dedos da mão direita acompanham o arco, o polegar aponta no sentido de $\mathbf{u}\times\mathbf{v}$.</figcaption>
+                </figure>
+
+                <p style="color:red">Para calcular a norma do produto vetorial, tomamos dois vetores não nulos $\mathbf{u}$ e $\mathbf{v}$ e chamamos de $\theta$ o ângulo entre eles. Substituímos $\mathbf{u}\cdot\mathbf{v} = \lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert\cos\theta$ na identidade de Lagrange:</p>
+                <p style="color:red">$$ \begin{aligned} \lVert\mathbf{u}\times\mathbf{v}\rVert^2 &= \lVert\mathbf{u}\rVert^2\,\lVert\mathbf{v}\rVert^2(1 - \cos^2\theta) \\ &= \lVert\mathbf{u}\rVert^2\,\lVert\mathbf{v}\rVert^2\operatorname{sen}^2\theta. \end{aligned} $$</p>
+                <p style="color:red">Como $0 \le \theta \le \pi$, o seno não é negativo, e podemos tirar a raiz:</p>
+                <p style="color:red">$$ \lVert\mathbf{u}\times\mathbf{v}\rVert = \lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert\operatorname{sen}\theta. \tag{3.5.4} $$</p>
+
+                <div class="definition-box teorema" id="teo-3-5-5">
+                    <p style="color:red"><strong>Teorema 3.5.5 (Área do paralelogramo).</strong> Se $\mathbf{u}$ e $\mathbf{v}$ são vetores de $\mathbb{R}^3$, então $\lVert\mathbf{u}\times\mathbf{v}\rVert$ é a área do paralelogramo determinado por eles.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Se $\mathbf{u}$ e $\mathbf{v}$ não são paralelos, tomamos o lado $\mathbf{u}$ como base. A altura é a distância da ponta de $\mathbf{v}$ à reta que contém o lado $\mathbf{u}$. Essa distância é $\lVert\mathbf{v}\rVert\operatorname{sen}\theta$, mesmo quando o pé da perpendicular fica no prolongamento da base. Pela (3.5.4), a área é</p>
+                <p style="color:red">$$ \lVert\mathbf{u}\rVert\cdot\lVert\mathbf{v}\rVert\operatorname{sen}\theta = \lVert\mathbf{u}\times\mathbf{v}\rVert. $$</p>
+                <p style="color:red">Se os vetores são paralelos, o paralelogramo se reduz a um segmento ou a um ponto, com área zero. O produto vetorial também é zero: se $\mathbf{v} = k\mathbf{u}$, então $\mathbf{u}\times\mathbf{v} = k(\mathbf{u}\times\mathbf{u}) = \mathbf{0}$, e o caso $\mathbf{u} = k\mathbf{v}$ é análogo. $\blacksquare$</p>
+
+                <p style="color:red">Em particular, $\mathbf{u}\times\mathbf{v} = \mathbf{0}$ se, e somente se, $\mathbf{u}$ e $\mathbf{v}$ são paralelos. De fato, se não são paralelos, os dois são não nulos e $0 \lt \theta \lt \pi$. Então $\operatorname{sen}\theta \gt 0$, e a (3.5.4) mostra que o produto vetorial não é zero.</p>
+
+                <div class="definition-box exemplo" id="ex-3-5-6">
+                    <p style="color:red"><strong>Exemplo 3.5.6 (A área de um triângulo).</strong> Calcule a área do triângulo de vértices $P(1, 0, 1)$, $Q(2, 2, 0)$ e $R(0, 1, 3)$.</p>
+                    <p style="color:red"><em>Solução.</em> A área do triângulo é metade da área do paralelogramo determinado por $\overrightarrow{PQ} = (1, 2, -1)$ e $\overrightarrow{PR} = (-1, 1, 2)$. O produto vetorial é</p>
+                    <p style="color:red">$$ \begin{aligned} \overrightarrow{PQ}\times\overrightarrow{PR} &= (4 + 1, 1 - 2, 1 + 2) \\ &= (5, -1, 3). \end{aligned} $$</p>
+                    <p style="color:red">A área é</p>
+                    <p style="color:red">$$ \tfrac12\sqrt{25 + 1 + 9} = \tfrac{\sqrt{35}}{2} \approx 2{,}96. $$</p>
+                </div>
+
+                <div class="definition-box aplicacao" id="apl-3-5-7">
+                    <p style="color:red"><strong>Aplicação 3.5.7 (O torque numa chave de boca).</strong> Uma chave de boca está encaixada em um parafuso que fica na origem e tem como eixo o eixo $z$. Na extremidade da chave, indicada pelo vetor posição $\mathbf{r} = (0{,}25;\ 0;\ 0)\ \text{m}$, uma pessoa aplica a força $\mathbf{F} = (-30;\ 40;\ 0)\ \text{N}$. Calcule o torque em relação à origem e compare sua norma com o valor máximo para uma força de mesma intensidade aplicada no mesmo ponto. Os valores são ilustrativos.</p>
+                    <p style="color:red"><em>Solução.</em> O torque é $\boldsymbol{\tau} = \mathbf{r}\times\mathbf{F}$. Só o terceiro componente é diferente de zero:</p>
+                    <p style="color:red">$$ \boldsymbol{\tau} = (0;\ 0;\ 0{,}25\cdot 40 - 0) = (0;\ 0;\ 10)\ \text{N}\cdot\text{m}. $$</p>
+                    <p style="color:red">O torque aponta no sentido positivo do eixo $z$. Pela regra da mão direita, a chave tende a girar no sentido anti-horário para quem olha do semieixo positivo em direção à origem.</p>
+                    <p style="color:red">A força tem intensidade $\sqrt{30^2 + 40^2} = 50\ \text{N}$. Pela (3.5.4), a norma do torque é máxima quando $\operatorname{sen}\theta = 1$, ou seja, quando a força é perpendicular à chave. O máximo é $0{,}25\cdot 50 = 12{,}5\ \text{N}\cdot\text{m}$. Neste caso, $\operatorname{sen}\theta = \frac{40}{50} = 0{,}8$, de modo que a norma do torque atinge $80\%$ do valor máximo. Só o componente da força perpendicular à chave contribui para o torque.</p>
+                </div>
+
+                <h2 id="produto-misto">Produto misto, volume e vetores coplanares</h2>
+
+                <div class="definition-box" id="def-3-5-8">
+                    <p style="color:red"><strong>Definição 3.5.8 (Produto misto).</strong> O <em>produto misto</em> dos vetores $\mathbf{u}$, $\mathbf{v}$ e $\mathbf{w}$ de $\mathbb{R}^3$ é o número $\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w})$.</p>
+                </div>
+
+                <p style="color:red">Pela (3.5.2), os componentes de $\mathbf{v}\times\mathbf{w}$ são os cofatores da primeira linha da matriz cujas linhas são $\mathbf{u}$, $\mathbf{v}$ e $\mathbf{w}$. O produto escalar com $\mathbf{u}$ é a expansão do determinante por essa linha:</p>
+                <p style="color:red">$$ \mathbf{u}\cdot(\mathbf{v}\times\mathbf{w}) = \begin{vmatrix} u_1 & u_2 & u_3 \\ v_1 & v_2 & v_3 \\ w_1 & w_2 & w_3 \end{vmatrix}. \tag{3.5.5} $$</p>
+                <p style="color:red">Se trocamos dois vetores de lugar, trocamos duas linhas do determinante, e o produto misto muda de sinal.</p>
+
+                <div class="definition-box teorema" id="teo-3-5-9">
+                    <p style="color:red"><strong>Teorema 3.5.9 (Determinantes, área e volume).</strong> Os determinantes $2 \times 2$ e $3 \times 3$ têm o seguinte significado geométrico:</p>
+                    <ol type="a">
+                        <li>O módulo de $\begin{vmatrix} u_1 & u_2 \\ v_1 & v_2 \end{vmatrix}$ é a área do paralelogramo determinado pelos vetores $\mathbf{u} = (u_1, u_2)$ e $\mathbf{v} = (v_1, v_2)$ de $\mathbb{R}^2$.</li>
+                        <li>O módulo do determinante da (3.5.5) é o volume do paralelepípedo determinado por $\mathbf{u}$, $\mathbf{v}$ e $\mathbf{w}$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> (a) Colocamos os vetores no plano $xy$ do espaço, com terceiro componente zero. O produto vetorial é $(0, 0, u_1v_2 - u_2v_1)$, e sua norma é o módulo do determinante. O resultado segue do Teorema 3.5.5.</p>
+                <p style="color:red">(b) Se $\mathbf{v}$ e $\mathbf{w}$ não são paralelos, tomamos como base o paralelogramo determinado por eles, com área $\lVert\mathbf{v}\times\mathbf{w}\rVert$. Como $\mathbf{v}\times\mathbf{w}$ é perpendicular à base, a altura é a norma da projeção de $\mathbf{u}$ sobre esse vetor. Usamos a fórmula (3.3.5) para calcular a altura e a multiplicamos pela área da base para obter o volume</p>
+                <p style="color:red">$$ \lVert\mathbf{v}\times\mathbf{w}\rVert\cdot\frac{|\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w})|}{\lVert\mathbf{v}\times\mathbf{w}\rVert} = |\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w})|. $$</p>
+                <p style="color:red">Se $\mathbf{v}$ e $\mathbf{w}$ são paralelos, tanto o volume quanto o determinante são zero.</p>
+
+                <div class="definition-box exemplo" id="ex-3-5-10">
+                    <p style="color:red"><strong>Exemplo 3.5.10 (O volume de um paralelepípedo).</strong> Calcule o volume do paralelepípedo determinado por $\mathbf{u} = (1, 2, 0)$, $\mathbf{v} = (0, 1, 3)$ e $\mathbf{w} = (2, -1, 1)$.</p>
+                    <p style="color:red"><em>Solução.</em> Expandimos o determinante pela primeira linha:</p>
+                    <p style="color:red">$$ \begin{aligned} \begin{vmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \\ 2 & -1 & 1 \end{vmatrix} &= 1(1 + 3) - 2(0 - 6) + 0 \\ &= 4 + 12 = 16. \end{aligned} $$</p>
+                    <p style="color:red">O volume é $16$.</p>
+                </div>
+
+                <p style="color:red">Vetores desenhados a partir do mesmo ponto são <em>coplanares</em> quando estão num mesmo plano. Nesse caso, o paralelepípedo fica achatado e tem volume zero.</p>
+
+                <div class="definition-box teorema" id="teo-3-5-11">
+                    <p style="color:red"><strong>Teorema 3.5.11 (Vetores coplanares).</strong> Três vetores de $\mathbb{R}^3$ com o mesmo ponto inicial são coplanares se, e somente se, o produto misto dos três é zero.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Se $\mathbf{v}$ e $\mathbf{w}$ são paralelos, podemos representá-los sobre uma mesma reta. Há um plano que contém essa reta e o vetor $\mathbf{u}$. Assim, os três vetores são coplanares. O produto misto também é zero, pois $\mathbf{v}\times\mathbf{w} = \mathbf{0}$.</p>
+                <p style="color:red">Se $\mathbf{v}$ e $\mathbf{w}$ não são paralelos, eles determinam um único plano, cuja normal é $\mathbf{v}\times\mathbf{w} \ne \mathbf{0}$. O vetor $\mathbf{u}$ está nesse plano se, e somente se, é ortogonal à normal, isto é, $\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w}) = 0$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-3-5-12">
+                    <p style="color:red"><strong>Exemplo 3.5.12 (Quatro pontos num mesmo plano).</strong> Verifique se os pontos $A(1, 1, 0)$, $B(2, 0, 1)$, $C(3, 2, -1)$ e $D(1, -2, 3)$ estão num mesmo plano. Repita com $E(2, 2, 2)$ no lugar de $D$.</p>
+                    <p style="color:red"><em>Solução.</em> Os quatro pontos estão num mesmo plano exatamente quando os três vetores que saem de $A$ são coplanares. Temos $\overrightarrow{AB} = (1, -1, 1)$, $\overrightarrow{AC} = (2, 1, -1)$ e $\overrightarrow{AD} = (0, -3, 3)$. Então</p>
+                    <p style="color:red">$$ \begin{aligned} \begin{vmatrix} 1 & -1 & 1 \\ 2 & 1 & -1 \\ 0 & -3 & 3 \end{vmatrix} &= 1(3 - 3) + 1(6 - 0) + 1(-6 - 0) \\ &= 0, \end{aligned} $$</p>
+                    <p style="color:red">e os quatro pontos são coplanares.</p>
+                    <p style="color:red">Com $E$, o terceiro vetor é $\overrightarrow{AE} = (1, 1, 2)$, e</p>
+                    <p style="color:red">$$ \begin{aligned} \begin{vmatrix} 1 & -1 & 1 \\ 2 & 1 & -1 \\ 1 & 1 & 2 \end{vmatrix} &= 1(2 + 1) + 1(4 + 1) + 1(2 - 1) \\ &= 9. \end{aligned} $$</p>
+                    <p style="color:red">O ponto $E$ não está no plano de $A$, $B$ e $C$.</p>
+                </div>
+
+                <p style="color:red">Com o produto vetorial, terminamos o estudo da geometria de $\mathbb{R}^3$. No <a href="../[3] - Espaços Vetoriais/[01] - Espaços Vetoriais Reais.html">capítulo 4</a>, partimos das propriedades das operações com vetores para definir espaços em que os vetores podem ser matrizes, polinômios ou funções.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 3.5.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="../../Listas de Exercícios/[03] - 3ª Lista de Exercícios.html">3ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[04] - A Geometria dos Sistemas Lineares.html" class="page-nav__btn page-nav__btn--prev" title="3.4 A Geometria dos Sistemas Lineares">
@@ -240,6 +415,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#produto-vetorial">Produto Vetorial</a></li>
+                    <li><a href="#definicao">Definição</a></li>
+                    <li><a href="#propriedades">Propriedades</a></li>
+                    <li><a href="#area">Direção, sentido e área</a></li>
+                    <li><a href="#produto-misto">Produto misto, volume e vetores coplanares</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

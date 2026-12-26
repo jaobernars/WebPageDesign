@@ -218,11 +218,197 @@
             <div class="prose">
 
                 <h1 id="geometria-dos-sistemas">3.4 A Geometria dos Sistemas Lineares</h1>
-                <p class="lead">Retas e planos em forma vetorial e a leitura geométrica do conjunto solução de um sistema linear.</p>
+                <p class="lead" style="color:red">Retas e planos em forma vetorial e paramétrica, e a leitura geométrica do conjunto solução de um sistema linear.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">No <a href="[03] - Ortogonalidade e Projeções.html">tópico 3.3</a>, descrevemos um plano a partir de um ponto e de um vetor perpendicular a ele. Também podemos partir desse ponto e nos deslocar em duas direções não paralelas para alcançar qualquer outro ponto do plano. Ao resolver um sistema linear consistente por eliminação gaussiana, fazemos algo parecido. Partimos de uma solução e usamos as variáveis livres como parâmetros para obter todas as outras.</p>
+                <p style="color:red">Neste tópico, escrevemos equações de retas e planos em $\mathbb{R}^n$ para interpretar geometricamente o conjunto solução de um sistema linear. Veremos que as soluções de $A\mathbf{x} = \mathbf{0}$ são os vetores ortogonais às linhas de $A$ e que as soluções de $A\mathbf{x} = \mathbf{b}$, quando existem, formam uma cópia deslocada desse conjunto.</p>
+
+                <h2 id="retas">Retas</h2>
+
+                <p style="color:red">Seja $\mathbf{x}_0$ um ponto de uma reta e seja $\mathbf{v}$ um vetor não nulo paralelo a ela. Um ponto $\mathbf{x}$ está na reta exatamente quando o vetor $\mathbf{x} - \mathbf{x}_0$ é um múltiplo de $\mathbf{v}$, isto é, quando $\mathbf{x} - \mathbf{x}_0 = t\mathbf{v}$ para algum número $t$. No plano e no espaço, essa igualdade descreve o deslocamento ao longo da reta. Em $\mathbb{R}^n$, nós a tomamos como definição de reta.</p>
+
+                <div class="definition-box" id="def-3-4-1">
+                    <p style="color:red"><strong>Definição 3.4.1 (Reta em $\mathbb{R}^n$).</strong> Sejam $\mathbf{x}_0$ e $\mathbf{v}$ vetores de $\mathbb{R}^n$, com $\mathbf{v} \ne \mathbf{0}$. A <em>reta</em> que passa por $\mathbf{x}_0$ e é paralela a $\mathbf{v}$ é o conjunto dos pontos</p>
+                    <p style="color:red">$$ \mathbf{x} = \mathbf{x}_0 + t\mathbf{v}, \qquad t \in \mathbb{R}. \tag{3.4.1} $$</p>
+                    <p style="color:red">O número $t$ é o <em>parâmetro</em>, e $\mathbf{v}$ é um <em>vetor diretor</em> da reta.</p>
+                </div>
+
+                <p style="color:red">A expressão (3.4.1) é uma <em>equação vetorial</em> da reta. Ao igualar os componentes correspondentes dos dois vetores, obtemos as <em>equações paramétricas</em>. Se $\mathbf{x}_0 = \mathbf{0}$, a reta passa pela origem e é formada pelos múltiplos de $\mathbf{v}$.</p>
+                <p style="color:red">Se conhecemos dois pontos distintos $\mathbf{x}_0$ e $\mathbf{x}_1$ da reta, podemos usar a direção $\mathbf{v} = \mathbf{x}_1 - \mathbf{x}_0$. A equação fica</p>
+                <p style="color:red">$$ \mathbf{x} = \mathbf{x}_0 + t(\mathbf{x}_1 - \mathbf{x}_0) = (1 - t)\mathbf{x}_0 + t\mathbf{x}_1. \tag{3.4.2} $$</p>
+                <p style="color:red">Com $t = 0$, estamos em $\mathbf{x}_0$ e, com $t = 1$, em $\mathbf{x}_1$. À medida que $t$ varia de $0$ a $1$, vamos de um ponto ao outro.</p>
+
+                <div class="definition-box" id="def-3-4-2">
+                    <p style="color:red"><strong>Definição 3.4.2 (Segmento de reta).</strong> O <em>segmento de reta</em> de $\mathbf{x}_0$ a $\mathbf{x}_1$ é o conjunto dos pontos $\mathbf{x} = (1 - t)\mathbf{x}_0 + t\mathbf{x}_1$, com $0 \le t \le 1$.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-3-4-3">
+                    <p style="color:red"><strong>Exemplo 3.4.3 (Uma reta por dois pontos).</strong> Encontre uma equação vetorial e equações paramétricas da reta que passa por $P(1, 2, -1)$ e $Q(3, -1, 3)$. Verifique se $R(7, -7, 11)$ e $S(5, -4, 8)$ estão na reta e calcule o ponto médio do segmento $PQ$.</p>
+                    <p style="color:red"><em>Solução.</em> A direção é $\overrightarrow{PQ} = (2, -3, 4)$. Começando em $P$, temos</p>
+                    <p style="color:red">$$ (x, y, z) = (1, 2, -1) + t(2, -3, 4), $$</p>
+                    <p style="color:red">ou seja,</p>
+                    <p style="color:red">$$ x = 1 + 2t, \quad y = 2 - 3t, \quad z = -1 + 4t. $$</p>
+                    <p style="color:red">Para $R$, a primeira equação dá $1 + 2t = 7$, ou seja, $t = 3$. Com esse valor, $y = -7$ e $z = 11$, o que confirma que $R$ está na reta. Para $S$, a primeira equação exige $t = 2$. Nesse caso, $y = -4$, mas $z = 7$ em vez de $8$. Logo, $S$ não está na reta.</p>
+                    <p style="color:red">O ponto médio corresponde a $t = \frac12$, e suas coordenadas são $\left(2, \frac12, 1\right)$.</p>
+                </div>
+
+                <p style="color:red">A equação de uma reta não é única. No exemplo, também poderíamos começar em $Q$ ou usar a direção $(-4, 6, -8)$. A reta seria a mesma, mas o valor de $t$ associado a um ponto poderia mudar.</p>
+
+                <h2 id="planos">Planos</h2>
+
+                <p style="color:red">Para descrever um plano, precisamos de um ponto e de duas direções. Se os dois vetores fossem paralelos, só poderíamos andar ao longo de uma reta.</p>
+
+                <div class="definition-box" id="def-3-4-4">
+                    <p style="color:red"><strong>Definição 3.4.4 (Plano em $\mathbb{R}^n$).</strong> Sejam $\mathbf{x}_0$, $\mathbf{v}_1$ e $\mathbf{v}_2$ vetores de $\mathbb{R}^n$, em que $\mathbf{v}_1$ e $\mathbf{v}_2$ não são paralelos. O <em>plano</em> que passa por $\mathbf{x}_0$ e é paralelo a $\mathbf{v}_1$ e $\mathbf{v}_2$ é o conjunto dos pontos</p>
+                    <p style="color:red">$$ \mathbf{x} = \mathbf{x}_0 + s\mathbf{v}_1 + t\mathbf{v}_2, \qquad s, t \in \mathbb{R}. \tag{3.4.3} $$</p>
+                </div>
+
+                <p style="color:red">Se $\mathbf{x}_0 = \mathbf{0}$, o plano passa pela origem e é formado por todas as combinações lineares de $\mathbf{v}_1$ e $\mathbf{v}_2$.</p>
+
+                <div class="definition-box exemplo" id="ex-3-4-5">
+                    <p style="color:red"><strong>Exemplo 3.4.5 (Um plano por três pontos).</strong> Encontre equações paramétricas do plano que passa por $A(1, 0, 2)$, $B(2, 1, 0)$ e $C(0, 3, 1)$. Depois, escreva a equação do plano sem os parâmetros.</p>
+                    <p style="color:red"><em>Solução.</em> As direções $\overrightarrow{AB} = (1, 1, -2)$ e $\overrightarrow{AC} = (-1, 3, -1)$ não são paralelas. Começando em $A$, obtemos</p>
+                    <p style="color:red">$$ (x, y, z) = (1, 0, 2) + s(1, 1, -2) + t(-1, 3, -1), $$</p>
+                    <p style="color:red">e as equações paramétricas são</p>
+                    <p style="color:red">$$ \begin{aligned} x &= 1 + s - t, \\ y &= s + 3t, \\ z &= 2 - 2s - t. \end{aligned} $$</p>
+                    <p style="color:red">Para eliminar os parâmetros, procuramos uma normal $\mathbf{n} = (a, b, c)$. Ela deve ser ortogonal às duas direções:</p>
+                    <p style="color:red">$$ \begin{aligned} a + b - 2c &= 0 \\ -a + 3b - c &= 0. \end{aligned} $$</p>
+                    <p style="color:red">Somando as equações, temos $4b = 3c$. Para evitar frações, escolhemos $c = 4$. Assim, $b = 3$ e, pela primeira equação, $a = 5$. Com o ponto $A$, a equação ponto-normal (3.3.3) é $5(x - 1) + 3y + 4(z - 2) = 0$, ou</p>
+                    <p style="color:red">$$ 5x + 3y + 4z = 13. $$</p>
+                    <p style="color:red">As coordenadas de $B$ e $C$ satisfazem essa equação: $10 + 3 + 0 = 13$ e $0 + 9 + 4 = 13$.</p>
+                </div>
+
+                <p style="color:red">Também podemos partir da equação de um plano e obter uma parametrização. Por exemplo, em $x + 2y - z = 4$, podemos escolher livremente os valores de $y$ e $z$. Se fizermos $y = s$ e $z = t$, obtemos $x = 4 - 2s + t$. Em forma vetorial,</p>
+                <p style="color:red">$$ (x, y, z) = (4, 0, 0) + s(-2, 1, 0) + t(1, 0, 1). $$</p>
+
+                <h2 id="sistema-homogeneo">As soluções de um sistema homogêneo</h2>
+
+                <p style="color:red">Sejam $\mathbf{r}_1, \dots, \mathbf{r}_m$ as linhas de uma matriz $A$ de tamanho $m \times n$. A equação $i$ do sistema $A\mathbf{x} = \mathbf{0}$ é</p>
+                <p style="color:red">$$ a_{i1}x_1 + a_{i2}x_2 + \cdots + a_{in}x_n = 0. $$</p>
+                <p style="color:red">O lado esquerdo é o produto escalar $\mathbf{r}_i\cdot\mathbf{x}$.</p>
+
+                <div class="definition-box teorema" id="teo-3-4-6">
+                    <p style="color:red"><strong>Teorema 3.4.6 (Soluções e linhas da matriz).</strong> Seja $A$ uma matriz $m \times n$. O conjunto solução de $A\mathbf{x} = \mathbf{0}$ é formado pelos vetores de $\mathbb{R}^n$ que são ortogonais a todas as linhas de $A$.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> O vetor $\mathbf{x}$ é solução do sistema se, e somente se, satisfaz as $m$ equações, isto é,</p>
+                <p style="color:red">$$ \mathbf{r}_1\cdot\mathbf{x} = 0, \quad \mathbf{r}_2\cdot\mathbf{x} = 0, \quad \dots, \quad \mathbf{r}_m\cdot\mathbf{x} = 0. $$</p>
+                <p style="color:red">Pela <a href="[03] - Ortogonalidade e Projeções.html#def-3-3-1">Definição 3.3.1</a>, essas igualdades dizem que $\mathbf{x}$ é ortogonal a cada uma das linhas. $\blacksquare$</p>
+
+                <p style="color:red">Em $\mathbb{R}^3$, cada linha não nula é a normal de um plano que passa pela origem. Se há linhas não nulas, o conjunto solução é a interseção desses planos.</p>
+
+                <h2 id="sistema-nao-homogeneo">As soluções de um sistema não homogêneo</h2>
+
+                <p style="color:red">Os sistemas $A\mathbf{x} = \mathbf{b}$ e $A\mathbf{x} = \mathbf{0}$ têm a mesma matriz de coeficientes. Se conhecemos uma solução do primeiro, obtemos todas as outras a partir das soluções do segundo.</p>
+
+                <div class="definition-box teorema" id="teo-3-4-7">
+                    <p style="color:red"><strong>Teorema 3.4.7 (Solução geral de $A\mathbf{x} = \mathbf{b}$).</strong> Seja $\mathbf{x}_0$ uma solução de $A\mathbf{x} = \mathbf{b}$. As soluções desse sistema são exatamente os vetores</p>
+                    <p style="color:red">$$ \mathbf{x} = \mathbf{x}_0 + \mathbf{w}, \tag{3.4.4} $$</p>
+                    <p style="color:red">em que $\mathbf{w}$ é uma solução de $A\mathbf{x} = \mathbf{0}$.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Se $A\mathbf{w} = \mathbf{0}$, então</p>
+                <p style="color:red">$$ A(\mathbf{x}_0 + \mathbf{w}) = A\mathbf{x}_0 + A\mathbf{w} = \mathbf{b} + \mathbf{0} = \mathbf{b}, $$</p>
+                <p style="color:red">e $\mathbf{x}_0 + \mathbf{w}$ é solução de $A\mathbf{x} = \mathbf{b}$.</p>
+                <p style="color:red">Reciprocamente, seja $\mathbf{x}$ uma solução qualquer de $A\mathbf{x} = \mathbf{b}$. Definimos $\mathbf{w} = \mathbf{x} - \mathbf{x}_0$, de modo que $\mathbf{x} = \mathbf{x}_0 + \mathbf{w}$. Além disso,</p>
+                <p style="color:red">$$ A\mathbf{w} = A\mathbf{x} - A\mathbf{x}_0 = \mathbf{b} - \mathbf{b} = \mathbf{0}. \qquad \blacksquare $$</p>
+
+                <p style="color:red">Somar $\mathbf{x}_0$ a cada vetor de um conjunto é transladar esse conjunto. Pelo teorema, o conjunto solução de $A\mathbf{x} = \mathbf{b}$, quando não vazio, é uma translação do conjunto solução de $A\mathbf{x} = \mathbf{0}$. A <a href="#fig-3-4-1">Figura 3.4.1</a> mostra o caso de uma equação com duas incógnitas.</p>
+
+                <figure class="lecture-figure" id="fig-3-4-1">
+                    <svg viewBox="0 0 640 310" role="img" aria-label="Duas retas paralelas, x + 2y = 0, que passa pela origem, e x + 2y = 4. O vetor x0 vai da origem ao ponto (2, 1) da segunda reta, o vetor w vai ao ponto (-2, 1) da primeira, e a soma x0 + w termina no ponto (0, 2) da segunda reta">
+<defs><marker id="seta-3-4-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="63.2" y1="205" x2="614.2" y2="205" class="fig-axis" marker-end="url(#seta-3-4-1)"/>
+<line x1="330" y1="297.8" x2="330" y2="19.4" class="fig-axis" marker-end="url(#seta-3-4-1)"/>
+<text x="614.2" y="223" text-anchor="middle" class="fig-label fig-it">x</text>
+<text x="340" y="27.4" class="fig-label fig-it">y</text>
+<line x1="98" y1="89" x2="504" y2="292" class="fig-guide"/>
+<line x1="214" y1="31" x2="596.8" y2="222.4" class="fig-curve"/>
+<line x1="446" y1="147" x2="330" y2="89" class="fig-axis fig-dashed"/>
+<line x1="214" y1="147" x2="330" y2="89" class="fig-axis fig-dashed"/>
+<line x1="330" y1="205" x2="446" y2="147" class="fig-axis" marker-end="url(#seta-3-4-1)"/>
+<line x1="330" y1="205" x2="214" y2="147" class="fig-axis" marker-end="url(#seta-3-4-1)"/>
+<line x1="330" y1="205" x2="330" y2="89" class="fig-axis" marker-end="url(#seta-3-4-1)"/>
+<circle cx="330" cy="89" r="3.5" class="fig-arrowhead"/>
+<circle cx="446" cy="147" r="3.5" class="fig-arrowhead"/>
+<text font-weight="700" x="402.5" y="184.1" class="fig-label">x<tspan dy="4" font-size="10">0</tspan></text>
+<text font-weight="700" x="263.3" y="184.1" text-anchor="end" class="fig-label">w</text>
+<text font-weight="700" x="337" y="79.7" class="fig-label">x<tspan dy="4" font-size="10">0</tspan><tspan dy="-4"> + w</tspan></text>
+<text x="98" y="77.4" text-anchor="middle" class="fig-label">x + 2y = 0</text>
+<text x="509.8" y="161.5" class="fig-label">x + 2y = 4</text>
+</svg>
+                    <figcaption><strong>Figura 3.4.1.</strong> As retas $x + 2y = 0$ e $x + 2y = 4$. Cada solução da segunda equação é a soma de $\mathbf{x}_0 = (2, 1)$ com um vetor $\mathbf{w}$ da primeira reta. Na figura, $\mathbf{w} = (-2, 1)$ e $\mathbf{x}_0 + \mathbf{w} = (0, 2)$.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-3-4-8">
+                    <p style="color:red"><strong>Exemplo 3.4.8 (Uma solução particular mais as soluções do homogêneo).</strong> Resolva o sistema e escreva a solução geral na forma (3.4.4).</p>
+                    <p style="color:red">$$ \begin{aligned} x_1 + x_2 - x_3 &= 2 \\ 2x_1 + 3x_2 + x_3 &= 7 \end{aligned} $$</p>
+                    <p style="color:red"><em>Solução.</em> Aplicamos $L_2 \leftarrow L_2 - 2L_1$ e depois $L_1 \leftarrow L_1 - L_2$ à matriz aumentada:</p>
+                    <p style="color:red">$$ \begin{aligned} &\left[\begin{array}{ccc|c} 1 & 1 & -1 & 2 \\ 2 & 3 & 1 & 7 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 & 1 & -1 & 2 \\ 0 & 1 & 3 & 3 \end{array}\right] \\ &\longrightarrow \left[\begin{array}{ccc|c} 1 & 0 & -4 & -1 \\ 0 & 1 & 3 & 3 \end{array}\right]. \end{aligned} $$</p>
+                    <p style="color:red">A variável $x_3$ é livre. Com $x_3 = t$, temos $x_1 = -1 + 4t$ e $x_2 = 3 - 3t$, ou</p>
+                    <p style="color:red">$$ (x_1, x_2, x_3) = \underbrace{(-1, 3, 0)}_{\mathbf{x}_0} + \underbrace{t(4, -3, 1)}_{\mathbf{w}}. $$</p>
+                    <p style="color:red">O conjunto solução é a reta que passa por $(-1, 3, 0)$ e tem vetor diretor $(4, -3, 1)$. Esse vetor é ortogonal às duas linhas da matriz, pois $4 - 3 - 1 = 0$ e $8 - 9 + 1 = 0$. Quando o parâmetro percorre os números reais, $\mathbf{w}$ percorre todos os múltiplos desse vetor, que são exatamente as soluções do sistema homogêneo.</p>
+                    <p style="color:red">Com $t = 1$, obtemos a solução $(3, 0, 1)$, que também poderia ser usada como $\mathbf{x}_0$. A reta seria a mesma.</p>
+                </div>
+
+                <h2 id="tres-planos">Três planos no espaço</h2>
+
+                <p style="color:red">Num sistema com três incógnitas, cada equação com algum coeficiente não nulo representa um plano. Se todas as equações são desse tipo, resolver o sistema é encontrar os pontos comuns a esses planos. No exemplo a seguir, mantemos dois planos fixos e mudamos o terceiro.</p>
+
+                <div class="definition-box exemplo" id="ex-3-4-9">
+                    <p style="color:red"><strong>Exemplo 3.4.9 (Um ponto, uma reta ou nenhum ponto).</strong> Descreva a interseção dos planos $x + y + z = 2$ e $x - y + z = 0$ com o plano (a) $x - z = 1$; (b) $x + z = 1$; (c) $x + z = 0$.</p>
+                    <p style="color:red"><em>Solução.</em> Em todos os casos, começamos com $L_2 \leftarrow L_2 - L_1$ e $L_3 \leftarrow L_3 - L_1$. Depois, fazemos $L_3 \leftarrow L_3 - \frac12L_2$.</p>
+                    <p style="color:red">(a) Obtemos</p>
+                    <p style="color:red">$$ \begin{aligned} &\left[\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\ 1 & -1 & 1 & 0 \\ 1 & 0 & -1 & 1 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\ 0 & -2 & 0 & -2 \\ 0 & -1 & -2 & -1 \end{array}\right] \\ &\longrightarrow \left[\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\ 0 & -2 & 0 & -2 \\ 0 & 0 & -2 & 0 \end{array}\right]. \end{aligned} $$</p>
+                    <p style="color:red">Logo, $z = 0$, $y = 1$ e $x = 1$. Os três planos se cortam só no ponto $(1, 1, 0)$.</p>
+                    <p style="color:red">(b) e (c) O terceiro plano é $x + z = c$, com $c = 1$ em (b) e $c = 0$ em (c). As mesmas operações dão</p>
+                    <p style="color:red">$$ \begin{aligned} &\left[\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\ 1 & -1 & 1 & 0 \\ 1 & 0 & 1 & c \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\ 0 & -2 & 0 & -2 \\ 0 & -1 & 0 & c - 2 \end{array}\right] \\ &\longrightarrow \left[\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\ 0 & -2 & 0 & -2 \\ 0 & 0 & 0 & c - 1 \end{array}\right]. \end{aligned} $$</p>
+                    <p style="color:red">Se $c = 1$, a última linha é nula. A terceira variável é livre e, ao escrever $z = t$, obtemos $y = 1$ e $x = 1 - t$. A interseção é a reta $(1, 1, 0) + t(-1, 0, 1)$.</p>
+                    <p style="color:red">Se $c = 0$, a última linha dá $0 = -1$, de modo que o sistema não tem solução. Cada par de planos se corta em uma reta, e as três retas são paralelas entre si.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-3-4-2">
+                    <svg viewBox="0 0 640 280" role="img" aria-label="Três painéis com três planos. Em (a), os planos têm um único ponto comum. Em (b), cortam-se ao longo de uma mesma reta. Em (c), cortam-se dois a dois em três retas paralelas, sem ponto comum">
+<path d="M54.8,104.5 L72.2,85.9 L169.8,33.7 L165.2,45.4 L31.9,187.7 L19.1,194.5 Z" class="fig-band"/>
+<path d="M54.8,104.5 L72.2,85.9 L169.8,33.7 L165.2,45.4 L31.9,187.7 L19.1,194.5 Z" class="fig-guide"/>
+<path d="M130.2,81.1 L205.5,149 L185.3,199.9 L89.8,182.9 L14.5,115 L34.7,64.1 Z" class="fig-band"/>
+<path d="M130.2,81.1 L205.5,149 L185.3,199.9 L89.8,182.9 L14.5,115 L34.7,64.1 Z" class="fig-guide"/>
+<path d="M165.2,56.8 L197.8,214.3 L47.1,226.7 L14.5,69.3 Z" class="fig-band"/>
+<path d="M165.2,56.8 L197.8,214.3 L47.1,226.7 L14.5,69.3 Z" class="fig-axis"/>
+<circle cx="73.3" cy="125.4" r="4.5" class="fig-arrowhead"/>
+<text x="110" y="268" text-anchor="middle" class="fig-label">(a) um ponto</text>
+<path d="M264.8,104.5 L282.2,85.9 L379.8,33.7 L375.2,45.4 L241.9,187.7 L229.1,194.5 Z" class="fig-band"/>
+<path d="M264.8,104.5 L282.2,85.9 L379.8,33.7 L375.2,45.4 L241.9,187.7 L229.1,194.5 Z" class="fig-guide"/>
+<path d="M340.2,81.1 L415.5,149 L395.3,199.9 L299.8,182.9 L224.5,115 L244.7,64.1 Z" class="fig-band"/>
+<path d="M340.2,81.1 L415.5,149 L395.3,199.9 L299.8,182.9 L224.5,115 L244.7,64.1 Z" class="fig-guide"/>
+<path d="M257.1,78.4 L407.8,65.9 L375.2,148.1 L224.5,160.6 Z" class="fig-band"/>
+<path d="M257.1,78.4 L407.8,65.9 L375.2,148.1 L224.5,160.6 Z" class="fig-axis"/>
+<line x1="270.8" y1="156.8" x2="303.4" y2="74.5" class="fig-curve"/>
+<text x="320" y="268" text-anchor="middle" class="fig-label">(b) uma reta</text>
+<path d="M474.8,104.5 L492.2,85.9 L589.8,33.7 L585.2,45.4 L451.9,187.7 L439.1,194.5 Z" class="fig-band"/>
+<path d="M474.8,104.5 L492.2,85.9 L589.8,33.7 L585.2,45.4 L451.9,187.7 L439.1,194.5 Z" class="fig-guide"/>
+<path d="M550.2,81.1 L625.5,149 L605.3,199.9 L509.8,182.9 L434.5,115 L454.7,64.1 Z" class="fig-band"/>
+<path d="M550.2,81.1 L625.5,149 L605.3,199.9 L509.8,182.9 L434.5,115 L454.7,64.1 Z" class="fig-guide"/>
+<path d="M625.5,74.9 L585.2,176.7 L434.5,189.1 L474.8,87.3 Z" class="fig-band"/>
+<path d="M625.5,74.9 L585.2,176.7 L434.5,189.1 L474.8,87.3 Z" class="fig-axis"/>
+<line x1="480.8" y1="156.8" x2="513.4" y2="74.5" class="fig-curve"/>
+<line x1="451.9" y1="187.7" x2="492.2" y2="85.9" class="fig-curve"/>
+<line x1="509.8" y1="182.9" x2="550.2" y2="81.1" class="fig-curve"/>
+<text x="530" y="268" text-anchor="middle" class="fig-label">(c) nenhum ponto</text>
+</svg>
+                    <div class="plot3d" id="p3d-3-4-2" aria-label="Os três planos do Exemplo 3.4.9 em três casos: com um ponto comum, com uma reta comum e sem ponto comum"></div>
+                    <figcaption><strong>Figura 3.4.2.</strong> Os três casos do Exemplo 3.4.9. Em (a), os três planos têm um único ponto em comum. Em (b), têm uma reta em comum. Em (c), cortam-se dois a dois em retas paralelas, e não há ponto comum aos três. Escolha o caso nos botões e arraste para girar.</figcaption>
+                </figure>
+
+                <p style="color:red">Há outras posições possíveis. Dois dos planos podem ser paralelos e distintos, e nesse caso não há ponto comum. Também pode haver planos coincidentes, quando uma equação é múltipla da outra.</p>
+                <p style="color:red">Em $\mathbb{R}^3$, o número de variáveis livres determina a forma do conjunto solução de um sistema consistente. Sem variáveis livres, temos um único ponto. Com uma variável livre, temos uma reta e, com duas, um plano. Se as três forem livres, qualquer ponto do espaço é solução. Na matriz aumentada em forma escalonada, cada linha não nula corresponde a uma variável líder. Pelo <a href="../[0] - Sistemas Lineares e Matrizes/[02] - Eliminação Gaussiana.html#teo-1-2-8">Teorema 1.2.8</a>, um sistema homogêneo com $n$ incógnitas tem $n - r$ variáveis livres se a forma escalonada reduzida da matriz aumentada tem $r$ linhas não nulas.</p>
+                <p style="color:red">No <a href="../[3] - Espaços Vetoriais/[02] - Subespaços.html">tópico 4.2</a>, veremos que o conjunto solução de $A\mathbf{x} = \mathbf{0}$ é um subespaço de $\mathbb{R}^n$. No <a href="../[4] - Posto e Transformações Matriciais/[01] - Espaço Linha, Espaço Coluna e Espaço Nulo.html">tópico 5.1</a>, voltaremos à relação entre esse conjunto e as linhas de $A$. No próximo tópico, definimos o produto vetorial, com o qual encontramos a normal de um plano sem resolver um sistema.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 3.4.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="[05] - Produto Vetorial.html">3.5 Produto Vetorial</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[03] - Ortogonalidade e Projeções.html" class="page-nav__btn page-nav__btn--prev" title="3.3 Ortogonalidade e Projeções">
@@ -240,6 +426,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#geometria-dos-sistemas">A Geometria dos Sistemas Lineares</a></li>
+                    <li><a href="#retas">Retas</a></li>
+                    <li><a href="#planos">Planos</a></li>
+                    <li><a href="#sistema-homogeneo">As soluções de um sistema homogêneo</a></li>
+                    <li><a href="#sistema-nao-homogeneo">As soluções de um sistema não homogêneo</a></li>
+                    <li><a href="#tres-planos">Três planos no espaço</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
@@ -274,7 +465,30 @@
         </div>
     </div>
 
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="../../../../../../assets/js/class-lecture.js"></script>
+    <script src="../../al100-3d.js"></script>
+    <script>
+        // Figura 3.4.2: três planos, nos três casos do Exemplo 3.4.9
+        (function () {
+            var D = AL100_3D, a = 2.6;
+            var cena = function (n, d, comum) {
+                return function (cor) {
+                    return D.plano([1, 1, 1], 2, a, cor.guia, 0.35).concat(D.plano([1, -1, 1], 0, a, cor.guia, 0.35),
+                        D.plano(n, d, a, cor.forte, 0.3), comum(cor));
+                };
+            };
+            // reta (p, y, q) com p + q = s, dentro do cubo
+            var reta = function (y, s, cor, largura) { return D.curva([[a, y, s - a], [s - a, y, a]], cor, largura); };
+            D.montarCasos('p3d-3-4-2', [
+                { nome: '(a) Um ponto', tracos: cena([1, 0, -1], 1, function (cor) { return [D.ponto([1, 1, 0], cor.forte, 7)]; }) },
+                { nome: '(b) Uma reta', tracos: cena([1, 0, 1], 1, function (cor) { return [reta(1, 1, cor.forte, 9)]; }) },
+                { nome: '(c) Nenhum ponto', tracos: cena([1, 0, 1], 0, function (cor) {
+                    return [reta(1, 1, cor.forte, 6), reta(2, 0, cor.forte, 6), reta(0, 0, cor.forte, 6)];
+                }) }
+            ], { alcance: a, camera: { x: -1.93, y: 0.52, z: 0.65 } });
+        })();
+    </script>
 </body>
 
 </html>

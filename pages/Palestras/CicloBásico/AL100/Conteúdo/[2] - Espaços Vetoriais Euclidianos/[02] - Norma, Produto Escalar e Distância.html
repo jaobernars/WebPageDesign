@@ -218,11 +218,204 @@
             <div class="prose">
 
                 <h1 id="produto-escalar">3.2 Norma, Produto Escalar e Distância</h1>
-                <p class="lead">Comprimento, distância e ângulo no Rⁿ a partir do produto escalar, com as desigualdades de Cauchy-Schwarz e triangular.</p>
+                <p class="lead" style="color:red">Comprimento, produto escalar, distância e ângulo no Rⁿ, com as desigualdades de Cauchy-Schwarz e triangular.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p style="color:red">No <a href="[01] - Vetores no Plano, no Espaço e em Rⁿ.html">tópico 3.1</a>, aprendemos a somar vetores e a multiplicá-los por escalares. Agora vamos calcular o comprimento de um vetor, a distância entre dois pontos e o ângulo entre dois vetores. No plano e no espaço, a geometria dá essas medidas em função dos componentes. As mesmas fórmulas servem de definição no $\mathbb{R}^n$.</p>
+                <p style="color:red">Para definir o ângulo entre dois vetores não nulos, precisamos que o valor calculado para o cosseno esteja entre $-1$ e $1$. A desigualdade de Cauchy-Schwarz garante isso.</p>
+
+                <h2 id="norma">A norma de um vetor</h2>
+
+                <p style="color:red">No plano, se os dois componentes de $\mathbf{v} = (v_1, v_2)$ são diferentes de zero, a seta que representa o vetor é a hipotenusa de um triângulo retângulo com catetos de comprimentos $|v_1|$ e $|v_2|$. Pelo teorema de Pitágoras, o comprimento do vetor é $\sqrt{v_1^2 + v_2^2}$. A fórmula também vale quando um ou ambos os componentes são zero. No espaço, calculamos primeiro o comprimento da projeção do vetor no plano horizontal. Depois, aplicamos o teorema de Pitágoras a esse comprimento e ao módulo do terceiro componente e obtemos $\sqrt{v_1^2 + v_2^2 + v_3^2}$.</p>
+
+                <div class="definition-box" id="def-3-2-1">
+                    <p style="color:red"><strong>Definição 3.2.1 (Norma).</strong> A <em>norma</em> (ou comprimento) de $\mathbf{v} = (v_1, v_2, \dots, v_n)$ é</p>
+                    <p style="color:red">$$ \lVert\mathbf{v}\rVert = \sqrt{v_1^2 + v_2^2 + \cdots + v_n^2}. \tag{3.2.1} $$</p>
+                </div>
+
+                <div class="definition-box teorema" id="teo-3-2-2">
+                    <p style="color:red"><strong>Teorema 3.2.2 (Propriedades da norma).</strong> Se $\mathbf{v}$ é um vetor de $\mathbb{R}^n$ e $k$ é um escalar, então:</p>
+                    <ol type="a">
+                        <li>$\lVert\mathbf{v}\rVert \ge 0$;</li>
+                        <li>$\lVert\mathbf{v}\rVert = 0$ se, e somente se, $\mathbf{v} = \mathbf{0}$;</li>
+                        <li>$\lVert k\mathbf{v}\rVert = |k|\,\lVert\mathbf{v}\rVert$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> O item (a) vale porque uma raiz quadrada nunca é negativa. Para provar (b), basta observar que uma soma de quadrados de números reais é zero se, e somente se, todos esses números são zero. Para (c), colocamos $k^2$ em evidência:</p>
+                <p style="color:red">$$ \begin{aligned} \lVert k\mathbf{v}\rVert &= \sqrt{k^2v_1^2 + \cdots + k^2v_n^2} \\ &= \sqrt{k^2}\,\sqrt{v_1^2 + \cdots + v_n^2} = |k|\,\lVert\mathbf{v}\rVert. \qquad \blacksquare \end{aligned} $$</p>
+
+                <p style="color:red">Um vetor de norma $1$ é chamado de <em>unitário</em>. Se $\mathbf{v} \ne \mathbf{0}$, o vetor</p>
+                <p style="color:red">$$ \mathbf{u} = \frac{1}{\lVert\mathbf{v}\rVert}\,\mathbf{v} \tag{3.2.2} $$</p>
+                <p style="color:red">é unitário e tem a mesma direção e o mesmo sentido de $\mathbf{v}$. De fato, pelo item (c), $\lVert\mathbf{u}\rVert = \frac{1}{\lVert\mathbf{v}\rVert}\lVert\mathbf{v}\rVert = 1$. Para <em>normalizar</em> $\mathbf{v}$, basta dividir o vetor pela própria norma.</p>
+                <p style="color:red">Cada um dos <em>vetores unitários canônicos</em> de $\mathbb{R}^n$ tem um componente igual a $1$ e os demais iguais a zero. A posição do $1$ dá o índice do vetor: $\mathbf{e}_1 = (1, 0, \dots, 0)$, $\mathbf{e}_2 = (0, 1, \dots, 0)$, …, $\mathbf{e}_n = (0, 0, \dots, 1)$. No plano, eles também são chamados de $\mathbf{i}$ e $\mathbf{j}$ e, no espaço, de $\mathbf{i}$, $\mathbf{j}$ e $\mathbf{k}$. Todo vetor é uma combinação linear deles, e os coeficientes são os próprios componentes:</p>
+                <p style="color:red">$$ \mathbf{v} = v_1\mathbf{e}_1 + v_2\mathbf{e}_2 + \cdots + v_n\mathbf{e}_n. \tag{3.2.3} $$</p>
+
+                <h2 id="distancia">Distância entre dois pontos</h2>
+
+                <p style="color:red">A distância entre dois pontos do plano ou do espaço é o comprimento do vetor que vai de um ao outro. Pela equação (3.1.1), obtemos os componentes desse vetor subtraindo as coordenadas do ponto inicial das coordenadas do ponto final.</p>
+
+                <div class="definition-box" id="def-3-2-3">
+                    <p style="color:red"><strong>Definição 3.2.3 (Distância).</strong> A <em>distância</em> entre os pontos $\mathbf{u}$ e $\mathbf{v}$ de $\mathbb{R}^n$ é</p>
+                    <p style="color:red">$$ \begin{aligned} d(\mathbf{u}, \mathbf{v}) &= \lVert\mathbf{u} - \mathbf{v}\rVert \\ &= \sqrt{(u_1 - v_1)^2 + \cdots + (u_n - v_n)^2}. \end{aligned} $$</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-3-2-4">
+                    <p style="color:red"><strong>Exemplo 3.2.4 (Norma e distância em $\mathbb{R}^4$).</strong> Sejam $\mathbf{u} = (1, 2, -2, 4)$ e $\mathbf{v} = (2, 1, -1, 3)$. Calcule $\lVert\mathbf{u}\rVert$, o vetor unitário de mesma direção e sentido de $\mathbf{u}$ e a distância $d(\mathbf{u}, \mathbf{v})$.</p>
+                    <p style="color:red"><em>Solução.</em> A norma é</p>
+                    <p style="color:red">$$ \lVert\mathbf{u}\rVert = \sqrt{1 + 4 + 4 + 16} = \sqrt{25} = 5. $$</p>
+                    <p style="color:red">Normalizando, obtemos o vetor unitário $\frac15\mathbf{u} = \left(\frac15, \frac25, -\frac25, \frac45\right)$. Para a distância, calculamos primeiro a diferença:</p>
+                    <p style="color:red">$$ \mathbf{u} - \mathbf{v} = (-1, 1, -1, 1). $$</p>
+                    <p style="color:red">Então $d(\mathbf{u}, \mathbf{v}) = \sqrt{1 + 1 + 1 + 1} = 2$.</p>
+                </div>
+
+                <h2 id="o-produto-escalar">O produto escalar</h2>
+
+                <p style="color:red">No plano ou no espaço, desenhamos os vetores não nulos $\mathbf{u}$ e $\mathbf{v}$ a partir de um mesmo ponto. O <em>ângulo</em> entre eles é a medida $\theta$ da abertura entre as duas setas, com $0 \le \theta \le \pi$. O produto escalar é o número</p>
+                <p style="color:red">$$ \mathbf{u}\cdot\mathbf{v} = \lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert\cos\theta. \tag{3.2.4} $$</p>
+                <p style="color:red">Se um dos vetores é nulo, o produto escalar é zero.</p>
+                <p style="color:red">Para calcular o produto escalar sem conhecer o ângulo, vamos escrever a fórmula (3.2.4) em termos dos componentes. Suponha que $\mathbf{u}$ e $\mathbf{v}$ sejam não nulos e não paralelos. O vetor $\mathbf{v} - \mathbf{u}$ vai da ponta da primeira seta à ponta da segunda e completa o triângulo. Pela lei dos cossenos,</p>
+                <p style="color:red">$$ \lVert\mathbf{v} - \mathbf{u}\rVert^2 = \lVert\mathbf{u}\rVert^2 + \lVert\mathbf{v}\rVert^2 - 2\lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert\cos\theta. $$</p>
+                <p style="color:red">A igualdade também vale para vetores paralelos não nulos. Se eles têm o mesmo sentido, então $\cos\theta = 1$ e $\lVert\mathbf{v} - \mathbf{u}\rVert = \big|\lVert\mathbf{v}\rVert - \lVert\mathbf{u}\rVert\big|$. Se têm sentidos opostos, então $\cos\theta = -1$ e $\lVert\mathbf{v} - \mathbf{u}\rVert = \lVert\mathbf{v}\rVert + \lVert\mathbf{u}\rVert$. Nos dois casos, elevamos ao quadrado e obtemos a fórmula acima. Pela equação (3.2.4), o último termo da lei dos cossenos é $-2\,\mathbf{u}\cdot\mathbf{v}$. Isolando o produto escalar, obtemos</p>
+                <p style="color:red">$$ \mathbf{u}\cdot\mathbf{v} = \tfrac12\left(\lVert\mathbf{u}\rVert^2 + \lVert\mathbf{v}\rVert^2 - \lVert\mathbf{v} - \mathbf{u}\rVert^2\right). $$</p>
+                <p style="color:red">Cada componente contribui para o lado direito com $\frac12\left[u_i^2 + v_i^2 - (v_i - u_i)^2\right] = u_iv_i$. No espaço, portanto, $\mathbf{u}\cdot\mathbf{v} = u_1v_1 + u_2v_2 + u_3v_3$. Se um dos vetores é nulo, a fórmula também vale, porque os dois lados são zero. Essa expressão não usa o ângulo e pode ser estendida a qualquer $n$.</p>
+
+                <div class="definition-box" id="def-3-2-5">
+                    <p style="color:red"><strong>Definição 3.2.5 (Produto escalar).</strong> O <em>produto escalar</em> (ou produto interno euclidiano) dos vetores $\mathbf{u}$ e $\mathbf{v}$ de $\mathbb{R}^n$ é o número</p>
+                    <p style="color:red">$$ \mathbf{u}\cdot\mathbf{v} = u_1v_1 + u_2v_2 + \cdots + u_nv_n. \tag{3.2.5} $$</p>
+                </div>
+
+                <p style="color:red">Com $\mathbf{u} = \mathbf{v}$, o produto escalar é a soma dos quadrados dos componentes. Portanto,</p>
+                <p style="color:red">$$ \mathbf{v}\cdot\mathbf{v} = \lVert\mathbf{v}\rVert^2. \tag{3.2.6} $$</p>
+
+                <div class="definition-box teorema" id="teo-3-2-6">
+                    <p style="color:red"><strong>Teorema 3.2.6 (Propriedades do produto escalar).</strong> Se $\mathbf{u}$, $\mathbf{v}$ e $\mathbf{w}$ são vetores de $\mathbb{R}^n$ e $k$ é um escalar, então:</p>
+                    <ol type="a">
+                        <li>$\mathbf{u}\cdot\mathbf{v} = \mathbf{v}\cdot\mathbf{u}$;</li>
+                        <li>$\mathbf{u}\cdot(\mathbf{v} + \mathbf{w}) = \mathbf{u}\cdot\mathbf{v} + \mathbf{u}\cdot\mathbf{w}$;</li>
+                        <li>$k(\mathbf{u}\cdot\mathbf{v}) = (k\mathbf{u})\cdot\mathbf{v}$;</li>
+                        <li>$\mathbf{v}\cdot\mathbf{v} \ge 0$, e $\mathbf{v}\cdot\mathbf{v} = 0$ se, e somente se, $\mathbf{v} = \mathbf{0}$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Ideia.</em> Os itens (a), (b) e (c) são propriedades dos números reais aplicadas a cada parcela da soma (3.2.5). No item (b), por exemplo, usamos $u_i(v_i + w_i) = u_iv_i + u_iw_i$. Como $\mathbf{v}\cdot\mathbf{v} = \lVert\mathbf{v}\rVert^2$, o item (d) decorre dos itens (a) e (b) do Teorema 3.2.2.</p>
+                <p style="color:red">Para calcular o quadrado da norma de uma soma, aplicamos a propriedade distributiva ao produto escalar. A simetria do produto escalar explica o fator 2 na expressão a seguir, pois os dois termos mistos são iguais.</p>
+                <p style="color:red">$$ \begin{aligned} \lVert\mathbf{u} + \mathbf{v}\rVert^2 &= (\mathbf{u} + \mathbf{v})\cdot(\mathbf{u} + \mathbf{v}) \\ &= \lVert\mathbf{u}\rVert^2 + 2\,\mathbf{u}\cdot\mathbf{v} + \lVert\mathbf{v}\rVert^2. \end{aligned} \tag{3.2.7} $$</p>
+
+                <div class="definition-box exemplo" id="ex-3-2-7">
+                    <p style="color:red"><strong>Exemplo 3.2.7 (O ângulo entre duas diagonais de um cubo).</strong> Calcule o ângulo agudo entre duas diagonais internas de um cubo.</p>
+                    <p style="color:red"><em>Solução.</em> Como o ângulo não depende do tamanho do cubo, podemos escolher um cubo de aresta $1$. Colocamos um vértice na origem e as três arestas que partem dele sobre os eixos coordenados. Uma diagonal vai de $(0, 0, 0)$ a $(1, 1, 1)$, e outra vai de $(0, 0, 1)$ a $(1, 1, 0)$. Elas têm as direções dos vetores</p>
+                    <p style="color:red">$$ \mathbf{d}_1 = (1, 1, 1), \quad \mathbf{d}_2 = (1, 1, -1). $$</p>
+                    <p style="color:red">Temos $\mathbf{d}_1\cdot\mathbf{d}_2 = 1 + 1 - 1 = 1$ e $\lVert\mathbf{d}_1\rVert = \lVert\mathbf{d}_2\rVert = \sqrt3$. Pela (3.2.4),</p>
+                    <p style="color:red">$$ \cos\theta = \frac{\mathbf{d}_1\cdot\mathbf{d}_2}{\lVert\mathbf{d}_1\rVert\,\lVert\mathbf{d}_2\rVert} = \frac13, $$</p>
+                    <p style="color:red">e $\theta \approx 70{,}5^\circ$. Pela simetria do cubo, o resultado é o mesmo para qualquer outro par de diagonais internas.</p>
+                </div>
+
+                <h2 id="cauchy-schwarz">A desigualdade de Cauchy-Schwarz</h2>
+
+                <p style="color:red">Para dois vetores não nulos do plano ou do espaço, a equação (3.2.4) mostra que $|\mathbf{u}\cdot\mathbf{v}| \le \lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert$, pois $|\cos\theta| \le 1$. Se um dos vetores é nulo, os dois lados da desigualdade são zero. Como ainda não definimos o ângulo em $\mathbb{R}^n$, vamos demonstrar a desigualdade usando apenas as propriedades algébricas do produto escalar e da norma.</p>
+
+                <div class="definition-box teorema" id="teo-3-2-8">
+                    <p style="color:red"><strong>Teorema 3.2.8 (Desigualdade de Cauchy-Schwarz).</strong> Se $\mathbf{u}$ e $\mathbf{v}$ são vetores de $\mathbb{R}^n$, então</p>
+                    <p style="color:red">$$ |\mathbf{u}\cdot\mathbf{v}| \le \lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert. \tag{3.2.8} $$</p>
+                    <p style="color:red">A igualdade ocorre se, e somente se, um dos vetores é múltiplo escalar do outro.</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Se $\mathbf{v} = \mathbf{0}$, os dois lados são zero, e $\mathbf{v} = 0\mathbf{u}$. Suponha agora que $\mathbf{v} \ne \mathbf{0}$. Para todo número real $t$, o quadrado da norma de $\mathbf{u} - t\mathbf{v}$ é não negativo. Pela equação (3.2.7), com $-t\mathbf{v}$ no lugar de $\mathbf{v}$,</p>
+                <p style="color:red">$$ \begin{aligned} 0 &\le \lVert\mathbf{u} - t\mathbf{v}\rVert^2 \\ &= \lVert\mathbf{u}\rVert^2 - 2t\,\mathbf{u}\cdot\mathbf{v} + t^2\lVert\mathbf{v}\rVert^2. \end{aligned} $$</p>
+                <p style="color:red">O lado direito é um polinômio do segundo grau em $t$ com coeficiente quadrático positivo. A parábola tem concavidade para cima e atinge o mínimo no vértice, em</p>
+                <p style="color:red">$$ t = \frac{\mathbf{u}\cdot\mathbf{v}}{\lVert\mathbf{v}\rVert^2}. $$</p>
+                <p style="color:red">Com esse $t$, a desigualdade fica</p>
+                <p style="color:red">$$ 0 \le \lVert\mathbf{u}\rVert^2 - \frac{(\mathbf{u}\cdot\mathbf{v})^2}{\lVert\mathbf{v}\rVert^2}. $$</p>
+                <p style="color:red">Logo, $(\mathbf{u}\cdot\mathbf{v})^2 \le \lVert\mathbf{u}\rVert^2\,\lVert\mathbf{v}\rVert^2$. Tirando a raiz quadrada dos dois lados, obtemos a (3.2.8).</p>
+                <p style="color:red">Falta o caso de igualdade. Se ela ocorre em (3.2.8), o valor mínimo do polinômio é zero. Portanto, $\lVert\mathbf{u} - t\mathbf{v}\rVert = 0$ para o $t$ escolhido. Pelo Teorema 3.2.2(b), $\mathbf{u} = t\mathbf{v}$. Reciprocamente, se $\mathbf{u} = k\mathbf{v}$, os dois lados da (3.2.8) são iguais a $|k|\,\lVert\mathbf{v}\rVert^2$. O caso $\mathbf{v} = k\mathbf{u}$ é análogo. $\blacksquare$</p>
+
+                <p style="color:red">Se ambos os vetores são não nulos, o produto das normas é positivo. Podemos então dividir os dois lados de (3.2.8) por $\lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert$ e obter</p>
+                <p style="color:red">$$ -1 \le \frac{\mathbf{u}\cdot\mathbf{v}}{\lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert} \le 1. $$</p>
+                <p style="color:red">Cada número entre $-1$ e $1$ é o cosseno de um único ângulo entre $0$ e $\pi$. Agora podemos definir o ângulo em $\mathbb{R}^n$.</p>
+
+                <div class="definition-box" id="def-3-2-9">
+                    <p style="color:red"><strong>Definição 3.2.9 (Ângulo entre dois vetores).</strong> O <em>ângulo</em> entre dois vetores não nulos $\mathbf{u}$ e $\mathbf{v}$ de $\mathbb{R}^n$ é o número $\theta$, com $0 \le \theta \le \pi$, tal que</p>
+                    <p style="color:red">$$ \cos\theta = \frac{\mathbf{u}\cdot\mathbf{v}}{\lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert}. \tag{3.2.9} $$</p>
+                </div>
+
+                <p style="color:red">Para dois vetores não nulos, o sinal do produto escalar permite classificar o ângulo entre eles. O ângulo é agudo se $\mathbf{u}\cdot\mathbf{v} \gt 0$, reto se $\mathbf{u}\cdot\mathbf{v} = 0$ e obtuso se $\mathbf{u}\cdot\mathbf{v} \lt 0$. Por convenção, neste tópico incluímos $\theta = 0$ no caso agudo e $\theta = \pi$ no caso obtuso.</p>
+
+                <h2 id="geometria-em-rn">A geometria no Rⁿ</h2>
+
+                <p style="color:red">O caminho direto entre dois pontos nunca é mais longo que o caminho que passa por um terceiro. Os dois têm o mesmo comprimento quando o terceiro ponto pertence ao segmento que une os outros dois. A desigualdade triangular expressa essa ideia em $\mathbb{R}^n$.</p>
+
+                <div class="definition-box teorema" id="teo-3-2-10">
+                    <p style="color:red"><strong>Teorema 3.2.10 (Desigualdade triangular).</strong> Se $\mathbf{u}$, $\mathbf{v}$ e $\mathbf{w}$ são vetores de $\mathbb{R}^n$, então:</p>
+                    <ol type="a">
+                        <li>$\lVert\mathbf{u} + \mathbf{v}\rVert \le \lVert\mathbf{u}\rVert + \lVert\mathbf{v}\rVert$;</li>
+                        <li>$d(\mathbf{u}, \mathbf{v}) \le d(\mathbf{u}, \mathbf{w}) + d(\mathbf{w}, \mathbf{v})$.</li>
+                    </ol>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Para (a), partimos da (3.2.7). Um número nunca é maior que o seu módulo, e o módulo de $\mathbf{u}\cdot\mathbf{v}$ é limitado pela desigualdade de Cauchy-Schwarz:</p>
+                <p style="color:red">$$ \begin{aligned} \lVert\mathbf{u} + \mathbf{v}\rVert^2 &= \lVert\mathbf{u}\rVert^2 + 2\,\mathbf{u}\cdot\mathbf{v} + \lVert\mathbf{v}\rVert^2 \\ &\le \lVert\mathbf{u}\rVert^2 + 2\lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert + \lVert\mathbf{v}\rVert^2 \\ &= \left(\lVert\mathbf{u}\rVert + \lVert\mathbf{v}\rVert\right)^2. \end{aligned} $$</p>
+                <p style="color:red">Como as normas não são negativas, podemos tirar a raiz quadrada dos dois lados.</p>
+                <p style="color:red">Para (b), escrevemos $\mathbf{u} - \mathbf{v} = (\mathbf{u} - \mathbf{w}) + (\mathbf{w} - \mathbf{v})$ e aplicamos (a):</p>
+                <p style="color:red">$$ \begin{aligned} d(\mathbf{u}, \mathbf{v}) &= \lVert(\mathbf{u} - \mathbf{w}) + (\mathbf{w} - \mathbf{v})\rVert \\ &\le \lVert\mathbf{u} - \mathbf{w}\rVert + \lVert\mathbf{w} - \mathbf{v}\rVert \\ &= d(\mathbf{u}, \mathbf{w}) + d(\mathbf{w}, \mathbf{v}). \qquad \blacksquare \end{aligned} $$</p>
+
+                <figure class="lecture-figure" id="fig-3-2-1">
+                    <svg viewBox="0 0 640 230" role="img" aria-label="Triângulo formado pelo vetor u, pelo vetor v desenhado a partir da ponta de u e pela soma u + v, que liga o início de u à ponta de v">
+<defs><marker id="seta-3-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="150" y1="200" x2="400" y2="165" class="fig-curve" marker-end="url(#seta-3-2-1)"/>
+<line x1="400" y1="165" x2="500" y2="50" class="fig-curve" marker-end="url(#seta-3-2-1)"/>
+<line x1="150" y1="200" x2="500" y2="50" class="fig-curve" marker-end="url(#seta-3-2-1)"/>
+<text font-weight="700" x="280" y="203" text-anchor="middle" class="fig-label">u</text>
+<text font-weight="700" x="466" y="118" text-anchor="middle" class="fig-label">v</text>
+<text font-weight="700" x="312" y="112" text-anchor="middle" class="fig-label">u + v</text>
+</svg>
+                    <figcaption><strong>Figura 3.2.1.</strong> A desigualdade triangular. Os vetores $\mathbf{u}$, $\mathbf{v}$ e $\mathbf{u} + \mathbf{v}$ formam um triângulo, e o caminho direto não é maior que o caminho por $\mathbf{u}$ e depois por $\mathbf{v}$.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-3-2-11">
+                    <p style="color:red"><strong>Exemplo 3.2.11 (As duas desigualdades num caso numérico).</strong> Verifique as desigualdades de Cauchy-Schwarz e triangular para $\mathbf{u} = (1, 2, 2)$ e $\mathbf{v} = (4, 0, -3)$.</p>
+                    <p style="color:red"><em>Solução.</em> As normas são $\lVert\mathbf{u}\rVert = \sqrt{1 + 4 + 4} = 3$ e $\lVert\mathbf{v}\rVert = \sqrt{16 + 9} = 5$. O produto escalar é $\mathbf{u}\cdot\mathbf{v} = 4 + 0 - 6 = -2$. A desigualdade de Cauchy-Schwarz é $2 \le 15$.</p>
+                    <p style="color:red">Para verificar a desigualdade triangular, calculamos a soma $\mathbf{u} + \mathbf{v} = (5, 2, -1)$ e a norma $\lVert\mathbf{u} + \mathbf{v}\rVert = \sqrt{30} \approx 5{,}48$. Esse valor é menor que a soma das normas, $3 + 5 = 8$.</p>
+                    <p style="color:red">O ângulo é obtuso, porque o produto escalar é negativo. Como $\cos\theta = -\frac{2}{15}$, temos $\theta \approx 97{,}7^\circ$.</p>
+                </div>
+
+                <p style="color:red">Em todo paralelogramo, a soma dos quadrados das diagonais é igual à soma dos quadrados dos quatro lados. Se os vetores $\mathbf{u}$ e $\mathbf{v}$ representam dois lados que partem do mesmo vértice, as diagonais são representadas por $\mathbf{u} + \mathbf{v}$ e $\mathbf{u} - \mathbf{v}$.</p>
+
+                <div class="definition-box teorema" id="teo-3-2-12">
+                    <p style="color:red"><strong>Teorema 3.2.12 (Identidade do paralelogramo).</strong> Se $\mathbf{u}$ e $\mathbf{v}$ são vetores de $\mathbb{R}^n$, então</p>
+                    <p style="color:red">$$ \lVert\mathbf{u} + \mathbf{v}\rVert^2 + \lVert\mathbf{u} - \mathbf{v}\rVert^2 = 2\left(\lVert\mathbf{u}\rVert^2 + \lVert\mathbf{v}\rVert^2\right). $$</p>
+                </div>
+
+                <p style="color:red"><em>Demonstração.</em> Escrevemos a (3.2.7) para $\mathbf{u} + \mathbf{v}$ e para $\mathbf{u} - \mathbf{v}$:</p>
+                <p style="color:red">$$ \begin{aligned} \lVert\mathbf{u} + \mathbf{v}\rVert^2 &= \lVert\mathbf{u}\rVert^2 + 2\,\mathbf{u}\cdot\mathbf{v} + \lVert\mathbf{v}\rVert^2, \\ \lVert\mathbf{u} - \mathbf{v}\rVert^2 &= \lVert\mathbf{u}\rVert^2 - 2\,\mathbf{u}\cdot\mathbf{v} + \lVert\mathbf{v}\rVert^2. \end{aligned} $$</p>
+                <p style="color:red">Quando somamos as duas igualdades, os termos com $\mathbf{u}\cdot\mathbf{v}$ se cancelam. $\blacksquare$</p>
+
+                <p style="color:red">Se subtrairmos a segunda igualdade da primeira, restará apenas $4\,\mathbf{u}\cdot\mathbf{v}$ no lado direito. Dividindo os dois lados por 4, obtemos o produto escalar em função das normas:</p>
+                <p style="color:red">$$ \mathbf{u}\cdot\mathbf{v} = \tfrac14\lVert\mathbf{u} + \mathbf{v}\rVert^2 - \tfrac14\lVert\mathbf{u} - \mathbf{v}\rVert^2. \tag{3.2.10} $$</p>
+
+                <h2 id="produto-escalar-e-matrizes">O produto escalar e as matrizes</h2>
+
+                <p style="color:red">Escrevemos $\mathbf{u}$ e $\mathbf{v}$ como matrizes coluna. O produto da linha $\mathbf{u}^T$ pela coluna $\mathbf{v}$ é uma matriz $1 \times 1$ cuja única entrada é o produto escalar. Ao identificar essa matriz com o número que ela contém, obtemos</p>
+                <p style="color:red">$$ \mathbf{u}\cdot\mathbf{v} = \mathbf{u}^T\mathbf{v}. \tag{3.2.11} $$</p>
+                <p style="color:red">Pela regra do produto de matrizes, a entrada $(i, j)$ de $AB$ é o produto escalar da linha $i$ de $A$ pela coluna $j$ de $B$.</p>
+                <p style="color:red">Seja $A$ uma matriz $n \times n$. Pelo item 4 do <a href="../[0] - Sistemas Lineares e Matrizes/[04] - Inversas e Propriedades Algébricas das Matrizes.html#teo-1-4-12">Teorema 1.4.12</a>, $(A\mathbf{u})^T = \mathbf{u}^TA^T$. Assim,</p>
+                <p style="color:red">$$ (A\mathbf{u})\cdot\mathbf{v} = (A\mathbf{u})^T\mathbf{v} = \mathbf{u}^T(A^T\mathbf{v}) = \mathbf{u}\cdot(A^T\mathbf{v}). \tag{3.2.12} $$</p>
+                <p style="color:red">Portanto, ao passar a matriz $A$ de um fator do produto escalar para o outro, usamos a transposta $A^T$.</p>
+
+                <div class="definition-box exemplo" id="ex-3-2-13">
+                    <p style="color:red"><strong>Exemplo 3.2.13 (Passar a matriz para o outro fator).</strong> Verifique a (3.2.12) para</p>
+                    <p style="color:red">$$ A = \begin{bmatrix} 1 & 2 \\ 3 & -1 \end{bmatrix}, \quad \mathbf{u} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}, \quad \mathbf{v} = \begin{bmatrix} 1 \\ 4 \end{bmatrix}. $$</p>
+                    <p style="color:red"><em>Solução.</em> Calculamos os dois produtos:</p>
+                    <p style="color:red">$$ \begin{aligned} A\mathbf{u} &= \begin{bmatrix} 2 + 2 \\ 6 - 1 \end{bmatrix} = \begin{bmatrix} 4 \\ 5 \end{bmatrix}, \\ A^T\mathbf{v} &= \begin{bmatrix} 1 & 3 \\ 2 & -1 \end{bmatrix}\begin{bmatrix} 1 \\ 4 \end{bmatrix} = \begin{bmatrix} 13 \\ -2 \end{bmatrix}. \end{aligned} $$</p>
+                    <p style="color:red">Então $(A\mathbf{u})\cdot\mathbf{v} = 4 + 20 = 24$ e $\mathbf{u}\cdot(A^T\mathbf{v}) = 26 - 2 = 24$.</p>
+                </div>
+
+                <p style="color:red">As propriedades do produto escalar reunidas no Teorema 3.2.6 servem de base para as demonstrações das desigualdades de Cauchy-Schwarz e triangular. No <a href="../[6] - Espaços com Produto Interno/[01] - Produtos Internos.html">tópico 7.1</a>, veremos que essas desigualdades também valem para outros produtos internos e para as normas que eles definem. No próximo tópico, usaremos o produto escalar para definir a ortogonalidade entre vetores.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANTON, H.; RORRES, C. <strong>Álgebra linear com aplicações</strong>. Tradução: Claus Ivo Doering. 10. ed. Porto Alegre: Bookman, 2012. Seção 3.2.</li>
+                </ol>
+                <p style="color:red">Próximo: <a href="[03] - Ortogonalidade e Projeções.html">3.3 Ortogonalidade e Projeções</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Vetores no Plano, no Espaço e em Rⁿ.html" class="page-nav__btn page-nav__btn--prev" title="3.1 Vetores no Plano, no Espaço e em Rⁿ">
@@ -240,6 +433,12 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#produto-escalar">Norma, Produto Escalar e Distância</a></li>
+                    <li><a href="#norma">A norma de um vetor</a></li>
+                    <li><a href="#distancia">Distância entre dois pontos</a></li>
+                    <li><a href="#o-produto-escalar">O produto escalar</a></li>
+                    <li><a href="#cauchy-schwarz">A desigualdade de Cauchy-Schwarz</a></li>
+                    <li><a href="#geometria-em-rn">A geometria no Rⁿ</a></li>
+                    <li><a href="#produto-escalar-e-matrizes">O produto escalar e as matrizes</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
