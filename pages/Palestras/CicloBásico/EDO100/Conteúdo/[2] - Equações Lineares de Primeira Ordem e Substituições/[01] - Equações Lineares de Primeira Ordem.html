@@ -231,9 +231,203 @@
                 <h1 id="equacoes-lineares">3.1 Equações Lineares de Primeira Ordem</h1>
                 <p class="lead">O fator de integração, a solução geral de y′ + P(x)y = f(x) e a decomposição da solução em parte complementar e parte particular.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="introducao">Introdução</h2>
+
+                <p>Considere a equação $x^2y' + 2xy = \cos x$, em $x \gt 0$. Ela não é separável nem homogênea, mas o primeiro membro é uma derivada que conhecemos:</p>
+                <p>$$ \frac{d}{dx}\bigl(x^2y\bigr) = x^2y' + 2xy. $$</p>
+                <p>A equação diz, então, que a derivada de $x^2y$ é $\cos x$. Integramos os dois lados e chegamos a $x^2y = \operatorname{sen} x + c$. Assim,</p>
+                <p>$$ y = \frac{\operatorname{sen} x + c}{x^2}. $$</p>
+                <p>Se dividirmos a equação por $x^2$, obtemos $y' + \dfrac{2}{x}\,y = \dfrac{\cos x}{x^2}$, e fica mais difícil reconhecer a derivada do produto. Para recuperá-la, basta multiplicar tudo por $x^2$. Neste tópico, veremos como calcular um fator de integração, no sentido de <a href="../[1] - Equações de Primeira Ordem/[04] - Equações Exatas e Fator de Integração.html#fator-de-integracao">2.4</a>, para qualquer equação linear de primeira ordem na forma padrão com coeficientes contínuos.</p>
+
+                <h2 id="forma-padrao">Equação linear e forma padrão</h2>
+
+                <div class="definition-box" id="def-3-1-1">
+                    <p><strong>Definição 3.1.1 (Equação linear de primeira ordem).</strong> É uma equação que pode ser escrita como</p>
+                    <p>$$ a_1(x)\,\frac{dy}{dx} + a_0(x)\,y = g(x). $$</p>
+                    <p>A função $a_1$ não pode ser identicamente nula. Em qualquer intervalo em que $a_1(x) \ne 0$, dividimos a equação por $a_1(x)$ e obtemos a <em>forma padrão</em></p>
+                    <p>$$ \frac{dy}{dx} + P(x)\,y = f(x), \tag{3.1.1} $$</p>
+                    <p>com $P = a_0/a_1$ e $f = g/a_1$. Se $f(x) = 0$ para todo $x$ do intervalo, a equação é <em>homogênea</em>. Caso contrário, é <em>não homogênea</em>.</p>
+                </div>
+
+                <p>Aqui, “homogênea” indica que o segundo membro é zero. Em <a href="../[1] - Equações de Primeira Ordem/[03] - Equações Homogêneas.html#obs-2-3-4">2.3</a>, o termo se refere ao grau dos coeficientes.</p>
+
+                <p>Aplicamos o método em cada intervalo $I$ em que $P$ e $f$ são contínuas. Os pontos em que $a_1$ se anula ficam de fora, porque neles a forma padrão não está definida.</p>
+
+                <h2 id="fator-de-integracao">O fator de integração</h2>
+
+                <p>Queremos multiplicar a equação (3.1.1) por uma função $\mu(x)$ de modo que o primeiro membro se torne a derivada de $\mu y$. Comparando</p>
+                <p>$$ \begin{aligned} \mu\,(y' + Py) &= \mu y' + \mu P y, \\ (\mu y)' &= \mu y' + \mu' y, \end{aligned} $$</p>
+                <p>vemos que basta ter $\mu' = P\mu$. Essa equação é separável, e uma solução é</p>
+                <p>$$ \mu(x) = e^{\int P(x)\,dx}. \tag{3.1.2} $$</p>
+                <p>Também podemos obter esse fator pelo <a href="../[1] - Equações de Primeira Ordem/[04] - Equações Exatas e Fator de Integração.html#teo-2-4-5">Teorema 2.4.5</a>. Escrevendo (3.1.1) como $(Py - f)\,dx + dy = 0$, temos $M = Py - f$ e $N = 1$, e a razão $\dfrac{1}{N}\left(\dfrac{\partial M}{\partial y} - \dfrac{\partial N}{\partial x}\right)$ é igual a $P(x)$, que só depende de $x$.</p>
+
+                <div class="definition-box teorema" id="teo-3-1-2">
+                    <p><strong>Teorema 3.1.2 (Solução geral da equação linear).</strong> Sejam $P$ e $f$ contínuas num intervalo $I$, e seja $\mu = e^{\int P\,dx}$, com uma primitiva qualquer de $P$. As soluções de (3.1.1) em $I$ são as funções</p>
+                    <p>$$ y = \frac{1}{\mu(x)}\left[\int \mu(x)\,f(x)\,dx + c\right], \tag{3.1.3} $$</p>
+                    <p>em que $c$ é uma constante real arbitrária e a integral indica uma primitiva fixa de $\mu f$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Como $P$ é contínua, ela tem uma primitiva em $I$, e $\mu$ está bem definida. Além disso, $\mu' = P\mu$ e $\mu(x) \gt 0$ em todo o intervalo. Por isso, multiplicar por $\mu$ não cria nem elimina soluções. Uma função $y$ satisfaz (3.1.1) se e só se</p>
+                <p>$$ \begin{aligned} \mu y' + \mu P y &= \mu f, \\ (\mu y)' &= \mu f. \end{aligned} $$</p>
+                <p>A função $\mu f$ é contínua e também tem uma primitiva em $I$. Num intervalo, duas primitivas da mesma função diferem por uma constante. Logo $(\mu y)' = \mu f$ se e só se $\mu y = \displaystyle\int \mu f\,dx + c$ para algum $c$. Dividindo por $\mu$, obtemos (3.1.3). $\blacksquare$</p>
+
+                <p>O teorema justifica o nome <em>solução geral</em>, que reservamos em <a href="../[0] - Introdução às Equações Diferenciais/[01] - Terminologia e Definições Básicas.html#obs-1-1-14">1.1</a> para as equações lineares: a família (3.1.3) contém todas as soluções em $I$. Uma equação linear na forma padrão, com $P$ e $f$ contínuas, não tem solução singular.</p>
+
+                <h3 id="metodo">O método na prática</h3>
+
+                <p>Não é preciso decorar (3.1.3). É mais seguro repetir a dedução em cada caso:</p>
+                <ol>
+                    <li>escrevemos a equação na forma padrão, com coeficiente $1$ em $y'$, e identificamos $P(x)$ com o seu sinal;</li>
+                    <li>calculamos $\mu = e^{\int P\,dx}$, sem constante de integração, porque um só fator basta;</li>
+                    <li>multiplicamos a equação por $\mu$ e escrevemos o primeiro membro como $(\mu y)'$;</li>
+                    <li>integramos os dois lados, agora com a constante $c$, e isolamos $y$.</li>
+                </ol>
+                <p>Dois erros comuns são calcular $\mu$ antes de passar à forma padrão e somar $c$ só depois de dividir por $\mu$. Lembre-se de que a constante também deve ser dividida por $\mu$.</p>
+
+                <div class="definition-box exemplo" id="ex-3-1-3">
+                    <p><strong>Exemplo 3.1.3 (O método passo a passo).</strong> Ache a solução geral de $y' - 2y = x\,e^{2x}$.</p>
+                    <p><em>Solução.</em> A equação já está na forma padrão, com $P(x) = -2$ e $f(x) = x\,e^{2x}$, contínuas em $\mathbb{R}$. O fator de integração é $\mu = e^{\int -2\,dx} = e^{-2x}$. Com esse fator, a equação fica</p>
+                    <p>$$ \begin{aligned} e^{-2x}y' - 2e^{-2x}y &= x, \\ \bigl(e^{-2x}y\bigr)' &= x. \end{aligned} $$</p>
+                    <p>Integrando os dois lados, obtemos $e^{-2x}y = \dfrac{x^2}{2} + c$. Portanto,</p>
+                    <p>$$ y = \left(\frac{x^2}{2} + c\right)e^{2x}, \qquad x \in \mathbb{R}. $$</p>
+                    <p>Para conferir, derivamos: $y' = x\,e^{2x} + 2\left(\dfrac{x^2}{2} + c\right)e^{2x} = x\,e^{2x} + 2y$.</p>
+                </div>
+
+                <h2 id="valor-inicial">Problema de valor inicial</h2>
+
+                <p>Para uma equação $y' = f(x, y)$, o intervalo em torno de $x_0$ em que o <a href="../[1] - Equações de Primeira Ordem/[01] - Problema de Valor Inicial, Existência e Unicidade.html#teo-2-1-3">Teorema 2.1.3</a> garante a existência de solução pode ser pequeno. Para as equações lineares, temos um resultado mais forte.</p>
+
+                <div class="definition-box teorema" id="teo-3-1-4">
+                    <p><strong>Teorema 3.1.4 (PVI linear).</strong> Se $P$ e $f$ são contínuas num intervalo $I$ e $x_0 \in I$, então, para todo número $y_0$, o problema</p>
+                    <p>$$ y' + P(x)\,y = f(x), \qquad y(x_0) = y_0, $$</p>
+                    <p>tem uma única solução, definida em todo o intervalo $I$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> No expoente de $\mu$, escolhemos a primitiva de $P$ que se anula em $x_0$. Assim, $\mu(x) = e^{\int_{x_0}^{x} P(s)\,ds}$ e $\mu(x_0) = 1$. Como primitiva de $\mu f$, usamos a integral de $x_0$ a $x$. Pelo Teorema 3.1.2, toda solução em $I$ tem a forma</p>
+                <p>$$ y(x) = \frac{1}{\mu(x)}\left[\int_{x_0}^{x} \mu(t)\,f(t)\,dt + c\right]. $$</p>
+                <p>Em $x = x_0$ a integral é zero, e $y(x_0) = c$. A condição inicial é satisfeita se e só se $c = y_0$. Portanto, há uma única solução, definida em todo o intervalo $I$. $\blacksquare$</p>
+
+                <p>Compare com $y' = y^2$, do <a href="../[1] - Equações de Primeira Ordem/[01] - Problema de Valor Inicial, Existência e Unicidade.html#ex-2-1-5">Exemplo 2.1.5</a>. O segundo membro é contínuo em todo o plano, mas, se $y_0 \ne 0$, a solução tem uma assíntota vertical em $x = x_0 + 1/y_0$. Só a solução nula, com $y_0 = 0$, existe em toda a reta. Numa equação linear, podemos identificar um intervalo de existência e unicidade antes de resolver a equação. Basta procurar um intervalo que contenha $x_0$ e no qual $P$ e $f$ sejam contínuas.</p>
+
+                <div class="definition-box exemplo" id="ex-3-1-5">
+                    <p><strong>Exemplo 3.1.5 (O intervalo vem dos coeficientes).</strong> Resolva $xy' + 2y = 4x^2$, $y(1) = 2$.</p>
+                    <p><em>Solução.</em> Dividindo a equação por $x$, obtemos a forma padrão $y' + \dfrac{2}{x}\,y = 4x$. A função $P(x) = 2/x$ não está definida em $x = 0$. Como a condição inicial está em $x = 1$, trabalhamos em $I = (0, \infty)$. O fator de integração é</p>
+                    <p>$$ \mu = e^{\int 2\,dx/x} = e^{2\ln x} = x^2. $$</p>
+                    <p>Multiplicamos a equação na forma padrão por $x^2$ e, em seguida, integramos os dois lados:</p>
+                    <p>$$ (x^2y)' = 4x^3, \qquad x^2y = x^4 + c. $$</p>
+                    <p>A condição $y(1) = 2$ dá $2 = 1 + c$, isto é, $c = 1$. A solução é</p>
+                    <p>$$ y = x^2 + \frac{1}{x^2}, \qquad x \gt 0. $$</p>
+                    <p>Como a solução tende a infinito quando $x \to 0^+$, não podemos prolongá-la até $x = 0$. Já com $y(1) = 1$, teríamos $c = 0$ e $y = x^2$, que satisfaz a equação original em toda a reta. O teorema garante a solução em $(0, \infty)$, mas não impede que ela vá além.</p>
+                </div>
+
+                <div class="definition-box observacao" id="obs-3-1-6">
+                    <p><strong>Observação 3.1.6 (Linear na outra variável).</strong> A equação $y' = \dfrac{1}{x + e^y}$ não é linear em $y$. Como $y' \ne 0$ ao longo de qualquer solução, podemos escrever $x$ como função de $y$:</p>
+                    <p>$$ \frac{dx}{dy} = x + e^y, \qquad \frac{dx}{dy} - x = e^y. $$</p>
+                    <p>Essa equação é linear em $x$. Com o fator $e^{-y}$, ela se torna $\dfrac{d}{dy}\bigl(e^{-y}x\bigr) = 1$, e portanto $x = (y + c)\,e^y$. Para obter $y$ como função de $x$, invertemos essa relação separadamente em $y \lt -1-c$ e em $y \gt -1-c$, pois $x + e^y = (y+c+1)e^y$ se anula em $y = -1-c$. Quando uma equação não é linear em $y$, vale a pena verificar se ela é linear em $x$.</p>
+                </div>
+
+                <h2 id="descontinua">Quando o segundo membro é descontínuo</h2>
+
+                <p>O segundo membro $f$ pode sofrer um salto quando se fecha uma chave elétrica ou uma torneira, por exemplo. Suponhamos que $P$ seja contínua no ponto do salto. Procuramos uma função <u>contínua</u> que satisfaça a equação de cada lado do salto. Como $Py$ é contínua, $y' = f-Py$ tem limites laterais distintos. Pelo teorema do valor médio, esses limites são as derivadas laterais de $y$. Logo, $y$ não é derivável no ponto do salto. Resolvemos a equação em cada trecho e escolhemos a constante do segundo trecho de modo a garantir a continuidade de $y$.</p>
+
+                <div class="definition-box exemplo" id="ex-3-1-7">
+                    <p><strong>Exemplo 3.1.7 (Emendar duas soluções).</strong> Ache a função contínua em $[0, \infty)$ que satisfaz $y(0) = 1$ e $y' + 2y = f(x)$ para $x \ne 1$, com</p>
+                    <p>$$ f(x) = \begin{cases} 6, & 0 \le x \le 1 \\ 0, & x \gt 1. \end{cases} $$</p>
+                    <p><em>Solução.</em> O fator de integração é $e^{2x}$ nos dois trechos. No primeiro, $(e^{2x}y)' = 6e^{2x}$. Logo $e^{2x}y = 3e^{2x} + c_1$ e $y = 3 + c_1e^{-2x}$. A condição $y(0) = 1$ dá $c_1 = -2$:</p>
+                    <p>$$ y = 3 - 2e^{-2x}, \qquad 0 \le x \le 1. $$</p>
+                    <p>No segundo trecho, $(e^{2x}y)' = 0$ e $y = c_2e^{-2x}$. Para que a função seja contínua em $x = 1$, o limite à direita deve ser igual a $y(1)$:</p>
+                    <p>$$ c_2e^{-2} = 3 - 2e^{-2}, \qquad c_2 = 3e^2 - 2. $$</p>
+                    <p>A solução é</p>
+                    <p>$$ y = \begin{cases} 3 - 2e^{-2x}, & 0 \le x \le 1 \\ (3e^2 - 2)\,e^{-2x}, & x \gt 1. \end{cases} $$</p>
+                    <p>Em $x = 1$, a solução vale $3 - 2e^{-2} \approx 2{,}73$. A derivada à esquerda é $4e^{-2} \approx 0{,}54$ e a derivada à direita é $-2y(1) \approx -5{,}46$. A função é contínua, mas o gráfico tem um bico. O salto da derivada é $-6$, igual ao salto de $f$, porque $2y$ não salta.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-3-1-1">
+                    <svg viewBox="0 0 640 300" role="img" aria-label="Solução contínua que sobe até x = 1, onde faz um bico, e depois decai para zero">
+                                <defs><marker id="seta-3-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+                                <line x1="60" y1="262" x2="616.2" y2="262" class="fig-axis" marker-end="url(#seta-3-1-1)"/>
+                                <line x1="80" y1="276" x2="80" y2="14" class="fig-axis" marker-end="url(#seta-3-1-1)"/>
+                                <text x="612.2" y="282" class="fig-label fig-it">x</text>
+                                <text x="62" y="24" class="fig-label fig-it">y</text>
+                                <line x1="80" y1="46" x2="393.5" y2="46" class="fig-guide"/>
+                                <text x="71" y="51" text-anchor="end" class="fig-label">3</text>
+                                <line x1="245" y1="262" x2="245" y2="65.5" class="fig-guide"/>
+                                <text x="245" y="282" text-anchor="middle" class="fig-label">1</text>
+                                <text x="71" y="195" text-anchor="end" class="fig-label">1</text>
+<path d="M80,190 L82.8,185.3 L85.5,180.7 L88.2,176.3 L91,172 L93.8,167.9 L96.5,163.9 L99.2,160 L102,156.3 L104.8,152.7 L107.5,149.2 L110.2,145.8 L113,142.5 L115.8,139.4 L118.5,136.3 L121.2,133.3 L124,130.5 L126.8,127.7 L129.5,125 L132.2,122.4 L135,119.9 L137.8,117.5 L140.5,115.2 L143.2,112.9 L146,110.7 L148.8,108.6 L151.5,106.5 L154.2,104.5 L157,102.6 L159.8,100.8 L162.5,99 L165.2,97.2 L168,95.6 L170.8,93.9 L173.5,92.4 L176.2,90.8 L179,89.4 L181.8,88 L184.5,86.6 L187.2,85.2 L190,84 L192.8,82.7 L195.5,81.5 L198.2,80.3 L201,79.2 L203.8,78.1 L206.5,77.1 L209.2,76.1 L212,75.1 L214.8,74.1 L217.5,73.2 L220.2,72.3 L223,71.4 L225.8,70.6 L228.5,69.8 L231.2,69 L234,68.3 L236.8,67.5 L239.5,66.8 L242.2,66.1 L245,65.5" class="fig-curve"/>
+<path d="M245,65.5 L248.3,73.2 L251.6,80.6 L254.9,87.7 L258.2,94.5 L261.5,101.1 L264.8,107.4 L268.1,113.5 L271.4,119.3 L274.7,124.9 L278,130.3 L281.3,135.4 L284.6,140.4 L287.9,145.2 L291.2,149.8 L294.5,154.2 L297.8,158.4 L301.1,162.4 L304.4,166.3 L307.7,170.1 L311,173.7 L314.3,177.2 L317.6,180.5 L320.9,183.7 L324.2,186.8 L327.5,189.7 L330.8,192.5 L334.1,195.3 L337.4,197.9 L340.7,200.4 L344,202.8 L347.3,205.1 L350.6,207.4 L353.9,209.5 L357.2,211.6 L360.5,213.5 L363.8,215.4 L367.1,217.3 L370.4,219 L373.7,220.7 L377,222.3 L380.3,223.9 L383.6,225.4 L386.9,226.8 L390.2,228.2 L393.5,229.5 L396.8,230.8 L400.1,232 L403.4,233.2 L406.7,234.3 L410,235.4 L413.3,236.4 L416.6,237.4 L419.9,238.4 L423.2,239.3 L426.5,240.2 L429.8,241.1 L433.1,241.9 L436.4,242.7 L439.7,243.4 L443,244.2 L446.3,244.9 L449.6,245.5 L452.9,246.2 L456.2,246.8 L459.5,247.4 L462.8,248 L466.1,248.5 L469.4,249.1 L472.7,249.6 L476,250.1 L479.3,250.5 L482.6,251 L485.9,251.4 L489.2,251.8 L492.5,252.2 L495.8,252.6 L499.1,253 L502.4,253.3 L505.7,253.7 L509,254 L512.3,254.3 L515.6,254.6 L518.9,254.9 L522.2,255.2 L525.5,255.4 L528.8,255.7 L532.1,255.9 L535.4,256.2 L538.7,256.4 L542,256.6 L545.3,256.8 L548.6,257 L551.9,257.2 L555.2,257.4 L558.5,257.6 L561.8,257.8 L565.1,257.9 L568.4,258.1 L571.7,258.3 L575,258.4" class="fig-curve"/>
+                                <circle cx="80" cy="190" r="3.5" class="fig-arrowhead"/>
+                                <circle cx="245" cy="65.5" r="3.5" class="fig-arrowhead"/>
+                                <text x="155.9" y="138.2" class="fig-label">y = 3 − 2e⁻²ˣ</text>
+                                <text x="324.2" y="157.6" class="fig-label">y = (3e² − 2)e⁻²ˣ</text>
+                                </svg>
+                    <figcaption><strong>Figura 3.1.1.</strong> A solução do Exemplo 3.1.7 cresce em direção a $3$ até $x = 1$. Quando o segundo membro passa a ser zero, a solução decai para $0$. No ponto de emenda, a função é contínua, mas a inclinação muda bruscamente.</figcaption>
+                </figure>
+
+                <h2 id="estrutura">A estrutura da solução geral</h2>
+
+                <p>Separando as duas parcelas de (3.1.3), escrevemos a solução geral como $y = y_c + y_p$, com</p>
+                <p>$$ y_c = \frac{c}{\mu(x)}, \qquad y_p = \frac{1}{\mu(x)}\int \mu(x)\,f(x)\,dx. \tag{3.1.4} $$</p>
+                <p>A primeira parcela, chamada de <em>função complementar</em>, é a solução geral da equação homogênea $y' + P(x)\,y = 0$, que obtemos fazendo $f = 0$ em (3.1.3). A segunda é a <em>solução particular</em> da equação completa que corresponde a $c = 0$. Podemos fazer a mesma decomposição com qualquer outra solução particular, mesmo que a tenhamos encontrado por outro método.</p>
+
+                <div class="definition-box teorema" id="teo-3-1-8">
+                    <p><strong>Teorema 3.1.8 (Complementar mais particular).</strong> Seja $y_p$ uma solução qualquer de (3.1.1) em $I$. Uma função $y$ é solução de (3.1.1) em $I$ se e só se $y = y_c + y_p$, em que $y_c$ é uma solução da equação homogênea $y' + P(x)\,y = 0$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Seja $z = y - y_p$. Como a derivada de uma diferença é a diferença das derivadas,</p>
+                <p>$$ \begin{aligned} z' + Pz &= (y' + Py) - (y_p' + Py_p) \\ &= (y' + Py) - f. \end{aligned} $$</p>
+                <p>O resultado é zero se e só se $y' + Py = f$. Ou seja, $y$ é solução da equação completa exatamente quando $z = y - y_p$ é solução da homogênea. $\blacksquare$</p>
+
+                <p>A demonstração só usa a linearidade. Por isso o mesmo resultado vale para equações lineares de qualquer ordem, como veremos em <a href="../[4] - Teoria das Equações Lineares de Ordem Superior/[03] - Soluções de Equações Lineares.html">5.3</a>. Na prática, basta obter a solução geral da homogênea e somar a ela <em>uma</em> solução particular da equação completa, encontrada por qualquer método.</p>
+
+                <div class="definition-box exemplo" id="ex-3-1-9">
+                    <p><strong>Exemplo 3.1.9 (As duas parcelas).</strong> Resolva $y' + y = \operatorname{sen} x$ e identifique $y_c$ e $y_p$. O que acontece com as soluções quando $x$ cresce?</p>
+                    <p><em>Solução.</em> O fator de integração é $e^x$, e $(e^xy)' = e^x\operatorname{sen} x$. Duas integrações por partes dão</p>
+                    <p>$$ \int e^x\operatorname{sen} x\,dx = \frac{e^x}{2}\,(\operatorname{sen} x - \cos x) + c. $$</p>
+                    <p>Dividindo por $e^x$, obtemos a solução geral</p>
+                    <p>$$ y = \underbrace{c\,e^{-x}}_{y_c} + \underbrace{\frac{\operatorname{sen} x - \cos x}{2}}_{y_p}. $$</p>
+                    <p>A condição inicial determina a constante $c$ na parcela $y_c$, que tende a zero quando $x \to \infty$. Já $y_p$ independe da condição inicial e continua oscilando. Para $x$ grande, todas as soluções se comportam como $y_p$.</p>
+                    <p>Também poderíamos achar $y_p$ por tentativa. Se substituirmos $y = A\operatorname{sen} x + B\cos x$ na equação e compararmos os coeficientes do seno e do cosseno, teremos $A - B = 1$ e $A + B = 0$, respectivamente. Logo, $A = \dfrac12$ e $B = -\dfrac12$, o que nos dá a mesma solução particular.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-3-1-2">
+                    <svg viewBox="0 0 640 312" role="img" aria-label="Quatro soluções que partem de alturas diferentes e se juntam à solução particular oscilante">
+                <defs><marker id="seta-3-1-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+                <line x1="50" y1="160" x2="623.7" y2="160" class="fig-axis" marker-end="url(#seta-3-1-2)"/>
+                <line x1="70" y1="305" x2="70" y2="12" class="fig-axis" marker-end="url(#seta-3-1-2)"/>
+                <text x="619.7" y="180" class="fig-label fig-it">x</text>
+                <text x="52" y="22" class="fig-label fig-it">y</text>
+<path d="M70,40 L72.5,45.8 L74.9,51.2 L77.3,56.2 L79.8,60.9 L82.2,65.2 L84.7,69.2 L87.2,72.8 L89.6,76.2 L92,79.4 L94.5,82.2 L97,84.8 L99.4,87.2 L101.8,89.4 L104.3,91.4 L106.8,93.2 L109.2,94.8 L111.7,96.3 L114.1,97.6 L116.5,98.7 L119,99.8 L121.5,100.7 L123.9,101.6 L126.3,102.3 L128.8,103 L131.2,103.5 L133.7,104 L136.2,104.5 L138.6,104.9 L141.1,105.3 L143.5,105.6 L145.9,105.9 L148.4,106.2 L150.8,106.5 L153.3,106.8 L155.8,107.1 L158.2,107.4 L160.7,107.7 L163.1,108 L165.6,108.3 L168,108.7 L170.4,109.1 L172.9,109.5 L175.3,110 L177.8,110.5 L180.2,111.1 L182.7,111.7 L185.2,112.3 L187.6,113 L190.1,113.8 L192.5,114.6 L194.9,115.5 L197.4,116.4 L199.8,117.3 L202.3,118.4 L204.8,119.5 L207.2,120.6 L209.7,121.8 L212.1,123 L214.6,124.3 L217,125.7 L219.4,127.1 L221.9,128.5 L224.3,130 L226.8,131.6 L229.2,133.2 L231.7,134.8 L234.2,136.4 L236.6,138.1 L239.1,139.8 L241.5,141.6 L243.9,143.4 L246.4,145.2 L248.8,147 L251.3,148.8 L253.8,150.6 L256.2,152.5 L258.6,154.3 L261.1,156.2 L263.6,158 L266,159.8 L268.4,161.7 L270.9,163.5 L273.4,165.2 L275.8,167 L278.2,168.7 L280.7,170.4 L283.1,172.1 L285.6,173.7 L288.1,175.3 L290.5,176.8 L292.9,178.3 L295.4,179.7 L297.9,181.1 L300.3,182.4 L302.8,183.6 L305.2,184.8 L307.6,185.9 L310.1,187 L312.6,188 L315,188.9 L317.4,189.7 L319.9,190.4 L322.4,191.1 L324.8,191.7 L327.2,192.1 L329.7,192.6 L332.1,192.9 L334.6,193.1 L337.1,193.3 L339.5,193.4 L341.9,193.3 L344.4,193.2 L346.9,193 L349.3,192.8 L351.8,192.4 L354.2,192 L356.6,191.4 L359.1,190.8 L361.6,190.2 L364,189.4 L366.4,188.6 L368.9,187.6 L371.4,186.7 L373.8,185.6 L376.2,184.5 L378.7,183.3 L381.1,182.1 L383.6,180.8 L386.1,179.5 L388.5,178.1 L390.9,176.6 L393.4,175.1 L395.9,173.6 L398.3,172.1 L400.8,170.5 L403.2,168.8 L405.6,167.2 L408.1,165.5 L410.6,163.9 L413,162.2 L415.4,160.5 L417.9,158.8 L420.4,157.1 L422.8,155.4 L425.2,153.8 L427.7,152.1 L430.1,150.5 L432.6,148.9 L435.1,147.3 L437.5,145.7 L439.9,144.2 L442.4,142.7 L444.9,141.3 L447.3,139.9 L449.8,138.6 L452.2,137.3 L454.6,136 L457.1,134.9 L459.6,133.8 L462,132.7 L464.5,131.7 L466.9,130.8 L469.4,130 L471.8,129.2 L474.2,128.6 L476.7,128 L479.1,127.4 L481.6,127 L484,126.6 L486.5,126.4 L489,126.2 L491.4,126.1 L493.9,126 L496.3,126.1 L498.8,126.2 L501.2,126.5 L503.6,126.8 L506.1,127.2 L508.5,127.7 L511,128.2 L513.5,128.9 L515.9,129.6 L518.4,130.4 L520.8,131.2 L523.2,132.2 L525.7,133.2 L528.1,134.3 L530.6,135.4 L533,136.6 L535.5,137.9 L538,139.2 L540.4,140.5 L542.9,142 L545.3,143.4 L547.8,144.9 L550.2,146.5 L552.6,148 L555.1,149.6 L557.5,151.3 L560,152.9 L562.5,154.6 L564.9,156.3 L567.4,158 L569.8,159.6 L572.2,161.3 L574.7,163 L577.1,164.7 L579.6,166.4 L582,168.1 L584.5,169.7 L587,171.3 L589.4,172.9 L591.9,174.4 L594.3,176 L596.8,177.4 L599.2,178.9 L601.6,180.3 L604.1,181.6 L606.5,182.9 L609,184.1" class="fig-curve fig-dashed"/>
+<path d="M70,136 L72.5,137.1 L74.9,138.1 L77.3,138.8 L79.8,139.5 L82.2,139.9 L84.7,140.3 L87.2,140.5 L89.6,140.6 L92,140.6 L94.5,140.4 L97,140.2 L99.4,139.9 L101.8,139.5 L104.3,139.1 L106.8,138.5 L109.2,137.9 L111.7,137.3 L114.1,136.6 L116.5,135.9 L119,135.1 L121.5,134.3 L123.9,133.5 L126.3,132.7 L128.8,131.9 L131.2,131 L133.7,130.2 L136.2,129.4 L138.6,128.6 L141.1,127.8 L143.5,127 L145.9,126.3 L148.4,125.6 L150.8,125 L153.3,124.3 L155.8,123.8 L158.2,123.2 L160.7,122.8 L163.1,122.4 L165.6,122 L168,121.7 L170.4,121.5 L172.9,121.3 L175.3,121.2 L177.8,121.2 L180.2,121.2 L182.7,121.3 L185.2,121.5 L187.6,121.7 L190.1,122.1 L192.5,122.5 L194.9,122.9 L197.4,123.5 L199.8,124.1 L202.3,124.8 L204.8,125.6 L207.2,126.4 L209.7,127.3 L212.1,128.3 L214.6,129.4 L217,130.5 L219.4,131.6 L221.9,132.9 L224.3,134.1 L226.8,135.5 L229.2,136.9 L231.7,138.3 L234.2,139.8 L236.6,141.3 L239.1,142.9 L241.5,144.5 L243.9,146.1 L246.4,147.8 L248.8,149.5 L251.3,151.2 L253.8,152.9 L256.2,154.6 L258.6,156.4 L261.1,158.1 L263.6,159.9 L266,161.6 L268.4,163.3 L270.9,165 L273.4,166.7 L275.8,168.4 L278.2,170.1 L280.7,171.7 L283.1,173.3 L285.6,174.9 L288.1,176.4 L290.5,177.9 L292.9,179.3 L295.4,180.7 L297.9,182 L300.3,183.3 L302.8,184.5 L305.2,185.6 L307.6,186.7 L310.1,187.7 L312.6,188.6 L315,189.5 L317.4,190.3 L319.9,191 L322.4,191.6 L324.8,192.2 L327.2,192.7 L329.7,193 L332.1,193.3 L334.6,193.6 L337.1,193.7 L339.5,193.7 L341.9,193.7 L344.4,193.6 L346.9,193.4 L349.3,193.1 L351.8,192.7 L354.2,192.3 L356.6,191.7 L359.1,191.1 L361.6,190.4 L364,189.6 L366.4,188.8 L368.9,187.9 L371.4,186.9 L373.8,185.8 L376.2,184.7 L378.7,183.5 L381.1,182.3 L383.6,181 L386.1,179.6 L388.5,178.2 L390.9,176.8 L393.4,175.3 L395.9,173.7 L398.3,172.2 L400.8,170.6 L403.2,169 L405.6,167.3 L408.1,165.6 L410.6,164 L413,162.3 L415.4,160.6 L417.9,158.9 L420.4,157.2 L422.8,155.5 L425.2,153.8 L427.7,152.2 L430.1,150.5 L432.6,148.9 L435.1,147.3 L437.5,145.8 L439.9,144.3 L442.4,142.8 L444.9,141.3 L447.3,139.9 L449.8,138.6 L452.2,137.3 L454.6,136.1 L457.1,134.9 L459.6,133.8 L462,132.7 L464.5,131.8 L466.9,130.9 L469.4,130 L471.8,129.3 L474.2,128.6 L476.7,128 L479.1,127.5 L481.6,127 L484,126.7 L486.5,126.4 L489,126.2 L491.4,126.1 L493.9,126.1 L496.3,126.1 L498.8,126.3 L501.2,126.5 L503.6,126.8 L506.1,127.2 L508.5,127.7 L511,128.2 L513.5,128.9 L515.9,129.6 L518.4,130.4 L520.8,131.2 L523.2,132.2 L525.7,133.2 L528.1,134.3 L530.6,135.4 L533,136.6 L535.5,137.9 L538,139.2 L540.4,140.5 L542.9,142 L545.3,143.4 L547.8,144.9 L550.2,146.5 L552.6,148 L555.1,149.6 L557.5,151.3 L560,152.9 L562.5,154.6 L564.9,156.3 L567.4,158 L569.8,159.7 L572.2,161.3 L574.7,163 L577.1,164.7 L579.6,166.4 L582,168.1 L584.5,169.7 L587,171.3 L589.4,172.9 L591.9,174.5 L594.3,176 L596.8,177.4 L599.2,178.9 L601.6,180.3 L604.1,181.6 L606.5,182.9 L609,184.1" class="fig-curve fig-dashed"/>
+<path d="M70,280 L72.5,274.1 L74.9,268.3 L77.3,262.8 L79.8,257.4 L82.2,252.1 L84.7,247 L87.2,242 L89.6,237.1 L92,232.4 L94.5,227.8 L97,223.3 L99.4,218.9 L101.8,214.7 L104.3,210.6 L106.8,206.5 L109.2,202.6 L111.7,198.8 L114.1,195.1 L116.5,191.6 L119,188.1 L121.5,184.7 L123.9,181.5 L126.3,178.3 L128.8,175.2 L131.2,172.3 L133.7,169.5 L136.2,166.7 L138.6,164.1 L141.1,161.6 L143.5,159.2 L145.9,156.9 L148.4,154.7 L150.8,152.6 L153.3,150.6 L155.8,148.8 L158.2,147 L160.7,145.4 L163.1,143.9 L165.6,142.5 L168,141.2 L170.4,140 L172.9,138.9 L175.3,138 L177.8,137.1 L180.2,136.4 L182.7,135.7 L185.2,135.2 L187.6,134.8 L190.1,134.5 L192.5,134.3 L194.9,134.2 L197.4,134.2 L199.8,134.3 L202.3,134.5 L204.8,134.8 L207.2,135.2 L209.7,135.7 L212.1,136.2 L214.6,136.9 L217,137.6 L219.4,138.5 L221.9,139.3 L224.3,140.3 L226.8,141.4 L229.2,142.5 L231.7,143.6 L234.2,144.9 L236.6,146.1 L239.1,147.5 L241.5,148.8 L243.9,150.3 L246.4,151.7 L248.8,153.2 L251.3,154.7 L253.8,156.3 L256.2,157.8 L258.6,159.4 L261.1,161 L263.6,162.6 L266,164.2 L268.4,165.8 L270.9,167.4 L273.4,169 L275.8,170.6 L278.2,172.1 L280.7,173.7 L283.1,175.2 L285.6,176.6 L288.1,178.1 L290.5,179.5 L292.9,180.8 L295.4,182.1 L297.9,183.4 L300.3,184.6 L302.8,185.7 L305.2,186.8 L307.6,187.8 L310.1,188.8 L312.6,189.7 L315,190.5 L317.4,191.2 L319.9,191.9 L322.4,192.5 L324.8,193 L327.2,193.4 L329.7,193.8 L332.1,194 L334.6,194.2 L337.1,194.3 L339.5,194.3 L341.9,194.3 L344.4,194.1 L346.9,193.9 L349.3,193.6 L351.8,193.2 L354.2,192.7 L356.6,192.1 L359.1,191.5 L361.6,190.8 L364,190 L366.4,189.1 L368.9,188.2 L371.4,187.2 L373.8,186.1 L376.2,185 L378.7,183.8 L381.1,182.5 L383.6,181.2 L386.1,179.8 L388.5,178.4 L390.9,177 L393.4,175.5 L395.9,173.9 L398.3,172.3 L400.8,170.7 L403.2,169.1 L405.6,167.5 L408.1,165.8 L410.6,164.1 L413,162.4 L415.4,160.7 L417.9,159 L420.4,157.3 L422.8,155.6 L425.2,153.9 L427.7,152.3 L430.1,150.6 L432.6,149 L435.1,147.4 L437.5,145.9 L439.9,144.3 L442.4,142.8 L444.9,141.4 L447.3,140 L449.8,138.7 L452.2,137.4 L454.6,136.1 L457.1,135 L459.6,133.8 L462,132.8 L464.5,131.8 L466.9,130.9 L469.4,130.1 L471.8,129.3 L474.2,128.6 L476.7,128 L479.1,127.5 L481.6,127 L484,126.7 L486.5,126.4 L489,126.2 L491.4,126.1 L493.9,126.1 L496.3,126.1 L498.8,126.3 L501.2,126.5 L503.6,126.8 L506.1,127.2 L508.5,127.7 L511,128.3 L513.5,128.9 L515.9,129.6 L518.4,130.4 L520.8,131.3 L523.2,132.2 L525.7,133.2 L528.1,134.3 L530.6,135.4 L533,136.6 L535.5,137.9 L538,139.2 L540.4,140.6 L542.9,142 L545.3,143.4 L547.8,144.9 L550.2,146.5 L552.6,148 L555.1,149.6 L557.5,151.3 L560,152.9 L562.5,154.6 L564.9,156.3 L567.4,158 L569.8,159.7 L572.2,161.4 L574.7,163 L577.1,164.7 L579.6,166.4 L582,168.1 L584.5,169.7 L587,171.3 L589.4,172.9 L591.9,174.5 L594.3,176 L596.8,177.4 L599.2,178.9 L601.6,180.3 L604.1,181.6 L606.5,182.9 L609,184.1" class="fig-curve fig-dashed"/>
+<path d="M70,184 L72.5,182.8 L74.9,181.5 L77.3,180.1 L79.8,178.8 L82.2,177.3 L84.7,175.8 L87.2,174.3 L89.6,172.8 L92,171.2 L94.5,169.6 L97,167.9 L99.4,166.3 L101.8,164.6 L104.3,162.9 L106.8,161.2 L109.2,159.5 L111.7,157.8 L114.1,156.1 L116.5,154.4 L119,152.8 L121.5,151.1 L123.9,149.5 L126.3,147.9 L128.8,146.3 L131.2,144.8 L133.7,143.3 L136.2,141.8 L138.6,140.4 L141.1,139.1 L143.5,137.8 L145.9,136.5 L148.4,135.3 L150.8,134.2 L153.3,133.1 L155.8,132.1 L158.2,131.2 L160.7,130.3 L163.1,129.5 L165.6,128.8 L168,128.2 L170.4,127.6 L172.9,127.2 L175.3,126.8 L177.8,126.5 L180.2,126.3 L182.7,126.1 L185.2,126.1 L187.6,126.1 L190.1,126.2 L192.5,126.4 L194.9,126.7 L197.4,127.1 L199.8,127.5 L202.3,128 L204.8,128.7 L207.2,129.3 L209.7,130.1 L212.1,131 L214.6,131.9 L217,132.9 L219.4,133.9 L221.9,135 L224.3,136.2 L226.8,137.4 L229.2,138.7 L231.7,140.1 L234.2,141.5 L236.6,142.9 L239.1,144.4 L241.5,145.9 L243.9,147.5 L246.4,149.1 L248.8,150.7 L251.3,152.4 L253.8,154 L256.2,155.7 L258.6,157.4 L261.1,159.1 L263.6,160.8 L266,162.5 L268.4,164.2 L270.9,165.8 L273.4,167.5 L275.8,169.2 L278.2,170.8 L280.7,172.4 L283.1,173.9 L285.6,175.5 L288.1,177 L290.5,178.4 L292.9,179.8 L295.4,181.2 L297.9,182.5 L300.3,183.7 L302.8,184.9 L305.2,186 L307.6,187.1 L310.1,188.1 L312.6,189 L315,189.8 L317.4,190.6 L319.9,191.3 L322.4,191.9 L324.8,192.4 L327.2,192.9 L329.7,193.3 L332.1,193.6 L334.6,193.8 L337.1,193.9 L339.5,193.9 L341.9,193.9 L344.4,193.8 L346.9,193.5 L349.3,193.2 L351.8,192.9 L354.2,192.4 L356.6,191.9 L359.1,191.2 L361.6,190.5 L364,189.8 L366.4,188.9 L368.9,188 L371.4,187 L373.8,185.9 L376.2,184.8 L378.7,183.6 L381.1,182.3 L383.6,181 L386.1,179.7 L388.5,178.3 L390.9,176.8 L393.4,175.3 L395.9,173.8 L398.3,172.2 L400.8,170.6 L403.2,169 L405.6,167.4 L408.1,165.7 L410.6,164 L413,162.3 L415.4,160.6 L417.9,158.9 L420.4,157.2 L422.8,155.6 L425.2,153.9 L427.7,152.2 L430.1,150.6 L432.6,149 L435.1,147.4 L437.5,145.8 L439.9,144.3 L442.4,142.8 L444.9,141.4 L447.3,140 L449.8,138.6 L452.2,137.3 L454.6,136.1 L457.1,134.9 L459.6,133.8 L462,132.8 L464.5,131.8 L466.9,130.9 L469.4,130 L471.8,129.3 L474.2,128.6 L476.7,128 L479.1,127.5 L481.6,127 L484,126.7 L486.5,126.4 L489,126.2 L491.4,126.1 L493.9,126.1 L496.3,126.1 L498.8,126.3 L501.2,126.5 L503.6,126.8 L506.1,127.2 L508.5,127.7 L511,128.2 L513.5,128.9 L515.9,129.6 L518.4,130.4 L520.8,131.3 L523.2,132.2 L525.7,133.2 L528.1,134.3 L530.6,135.4 L533,136.6 L535.5,137.9 L538,139.2 L540.4,140.6 L542.9,142 L545.3,143.4 L547.8,144.9 L550.2,146.5 L552.6,148 L555.1,149.6 L557.5,151.3 L560,152.9 L562.5,154.6 L564.9,156.3 L567.4,158 L569.8,159.7 L572.2,161.4 L574.7,163 L577.1,164.7 L579.6,166.4 L582,168.1 L584.5,169.7 L587,171.3 L589.4,172.9 L591.9,174.5 L594.3,176 L596.8,177.4 L599.2,178.9 L601.6,180.3 L604.1,181.6 L606.5,182.9 L609,184.1" class="fig-curve"/>
+                <text x="94.5" y="66.4" class="fig-label">c = 3</text>
+                <text x="62" y="141" text-anchor="end" class="fig-label fig-small">c = 1</text>
+                <text x="106.8" y="244" class="fig-label">c = −2</text>
+                <text x="466.9" y="114.4" class="fig-label">yₚ  (c = 0)</text>
+                </svg>
+                    <figcaption><strong>Figura 3.1.2.</strong> Soluções de $y' + y = \operatorname{sen} x$ com $c = 3$, $c = 1$ e $c = -2$ (tracejadas) e a solução particular $y_p$, com $c = 0$ (traço cheio). A diferença entre cada curva e $y_p$ é $c\,e^{-x}$, que logo deixa de ser visível.</figcaption>
+                </figure>
+
+                <p>Nesse exemplo, $c\,e^{-x}$ é o <em>termo transitório</em>, pois tende a zero. A oscilação que persiste é o <em>termo estacionário</em>. Esses nomes vêm da física, e o próximo problema mostra por quê.</p>
+
+                <div class="definition-box aplicacao" id="apl-3-1-10">
+                    <p><strong>Aplicação 3.1.10 (Corrente num circuito RL).</strong> Uma fonte de tensão constante $E$ alimenta um resistor de resistência $R \gt 0$ em série com um indutor de indutância $L \gt 0$. Ache a corrente $i(t)$, sabendo que $i(0) = i_0$. Depois, use os valores do <a href="../[0] - Introdução às Equações Diferenciais/[03] - Modelos de Circuitos, Resfriamento, Escoamento e Crescimento.html#ex-1-3-1">Exemplo 1.3.1</a>: $E = 12\ \text{V}$, $R = 4\ \Omega$, $L = 0{,}2\ \text{H}$ e $i_0 = 0$.</p>
+                    <p>O modelo, deduzido em <a href="../[0] - Introdução às Equações Diferenciais/[03] - Modelos de Circuitos, Resfriamento, Escoamento e Crescimento.html#circuitos">1.3</a>, é $L\,\dfrac{di}{dt} + Ri = E$. Na forma padrão, $\dfrac{di}{dt} + \dfrac{R}{L}\,i = \dfrac{E}{L}$. Multiplicamos a equação pelo fator de integração $e^{Rt/L}$ e integramos os dois lados:</p>
+                    <p>$$ \begin{aligned} \frac{d}{dt}\bigl(e^{Rt/L}\,i\bigr) &= \frac{E}{L}\,e^{Rt/L}, \\ e^{Rt/L}\,i &= \frac{E}{R}\,e^{Rt/L} + c. \end{aligned} $$</p>
+                    <p>A condição inicial dá $c = i_0 - E/R$. Logo</p>
+                    <p>$$ i(t) = \frac{E}{R} + \left(i_0 - \frac{E}{R}\right)e^{-Rt/L}. $$</p>
+                    <p>Pela lei de Ohm, o termo estacionário $E/R$ é a corrente que teríamos sem o indutor. O termo transitório depende da corrente inicial e desaparece com o tempo. A <em>constante de tempo</em> $\tau = L/R$ determina a rapidez desse decaimento. A cada intervalo de duração $\tau$, a diferença entre $i$ e $E/R$ é multiplicada por $e^{-1} \approx 0{,}37$.</p>
+                    <p>Com os valores dados, $E/R = 3\ \text{A}$ e $\tau = 0{,}2/4 = 0{,}05\ \text{s}$. Obtemos assim a função que apenas verificamos em 1.3, $i(t) = 3\,(1 - e^{-20t})$, com a corrente em ampères e $t$ em segundos. Depois de $5\tau = 0{,}25\ \text{s}$, falta menos de $1\%$ para o valor final, porque $e^{-5} \approx 0{,}0067$.</p>
+                </div>
+
+                <p>Os circuitos com tensão variável ficam para <a href="../[3] - Aplicações de Equações de Primeira Ordem/[03] - Circuitos em Série e Misturas.html">4.3</a>, e outros modelos lineares, como o resfriamento, para <a href="../[3] - Aplicações de Equações de Primeira Ordem/[02] - Crescimento, Decaimento e Resfriamento.html">4.2</a>. No próximo tópico, veremos como uma mudança de variável transforma certas equações não lineares em equações lineares.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 2.5.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Equações de Bernoulli, Riccati e Clairaut.html">3.2 Equações de Bernoulli, Riccati e Clairaut</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[02] - 2ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="2ª Lista de Exercícios">
@@ -251,6 +445,16 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#equacoes-lineares">Equações Lineares de Primeira Ordem</a></li>
+                    <li><a href="#introducao">Introdução</a></li>
+                    <li><a href="#forma-padrao">Equação linear e forma padrão</a></li>
+                    <li><a href="#fator-de-integracao">O fator de integração</a>
+                        <ul>
+                            <li><a href="#metodo">O método na prática</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#valor-inicial">Problema de valor inicial</a></li>
+                    <li><a href="#descontinua">Quando o segundo membro é descontínuo</a></li>
+                    <li><a href="#estrutura">A estrutura da solução geral</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

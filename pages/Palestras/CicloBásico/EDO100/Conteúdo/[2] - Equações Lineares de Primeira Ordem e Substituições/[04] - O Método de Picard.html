@@ -231,9 +231,171 @@
                 <h1 id="metodo-de-picard">3.4 O Método de Picard</h1>
                 <p class="lead">A equação integral equivalente a um problema de valor inicial e as aproximações sucessivas que convergem para a solução.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="introducao">Introdução</h2>
+
+                <p>Nos tópicos anteriores, cada método servia para um tipo de equação e terminava numa fórmula para a solução. Muitas equações $y' = f(x, y)$ não admitem solução em termos de funções elementares. Mesmo assim, se $f$ e $\partial f/\partial y$ são contínuas numa vizinhança do ponto inicial $(x_0, y_0)$, o <a href="../[1] - Equações de Primeira Ordem/[01] - Problema de Valor Inicial, Existência e Unicidade.html#teo-2-1-3">Teorema 2.1.3</a> garante que o problema de valor inicial tem solução única em algum intervalo em torno de $x_0$. Como provar que existe uma função que não sabemos escrever?</p>
+
+                <p>A resposta de Picard é construí-la por aproximações. Primeiro transformamos o problema de valor inicial numa equação integral. Depois usamos essa equação para corrigir, passo a passo, um palpite inicial. Neste tópico, descrevemos o método, examinamos alguns exemplos e completamos a demonstração prometida em 2.1.</p>
+
+                <h2 id="equacao-integral">A equação integral</h2>
+
+                <div class="definition-box teorema" id="teo-3-4-1">
+                    <p><strong>Teorema 3.4.1 (PVI e equação integral).</strong> Seja $f$ contínua numa região $D$ do plano, e seja $y$ uma função contínua num intervalo $I$ que contém $x_0$, com gráfico contido em $D$. Então $y$ é solução de</p>
+                    <p>$$ y' = f(x, y), \qquad y(x_0) = y_0 \tag{3.4.1} $$</p>
+                    <p>em $I$ se e só se, para todo $x$ em $I$,</p>
+                    <p>$$ y(x) = y_0 + \int_{x_0}^{x} f\bigl(t, y(t)\bigr)\,dt. \tag{3.4.2} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Suponha que $y$ seja solução de (3.4.1). Como a derivada de $y$ é a função contínua $t \mapsto f(t, y(t))$, podemos aplicar o teorema fundamental do cálculo e obter</p>
+                <p>$$ y(x) - y(x_0) = \int_{x_0}^{x} f\bigl(t, y(t)\bigr)\,dt, $$</p>
+                <p>que é (3.4.2), porque $y(x_0) = y_0$.</p>
+                <p>Reciprocamente, suponha que $y$ seja contínua e satisfaça (3.4.2). Em $x = x_0$ a integral é zero, e $y(x_0) = y_0$. Como o integrando é contínuo, a integral é uma função derivável de $x$, e a sua derivada é $f(x, y(x))$. Logo $y' = f(x, y)$. $\blacksquare$</p>
+
+                <p>A forma integral já incorpora a condição inicial e exige apenas que $y$ seja contínua. A existência da derivada decorre da própria equação. A variável de integração é $t$, e $x$ é o limite superior da integral.</p>
+
+                <div class="definition-box exemplo" id="ex-3-4-2">
+                    <p><strong>Exemplo 3.4.2 (Da equação integral ao PVI).</strong> Ache a função contínua que satisfaz $y(x) = 1 + \displaystyle\int_0^x t\,y(t)\,dt$.</p>
+                    <p><em>Solução.</em> Comparando com (3.4.2), vemos que $x_0 = 0$, $y_0 = 1$ e $f(t, y) = ty$. A equação integral equivale ao problema</p>
+                    <p>$$ y' = xy, \qquad y(0) = 1. $$</p>
+                    <p>Por separação de variáveis, obtemos $y = C\,e^{x^2/2}$. A condição inicial dá $C = 1$, portanto $y = e^{x^2/2}$. Para conferir, observe que a derivada de $e^{t^2/2}$ é $t\,e^{t^2/2}$. Assim, a integral vale $e^{x^2/2} - 1$ e, somando $1$, recuperamos $y$.</p>
+                </div>
+
+                <h2 id="iteracoes">As aproximações sucessivas</h2>
+
+                <p>Na equação (3.4.2), a incógnita aparece também no integrando. Podemos substituí-la ali por uma função conhecida e calcular o segundo membro. Se obtivermos a mesma função, encontramos uma solução. Caso contrário, usamos a nova função no passo seguinte.</p>
+
+                <div class="definition-box" id="def-3-4-3">
+                    <p><strong>Definição 3.4.3 (Iterações de Picard).</strong> As <em>iterações de Picard</em> do problema (3.4.1) são definidas a partir da função constante $y_0(x) = y_0$ pela fórmula</p>
+                    <p>$$ y_n(x) = y_0 + \int_{x_0}^{x} f\bigl(t, y_{n-1}(t)\bigr)\,dt, \tag{3.4.3} $$</p>
+                    <p>para $n = 1, 2, 3, \dots$</p>
+                </div>
+
+                <p>No intervalo em que estão definidas, todas as iterações satisfazem a condição inicial, pois a integral se anula em $x = x_0$. A escolha habitual é começar pela constante $y_0$, mas podemos usar outra função contínua cujo gráfico esteja no domínio de $f$.</p>
+
+                <div class="definition-box exemplo" id="ex-3-4-4">
+                    <p><strong>Exemplo 3.4.4 (Um caso em que conhecemos a resposta).</strong> Calcule as iterações de Picard até $y_4$ para $y' = y$, $y(0) = 1$.</p>
+                    <p><em>Solução.</em> Aqui $f(t, y) = y$, e (3.4.3) fica $y_n(x) = 1 + \displaystyle\int_0^x y_{n-1}(t)\,dt$. Partindo de $y_0 = 1$, obtemos</p>
+                    <p>$$ \begin{aligned} y_1 &= 1 + \int_0^x 1\,dt = 1 + x, \\ y_2 &= 1 + \int_0^x (1 + t)\,dt \\ &= 1 + x + \frac{x^2}{2}, \\ y_3 &= 1 + x + \frac{x^2}{2} + \frac{x^3}{6}, \\ y_4 &= 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24}. \end{aligned} $$</p>
+                    <p>Cada iteração acrescenta um termo da série de Taylor de $e^x$, que é a solução do problema. Em $x = 1$, os valores de $y_0$ a $y_4$, arredondados a três casas decimais quando necessário, são $1$, $2$, $2{,}5$, $2{,}667$ e $2{,}708$. Para comparar, $e \approx 2{,}718$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-3-4-1">
+                    <svg viewBox="0 0 640 300" role="img" aria-label="Quatro iterações de Picard, cada vez mais próximas da curva da exponencial">
+                                <defs><marker id="seta-3-4-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+                                <line x1="32.5" y1="258" x2="602.5" y2="258" class="fig-axis" marker-end="url(#seta-3-4-1)"/>
+                                <line x1="250" y1="288" x2="250" y2="10" class="fig-axis" marker-end="url(#seta-3-4-1)"/>
+                                <text x="598.5" y="278" class="fig-label fig-it">x</text>
+                                <text x="232" y="20" class="fig-label fig-it">y</text>
+<path d="M47.5,224 L51.5,224 L55.6,224 L59.6,224 L63.6,224 L67.7,224 L71.7,224 L75.8,224 L79.8,224 L83.8,224 L87.9,224 L91.9,224 L95.9,224 L100,224 L104,224 L108.1,224 L112.1,224 L116.1,224 L120.2,224 L124.2,224 L128.2,224 L132.3,224 L136.3,224 L140.4,224 L144.4,224 L148.4,224 L152.5,224 L156.5,224 L160.5,224 L164.6,224 L168.6,224 L172.7,224 L176.7,224 L180.7,224 L184.8,224 L188.8,224 L192.8,224 L196.9,224 L200.9,224 L205,224 L209,224 L213,224 L217.1,224 L221.1,224 L225.2,224 L229.2,224 L233.2,224 L237.3,224 L241.3,224 L245.3,224 L249.4,224 L253.4,224 L257.4,224 L261.5,224 L265.5,224 L269.6,224 L273.6,224 L277.6,224 L281.7,224 L285.7,224 L289.8,224 L293.8,224 L297.8,224 L301.9,224 L305.9,224 L309.9,224 L314,224 L318,224 L322,224 L326.1,224 L330.1,224 L334.2,224 L338.2,224 L342.2,224 L346.3,224 L350.3,224 L354.3,224 L358.4,224 L362.4,224 L366.5,224 L370.5,224 L374.5,224 L378.6,224 L382.6,224 L386.6,224 L390.7,224 L394.7,224 L398.8,224 L402.8,224 L406.8,224 L410.9,224 L414.9,224 L419,224 L423,224 L427,224 L431.1,224 L435.1,224 L439.1,224 L443.2,224 L447.2,224 L451.2,224 L455.3,224 L459.3,224 L463.4,224 L467.4,224 L471.4,224 L475.5,224 L479.5,224 L483.5,224 L487.6,224 L491.6,224 L495.7,224 L499.7,224 L503.7,224 L507.8,224 L511.8,224 L515.8,224 L519.9,224 L523.9,224 L528,224 L532,224" class="fig-curve fig-dashed"/>
+                                <text x="540" y="230" class="fig-label">y₀</text>
+<path d="M47.5,269.9 L51.5,269 L55.6,268.1 L59.6,267.2 L63.6,266.2 L67.7,265.3 L71.7,264.4 L75.8,263.5 L79.8,262.6 L83.8,261.7 L87.9,260.7 L91.9,259.8 L95.9,258.9 L100,258 L104,257.1 L108.1,256.2 L112.1,255.3 L116.1,254.3 L120.2,253.4 L124.2,252.5 L128.2,251.6 L132.3,250.7 L136.3,249.8 L140.4,248.9 L144.4,247.9 L148.4,247 L152.5,246.1 L156.5,245.2 L160.5,244.3 L164.6,243.4 L168.6,242.4 L172.7,241.5 L176.7,240.6 L180.7,239.7 L184.8,238.8 L188.8,237.9 L192.8,237 L196.9,236 L200.9,235.1 L205,234.2 L209,233.3 L213,232.4 L217.1,231.5 L221.1,230.5 L225.2,229.6 L229.2,228.7 L233.2,227.8 L237.3,226.9 L241.3,226 L245.3,225.1 L249.4,224.1 L253.4,223.2 L257.4,222.3 L261.5,221.4 L265.5,220.5 L269.6,219.6 L273.6,218.7 L277.6,217.7 L281.7,216.8 L285.7,215.9 L289.8,215 L293.8,214.1 L297.8,213.2 L301.9,212.2 L305.9,211.3 L309.9,210.4 L314,209.5 L318,208.6 L322,207.7 L326.1,206.8 L330.1,205.8 L334.2,204.9 L338.2,204 L342.2,203.1 L346.3,202.2 L350.3,201.3 L354.3,200.3 L358.4,199.4 L362.4,198.5 L366.5,197.6 L370.5,196.7 L374.5,195.8 L378.6,194.9 L382.6,193.9 L386.6,193 L390.7,192.1 L394.7,191.2 L398.8,190.3 L402.8,189.4 L406.8,188.5 L410.9,187.5 L414.9,186.6 L419,185.7 L423,184.8 L427,183.9 L431.1,183 L435.1,182 L439.1,181.1 L443.2,180.2 L447.2,179.3 L451.2,178.4 L455.3,177.5 L459.3,176.6 L463.4,175.6 L467.4,174.7 L471.4,173.8 L475.5,172.9 L479.5,172 L483.5,171.1 L487.6,170.1 L491.6,169.2 L495.7,168.3 L499.7,167.4 L503.7,166.5 L507.8,165.6 L511.8,164.7 L515.8,163.7 L519.9,162.8 L523.9,161.9 L528,161 L532,160.1" class="fig-curve fig-dashed"/>
+                                <text x="540" y="166.1" class="fig-label">y₁</text>
+<path d="M47.5,238.9 L51.5,239.2 L55.6,239.5 L59.6,239.8 L63.6,240 L67.7,240.2 L71.7,240.4 L75.8,240.6 L79.8,240.7 L83.8,240.8 L87.9,240.9 L91.9,241 L95.9,241 L100,241 L104,241 L108.1,241 L112.1,240.9 L116.1,240.8 L120.2,240.7 L124.2,240.6 L128.2,240.4 L132.3,240.2 L136.3,240 L140.4,239.8 L144.4,239.5 L148.4,239.2 L152.5,238.9 L156.5,238.6 L160.5,238.2 L164.6,237.8 L168.6,237.4 L172.7,237 L176.7,236.6 L180.7,236.1 L184.8,235.6 L188.8,235 L192.8,234.5 L196.9,233.9 L200.9,233.3 L205,232.7 L209,232 L213,231.3 L217.1,230.6 L221.1,229.9 L225.2,229.2 L229.2,228.4 L233.2,227.6 L237.3,226.8 L241.3,225.9 L245.3,225 L249.4,224.1 L253.4,223.2 L257.4,222.3 L261.5,221.3 L265.5,220.3 L269.6,219.3 L273.6,218.2 L277.6,217.2 L281.7,216.1 L285.7,214.9 L289.8,213.8 L293.8,212.6 L297.8,211.4 L301.9,210.2 L305.9,209 L309.9,207.7 L314,206.4 L318,205.1 L322,203.7 L326.1,202.4 L330.1,201 L334.2,199.6 L338.2,198.1 L342.2,196.7 L346.3,195.2 L350.3,193.7 L354.3,192.1 L358.4,190.6 L362.4,189 L366.5,187.4 L370.5,185.7 L374.5,184.1 L378.6,182.4 L382.6,180.7 L386.6,178.9 L390.7,177.2 L394.7,175.4 L398.8,173.6 L402.8,171.7 L406.8,169.9 L410.9,168 L414.9,166.1 L419,164.1 L423,162.2 L427,160.2 L431.1,158.2 L435.1,156.2 L439.1,154.1 L443.2,152 L447.2,149.9 L451.2,147.8 L455.3,145.6 L459.3,143.4 L463.4,141.2 L467.4,139 L471.4,136.8 L475.5,134.5 L479.5,132.2 L483.5,129.8 L487.6,127.5 L491.6,125.1 L495.7,122.7 L499.7,120.3 L503.7,117.8 L507.8,115.4 L511.8,112.9 L515.8,110.3 L519.9,107.8 L523.9,105.2 L528,102.6 L532,100" class="fig-curve fig-dashed"/>
+                                <text x="540" y="106" class="fig-label">y₂</text>
+<path d="M47.5,252.9 L51.5,252.4 L55.6,251.8 L59.6,251.4 L63.6,250.9 L67.7,250.4 L71.7,249.9 L75.8,249.4 L79.8,249 L83.8,248.5 L87.9,248 L91.9,247.6 L95.9,247.1 L100,246.7 L104,246.2 L108.1,245.8 L112.1,245.3 L116.1,244.8 L120.2,244.4 L124.2,243.9 L128.2,243.4 L132.3,243 L136.3,242.5 L140.4,242 L144.4,241.5 L148.4,241 L152.5,240.5 L156.5,240 L160.5,239.4 L164.6,238.9 L168.6,238.3 L172.7,237.8 L176.7,237.2 L180.7,236.6 L184.8,236 L188.8,235.4 L192.8,234.8 L196.9,234.2 L200.9,233.5 L205,232.8 L209,232.1 L213,231.4 L217.1,230.7 L221.1,230 L225.2,229.2 L229.2,228.4 L233.2,227.6 L237.3,226.8 L241.3,225.9 L245.3,225 L249.4,224.1 L253.4,223.2 L257.4,222.3 L261.5,221.3 L265.5,220.3 L269.6,219.3 L273.6,218.2 L277.6,217.1 L281.7,216 L285.7,214.9 L289.8,213.7 L293.8,212.5 L297.8,211.2 L301.9,210 L305.9,208.7 L309.9,207.3 L314,206 L318,204.6 L322,203.1 L326.1,201.6 L330.1,200.1 L334.2,198.6 L338.2,197 L342.2,195.3 L346.3,193.7 L350.3,192 L354.3,190.2 L358.4,188.4 L362.4,186.6 L366.5,184.7 L370.5,182.8 L374.5,180.8 L378.6,178.8 L382.6,176.7 L386.6,174.6 L390.7,172.5 L394.7,170.3 L398.8,168 L402.8,165.7 L406.8,163.4 L410.9,161 L414.9,158.5 L419,156 L423,153.5 L427,150.9 L431.1,148.2 L435.1,145.5 L439.1,142.7 L443.2,139.9 L447.2,137 L451.2,134.1 L455.3,131.1 L459.3,128 L463.4,124.9 L467.4,121.8 L471.4,118.5 L475.5,115.2 L479.5,111.9 L483.5,108.5 L487.6,105 L491.6,101.4 L495.7,97.8 L499.7,94.2 L503.7,90.4 L507.8,86.6 L511.8,82.7 L515.8,78.8 L519.9,74.8 L523.9,70.7 L528,66.6 L532,62.3" class="fig-curve fig-dashed"/>
+                                <text x="540" y="68.3" class="fig-label">y₃</text>
+<path d="M47.5,249.2 L51.5,248.9 L55.6,248.7 L59.6,248.4 L63.6,248.2 L67.7,247.9 L71.7,247.6 L75.8,247.4 L79.8,247.1 L83.8,246.8 L87.9,246.5 L91.9,246.1 L95.9,245.8 L100,245.5 L104,245.2 L108.1,244.8 L112.1,244.4 L116.1,244.1 L120.2,243.7 L124.2,243.3 L128.2,242.9 L132.3,242.5 L136.3,242.1 L140.4,241.6 L144.4,241.2 L148.4,240.7 L152.5,240.3 L156.5,239.8 L160.5,239.3 L164.6,238.8 L168.6,238.2 L172.7,237.7 L176.7,237.1 L180.7,236.6 L184.8,236 L188.8,235.4 L192.8,234.8 L196.9,234.1 L200.9,233.5 L205,232.8 L209,232.1 L213,231.4 L217.1,230.7 L221.1,230 L225.2,229.2 L229.2,228.4 L233.2,227.6 L237.3,226.8 L241.3,225.9 L245.3,225 L249.4,224.1 L253.4,223.2 L257.4,222.3 L261.5,221.3 L265.5,220.3 L269.6,219.3 L273.6,218.2 L277.6,217.1 L281.7,216 L285.7,214.9 L289.8,213.7 L293.8,212.5 L297.8,211.2 L301.9,210 L305.9,208.6 L309.9,207.3 L314,205.9 L318,204.5 L322,203 L326.1,201.5 L330.1,200 L334.2,198.4 L338.2,196.8 L342.2,195.1 L346.3,193.4 L350.3,191.6 L354.3,189.8 L358.4,188 L362.4,186.1 L366.5,184.1 L370.5,182.1 L374.5,180 L378.6,177.9 L382.6,175.7 L386.6,173.4 L390.7,171.1 L394.7,168.8 L398.8,166.3 L402.8,163.8 L406.8,161.3 L410.9,158.6 L414.9,155.9 L419,153.1 L423,150.3 L427,147.3 L431.1,144.3 L435.1,141.2 L439.1,138 L443.2,134.8 L447.2,131.4 L451.2,127.9 L455.3,124.4 L459.3,120.7 L463.4,117 L467.4,113.2 L471.4,109.2 L475.5,105.1 L479.5,101 L483.5,96.7 L487.6,92.3 L491.6,87.8 L495.7,83.1 L499.7,78.3 L503.7,73.4 L507.8,68.4 L511.8,63.2 L515.8,57.9 L519.9,52.5 L523.9,46.9 L528,41.1 L532,35.2" class="fig-curve"/>
+                                <text x="540" y="33.2" class="fig-label">y = eˣ</text>
+                                <circle cx="250" cy="224" r="3.5" class="fig-arrowhead"/>
+                                <text x="400" y="278" text-anchor="middle" class="fig-label">1</text>
+                                <text x="100" y="278" text-anchor="middle" class="fig-label">−1</text>
+                                </svg>
+                    <figcaption><strong>Figura 3.4.1.</strong> As iterações $y_0$, $y_1$, $y_2$ e $y_3$ do Exemplo 3.4.4 (tracejadas) e a solução $y = e^x$ (traço cheio). Perto de $x = 0$, as primeiras iterações já dão boas aproximações. Quanto mais nos afastamos da origem, mais iterações são necessárias para obter a mesma precisão.</figcaption>
+                </figure>
+
+                <div class="definition-box teorema" id="teo-3-4-5">
+                    <p><strong>Teorema 3.4.5 (Convergência para $y' = y$).</strong> Para o problema $y' = y$, $y(0) = 1$, a iteração de ordem $n$ é</p>
+                    <p>$$ y_n(x) = \sum_{k=0}^{n} \frac{x^k}{k!}, $$</p>
+                    <p>e $y_n(x) \to e^x$ para todo $x$ real.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Usamos indução em $n$. Para $n = 0$, a soma é $1 = y_0$. Se a fórmula vale para $n - 1$, integramos termo a termo:</p>
+                <p>$$ \begin{aligned} y_n(x) &= 1 + \sum_{k=0}^{n-1} \int_0^x \frac{t^k}{k!}\,dt \\ &= 1 + \sum_{k=0}^{n-1} \frac{x^{k+1}}{(k+1)!}. \end{aligned} $$</p>
+                <p>Se chamarmos o expoente $k + 1$ de $k$, o novo índice vai de $1$ a $n$. Como o $1$ fora da soma corresponde ao termo de índice $k = 0$, a fórmula vale para $n$. As $y_n$ são as somas parciais da série de Taylor de $e^x$, que converge para $e^x$ em toda a reta. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-3-4-6">
+                    <p><strong>Exemplo 3.4.6 (Reconhecer o limite).</strong> Ache as iterações de Picard de $y' = 2x\,(1 + y)$, $y(0) = 0$, e o seu limite.</p>
+                    <p><em>Solução.</em> Começamos com $y_0 = 0$ e usamos $f(t, y) = 2t\,(1 + y)$:</p>
+                    <p>$$ \begin{aligned} y_1 &= \int_0^x 2t\,dt = x^2, \\ y_2 &= \int_0^x 2t\,(1 + t^2)\,dt \\ &= x^2 + \frac{x^4}{2}, \\ y_3 &= \int_0^x 2t\left(1 + t^2 + \frac{t^4}{2}\right)dt \\ &= x^2 + \frac{x^4}{2} + \frac{x^6}{6}. \end{aligned} $$</p>
+                    <p>Por indução, como no teorema anterior, obtemos $y_n = \displaystyle\sum_{k=1}^{n} \frac{(x^2)^k}{k!}$. Essa é uma soma parcial da série de $e^{x^2}$ sem o termo $1$. Logo</p>
+                    <p>$$ y = \lim_{n \to \infty} y_n = e^{x^2} - 1. $$</p>
+                    <p>De fato, $y' = 2x\,e^{x^2} = 2x\,(1 + y)$ e $y(0) = 0$. Como a equação é linear, o método apresentado em <a href="[01] - Equações Lineares de Primeira Ordem.html">3.1</a> daria o mesmo resultado com menos contas.</p>
+                </div>
+
+                <p>Nos dois exemplos, conseguimos identificar o limite das iterações. No próximo, a solução não pode ser expressa em termos de funções elementares, e usamos as iterações para aproximá-la.</p>
+
+                <div class="definition-box exemplo" id="ex-3-4-7">
+                    <p><strong>Exemplo 3.4.7 (Uma equação sem solução elementar).</strong> Calcule três iterações de Picard para $y' = x + y^2$, $y(0) = 0$, e compare com a solução numérica.</p>
+                    <p><em>Solução.</em> Com $y_0 = 0$ e $f(t, y) = t + y^2$, as duas primeiras iterações são</p>
+                    <p>$$ \begin{aligned} y_1 &= \int_0^x t\,dt = \frac{x^2}{2}, \\ y_2 &= \int_0^x \left(t + \frac{t^4}{4}\right)dt \\ &= \frac{x^2}{2} + \frac{x^5}{20}. \end{aligned} $$</p>
+                    <p>Para calcular a terceira iteração, elevamos $y_2$ ao quadrado e obtemos $\dfrac{t^4}{4} + \dfrac{t^7}{20} + \dfrac{t^{10}}{400}$. Somamos $t$ a essa expressão e integramos:</p>
+                    <p>$$ y_3 = \frac{x^2}{2} + \frac{x^5}{20} + \frac{x^8}{160} + \frac{x^{11}}{4400}. $$</p>
+                    <p>A tabela compara os valores das três iterações com os da solução numérica, todos arredondados a quatro casas decimais.</p>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr><th>$x$</th><th>$y_1$</th><th>$y_2$</th><th>$y_3$</th><th>solução</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>$0{,}5$</td><td>$0{,}1250$</td><td>$0{,}1266$</td><td>$0{,}1266$</td><td>$0{,}1266$</td></tr>
+                                <tr><td>$1{,}0$</td><td>$0{,}5000$</td><td>$0{,}5500$</td><td>$0{,}5565$</td><td>$0{,}5572$</td></tr>
+                                <tr><td>$1{,}5$</td><td>$1{,}1250$</td><td>$1{,}5047$</td><td>$1{,}6845$</td><td>$1{,}7857$</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Em $x = 0{,}5$, a segunda iteração já dá as quatro casas corretas. Em $x = 1{,}5$, o erro relativo da terceira ainda é de quase $6\%$. Como elevamos a iteração anterior ao quadrado antes de integrar, o grau dos polinômios cresce rapidamente: o de $y_4$ já é $23$.</p>
+                </div>
+
+                <h2 id="convergencia">Por que as iterações convergem</h2>
+
+                <p>O próximo teorema complementa o Teorema 2.1.3 ao mostrar que as iterações convergem para a solução e indicar um intervalo em que essa convergência é garantida.</p>
+
+                <div class="definition-box teorema" id="teo-3-4-8">
+                    <p><strong>Teorema 3.4.8 (Convergência das iterações de Picard).</strong> Suponha que $f$ e $\dfrac{\partial f}{\partial y}$ sejam contínuas no retângulo $S$ formado pelos pontos com $|x - x_0| \le \alpha$ e $|y - y_0| \le \beta$, com $\alpha, \beta \gt 0$. Sejam $K \gt 0$ e $M \gt 0$ tais que, em $S$,</p>
+                    <p>$$ |f| \le K \quad \text{e} \quad \left|\frac{\partial f}{\partial y}\right| \le M, $$</p>
+                    <p>e seja $h$ o menor dos números $\alpha$ e $\beta/K$. No intervalo $|x - x_0| \le h$, as iterações (3.4.3) convergem uniformemente para uma função $y$, que é a única solução de (3.4.1) nesse intervalo.</p>
+                </div>
+
+                <p><em>Ideia.</em> Escolhemos $h$ para que os gráficos das iterações permaneçam no retângulo. Se o módulo da inclinação não ultrapassa $K$, uma curva que parte de $(x_0, y_0)$ sobe ou desce no máximo $Kh \le \beta$ nesse intervalo. Em $S$, a cota da derivada parcial limita a variação de $f$ em relação a $y$. Ao passar da iteração de ordem $n$ à seguinte, multiplicamos a cota da diferença entre iterações consecutivas por $M|x - x_0|/(n + 1)$. A série dessas cotas converge, como a série exponencial, o que garante a convergência das iterações.</p>
+
+                <details>
+                    <summary>Demonstração</summary>
+                    <p><em>Demonstração.</em> Trabalhamos no intervalo $|x - x_0| \le h$ e fazemos as contas para $x \ge x_0$. Para $x \lt x_0$, invertemos os limites de integração nas estimativas e trocamos $t - x_0$ e $x - x_0$ pelos seus módulos.</p>
+                    <p><strong>Passo 1. As iterações ficam em $S$.</strong> O gráfico da função constante $y_0$ está em $S$. Se o gráfico de $y_{n-1}$ está em $S$, então $|f(t, y_{n-1}(t))| \le K$, e</p>
+                    <p>$$ |y_n(x) - y_0| \le K\,|x - x_0| \le Kh \le \beta. \tag{3.4.4} $$</p>
+                    <p>Logo o gráfico de $y_n$ também está em $S$, e todas as iterações estão bem definidas no intervalo.</p>
+                    <p><strong>Passo 2. A diferença entre iterações seguidas.</strong> Se $(x, y)$ e $(x, z)$ estão em $S$, o teorema do valor médio, aplicado a $f$ como função da segunda variável, dá</p>
+                    <p>$$ |f(x, y) - f(x, z)| \le M\,|y - z|. \tag{3.4.5} $$</p>
+                    <p>Vamos mostrar, por indução, que para $n \ge 0$</p>
+                    <p>$$ |y_{n+1}(x) - y_n(x)| \le \frac{K M^n\,|x - x_0|^{n+1}}{(n + 1)!}. \tag{3.4.6} $$</p>
+                    <p>Para $n = 0$, isso é (3.4.4) com $n = 1$. Se a desigualdade vale para $n - 1$, usamos (3.4.3) e (3.4.5):</p>
+                    <p>$$ \begin{aligned} |y_{n+1} - y_n| &\le \int_{x_0}^{x} M\,|y_n - y_{n-1}|\,dt \\ &\le \int_{x_0}^{x} \frac{K M^n\,(t - x_0)^n}{n!}\,dt \\ &= \frac{K M^n\,(x - x_0)^{n+1}}{(n + 1)!}. \end{aligned} $$</p>
+                    <p><strong>Passo 3. A convergência.</strong> Cada iteração é uma soma de diferenças:</p>
+                    <p>$$ y_n = y_0 + \sum_{k=0}^{n-1} (y_{k+1} - y_k). $$</p>
+                    <p>Por (3.4.6), o módulo do termo de índice $k$ não passa de $\dfrac{K M^k h^{k+1}}{(k + 1)!}$, uma cota que não depende de $x$. A soma dessas cotas é finita e vale $\dfrac{K}{M}\,(e^{Mh} - 1)$. Pelo teste de Weierstrass, a série converge uniformemente em $|x - x_0| \le h$. O limite $y$ é uma função contínua, porque as $y_n$ são contínuas e a convergência é uniforme. O seu gráfico está em $S$, por (3.4.4).</p>
+                    <p><strong>Passo 4. O limite é solução.</strong> Por (3.4.5), $|f(t, y_n(t)) - f(t, y(t))| \le M\,|y_n(t) - y(t)|$, que tende a zero uniformemente. Podemos então passar ao limite dentro da integral em (3.4.3), e obtemos (3.4.2). Pelo Teorema 3.4.1, $y$ é solução do PVI.</p>
+                    <p><strong>Passo 5. A solução é única.</strong> Seja $z$ outra solução em $|x - x_0| \le h$. Primeiro, vamos mostrar que o gráfico de $z$ permanece em $S$. Se o gráfico saísse de $S$, ao avançarmos de $x_0$ em direção a um ponto fora de $S$, encontraríamos, por continuidade, um primeiro ponto $x_1$ com $|x_1 - x_0| \lt h$ e $|z(x_1) - y_0| = \beta$. Até $x_1$ o gráfico estaria em $S$, e a equação integral daria $\beta \le K\,|x_1 - x_0| \lt Kh \le \beta$, uma contradição.</p>
+                    <p>Agora comparamos $z$ com as iterações. Como $z$ satisfaz (3.4.2), $|z - y_0| \le K\,|x - x_0|$. Subtraímos (3.4.3) da equação integral de $z$ e aplicamos (3.4.5). A mesma indução do passo 2 dá</p>
+                    <p>$$ |z(x) - y_n(x)| \le \frac{K M^n\,|x - x_0|^{n+1}}{(n + 1)!}. \tag{3.4.7} $$</p>
+                    <p>O segundo membro tende a zero quando $n \to \infty$. Logo $z(x) = \lim y_n(x) = y(x)$. $\blacksquare$</p>
+                </details>
+
+                <p>O Teorema 2.1.3 decorre do Teorema 3.4.8. Se $f$ e $\partial f/\partial y$ são contínuas num retângulo $R$ e $(x_0, y_0)$ está no interior de $R$, podemos escolher $\alpha$ e $\beta$ de modo que $S$ fique dentro de $R$. As cotas $K$ e $M$ existem porque $S$ é um retângulo fechado e limitado, e toda função contínua nele é limitada.</p>
+
+                <p>A desigualdade (3.4.7), que aparece no fim da demonstração, também vale para a própria solução $y$. Ela dá uma estimativa do erro cometido ao parar na iteração $n$, sem que seja preciso conhecer a solução:</p>
+                <p>$$ |y(x) - y_n(x)| \le \frac{K M^n\,|x - x_0|^{n+1}}{(n + 1)!}. $$</p>
+
+                <div class="definition-box observacao" id="obs-3-4-9">
+                    <p><strong>Observação 3.4.9 (Para que serve o método).</strong> O método de Picard costuma ser pouco prático para calcular soluções. As integrais logo se complicam, às vezes não admitem primitivas elementares e nem sempre conseguimos identificar o limite das iterações. Para obter valores numéricos, há métodos mais eficientes. A importância das iterações é teórica: elas provam que a solução existe e é única mesmo quando não há fórmula para ela.</p>
+                </div>
+
+                <p>O intervalo determinado por $h$ é aquele em que a demonstração garante a convergência uniforme. A convergência pode se estender a um intervalo maior. Para $y' = y$, por exemplo, as iterações convergem em cada ponto da reta e uniformemente em qualquer intervalo limitado. Em <a href="../[10] - Aplicações da Transformada de Laplace/[02] - Equação de Volterra, Circuitos e Vigas.html">11.2</a>, voltaremos a escrever problemas de valor inicial como equações integrais e usaremos a transformada de Laplace para resolvê-las.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 2.8.</li>
+                </ol>
+                <p>Próximo tópico: <a href="../../Listas de Exercícios/[03] - 3ª Lista de Exercícios.html">3ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[03] - Substituições.html" class="page-nav__btn page-nav__btn--prev" title="3.3 Substituições">
@@ -251,6 +413,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#metodo-de-picard">O Método de Picard</a></li>
+                    <li><a href="#introducao">Introdução</a></li>
+                    <li><a href="#equacao-integral">A equação integral</a></li>
+                    <li><a href="#iteracoes">As aproximações sucessivas</a></li>
+                    <li><a href="#convergencia">Por que as iterações convergem</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

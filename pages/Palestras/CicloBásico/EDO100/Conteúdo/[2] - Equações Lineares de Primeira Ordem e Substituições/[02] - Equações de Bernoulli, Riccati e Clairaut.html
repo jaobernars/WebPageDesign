@@ -231,9 +231,188 @@
                 <h1 id="bernoulli-riccati-clairaut">3.2 Equações de Bernoulli, Riccati e Clairaut</h1>
                 <p class="lead">Três equações não lineares clássicas que se reduzem a equações já conhecidas por uma substituição adequada.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="introducao">Introdução</h2>
+
+                <p>Em <a href="[01] - Equações Lineares de Primeira Ordem.html">3.1</a>, vimos um método geral para resolver equações lineares de primeira ordem. Não há um método geral para as não lineares, mas algumas se tornam lineares com uma mudança de variável. Neste tópico estudamos três equações clássicas, que levam os nomes dos matemáticos que as investigaram:</p>
+                <ul>
+                    <li>a de <em>Bernoulli</em>, que se torna linear quando trocamos $y$ por uma potência de $y$;</li>
+                    <li>a de <em>Riccati</em>, que se reduz à de Bernoulli quando já conhecemos uma solução;</li>
+                    <li>a de <em>Clairaut</em>, que admite uma família de retas como soluções e, em geral, também uma solução singular.</li>
+                </ul>
+
+                <h2 id="bernoulli">Equação de Bernoulli</h2>
+
+                <div class="definition-box" id="def-3-2-1">
+                    <p><strong>Definição 3.2.1 (Equação de Bernoulli).</strong> É uma equação da forma</p>
+                    <p>$$ \frac{dy}{dx} + P(x)\,y = f(x)\,y^n, \tag{3.2.1} $$</p>
+                    <p>em que $n$ é um número real.</p>
+                </div>
+
+                <p>A equação já é linear para $n = 0$ e também para $n = 1$, caso em que basta passar $f(x)\,y$ para o primeiro membro. Para os demais valores de $n$, dividimos (3.2.1) por $y^n$ nos intervalos em que $y \ne 0$ e obtemos</p>
+                <p>$$ y^{-n}y' + P(x)\,y^{1-n} = f(x). $$</p>
+                <p>Como $y^{-n}y'$ é proporcional à derivada de $y^{1-n}$, é natural tomar essa potência como nova incógnita.</p>
+
+                <div class="definition-box teorema" id="teo-3-2-2">
+                    <p><strong>Teorema 3.2.2 (Redução da equação de Bernoulli).</strong> Suponha que $n \ne 0$ e $n \ne 1$. Num intervalo em que $y \gt 0$, a função $y$ é solução de (3.2.1) se e só se $w = y^{1-n}$ é solução da equação linear</p>
+                    <p>$$ \frac{dw}{dx} + (1 - n)\,P(x)\,w = (1 - n)\,f(x). \tag{3.2.2} $$</p>
+                    <p>Se $n$ é inteiro, o mesmo vale nos intervalos em que $y \lt 0$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Pela regra da cadeia, $w' = (1 - n)\,y^{-n}y'$. Como $y \ne 0$ no intervalo e $1 - n \ne 0$, multiplicar (3.2.1) por $(1 - n)\,y^{-n}$ dá uma equação equivalente:</p>
+                <p>$$ \begin{aligned} & (1 - n)\,y^{-n}y' + (1 - n)\,P\,y^{1-n} \\ &\qquad = (1 - n)\,f. \end{aligned} $$</p>
+                <p>Como o primeiro termo é $w'$ e $y^{1-n} = w$, obtemos (3.2.2). Se $n$ é inteiro, as potências também estão definidas para $y \lt 0$, e a conta é a mesma. $\blacksquare$</p>
+
+                <p>A divisão por $y^n$ só vale onde $y \ne 0$. Para $n \gt 0$, devemos considerar também a solução $y = 0$. Se $0 \lt n \lt 1$, pode haver ainda soluções que se anulam em apenas parte do intervalo.</p>
+
+                <div class="definition-box exemplo" id="ex-3-2-3">
+                    <p><strong>Exemplo 3.2.3 (Uma equação de Bernoulli).</strong> Resolva $y' - \dfrac{y}{x} = 3x^3y^3$, em $x \gt 0$.</p>
+                    <p><em>Solução.</em> É uma equação de Bernoulli com $n = 3$. A função $y = 0$ é solução e, por unicidade, nenhuma outra se anula em $x \gt 0$. Para $y \ne 0$, fazemos $w = y^{1-3} = y^{-2}$, de modo que $w' = -2y^{-3}y'$. Multiplicando a equação por $-2y^{-3}$, obtemos</p>
+                    <p>$$ w' + \frac{2}{x}\,w = -6x^3. $$</p>
+                    <p>O fator de integração é $e^{\int 2\,dx/x} = x^2$. Logo</p>
+                    <p>$$ (x^2w)' = -6x^5, \qquad x^2w = c - x^6. $$</p>
+                    <p>Como $w = 1/y^2$, temos</p>
+                    <p>$$ y^2 = \frac{x^2}{c - x^6}, \qquad y = \pm\frac{x}{\sqrt{c - x^6}}. $$</p>
+                    <p>É preciso ter $c \gt 0$. Para cada valor positivo de $c$, os dois sinais dão soluções distintas em $0 \lt x \lt c^{1/6}$. A solução $y = 0$ não corresponde a nenhum valor de $c$.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-3-2-4">
+                    <p><strong>Exemplo 3.2.4 (A equação logística).</strong> Resolva $\dfrac{dP}{dt} = P\,(a - bP)$, $P(0) = P_0$, com $a$, $b$ e $P_0$ positivos.</p>
+                    <p><em>Solução.</em> Esse é o modelo de população de <a href="../[0] - Introdução às Equações Diferenciais/[03] - Modelos de Circuitos, Resfriamento, Escoamento e Crescimento.html#logistica">1.3</a>. Ao escrever $\dfrac{dP}{dt} - aP = -bP^2$, reconhecemos uma equação de Bernoulli com $n = 2$. A função $P = 0$ é solução, e nenhuma outra solução chega a zero (<a href="../[1] - Equações de Primeira Ordem/[01] - Problema de Valor Inicial, Existência e Unicidade.html#cor-2-1-6">Corolário 2.1.6</a>). Como $P_0 \gt 0$, temos $P \gt 0$ em todo o intervalo de existência e podemos fazer $w = P^{-1}$, o que nos dá</p>
+                    <p>$$ \frac{dw}{dt} + a\,w = b. $$</p>
+                    <p>Essa equação linear de coeficientes constantes tem solução geral $w = \dfrac{b}{a} + c\,e^{-at}$. A condição $w(0) = 1/P_0$ dá $c = \dfrac{1}{P_0} - \dfrac{b}{a}$. Como $P = 1/w$, multiplicamos o numerador e o denominador por $aP_0$ e obtemos</p>
+                    <p>$$ P(t) = \frac{aP_0}{bP_0 + (a - bP_0)\,e^{-at}}. $$</p>
+                    <p>Para $t \ge 0$, o denominador é positivo, porque é igual a $bP_0\,(1 - e^{-at}) + a\,e^{-at}$. A solução existe para todo $t \ge 0$, e $P(t) \to a/b$ quando $t \to \infty$. Esse limite é a população que o ambiente sustenta, e não depende do valor inicial positivo. Em <a href="../[3] - Aplicações de Equações de Primeira Ordem/[04] - A Equação Logística e Modelos Populacionais.html">4.4</a> voltamos a essa equação e às suas aplicações.</p>
+                </div>
+
+                <h2 id="riccati">Equação de Riccati</h2>
+
+                <div class="definition-box" id="def-3-2-5">
+                    <p><strong>Definição 3.2.5 (Equação de Riccati).</strong> É uma equação da forma</p>
+                    <p>$$ \frac{dy}{dx} = P(x) + Q(x)\,y + R(x)\,y^2. \tag{3.2.3} $$</p>
+                </div>
+
+                <p>Se $R = 0$, a equação é linear. Se $P = 0$, é de Bernoulli com $n = 2$. No caso geral, não há um método que dê as soluções por integrais dos coeficientes. Mas, se conhecemos <em>uma</em> solução, podemos achar as outras. A ideia é escrever a incógnita como a solução conhecida mais uma correção.</p>
+
+                <div class="definition-box teorema" id="teo-3-2-6">
+                    <p><strong>Teorema 3.2.6 (Redução da equação de Riccati).</strong> Seja $y_1$ uma solução de (3.2.3) num intervalo. A função $y = y_1 + u$ também é solução se e só se $u$ satisfaz a equação de Bernoulli</p>
+                    <p>$$ \frac{du}{dx} - (Q + 2y_1R)\,u = R\,u^2. \tag{3.2.4} $$</p>
+                    <p>Nos intervalos em que $u \ne 0$, isso equivale a dizer que $w = 1/u$ satisfaz a equação linear</p>
+                    <p>$$ \frac{dw}{dx} + (Q + 2y_1R)\,w = -R. \tag{3.2.5} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Substituindo $y = y_1 + u$ em (3.2.3), obtemos</p>
+                <p>$$ \begin{aligned} y_1' + u' = {}& P + Q\,(y_1 + u) \\ &+ R\,(y_1^2 + 2y_1u + u^2). \end{aligned} $$</p>
+                <p>Como $y_1' = P + Qy_1 + Ry_1^2$, a igualdade anterior se reduz a</p>
+                <p>$$ u' = Qu + 2y_1Ru + Ru^2, $$</p>
+                <p>que equivale à equação de Bernoulli (3.2.4), com $n = 2$. Pelo Teorema 3.2.2, a substituição $w = u^{1-2} = 1/u$ leva a (3.2.5). $\blacksquare$</p>
+
+                <p>Se $P$, $Q$ e $R$ são contínuas, a restrição $u \ne 0$ exclui apenas a solução $y = y_1$. Pelo <a href="../[1] - Equações de Primeira Ordem/[01] - Problema de Valor Inicial, Existência e Unicidade.html#cor-2-1-6">Corolário 2.1.6</a>, se duas soluções de (3.2.3) coincidem num ponto, coincidem em todo o intervalo comum. Logo, ou $u$ é identicamente nula, ou nunca se anula.</p>
+
+                <div class="definition-box exemplo" id="ex-3-2-7">
+                    <p><strong>Exemplo 3.2.7 (Achar uma solução e depois as outras).</strong> Resolva $y' = x^2 - 2xy + y^2$.</p>
+                    <p><em>Solução.</em> É uma equação de Riccati com $P = x^2$, $Q = -2x$ e $R = 1$. Para aplicar o Teorema 3.2.6, precisamos conhecer uma solução. Como o segundo membro é $(y - x)^2$, tentamos uma reta $y = x + k$, para a qual $y - x$ é constante. Substituindo na equação, obtemos $1 = k^2$. Portanto, as retas $y = x + 1$ e $y = x - 1$ são soluções.</p>
+                    <p>Tomando $y_1 = x + 1$, temos $Q + 2y_1R = -2x + 2x + 2 = 2$. Assim, a equação (3.2.5) e sua solução geral são</p>
+                    <p>$$ w' + 2w = -1, \qquad w = c\,e^{-2x} - \frac12. $$</p>
+                    <p>Substituindo $w$ em $y = y_1 + 1/w$, obtemos</p>
+                    <p>$$ y = x + 1 + \frac{2}{2c\,e^{-2x} - 1}, $$</p>
+                    <p>nos intervalos em que o denominador não se anula. Temos ainda a solução $y = x + 1$, que corresponde a $u = 0$. Com $c = 0$, a fração vale $-2$ e reaparece a outra reta, $y = x - 1$.</p>
+                </div>
+
+                <div class="definition-box observacao" id="obs-3-2-8">
+                    <p><strong>Observação 3.2.8 (Como achar a primeira solução).</strong> Não há regra geral. Convém tentar funções simples, sugeridas pelos coeficientes: constantes, retas, potências de $x$, exponenciais. Se $P$, $Q$ e $R$ são constantes, a equação já é separável, e cada raiz real de $P + Qy + Ry^2 = 0$ fornece uma solução constante. Há equações de Riccati de aparência simples, como $y' = x^2 + y^2$, cujas soluções não se escrevem com funções elementares.</p>
+                </div>
+
+                <h2 id="clairaut">Equação de Clairaut</h2>
+
+                <div class="definition-box" id="def-3-2-9">
+                    <p><strong>Definição 3.2.9 (Equação de Clairaut).</strong> É uma equação da forma</p>
+                    <p>$$ y = xy' + f(y'), \tag{3.2.6} $$</p>
+                    <p>em que $f$ é uma função derivável dada.</p>
+                </div>
+
+                <p>Aqui a derivada não está isolada, e os métodos anteriores não se aplicam diretamente. Se $y$ tem derivada segunda, podemos derivar a própria equação e obter</p>
+                <p>$$ \begin{aligned} y' &= y' + xy'' + f'(y')\,y'', \\ 0 &= y''\,\bigl[x + f'(y')\bigr]. \end{aligned} \tag{3.2.7} $$</p>
+                <p>Em cada ponto, pelo menos um dos dois fatores é zero. Se $y'' = 0$ num intervalo, então $y' = c$ é constante, e (3.2.6) dá a reta $y = cx + f(c)$. Nos pontos em que o segundo fator se anula, $x = -f'(y')$. Com a inclinação $t = y'$ como parâmetro, essa igualdade dá a abscissa de um ponto da curva e (3.2.6) dá a ordenada.</p>
+
+                <div class="definition-box teorema" id="teo-3-2-10">
+                    <p><strong>Teorema 3.2.10 (Soluções da equação de Clairaut).</strong> (i) Para cada $c$ no domínio de $f$, a reta</p>
+                    <p>$$ y = cx + f(c) \tag{3.2.8} $$</p>
+                    <p>é solução de (3.2.6).</p>
+                    <p>(ii) Se $f''$ é contínua e não se anula num intervalo de valores de $t$, a curva</p>
+                    <p>$$ x = -f'(t), \qquad y = f(t) - t\,f'(t) \tag{3.2.9} $$</p>
+                    <p>é o gráfico de uma solução de (3.2.6), que não pertence à família (3.2.8). No ponto de parâmetro $t$, ela é tangente à reta da família com $c = t$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> (i) Se $y = cx + f(c)$, então $y' = c$, e $xy' + f(y') = cx + f(c) = y$.</p>
+                <p>(ii) Como $\dfrac{dx}{dt} = -f''(t)$ não se anula, $x$ é uma função estritamente monótona de $t$. Assim, a curva é o gráfico de uma função $y(x)$, cuja derivada é</p>
+                <p>$$ \begin{aligned} \frac{dy}{dx} &= \frac{dy/dt}{dx/dt} \\ &= \frac{f'(t) - f'(t) - t\,f''(t)}{-f''(t)} = t. \end{aligned} $$</p>
+                <p>Portanto $xy' + f(y') = -t\,f'(t) + f(t) = y$, e a equação está satisfeita. A inclinação $t$ varia ao longo da curva, e por isso ela não é uma das retas. A reta $y = tx + f(t)$ tem inclinação $t$ e passa pelo ponto da curva de parâmetro $t$, pois $t \cdot \bigl(-f'(t)\bigr) + f(t)$ é a ordenada desse ponto. $\blacksquare$</p>
+
+                <p>Uma curva é chamada de <em>envoltória</em> de uma família de curvas se é tangente a cada uma delas e se, em cada um dos seus pontos, é tangente a alguma delas. Nas condições do item (ii) do teorema, a solução singular (3.2.9) é a envoltória das retas (3.2.8), com $c$ no mesmo intervalo de valores de $t$.</p>
+
+                <div class="definition-box exemplo" id="ex-3-2-11">
+                    <p><strong>Exemplo 3.2.11 (As tangentes de uma parábola).</strong> Ache a família de retas e a solução singular de $y = xy' - \dfrac{(y')^2}{4}$.</p>
+                    <p><em>Solução.</em> É uma equação de Clairaut com $f(t) = -\dfrac{t^2}{4}$. A família de retas é</p>
+                    <p>$$ y = cx - \frac{c^2}{4}. $$</p>
+                    <p>Como $f'(t) = -\dfrac{t}{2}$, a curva (3.2.9) é</p>
+                    <p>$$ x = \frac{t}{2}, \qquad y = -\frac{t^2}{4} + \frac{t^2}{2} = \frac{t^2}{4}. $$</p>
+                    <p>Eliminando o parâmetro com $t = 2x$, obtemos $y = x^2$. De fato, $y' = 2x$ e $x \cdot 2x - \dfrac{4x^2}{4} = x^2$.</p>
+                    <p>A solução singular é uma parábola, e as retas da família são as suas tangentes. A reta de inclinação $c$ toca a parábola em $x = c/2$.</p>
+                    <p>Quantas retas da família passam por um ponto dado? Para $(0, -1)$, a condição $-1 = -\dfrac{c^2}{4}$ dá $c = \pm 2$. Por esse ponto passam as retas $y = 2x - 1$ e $y = -2x - 1$. Por $(0, 1)$ não passa nenhuma, pois teríamos $c^2 = -4$. Em geral, a reta de inclinação $c$ passa por $(x_0, y_0)$ se $c^2 - 4x_0c + 4y_0 = 0$. O discriminante, $16\,(x_0^2 - y_0)$, é positivo abaixo da parábola, nulo sobre ela e negativo acima. Pelo ponto passam, respectivamente, duas, uma ou nenhuma tangente.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-3-2-1">
+                    <svg viewBox="0 0 640 330" role="img" aria-label="Parábola y = x² e nove retas tangentes a ela, em traço fino">
+                <defs><marker id="seta-3-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+                <line x1="31.2" y1="226" x2="614" y2="226" class="fig-axis" marker-end="url(#seta-3-2-1)"/>
+                <line x1="320" y1="318.4" x2="320" y2="13.9" class="fig-axis" marker-end="url(#seta-3-2-1)"/>
+                <text x="608" y="246" class="fig-label fig-it">x</text>
+                <text x="330" y="22" class="fig-label fig-it">y</text>
+                <line x1="90.3" y1="26.5" x2="272.8" y2="318.4" class="fig-guide"/>
+                <line x1="75" y1="26.5" x2="318.2" y2="318.4" class="fig-guide"/>
+                <line x1="47" y1="49.6" x2="383" y2="318.4" class="fig-guide"/>
+                <line x1="47" y1="127.3" x2="524.8" y2="318.4" class="fig-guide"/>
+                <line x1="47" y1="226" x2="593" y2="226" class="fig-guide"/>
+                <line x1="115.2" y1="318.4" x2="593" y2="127.3" class="fig-guide"/>
+                <line x1="257" y1="318.4" x2="593" y2="49.6" class="fig-guide"/>
+                <line x1="321.8" y1="318.4" x2="565" y2="26.5" class="fig-guide"/>
+                <line x1="367.2" y1="318.4" x2="549.7" y2="26.5" class="fig-guide"/>
+<path d="M91.2,26.5 L95,33.1 L98.8,39.6 L102.6,46 L106.4,52.2 L110.2,58.4 L114,64.4 L117.9,70.3 L121.7,76.2 L125.5,81.9 L129.3,87.5 L133.1,92.9 L136.9,98.3 L140.7,103.6 L144.6,108.7 L148.4,113.8 L152.2,118.7 L156,123.5 L159.8,128.2 L163.6,132.8 L167.4,137.3 L171.3,141.7 L175.1,146 L178.9,150.1 L182.7,154.2 L186.5,158.1 L190.3,161.9 L194.1,165.7 L198,169.3 L201.8,172.7 L205.6,176.1 L209.4,179.4 L213.2,182.6 L217,185.6 L220.8,188.5 L224.6,191.4 L228.5,194.1 L232.3,196.7 L236.1,199.2 L239.9,201.6 L243.7,203.8 L247.5,206 L251.3,208 L255.2,210 L259,211.8 L262.8,213.5 L266.6,215.1 L270.4,216.6 L274.2,218 L278,219.3 L281.9,220.5 L285.7,221.5 L289.5,222.5 L293.3,223.3 L297.1,224 L300.9,224.6 L304.7,225.1 L308.6,225.5 L312.4,225.8 L316.2,225.9 L320,226 L323.8,225.9 L327.6,225.8 L331.4,225.5 L335.3,225.1 L339.1,224.6 L342.9,224 L346.7,223.3 L350.5,222.5 L354.3,221.5 L358.1,220.5 L362,219.3 L365.8,218 L369.6,216.6 L373.4,215.1 L377.2,213.5 L381,211.8 L384.8,210 L388.7,208 L392.5,206 L396.3,203.8 L400.1,201.6 L403.9,199.2 L407.7,196.7 L411.5,194.1 L415.4,191.4 L419.2,188.5 L423,185.6 L426.8,182.6 L430.6,179.4 L434.4,176.1 L438.2,172.7 L442,169.3 L445.9,165.7 L449.7,161.9 L453.5,158.1 L457.3,154.2 L461.1,150.1 L464.9,146 L468.7,141.7 L472.6,137.3 L476.4,132.8 L480.2,128.2 L484,123.5 L487.8,118.7 L491.6,113.8 L495.4,108.7 L499.3,103.6 L503.1,98.3 L506.9,92.9 L510.7,87.5 L514.5,81.9 L518.3,76.2 L522.1,70.3 L526,64.4 L529.8,58.4 L533.6,52.2 L537.4,46 L541.2,39.6 L545,33.1 L548.8,26.5" class="fig-curve"/>
+                <circle cx="320" cy="268" r="3.5" class="fig-arrowhead"/>
+                <text x="332" y="273" class="fig-label">A</text>
+                <text x="509" y="47.5" text-anchor="end" class="fig-label">y = x²</text>
+                </svg>
+                    <figcaption><strong>Figura 3.2.1.</strong> As retas $y = cx - c^2/4$, para nove valores de $c$ entre $-4$ e $4$, e a solução singular $y = x^2$ (traço forte), tangente a todas elas. Pelo ponto $A = (0, -1)$, abaixo da parábola, passam duas retas da família.</figcaption>
+                </figure>
+
+                <div class="definition-box observacao" id="obs-3-2-12">
+                    <p><strong>Observação 3.2.12 (Soluções que mudam de ramo).</strong> Num ponto de tangência, a parábola e a reta têm o mesmo valor e a mesma inclinação. Podemos então seguir a parábola até esse ponto e continuar pela reta. No Exemplo 3.2.11, a função igual a $x^2$ para $x \le 1$ e a $2x - 1$ para $x \gt 1$ é derivável e satisfaz a equação em toda a reta real. Como essa função não tem derivada segunda em $x = 1$, não podemos aplicar (3.2.7) nesse ponto. Esse comportamento não contradiz o <a href="../[1] - Equações de Primeira Ordem/[01] - Problema de Valor Inicial, Existência e Unicidade.html#teo-2-1-3">Teorema 2.1.3</a>, que trata de equações na forma $y' = f(x, y)$. Neste exemplo, ao isolar $y'$, obtemos $y' = 2x \pm 2\sqrt{x^2 - y}$. Sobre a parábola, a derivada da raiz em relação a $y$ não existe.</p>
+                </div>
+
+                <p>A equação $y = xy' + (y')^2$ já apareceu na lista do capítulo 1 (<a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html#prb-1-5">Problema 1.5</a>). Agora sabemos de onde vem a sua solução singular, $y = -\dfrac{x^2}{4}$: com $f(t) = t^2$, (3.2.9) dá $x = -2t$ e $y = -t^2$.</p>
+
+                <h2 id="resumo">Resumo</h2>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Equação</th><th>Forma</th><th>Mudança</th><th>Resulta em</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Bernoulli</td><td>$y' + Py = fy^n$</td><td>$w = y^{1-n}$, com $n \ne 0, 1$</td><td>linear em $w$</td></tr>
+                            <tr><td>Riccati</td><td>$y' = P + Qy + Ry^2$</td><td>$y = y_1 + \dfrac{1}{w}$</td><td>linear em $w$</td></tr>
+                            <tr><td>Clairaut</td><td>$y = xy' + f(y')$</td><td>derivar a equação</td><td>retas e envoltória (Teorema 3.2.10)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Nos dois primeiros casos, a mudança de variável já é conhecida. No próximo tópico tratamos de equações em que é preciso descobri-la.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 2.6.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[03] - Substituições.html">3.3 Substituições</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Equações Lineares de Primeira Ordem.html" class="page-nav__btn page-nav__btn--prev" title="3.1 Equações Lineares de Primeira Ordem">
@@ -251,6 +430,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#bernoulli-riccati-clairaut">Equações de Bernoulli, Riccati e Clairaut</a></li>
+                    <li><a href="#introducao">Introdução</a></li>
+                    <li><a href="#bernoulli">Equação de Bernoulli</a></li>
+                    <li><a href="#riccati">Equação de Riccati</a></li>
+                    <li><a href="#clairaut">Equação de Clairaut</a></li>
+                    <li><a href="#resumo">Resumo</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

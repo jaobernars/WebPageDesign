@@ -231,9 +231,143 @@
                 <h1 id="substituicoes">3.3 Substituições</h1>
                 <p class="lead">Como escolher uma mudança de variável que transforme uma equação nova numa equação de tipo conhecido.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <h2 id="introducao">Introdução</h2>
+
+                <p>Já usamos mudanças de variável em vários momentos. Nas equações homogêneas de <a href="../[1] - Equações de Primeira Ordem/[03] - Equações Homogêneas.html">2.3</a>, $u = y/x$ levou a uma equação separável. Nas equações de Bernoulli de <a href="[02] - Equações de Bernoulli, Riccati e Clairaut.html">3.2</a>, usamos $w = y^{1-n}$ para obter uma equação linear. Nos dois casos, o tipo de equação já indicava a substituição.</p>
+
+                <p>Agora precisamos examinar os termos da equação para decidir que combinação de $x$ e $y$ usar como nova variável $u$. Não há uma regra geral, mas alguns padrões ajudam nessa escolha. No fim, usamos a mesma ideia para reduzir algumas equações de segunda ordem a equações de primeira.</p>
+
+                <h2 id="derivada-escondida">Procurar uma derivada dentro da equação</h2>
+
+                <p>Uma boa pista é reconhecer, em um ou mais termos da equação, a derivada de uma expressão conhecida. A tabela reúne alguns exemplos.</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Na equação aparece</th><th>É a derivada de</th><th>Tentar</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>$xy' + y$</td><td>$xy$</td><td>$u = xy$</td></tr>
+                            <tr><td>$2yy'$</td><td>$y^2$</td><td>$u = y^2$</td></tr>
+                            <tr><td>$\dfrac{xy' - y}{x^2}$</td><td>$\dfrac{y}{x}$</td><td>$u = \dfrac{y}{x}$</td></tr>
+                            <tr><td>$e^y\,y'$</td><td>$e^y$</td><td>$u = e^y$</td></tr>
+                            <tr><td>$\dfrac{y'}{y}$</td><td>$\ln|y|$</td><td>$u = \ln|y|$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Depois de identificar $u'$, precisamos escrever também o <u>restante da equação</u> em termos de $x$ e $u$. Em geral, o procedimento é o seguinte:</p>
+                <ol>
+                    <li>escolhemos $u$ e calculamos $u'$ pela regra da cadeia, lembrando que $y$ depende de $x$;</li>
+                    <li>reescrevemos a equação em termos de $x$, $u$ e $u'$. Se ainda sobrar $y$, tentamos outra substituição;</li>
+                    <li>resolvemos a equação em $u$, sem esquecer as soluções constantes;</li>
+                    <li>voltamos a $y$ e verificamos se a divisão por alguma expressão eliminou soluções.</li>
+                </ol>
+
+                <div class="definition-box exemplo" id="ex-3-3-1">
+                    <p><strong>Exemplo 3.3.1 (O produto $xy$).</strong> Resolva $xy' + y = \cos^2(xy)$, em $x \gt 0$.</p>
+                    <p><em>Solução.</em> O primeiro membro é a derivada de $xy$ e, no segundo, $y$ só aparece no produto $xy$. Com $u = xy$, a equação fica separável:</p>
+                    <p>$$ u' = \cos^2 u. $$</p>
+                    <p>As soluções constantes são as raízes de $\cos u = 0$, isto é, $u = \dfrac{\pi}{2} + k\pi$, com $k$ inteiro. Como a derivada de $\cos^2 u$ é contínua, a unicidade garante que nenhuma outra solução passe por esses valores. Para as soluções não constantes, separamos as variáveis e integramos:</p>
+                    <p>$$ \int \sec^2 u\,du = \int dx, \qquad \operatorname{tg} u = x + c. $$</p>
+                    <p>Logo $u = \operatorname{arctg}(x + c) + k\pi$. Voltando a $y = u/x$, temos as famílias</p>
+                    <p>$$ \begin{aligned} y &= \frac{\operatorname{arctg}(x + c) + k\pi}{x}, \\ y &= \frac{\pi/2 + k\pi}{x}. \end{aligned} $$</p>
+                    <p>Perderíamos a segunda família se dividíssemos por $\cos^2 u$ sem examinar seus zeros.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-3-3-2">
+                    <p><strong>Exemplo 3.3.2 (O quadrado $y^2$).</strong> Resolva $yy' + y^2 = x$, $y(0) = 1$.</p>
+                    <p><em>Solução.</em> O termo $yy'$ é metade da derivada de $y^2$, e o outro termo em $y$ é o próprio $y^2$. Com $u = y^2$, temos $u' = 2yy'$. Multiplicando a equação por $2$, obtemos</p>
+                    <p>$$ u' + 2u = 2x, $$</p>
+                    <p>que é linear. O fator de integração é $e^{2x}$, e uma integração por partes dá</p>
+                    <p>$$ \begin{aligned} (e^{2x}u)' &= 2x\,e^{2x}, \\ e^{2x}u &= \left(x - \frac12\right)e^{2x} + c. \end{aligned} $$</p>
+                    <p>Portanto, $y^2 = x - \dfrac12 + c\,e^{-2x}$. Como $y(0) = 1$, temos $c = \dfrac32$ e escolhemos a raiz positiva:</p>
+                    <p>$$ y = \sqrt{x - \frac12 + \frac32\,e^{-2x}}. $$</p>
+                    <p>Resta determinar o intervalo de validade da solução. O radicando tem derivada $1 - 3e^{-2x}$, que é negativa antes de $x = \frac12\ln 3$ e positiva depois. Nesse ponto, o radicando atinge seu valor mínimo, $\frac12\ln 3 \approx 0{,}55$. Como esse valor é positivo, a solução vale em toda a reta.</p>
+                    <p>Para $y \ne 0$, podemos escrever $y' + y = x\,y^{-1}$, uma equação de Bernoulli com $n = -1$. O <a href="[02] - Equações de Bernoulli, Riccati e Clairaut.html#teo-3-2-2">Teorema 3.2.2</a> indica a mesma substituição, $w = y^{1-(-1)} = y^2$.</p>
+                </div>
+
+                <h2 id="combinacao-linear">Quando só aparece $ax + by + c$</h2>
+
+                <p>Em equações como $y' = \cos(x + y)$ ou $y' = \sqrt{2x - y}$, as variáveis só aparecem juntas, numa mesma combinação de primeiro grau. Tomar essa combinação como $u$ sempre leva a uma equação separável.</p>
+
+                <div class="definition-box teorema" id="teo-3-3-3">
+                    <p><strong>Teorema 3.3.3 (Substituição $u = ax + by + c$).</strong> Sejam $a$, $b$ e $c$ constantes, com $b \ne 0$. A função $y$ é solução de</p>
+                    <p>$$ \frac{dy}{dx} = F(ax + by + c) \tag{3.3.1} $$</p>
+                    <p>se e só se $u = ax + by + c$ é solução da equação separável</p>
+                    <p>$$ \frac{du}{dx} = a + b\,F(u). \tag{3.3.2} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Derivando $u = ax + by + c$, temos $u' = a + by'$. Se $y' = F(u)$, então $u' = a + b\,F(u)$. Reciprocamente, se $u' = a + b\,F(u)$, então $by' = b\,F(u)$ e, como $b \ne 0$, $y' = F(u)$. $\blacksquare$</p>
+
+                <p>Se $b = 0$, o segundo membro de (3.3.1) só depende de $x$, e basta integrar.</p>
+
+                <div class="definition-box exemplo" id="ex-3-3-4">
+                    <p><strong>Exemplo 3.3.4 (Uma soma ao quadrado).</strong> Resolva $y' = (4x + y)^2$, $y(0) = 0$.</p>
+                    <p><em>Solução.</em> Com $u = 4x + y$, temos $u' = 4 + y' = 4 + u^2$. Como $4 + u^2 \gt 0$, essa equação não tem soluções constantes. Separando as variáveis e integrando, obtemos</p>
+                    <p>$$ \int \frac{du}{4 + u^2} = \int dx, \qquad \frac12\operatorname{arctg}\frac{u}{2} = x + c_1. $$</p>
+                    <p>Logo $u = 2\operatorname{tg}(2x + c)$, com $c = 2c_1$, e as soluções são</p>
+                    <p>$$ y = 2\operatorname{tg}(2x + c) - 4x. $$</p>
+                    <p>A condição $y(0) = 0$ dá $\operatorname{tg} c = 0$, e podemos tomar $c = 0$. A solução é $y = 2\operatorname{tg}(2x) - 4x$. Ela vale enquanto $2x$ está entre $-\dfrac{\pi}{2}$ e $\dfrac{\pi}{2}$, isto é, em $\left(-\dfrac{\pi}{4}, \dfrac{\pi}{4}\right)$.</p>
+                    <p>Ao desenvolver o quadrado, obtemos a equação de Riccati $y' = 16x^2 + 8xy + y^2$. O método de 3.2 exige que se conheça uma solução particular, e aqui nenhuma é evidente. Com a substituição $u = 4x + y$, dispensamos essa etapa.</p>
+                </div>
+
+                <h2 id="segunda-ordem">Equações de segunda ordem</h2>
+
+                <p>Uma equação de segunda ordem envolve, em geral, $x$, $y$, $y'$ e $y''$. Se uma das variáveis $x$ ou $y$ não aparece, a substituição $u = y'$ diminui a ordem.</p>
+
+                <h3 id="sem-y">Falta a variável $y$</h3>
+
+                <p>Se a equação tem a forma $y'' = F(x, y')$, fazemos $u = y'$. Então $u' = y''$, e a equação se torna $u' = F(x, u)$, de primeira ordem em $u$. Depois de determinar $u$, integramos para obter $y$. Em geral, a solução em $u$ contém uma constante arbitrária, e a integração introduz outra.</p>
+
+                <div class="definition-box exemplo" id="ex-3-3-5">
+                    <p><strong>Exemplo 3.3.5 (Reduzir a ordem).</strong> Resolva $y'' = (y')^2$.</p>
+                    <p><em>Solução.</em> Com $u = y'$, a equação é $u' = u^2$. A solução constante $u = 0$ dá $y' = 0$, isto é, $y = c$. Como a derivada de $u^2$ é contínua, a unicidade garante que as demais soluções nunca se anulam. Podemos, portanto, separar as variáveis e integrar:</p>
+                    <p>$$ -\frac{1}{u} = x + c_1, \qquad y' = -\frac{1}{x + c_1}. $$</p>
+                    <p>Integrando mais uma vez, obtemos</p>
+                    <p>$$ y = -\ln|x + c_1| + c_2, $$</p>
+                    <p>em cada um dos intervalos $x \gt -c_1$ e $x \lt -c_1$.</p>
+                </div>
+
+                <p>Com esse método, podemos deduzir a forma de um cabo suspenso e resolver o problema que ficou em aberto no capítulo 1.</p>
+
+                <div class="definition-box exemplo" id="ex-3-3-6">
+                    <p><strong>Exemplo 3.3.6 (A catenária).</strong> Em <a href="../[0] - Introdução às Equações Diferenciais/[03] - Modelos de Circuitos, Resfriamento, Escoamento e Crescimento.html#cabo">1.3</a>, vimos que o perfil de um cabo que sustenta apenas o próprio peso satisfaz</p>
+                    <p>$$ y'' = \frac{1}{a}\sqrt{1 + (y')^2}, \qquad a = \frac{T_1}{w}, $$</p>
+                    <p>em que $T_1$ é a tração no ponto mais baixo e $w$ é o peso por unidade de comprimento. Ache $y(x)$, com o eixo $y$ passando pelo ponto mais baixo.</p>
+                    <p><em>Solução.</em> Como $y$ não aparece na equação, fazemos $u = y'$ e separamos as variáveis:</p>
+                    <p>$$ \frac{du}{dx} = \frac{1}{a}\sqrt{1 + u^2}, \qquad \int \frac{du}{\sqrt{1 + u^2}} = \int \frac{dx}{a}. $$</p>
+                    <p>A primeira integral é $\operatorname{arcsenh} u$, porque a derivada de $\operatorname{senh} v$ é $\cosh v = \sqrt{1 + \operatorname{senh}^2 v}$. Logo $\operatorname{arcsenh} u = \dfrac{x}{a} + c_1$. Como a tangente é horizontal no ponto mais baixo, temos $u(0) = 0$ e, portanto, $c_1 = 0$. Voltando a $y'$ e integrando, obtemos</p>
+                    <p>$$ y' = \operatorname{senh}\frac{x}{a}, \qquad y = a\cosh\frac{x}{a} + c_2. $$</p>
+                    <p>A constante $c_2$ só desloca a curva na vertical. Se colocarmos a origem a uma distância $a$ abaixo do ponto mais baixo do cabo, $y(0) = a$ e $c_2 = 0$. Chegamos assim à solução que verificamos por substituição em 1.3.</p>
+                </div>
+
+                <h3 id="sem-x">Falta a variável $x$</h3>
+
+                <p>Na equação $y'' = F(y, y')$, a substituição $u = y'$ dá $u' = F(y, u)$. Se $F$ depende de $y$, a nova equação ainda envolve duas incógnitas, $y$ e $u$, ambas funções de $x$. Num intervalo em que $y' \ne 0$, podemos tomar $y$ como variável independente, pois nesse intervalo $y$ é estritamente monótona. Assim, tanto $x$ quanto $u = y'$ podem ser escritos em função de $y$. Pela regra da cadeia,</p>
+                <p>$$ y'' = \frac{du}{dx} = \frac{du}{dy}\,\frac{dy}{dx} = u\,\frac{du}{dy}, \tag{3.3.3} $$</p>
+                <p>e obtemos a equação de primeira ordem $u\,\dfrac{du}{dy} = F(y, u)$. Depois de determinar $u$ em função de $y$, resolvemos a equação separável $y' = u(y)$. Os pontos em que $y' = 0$ exigem exame à parte.</p>
+
+                <div class="definition-box exemplo" id="ex-3-3-7">
+                    <p><strong>Exemplo 3.3.7 (A mesma equação, por outro caminho).</strong> Resolva $y'' = (y')^2$ usando (3.3.3).</p>
+                    <p><em>Solução.</em> Como nem $x$ nem $y$ aparecem na equação, os dois métodos se aplicam. Já vimos no Exemplo 3.3.5 que $u = 0$ dá as soluções constantes $y = c$. Para $u \ne 0$, usamos (3.3.3) e dividimos por $u$:</p>
+                    <p>$$ u\,\frac{du}{dy} = u^2, \qquad \frac{du}{dy} = u, \qquad u = C\,e^{y}, $$</p>
+                    <p>com $C \ne 0$. Como $u = y'$, temos $e^{-y}\,y' = C$. O primeiro membro é a derivada de $-e^{-y}$. Integrando e isolando $y$, obtemos</p>
+                    <p>$$ e^{-y} = -Cx - K, \qquad y = -\ln(-Cx - K). $$</p>
+                    <p>Escrevemos $-Cx - K = -C\,(x + c_1)$, com $c_1 = K/C$. No intervalo em que $-Cx - K \gt 0$, seu logaritmo é $\ln|C| + \ln|x + c_1|$. Com $c_2 = -\ln|C|$, reencontramos $y = -\ln|x + c_1| + c_2$.</p>
+                </div>
+
+                <p>Na mecânica, quando a força depende apenas da posição, usamos (3.3.3) para relacionar a velocidade à posição sem precisar determinar a posição em função do tempo. É assim que calcularemos a velocidade de escape em <a href="../[3] - Aplicações de Equações de Primeira Ordem/[05] - Reações Químicas e Velocidade de Escape.html">4.5</a>. Em <a href="../[4] - Teoria das Equações Lineares de Ordem Superior/[04] - Redução de Ordem.html">5.4</a>, aplicaremos a redução de ordem a equações lineares de segunda ordem.</p>
+
+                <div class="definition-box observacao" id="obs-3-3-8">
+                    <p><strong>Observação 3.3.8 (Mais de um caminho).</strong> Uma mesma equação pode admitir várias substituições, e a que funciona nem sempre é a primeira que tentamos. Se não conseguirmos eliminar $y$ ou se a nova equação for mais difícil, vale a pena tentar outra substituição. Em qualquer caso, devemos verificar se a função encontrada satisfaz a equação original.</p>
+                </div>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 2.7.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[04] - O Método de Picard.html">3.4 O Método de Picard</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Equações de Bernoulli, Riccati e Clairaut.html" class="page-nav__btn page-nav__btn--prev" title="3.2 Equações de Bernoulli, Riccati e Clairaut">
@@ -251,6 +385,15 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#substituicoes">Substituições</a></li>
+                    <li><a href="#introducao">Introdução</a></li>
+                    <li><a href="#derivada-escondida">Procurar uma derivada dentro da equação</a></li>
+                    <li><a href="#combinacao-linear">Quando só aparece $ax + by + c$</a></li>
+                    <li><a href="#segunda-ordem">Equações de segunda ordem</a>
+                        <ul>
+                            <li><a href="#sem-y">Falta a variável $y$</a></li>
+                            <li><a href="#sem-x">Falta a variável $x$</a></li>
+                        </ul>
+                    </li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
