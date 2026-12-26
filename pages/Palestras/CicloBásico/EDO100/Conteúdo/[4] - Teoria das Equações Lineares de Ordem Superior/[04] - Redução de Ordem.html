@@ -231,9 +231,92 @@
                 <h1 id="reducao-de-ordem">5.4 Redução de Ordem</h1>
                 <p class="lead">Como achar uma segunda solução de uma equação linear de segunda ordem a partir de uma solução conhecida.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Pelo que vimos em <a href="[03] - Soluções de Equações Lineares.html#conjunto-fundamental">5.3</a>, a solução geral de uma equação homogênea de segunda ordem precisa de duas soluções linearmente independentes. Às vezes é fácil achar uma, por tentativa ou por inspeção, e a outra não aparece. Neste tópico, usamos a primeira solução para calcular a segunda.</p>
+                <p>A ideia é procurar uma solução da forma $y = u(x)\,y_1(x)$, em que $y_1$ é conhecida e $u$ é uma nova incógnita. Se $u$ for constante, a função obtida será só um múltiplo de $y_1$. Precisamos, portanto, de uma função $u$ não constante. Veremos que ela satisfaz uma equação em que só aparecem $u'$ e $u''$. Com $w = u'$, a equação passa a ser de primeira ordem, e daí vem o nome do método. É o mesmo tipo de substituição que fizemos em <a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[03] - Substituições.html#segunda-ordem">3.3</a>.</p>
+
+                <h2 id="a-ideia">A ideia num exemplo</h2>
+                <div class="definition-box exemplo" id="ex-5-4-1">
+                    <p><strong>Exemplo 5.4.1 (Uma segunda solução).</strong> A função $y_1 = e^{3x}$ é solução de $y'' - 6y' + 9y = 0$ em $\mathbb{R}$. Ache a solução geral.</p>
+                    <p><em>Solução.</em> Como $e^{3x}$ nunca se anula, toda função $y$ pode ser escrita como $y = u\,e^{3x}$. Derivamos duas vezes:</p>
+                    <p>$$ \begin{aligned} y' &= (u' + 3u)\,e^{3x}, \\ y'' &= (u'' + 6u' + 9u)\,e^{3x}. \end{aligned} $$</p>
+                    <p>Substituindo na equação e colocando $e^{3x}$ em evidência, obtemos</p>
+                    <p>$$ \begin{aligned} & \bigl[(u'' + 6u' + 9u) - 6(u' + 3u) + 9u\bigr]\,e^{3x} \\ &\quad = u''e^{3x} = 0. \end{aligned} $$</p>
+                    <p>Os termos com $u$ e com $u'$ se cancelam, e resta $u'' = 0$. Logo $u = c_1 + c_2x$ e</p>
+                    <p>$$ y = c_1e^{3x} + c_2x\,e^{3x}. $$</p>
+                    <p>Com $c_1 = 0$ e $c_2 = 1$, encontramos a segunda solução, $y_2 = x\,e^{3x}$. Ela não é um múltiplo constante de $y_1$, porque o quociente $\dfrac{y_2}{y_1} = x$ não é constante.</p>
+                </div>
+                <p>O cancelamento dos termos com $u$ não é coincidência. Se $u$ fosse constante, $u\,y_1$ já seria solução. Por isso, a equação para $u$ não pode ter um termo em $u$ sem derivada. O cancelamento do termo em $u'$, ao contrário, é particular deste exemplo.</p>
+
+                <h2 id="formula">A fórmula para a segunda solução</h2>
+                <p>Repetimos o cálculo com uma equação qualquer na forma padrão,</p>
+                <p>$$ y'' + P(x)\,y' + Q(x)\,y = 0. \tag{5.4.1} $$</p>
+                <div class="definition-box teorema" id="teo-5-4-2">
+                    <p><strong>Teorema 5.4.2 (Redução de ordem).</strong> Sejam $P$ e $Q$ contínuas num intervalo $I$ e $y_1$ uma solução de (5.4.1) com $y_1(x) \ne 0$ para todo $x \in I$. Então</p>
+                    <p>$$ y_2(x) = y_1(x)\int \frac{e^{-\int P(x)\,dx}}{y_1(x)^2}\,dx \tag{5.4.2} $$</p>
+                    <p>também é solução em $I$, e $\{y_1, y_2\}$ é um conjunto fundamental de soluções. Cada integral indica uma primitiva fixa.</p>
+                </div>
+                <p><em>Demonstração.</em> Fazemos $y = u\,y_1$. Então</p>
+                <p>$$ y' = u'y_1 + u\,y_1', \qquad y'' = u''y_1 + 2u'y_1' + u\,y_1''. $$</p>
+                <p>Substituindo em (5.4.1) e agrupando os termos de acordo com as derivadas de $u$, obtemos</p>
+                <p>$$ \begin{aligned} y'' + Py' + Qy &= u''y_1 + u'\,(2y_1' + Py_1) \\ &\quad + u\,(y_1'' + Py_1' + Qy_1). \end{aligned} $$</p>
+                <p>A última expressão entre parênteses é zero, pois $y_1$ é solução. Com $w = u'$, vemos que $y = u\,y_1$ é solução de (5.4.1) se e só se</p>
+                <p>$$ y_1w' + (2y_1' + Py_1)\,w = 0. $$</p>
+                <p>Esta é uma equação linear de primeira ordem em $w$. Multiplicamos por $y_1e^{\int P\,dx}$, que nunca se anula, e o primeiro membro se torna a derivada de um produto:</p>
+                <p>$$ \left(y_1^2\,e^{\int P\,dx}\,w\right)' = 0. $$</p>
+                <p>Portanto, $y_1^2\,e^{\int P\,dx}\,w = c$ para alguma constante $c$, e</p>
+                <p>$$ u' = w = c\,\frac{e^{-\int P\,dx}}{y_1^2}. \tag{5.4.3} $$</p>
+                <p>Basta uma solução não constante. Escolhemos $c = 1$ e uma primitiva para $u$, e $y_2 = u\,y_1$ é a função (5.4.2).</p>
+                <p>Falta verificar a independência. Como $y_2 = u\,y_1$,</p>
+                <p>$$ \begin{aligned} W(y_1, y_2) &= y_1\,(u'y_1 + u\,y_1') - y_1'\,(u\,y_1) \\ &= u'y_1^2 = e^{-\int P\,dx}. \end{aligned} $$</p>
+                <p>A exponencial nunca se anula. Pelo <a href="[02] - Dependência Linear e o Wronskiano.html#teo-5-2-5">Teorema 5.2.5</a>, $y_1$ e $y_2$ são LI. $\blacksquare$</p>
+                <p>Outra escolha das constantes não traria soluções novas. Trocar o valor de $c$ em (5.4.3) multiplica $y_2$ por uma constante, e somar uma constante a $u$ acrescenta a $y_2$ um múltiplo de $y_1$. Nos dois casos, a solução geral $y = c_1y_1 + c_2y_2$ é a mesma.</p>
+                <p>A fórmula exige a forma padrão. Antes de identificar $P$, devemos dividir a equação pelo coeficiente de $y''$.</p>
+                <div class="definition-box exemplo" id="ex-5-4-3">
+                    <p><strong>Exemplo 5.4.3 (Um logaritmo na segunda solução).</strong> Verifique que $y_1 = x^{-2}$ é solução de $x^2y'' + 5xy' + 4y = 0$ em $(0, \infty)$ e ache a solução geral.</p>
+                    <p><em>Solução.</em> Como $y_1' = -2x^{-3}$ e $y_1'' = 6x^{-4}$, temos</p>
+                    <p>$$ \begin{aligned} & x^2 \cdot 6x^{-4} + 5x \cdot (-2x^{-3}) + 4x^{-2} \\ &\quad = (6 - 10 + 4)\,x^{-2} = 0. \end{aligned} $$</p>
+                    <p>Dividindo a equação por $x^2$, obtemos $y'' + \dfrac5x\,y' + \dfrac{4}{x^2}\,y = 0$ e identificamos $P(x) = \dfrac5x$. Para $x \gt 0$,</p>
+                    <p>$$ e^{-\int P\,dx} = e^{-5\ln x} = x^{-5}. $$</p>
+                    <p>A fórmula (5.4.2) dá</p>
+                    <p>$$ y_2 = x^{-2}\int \frac{x^{-5}}{x^{-4}}\,dx = x^{-2}\int \frac{dx}{x} = x^{-2}\ln x. $$</p>
+                    <p>A solução geral em $(0, \infty)$ é</p>
+                    <p>$$ y = \frac{c_1 + c_2\ln x}{x^2}. $$</p>
+                </div>
+                <p>Nos Exemplos 5.4.1 e 5.4.3, a segunda solução é a primeira multiplicada por $x$ ou por $\ln x$. O primeiro caso reaparece nas equações com coeficientes constantes (<a href="../[5] - Equações Lineares com Coeficientes Constantes/[01] - Equações Homogêneas com Coeficientes Constantes.html">6.1</a>), e o segundo, nas equações de Cauchy-Euler (<a href="../[7] - Equação de Cauchy-Euler e Séries de Potências/[01] - A Equação de Cauchy-Euler.html">8.1</a>).</p>
+                <div class="definition-box exemplo" id="ex-5-4-4">
+                    <p><strong>Exemplo 5.4.4 (A equação de Legendre com $n = 1$).</strong> A função $y_1 = x$ é solução de $(1 - x^2)\,y'' - 2xy' + 2y = 0$. Ache uma segunda solução em $(0, 1)$.</p>
+                    <p><em>Solução.</em> No intervalo $(0, 1)$, tanto $1 - x^2$ quanto $y_1$ são diferentes de zero. Na forma padrão, $P(x) = -\dfrac{2x}{1 - x^2}$. Então $\displaystyle\int P\,dx = \ln(1 - x^2)$ e</p>
+                    <p>$$ e^{-\int P\,dx} = \frac{1}{1 - x^2}. $$</p>
+                    <p>Usamos frações parciais para calcular a integral de (5.4.2):</p>
+                    <p>$$ \frac{1}{x^2(1 - x^2)} = \frac{1}{x^2} + \frac12\left(\frac{1}{1 + x} + \frac{1}{1 - x}\right). $$</p>
+                    <p>Integrando e multiplicando por $x$, obtemos</p>
+                    <p>$$ y_2 = x\left(-\frac1x + \frac12\ln\frac{1 + x}{1 - x}\right) = \frac{x}{2}\ln\frac{1 + x}{1 - x} - 1. $$</p>
+                    <p>O teorema exigia $y_1 \ne 0$, e por isso deixamos $x = 0$ de fora. Mas a expressão final faz sentido em todo o intervalo $(-1, 1)$, e a substituição direta mostra que ela satisfaz a equação ali, inclusive em $x = 0$.</p>
+                </div>
+                <p>A solução $y_1 = x$ é um polinômio, enquanto $y_2$ tende a $+\infty$ quando $x$ se aproxima de $1$ ou de $-1$. Essa diferença será importante no estudo da equação de Legendre em <a href="../[8] - Pontos Singulares e Funções Especiais/[04] - A Equação de Legendre.html">9.4</a>. Em <a href="../[8] - Pontos Singulares e Funções Especiais/[02] - Os Casos do Método de Frobenius.html">9.2</a>, a redução de ordem também explicará por que aparecem logaritmos em certas soluções por séries.</p>
+
+                <h2 id="equacao-nao-homogenea">Equações não homogêneas</h2>
+                <p>A mesma substituição se aplica à equação $y'' + Py' + Qy = f(x)$, com $y_1$ solução da homogênea associada. Os termos com $u$ sem derivada continuam se cancelando, e resta uma equação linear de primeira ordem em $w = u'$, agora com um segundo membro:</p>
+                <p>$$ y_1w' + (2y_1' + Py_1)\,w = f(x). \tag{5.4.4} $$</p>
+                <p>Resolvendo essa equação e integrando $w$, obtemos de uma só vez a função complementar e uma solução particular.</p>
+                <div class="definition-box exemplo" id="ex-5-4-5">
+                    <p><strong>Exemplo 5.4.5 (Com segundo membro).</strong> Ache a solução geral de $y'' - 6y' + 9y = 12x\,e^{3x}$.</p>
+                    <p><em>Solução.</em> A homogênea associada é a do Exemplo 5.4.1, com $y_1 = e^{3x}$. Fazendo $y = u\,e^{3x}$, o primeiro membro se reduz a $u''e^{3x}$, pelas mesmas contas. A equação fica</p>
+                    <p>$$ u''e^{3x} = 12x\,e^{3x}, \qquad u'' = 12x. $$</p>
+                    <p>Integrando duas vezes, obtemos $u' = 6x^2 + c_2$ e $u = 2x^3 + c_2x + c_1$. Portanto,</p>
+                    <p>$$ y = c_1e^{3x} + c_2x\,e^{3x} + 2x^3e^{3x}. $$</p>
+                    <p>As duas primeiras parcelas formam a função complementar, e $y_p = 2x^3e^{3x}$ é uma solução particular, como no <a href="[03] - Soluções de Equações Lineares.html#teo-5-3-8">Teorema 5.3.8</a>.</p>
+                </div>
+                <div class="definition-box observacao" id="obs-5-4-6">
+                    <p><strong>Observação 5.4.6 (Fórmula ou substituição).</strong> Para equações homogêneas, a fórmula (5.4.2) economiza contas. Se você não se lembrar dela, basta fazer $y = u\,y_1$ e repetir a substituição, que também funciona nas equações não homogêneas. Durante o cálculo, os termos com $u$ sem derivada devem se cancelar. Se isso não acontecer, há um erro nas derivadas ou $y_1$ não é solução da equação homogênea.</p>
+                </div>
+                <p>O método depende de conhecermos uma primeira solução. No próximo capítulo, veremos como encontrá-la quando os coeficientes da equação são constantes.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 4.2.</li>
+                </ol>
+                <p>Próximo tópico: <a href="../../Listas de Exercícios/[05] - 5ª Lista de Exercícios.html">5ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[03] - Soluções de Equações Lineares.html" class="page-nav__btn page-nav__btn--prev" title="5.3 Soluções de Equações Lineares">
@@ -251,6 +334,9 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#reducao-de-ordem">Redução de Ordem</a></li>
+                    <li><a href="#a-ideia">A ideia num exemplo</a></li>
+                    <li><a href="#formula">A fórmula para a segunda solução</a></li>
+                    <li><a href="#equacao-nao-homogenea">Equações não homogêneas</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

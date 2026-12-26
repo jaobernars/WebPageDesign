@@ -231,9 +231,140 @@
                 <h1 id="solucoes-de-equacoes-lineares">5.3 Soluções de Equações Lineares</h1>
                 <p class="lead">O princípio da superposição, o conjunto fundamental de soluções e a solução geral como função complementar mais solução particular.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Em <a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[01] - Equações Lineares de Primeira Ordem.html">3.1</a>, achamos uma fórmula para todas as soluções da equação linear de primeira ordem. Para ordem maior, não há uma fórmula geral como aquela. Mesmo assim, podemos descrever o conjunto das soluções sem resolver a equação. Numa equação homogênea de ordem $n$, basta conhecer $n$ soluções linearmente independentes. Todas as outras são combinações delas. Numa equação não homogênea, basta acrescentar uma solução particular.</p>
+                <p>Neste tópico, provamos essas afirmações com o teorema de existência e unicidade de <a href="[01] - Problemas de Valor Inicial e de Contorno.html#teo-5-1-2">5.1</a> e o wronskiano de <a href="[02] - Dependência Linear e o Wronskiano.html">5.2</a>. Os capítulos seguintes tratam de como achar as $n$ soluções e a solução particular. As demonstrações são feitas para $n = 2$, em que as contas são curtas, e as ideias são as mesmas para qualquer $n$.</p>
+
+                <h2 id="equacoes-homogeneas">Equações homogêneas e superposição</h2>
+                <div class="definition-box" id="def-5-3-1">
+                    <p><strong>Definição 5.3.1 (Equação homogênea associada).</strong> A equação linear</p>
+                    <p>$$ a_n(x)\,y^{(n)} + \cdots + a_1(x)\,y' + a_0(x)\,y = g(x) \tag{5.3.1} $$</p>
+                    <p>é <em>homogênea</em> em $I$ se $g(x) = 0$ para todo $x \in I$ e <em>não homogênea</em> caso contrário. Trocando $g$ por zero, obtemos a <em>equação homogênea associada</em>.</p>
+                </div>
+                <p>Em todo o tópico, supomos que $a_n, \dots, a_0$ e $g$ são contínuas no intervalo $I$ e que $a_n(x) \ne 0$ em $I$. Para $n = 2$, dividimos por $a_2(x)$ e escrevemos a equação homogênea na forma padrão</p>
+                <p>$$ y'' + P(x)\,y' + Q(x)\,y = 0, \tag{5.3.2} $$</p>
+                <p>com $P$ e $Q$ contínuas em $I$.</p>
+                <div class="definition-box teorema" id="teo-5-3-2">
+                    <p><strong>Teorema 5.3.2 (Princípio da superposição).</strong> Se $y_1, \dots, y_k$ são soluções de uma equação linear homogênea em $I$, então, para quaisquer constantes $c_1, \dots, c_k$, a função $y = c_1y_1 + \cdots + c_ky_k$ também é solução em $I$.</p>
+                </div>
+                <p><em>Demonstração (para $n = k = 2$).</em> Seja $y = c_1y_1 + c_2y_2$. A derivada de uma soma é a soma das derivadas, e as constantes saem da derivada. Então</p>
+                <p>$$ \begin{aligned} y'' + Py' + Qy &= c_1\,(y_1'' + Py_1' + Qy_1) \\ &\quad + c_2\,(y_2'' + Py_2' + Qy_2) \\ &= c_1 \cdot 0 + c_2 \cdot 0 = 0. \end{aligned} $$</p>
+                <p>Com mais funções ou derivadas de ordem maior, a conta é a mesma. $\blacksquare$</p>
+                <p>Em particular, múltiplos constantes de uma solução são soluções, e a função nula é sempre solução. Nada disso vale, em geral, para equações não homogêneas. As funções $x^2$ e $x^2 + x$ satisfazem $y'' = 2$, mas a soma delas, $2x^2 + x$, tem segunda derivada $4$.</p>
+
+                <h2 id="wronskiano-de-solucoes">O wronskiano de soluções</h2>
+                <p>Vimos em <a href="[02] - Dependência Linear e o Wronskiano.html#reciproca">5.2</a> que funções LI podem ter wronskiano nulo. Isso não acontece quando elas são soluções da mesma equação homogênea.</p>
+                <div class="definition-box teorema" id="teo-5-3-3">
+                    <p><strong>Teorema 5.3.3 (Critério para soluções).</strong> Sejam $y_1, \dots, y_n$ soluções, em $I$, de uma equação linear homogênea de ordem $n$. Elas são LI em $I$ se e só se $W(y_1, \dots, y_n)(x) \ne 0$ para todo $x \in I$.</p>
+                </div>
+                <p><em>Demonstração (para $n = 2$).</em> Se $W$ não se anula em $I$, as soluções são LI pelo <a href="[02] - Dependência Linear e o Wronskiano.html#teo-5-2-5">Teorema 5.2.5</a>.</p>
+                <p>Para a outra implicação, provamos que, se $W(y_1, y_2)(x_0) = 0$ em algum ponto $x_0 \in I$, então $y_1$ e $y_2$ são LD. Considere o sistema nas incógnitas $c_1$ e $c_2$:</p>
+                <p>$$ \begin{aligned} c_1y_1(x_0) + c_2y_2(x_0) &= 0, \\ c_1y_1'(x_0) + c_2y_2'(x_0) &= 0. \end{aligned} $$</p>
+                <p>O seu determinante é $W(y_1, y_2)(x_0) = 0$. Logo existe uma solução com $c_1$ e $c_2$ não ambos nulos. Com essas constantes, defina $y = c_1y_1 + c_2y_2$. Pela superposição, $y$ é solução da equação homogênea. As duas equações do sistema dizem que $y(x_0) = 0$ e $y'(x_0) = 0$. Pelo <a href="[01] - Problemas de Valor Inicial e de Contorno.html#cor-5-1-4">Corolário 5.1.4</a>, $y$ é a função nula. Assim, $c_1y_1 + c_2y_2 = 0$ em todo o intervalo $I$, e as soluções são LD. $\blacksquare$</p>
+                <p>A demonstração mostra mais do que o enunciado. Se o wronskiano de duas soluções se anula num único ponto, elas são LD, e ele se anula em todos. Portanto, <u>o wronskiano de soluções ou é zero em todo o intervalo $I$ ou não se anula em nenhum ponto</u>. Para testar a independência, basta calculá-lo num ponto conveniente.</p>
+
+                <h2 id="conjunto-fundamental">Conjunto fundamental e solução geral</h2>
+                <div class="definition-box" id="def-5-3-4">
+                    <p><strong>Definição 5.3.4 (Conjunto fundamental de soluções).</strong> Um <em>conjunto fundamental de soluções</em> de uma equação linear homogênea de ordem $n$, em $I$, é um conjunto de $n$ soluções LI em $I$.</p>
+                </div>
+                <div class="definition-box teorema" id="teo-5-3-5">
+                    <p><strong>Teorema 5.3.5 (Existência).</strong> Toda equação linear homogênea de ordem $n$ tem um conjunto fundamental de soluções em $I$.</p>
+                </div>
+                <p><em>Ideia.</em> Para $n = 2$, escolhemos $x_0 \in I$ e usamos o <a href="[01] - Problemas de Valor Inicial e de Contorno.html#teo-5-1-2">Teorema 5.1.2</a> duas vezes. Seja $y_1$ a solução com $y_1(x_0) = 1$ e $y_1'(x_0) = 0$, e seja $y_2$ a solução com $y_2(x_0) = 0$ e $y_2'(x_0) = 1$. O wronskiano em $x_0$ é $1 \cdot 1 - 0 \cdot 0 = 1$, e as duas são LI. Para ordem $n$, fazemos o mesmo com as colunas da matriz identidade como condições iniciais.</p>
+                <p>O próximo teorema explica o nome “fundamental”: com $n$ soluções LI, obtemos todas as outras.</p>
+                <div class="definition-box teorema" id="teo-5-3-6">
+                    <p><strong>Teorema 5.3.6 (Solução geral da equação homogênea).</strong> Seja $y_1, \dots, y_n$ um conjunto fundamental de soluções, em $I$, de uma equação linear homogênea de ordem $n$. Toda solução em $I$ se escreve, de uma única maneira, como</p>
+                    <p>$$ y = c_1y_1 + c_2y_2 + \cdots + c_ny_n. \tag{5.3.3} $$</p>
+                </div>
+                <p><em>Demonstração (para $n = 2$).</em> Seja $Y$ uma solução qualquer e fixe $x_0 \in I$. Queremos constantes $c_1$ e $c_2$ tais que $c_1y_1 + c_2y_2$ tenha, em $x_0$, o mesmo valor e a mesma derivada que $Y$:</p>
+                <p>$$ \begin{aligned} c_1y_1(x_0) + c_2y_2(x_0) &= Y(x_0), \\ c_1y_1'(x_0) + c_2y_2'(x_0) &= Y'(x_0). \end{aligned} $$</p>
+                <p>O determinante desse sistema é $W(y_1, y_2)(x_0)$, que é diferente de zero pelo Teorema 5.3.3. Pela regra de Cramer, há uma única solução. Com $W_0 = W(y_1, y_2)(x_0)$ e todas as funções calculadas em $x_0$,</p>
+                <p>$$ c_1 = \frac{Yy_2' - Y'y_2}{W_0}, \qquad c_2 = \frac{y_1Y' - y_1'Y}{W_0}. $$</p>
+                <p>Com essas constantes, $c_1y_1 + c_2y_2$ e $Y$ são soluções da mesma equação e satisfazem as mesmas condições iniciais em $x_0$. Pelo <a href="[01] - Problemas de Valor Inicial e de Contorno.html#teo-5-1-2">Teorema 5.1.2</a>, são iguais em todo o intervalo $I$. $\blacksquare$</p>
+                <p>A família (5.3.3) contém todas as soluções e, por isso, é a <em>solução geral</em> da equação homogênea, no sentido combinado em <a href="../[0] - Introdução às Equações Diferenciais/[01] - Terminologia e Definições Básicas.html#obs-1-1-14">1.1</a>.</p>
+                <div class="definition-box exemplo" id="ex-5-3-7">
+                    <p><strong>Exemplo 5.3.7 (Dois conjuntos fundamentais).</strong> Mostre que $\{e^{6x}, e^{-6x}\}$ e $\{\cosh 6x, \operatorname{senh} 6x\}$ são conjuntos fundamentais de soluções de $y'' - 36y = 0$ em $\mathbb{R}$. Com cada um, resolva o problema com $y(0) = 3$ e $y'(0) = 6$.</p>
+                    <p><em>Solução.</em> Derivando duas vezes, cada uma das quatro funções aparece multiplicada por $36$. Todas são soluções. Os wronskianos em $x = 0$ são</p>
+                    <p>$$ \begin{aligned} W(e^{6x}, e^{-6x})(0) &= 1 \cdot (-6) - 6 \cdot 1 \\ &= -12, \\ W(\cosh 6x, \operatorname{senh} 6x)(0) &= 1 \cdot 6 - 0 \cdot 0 \\ &= 6. \end{aligned} $$</p>
+                    <p>Nenhum é zero, e os dois conjuntos são fundamentais.</p>
+                    <p>Com as exponenciais, $y = c_1e^{6x} + c_2e^{-6x}$, e as condições dão $c_1 + c_2 = 3$ e $6c_1 - 6c_2 = 6$. Então $c_1 = 2$ e $c_2 = 1$:</p>
+                    <p>$$ y = 2e^{6x} + e^{-6x}. $$</p>
+                    <p>Com as funções hiperbólicas, $y = C_1\cosh 6x + C_2\operatorname{senh} 6x$. Como $\cosh 0 = 1$ e $\operatorname{senh} 0 = 0$, as condições dão diretamente $C_1 = 3$ e $6C_2 = 6$:</p>
+                    <p>$$ y = 3\cosh 6x + \operatorname{senh} 6x. $$</p>
+                    <p>As duas respostas são a mesma função, como exige a unicidade. Basta escrever $\cosh 6x = \dfrac{e^{6x} + e^{-6x}}{2}$ e $\operatorname{senh} 6x = \dfrac{e^{6x} - e^{-6x}}{2}$ para conferir.</p>
+                </div>
+                <p>Um conjunto fundamental não é único. As funções hiperbólicas são práticas quando as condições são dadas em $x = 0$, e as exponenciais mostram melhor o comportamento para $x$ grande.</p>
+
+                <h2 id="equacoes-nao-homogeneas">Equações não homogêneas</h2>
+                <p>Chamamos de <em>solução particular</em> de (5.3.1), com a notação $y_p$, qualquer solução sem constantes arbitrárias. A solução geral da homogênea associada, $y_c = c_1y_1 + \cdots + c_ny_n$, é a <em>função complementar</em>.</p>
+                <div class="definition-box teorema" id="teo-5-3-8">
+                    <p><strong>Teorema 5.3.8 (Solução geral da equação não homogênea).</strong> Se $y_p$ é uma solução particular de (5.3.1) em $I$ e $y_c$ é a função complementar, as soluções de (5.3.1) em $I$ são as funções</p>
+                    <p>$$ y = y_c + y_p = c_1y_1 + \cdots + c_ny_n + y_p. \tag{5.3.4} $$</p>
+                </div>
+                <p><em>Demonstração (para $n = 2$).</em> Escrevemos a equação na forma padrão, $y'' + Py' + Qy = f$. Seja $Y$ uma solução qualquer e considere a diferença $u = Y - y_p$. Temos</p>
+                <p>$$ \begin{aligned} u'' + Pu' + Qu &= (Y'' + PY' + QY) \\ &\quad - (y_p'' + Py_p' + Qy_p) \\ &= f - f = 0. \end{aligned} $$</p>
+                <p>A diferença é uma solução da equação homogênea associada. Pelo Teorema 5.3.6, $u = c_1y_1 + c_2y_2$ para certas constantes, e $Y = c_1y_1 + c_2y_2 + y_p$.</p>
+                <p>No sentido inverso, se $y = y_c + y_p$, a mesma conta com a soma dá $y'' + Py' + Qy = 0 + f = f$, e $y$ é solução. $\blacksquare$</p>
+                <p>A solução geral de primeira ordem obtida em <a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[01] - Equações Lineares de Primeira Ordem.html#teo-3-1-2">3.1</a> já tinha essa estrutura. Em (3.1.3), a parcela $\dfrac{c}{\mu(x)}$ é a função complementar e a outra, $\dfrac{1}{\mu(x)}\displaystyle\int \mu(x)\,f(x)\,dx$, é uma solução particular.</p>
+                <div class="definition-box exemplo" id="ex-5-3-9">
+                    <p><strong>Exemplo 5.3.9 (Função complementar mais solução particular).</strong> Ache a solução geral de $y'' + y' - 2y = 1 - 2x$ e a solução com $y(0) = 0$ e $y'(0) = 0$.</p>
+                    <p><em>Solução.</em> É a equação do <a href="[01] - Problemas de Valor Inicial e de Contorno.html#ex-5-1-3">Exemplo 5.1.3</a>. A função $y_p = x$ é uma solução particular, porque $0 + 1 - 2x = 1 - 2x$. Na equação homogênea associada, testamos $y = e^{mx}$:</p>
+                    <p>$$ (m^2 + m - 2)\,e^{mx} = 0, \qquad m = 1 \ \text{ou} \ m = -2. $$</p>
+                    <p>As soluções $e^x$ e $e^{-2x}$ são LI pelo <a href="[02] - Dependência Linear e o Wronskiano.html#teo-5-2-7">Teorema 5.2.7</a>. A solução geral é, portanto,</p>
+                    <p>$$ y = c_1e^x + c_2e^{-2x} + x. $$</p>
+                    <p>As condições iniciais dão $c_1 + c_2 = 0$ e $c_1 - 2c_2 + 1 = 0$. Daí $c_1 = -\dfrac13$ e $c_2 = \dfrac13$, e a solução do problema é</p>
+                    <p>$$ y = \frac{e^{-2x} - e^x}{3} + x. $$</p>
+                    <p>As constantes devem ser calculadas com a solução completa, já com $y_p$ incluída. Se as condições forem impostas só a $y_c$, o resultado estará errado.</p>
+                </div>
+                <p>Se o segundo membro é uma soma, podemos tratar cada parcela em separado.</p>
+                <div class="definition-box teorema" id="teo-5-3-10">
+                    <p><strong>Teorema 5.3.10 (Superposição para equações não homogêneas).</strong> Se $y_{p_1}$ e $y_{p_2}$ são soluções particulares de (5.3.1) com segundos membros $g_1$ e $g_2$, respectivamente, então $y_{p_1} + y_{p_2}$ é solução particular da equação com segundo membro $g_1 + g_2$.</p>
+                </div>
+                <p><em>Demonstração (para $n = 2$).</em> Substituindo $y = y_{p_1} + y_{p_2}$ no primeiro membro e separando os termos de cada função, obtemos</p>
+                <p>$$ \begin{aligned} a_2y'' + a_1y' + a_0y &= (a_2y_{p_1}'' + a_1y_{p_1}' + a_0y_{p_1}) \\ &\quad + (a_2y_{p_2}'' + a_1y_{p_2}' + a_0y_{p_2}) \\ &= g_1 + g_2. \qquad \blacksquare \end{aligned} $$</p>
+                <div class="definition-box exemplo" id="ex-5-3-11">
+                    <p><strong>Exemplo 5.3.11 (Uma parcela de cada vez).</strong> Ache a solução geral de $y'' + y = 2 + e^x$.</p>
+                    <p><em>Solução.</em> Para $y'' + y = 2$, a constante $y_{p_1} = 2$ serve. Para $y'' + y = e^x$, tentamos $y = Ae^x$. A substituição dá $2Ae^x = e^x$, e $y_{p_2} = \dfrac{e^x}{2}$.</p>
+                    <p>A equação homogênea $y'' + y = 0$ tem as soluções $\cos x$ e $\operatorname{sen} x$, com wronskiano $\cos^2 x + \operatorname{sen}^2 x = 1$. Somando tudo,</p>
+                    <p>$$ y = c_1\cos x + c_2\operatorname{sen} x + 2 + \frac{e^x}{2}. $$</p>
+                </div>
+                <p>Os métodos para achar $y_p$ sem depender de tentativas são o assunto de <a href="../[5] - Equações Lineares com Coeficientes Constantes/[02] - Coeficientes Indeterminados por Superposição.html">6.2</a>, <a href="../[5] - Equações Lineares com Coeficientes Constantes/[04] - Coeficientes Indeterminados por Anuladores.html">6.4</a> e <a href="../[5] - Equações Lineares com Coeficientes Constantes/[05] - Variação dos Parâmetros.html">6.5</a>.</p>
+
+                <h2 id="entrada-e-saida">Entrada e resposta de um sistema linear</h2>
+                <p>Quando a equação linear descreve um sistema físico, a função $g$ costuma representar o que age sobre ele de fora, como a força aplicada a uma massa presa a uma mola ou a tensão de uma fonte. Dizemos que $g$ é a <em>entrada</em> e que a solução $y$, com condições iniciais dadas, é a <em>saída</em> ou <em>resposta</em> do sistema.</p>
+                <figure class="lecture-figure" id="fig-5-3-1">
+                    <svg viewBox="0 0 640 236" role="img" aria-label="Às entradas g1 e g2 correspondem as respostas y1 e y2; à entrada g1 + g2 corresponde a resposta y1 + y2">
+                <defs><marker id="seta-5-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+                <text x="105" y="22" text-anchor="middle" class="fig-label fig-small">entrada</text>
+                <text x="535" y="22" text-anchor="middle" class="fig-label fig-small">resposta</text>
+                <text x="105" y="63" text-anchor="middle" class="fig-label fig-it">g₁</text>
+                <line x1="150" y1="58" x2="236" y2="58" class="fig-axis" marker-end="url(#seta-5-3-1)"/>
+                <rect x="240" y="36" width="160" height="44" rx="6" class="fig-shape"/>
+                <text x="320" y="63" text-anchor="middle" class="fig-label">sistema linear</text>
+                <line x1="404" y1="58" x2="490" y2="58" class="fig-axis" marker-end="url(#seta-5-3-1)"/>
+                <text x="535" y="63" text-anchor="middle" class="fig-label fig-it">y₁</text>
+                <text x="105" y="133" text-anchor="middle" class="fig-label fig-it">g₂</text>
+                <line x1="150" y1="128" x2="236" y2="128" class="fig-axis" marker-end="url(#seta-5-3-1)"/>
+                <rect x="240" y="106" width="160" height="44" rx="6" class="fig-shape"/>
+                <text x="320" y="133" text-anchor="middle" class="fig-label">sistema linear</text>
+                <line x1="404" y1="128" x2="490" y2="128" class="fig-axis" marker-end="url(#seta-5-3-1)"/>
+                <text x="535" y="133" text-anchor="middle" class="fig-label fig-it">y₂</text>
+                <text x="105" y="203" text-anchor="middle" class="fig-label fig-it">g₁ + g₂</text>
+                <line x1="150" y1="198" x2="236" y2="198" class="fig-axis" marker-end="url(#seta-5-3-1)"/>
+                <rect x="240" y="176" width="160" height="44" rx="6" class="fig-shape"/>
+                <text x="320" y="203" text-anchor="middle" class="fig-label">sistema linear</text>
+                <line x1="404" y1="198" x2="490" y2="198" class="fig-axis" marker-end="url(#seta-5-3-1)"/>
+                <text x="535" y="203" text-anchor="middle" class="fig-label fig-it">y₁ + y₂</text>
+                </svg>
+                    <figcaption><strong>Figura 5.3.1.</strong> Um sistema linear que parte do repouso, com $y(x_0) = y'(x_0) = 0$. Se às entradas $g_1$ e $g_2$ correspondem as respostas $y_1$ e $y_2$, à soma das entradas corresponde a soma das respostas.</figcaption>
+                </figure>
+                <p>Suponha que o sistema parta do repouso, com condições iniciais nulas. Pelo Teorema 5.3.10, a soma das respostas a $g_1$ e a $g_2$ é solução com a entrada $g_1 + g_2$. Ela também satisfaz as condições iniciais nulas e, pela unicidade, é a resposta à soma. Da mesma forma, dobrar a entrada dobra a resposta. Isso permite decompor uma entrada complicada em partes simples, resolver o problema para cada parte e somar os resultados. Usaremos essa ideia nas oscilações forçadas de <a href="../[6] - Modelos Vibratórios/[03] - Movimento Forçado e Ressonância.html">7.3</a>.</p>
+                <p>Se as condições iniciais não são nulas, a resposta tem uma parcela a mais, que é a solução da equação homogênea com essas condições. Essa parcela não depende da entrada.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 4.1.3.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[04] - Redução de Ordem.html">5.4 Redução de Ordem</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Dependência Linear e o Wronskiano.html" class="page-nav__btn page-nav__btn--prev" title="5.2 Dependência Linear e o Wronskiano">
@@ -251,6 +382,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#solucoes-de-equacoes-lineares">Soluções de Equações Lineares</a></li>
+                    <li><a href="#equacoes-homogeneas">Equações homogêneas e superposição</a></li>
+                    <li><a href="#wronskiano-de-solucoes">O wronskiano de soluções</a></li>
+                    <li><a href="#conjunto-fundamental">Conjunto fundamental e solução geral</a></li>
+                    <li><a href="#equacoes-nao-homogeneas">Equações não homogêneas</a></li>
+                    <li><a href="#entrada-e-saida">Entrada e resposta de um sistema linear</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
