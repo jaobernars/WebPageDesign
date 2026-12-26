@@ -231,9 +231,152 @@
                 <h1 id="crescimento-e-decaimento">4.2 Crescimento, Decaimento e Resfriamento</h1>
                 <p class="lead">A equação dx/dt = kx: crescimento de populações, meia-vida, datação por carbono e a lei de resfriamento de Newton.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Em <a href="../[0] - Introdução às Equações Diferenciais/[03] - Modelos de Circuitos, Resfriamento, Escoamento e Crescimento.html#crescimento">1.3</a>, vimos o modelo $P' = kP$ para o crescimento de uma população e a lei do resfriamento, $T' = k(T - T_m)$. Agora vamos resolver essas equações e usá-las para responder a perguntas concretas. Em quanto tempo o número de bactérias de uma cultura se multiplica por dez? Que idade tem um pedaço de madeira? Quando um termômetro marca a temperatura correta?</p>
+                <p>Em alguns desses problemas, usamos uma medida para determinar a constante $k$ antes de fazer previsões. Em outros, já conhecemos a meia-vida, que determina $k$. A solução mostra também que cada processo tem um tempo característico, que não depende da quantidade inicial.</p>
+
+                <h2 id="crescimento-exponencial">Crescimento e decaimento exponenciais</h2>
+                <p>Quando a taxa de variação de uma grandeza é proporcional ao seu valor, temos o problema</p>
+                <p>$$ \frac{dx}{dt} = kx, \qquad x(t_0) = x_0. \tag{4.2.1} $$</p>
+                <p>Se $x_0 \gt 0$, a grandeza cresce quando $k \gt 0$ e decai quando $k \lt 0$. Nesse caso, $k$ é a taxa de variação relativa, $\dfrac{x'}{x}$, e tem dimensão de inverso de tempo.</p>
+                <div class="definition-box teorema" id="teo-4-2-1">
+                    <p><strong>Teorema 4.2.1 (Lei exponencial).</strong> A única solução de (4.2.1) é</p>
+                    <p>$$ x(t) = x_0\,e^{k(t - t_0)}, \tag{4.2.2} $$</p>
+                    <p>definida para todo $t$. O quociente $\dfrac{x(t + s)}{x(t)} = e^{ks}$, com $x_0 \ne 0$, depende só da duração $s$, e não do instante $t$.</p>
+                </div>
+                <p><em>Demonstração.</em> A equação $x' - kx = 0$ é linear, com fator de integração $e^{-kt}$. Então $\bigl(e^{-kt}x\bigr)' = 0$ e $x = c\,e^{kt}$. A condição inicial dá $c = x_0\,e^{-kt_0}$, o que leva a (4.2.2). O <a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[01] - Equações Lineares de Primeira Ordem.html#teo-3-1-4">Teorema 3.1.4</a> garante a unicidade da solução. Por fim,</p>
+                <p>$$ \frac{x(t + s)}{x(t)} = \frac{x_0\,e^{k(t + s - t_0)}}{x_0\,e^{k(t - t_0)}} = e^{ks}. \qquad \blacksquare $$</p>
+                <p>A segunda parte do teorema mostra que, em intervalos de mesma duração, a grandeza é sempre multiplicada pelo mesmo fator.</p>
+                <div class="definition-box exemplo" id="ex-4-2-2">
+                    <p><strong>Exemplo 4.2.2 (Uma cultura de bactérias).</strong> Numa cultura, o número de bactérias cresce exponencialmente e dobra a cada $3$ horas. Em quanto tempo atinge dez vezes o valor inicial?</p>
+                    <p><em>Solução.</em> Seja $N(t) = N_0\,e^{kt}$, com $t$ em horas. A informação $N(3) = 2N_0$ determina $k$:</p>
+                    <p>$$ e^{3k} = 2, \qquad k = \frac{\ln 2}{3} \approx 0{,}231\ \text{h}^{-1}. $$</p>
+                    <p>A população atinge dez vezes o tamanho inicial quando $e^{kt} = 10$. Logo,</p>
+                    <p>$$ t = \frac{\ln 10}{k} = \frac{3\ln 10}{\ln 2} \approx 9{,}97\ \text{h}. $$</p>
+                    <p>Como $N_0$ se cancela na equação, não precisamos conhecer o número inicial de bactérias. O resultado faz sentido, pois em $9$ horas a população já passou por três duplicações e atingiu $8$ vezes o tamanho inicial.</p>
+                </div>
+
+                <h2 id="meia-vida">Meia-vida</h2>
+                <p>Para cada núcleo de um mesmo isótopo radioativo, a probabilidade de desintegração por unidade de tempo é constante. Por isso, a taxa média de desintegração é proporcional ao número de núcleos restantes. Em amostras grandes, modelamos a quantidade $A(t)$ desse isótopo por $A' = kA$, com $k \lt 0$.</p>
+                <div class="definition-box" id="def-4-2-3">
+                    <p><strong>Definição 4.2.3 (Meia-vida).</strong> A meia-vida $T$ de uma substância que decai é o tempo necessário para que a sua quantidade se reduza à metade.</p>
+                </div>
+                <p>O próximo resultado mostra que esse tempo é o mesmo para qualquer quantidade inicial positiva.</p>
+                <div class="definition-box teorema" id="teo-4-2-4">
+                    <p><strong>Teorema 4.2.4 (Fórmula da meia-vida).</strong> Se $A' = kA$, com $k \lt 0$, a meia-vida é a mesma para qualquer quantidade inicial positiva e qualquer instante inicial. Seu valor é</p>
+                    <p>$$ T = \frac{\ln 2}{|k|}. \tag{4.2.3} $$</p>
+                    <p>Em termos de $T$, a solução com $A(0) = A_0$ é $A(t) = A_0\left(\dfrac12\right)^{t/T}$.</p>
+                </div>
+                <p><em>Demonstração.</em> Pelo Teorema 4.2.1, a quantidade é multiplicada por $e^{ks}$ num intervalo de duração $s$. Esse fator é $\dfrac12$ quando $ks = -\ln 2$, isto é, quando $s = \dfrac{\ln 2}{|k|}$, seja qual for o instante em que o intervalo começa. Como $k = -\dfrac{\ln 2}{T}$,</p>
+                <p>$$ A_0\,e^{kt} = A_0\left(e^{-\ln 2}\right)^{t/T} = A_0\left(\frac12\right)^{t/T}. \qquad \blacksquare $$</p>
+                <p>O mesmo cálculo com $k \gt 0$ dá o tempo de duplicação, $\dfrac{\ln 2}{k}$. No exemplo das bactérias, ele é de $3$ horas.</p>
+                <figure class="lecture-figure" id="fig-4-2-1">
+                    <svg viewBox="0 0 640 266" role="img" aria-label="Curva exponencial crescente e curva decrescente que cai à metade a cada intervalo T">
+                                                <defs><marker id="seta-4-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+                                                <line x1="46" y1="236" x2="290" y2="236" class="fig-axis" marker-end="url(#seta-4-2-1)"/>
+                                                <line x1="46" y1="244" x2="46" y2="24" class="fig-axis" marker-end="url(#seta-4-2-1)"/>
+                                                <text x="282" y="256" class="fig-label fig-it">t</text>
+                                                <text x="26" y="32" class="fig-label fig-it">x</text>
+<path d="M46,192 L48.1,191 L50.2,189.9 L52.2,188.8 L54.3,187.7 L56.4,186.6 L58.5,185.4 L60.6,184.2 L62.7,183 L64.8,181.7 L66.8,180.5 L68.9,179.2 L71,177.8 L73.1,176.4 L75.2,175 L77.2,173.6 L79.3,172.1 L81.4,170.6 L83.5,169.1 L85.6,167.5 L87.7,165.9 L89.8,164.2 L91.8,162.6 L93.9,160.8 L96,159 L98.1,157.2 L100.2,155.4 L102.2,153.5 L104.3,151.5 L106.4,149.5 L108.5,147.5 L110.6,145.4 L112.7,143.3 L114.8,141.1 L116.8,138.9 L118.9,136.6 L121,134.2 L123.1,131.8 L125.2,129.4 L127.2,126.9 L129.3,124.3 L131.4,121.7 L133.5,119 L135.6,116.2 L137.7,113.4 L139.8,110.5 L141.8,107.5 L143.9,104.5 L146,101.4 L148.1,98.2 L150.2,95 L152.2,91.7 L154.3,88.3 L156.4,84.8 L158.5,81.2 L160.6,77.6 L162.7,73.9 L164.8,70 L166.8,66.1 L168.9,62.1 L171,58" class="fig-curve"/>
+                                                <text x="38" y="196" text-anchor="end" class="fig-label">x₀</text>
+                                                <text x="190" y="82" class="fig-label">k &gt; 0</text>
+                                                <line x1="362" y1="236" x2="628" y2="236" class="fig-axis" marker-end="url(#seta-4-2-1)"/>
+                                                <line x1="362" y1="244" x2="362" y2="24" class="fig-axis" marker-end="url(#seta-4-2-1)"/>
+                                                <text x="618" y="256" class="fig-label fig-it">t</text>
+                                                <text x="342" y="32" class="fig-label fig-it">x</text>
+<path d="M362,60 L365.1,65.2 L368.2,70.3 L371.4,75.2 L374.5,80 L377.6,84.6 L380.8,89.1 L383.9,93.4 L387,97.6 L390.1,101.7 L393.2,105.7 L396.4,109.6 L399.5,113.3 L402.6,117 L405.8,120.5 L408.9,123.9 L412,127.2 L415.1,130.5 L418.2,133.6 L421.4,136.6 L424.5,139.6 L427.6,142.4 L430.8,145.2 L433.9,147.9 L437,150.5 L440.1,153 L443.2,155.5 L446.4,157.9 L449.5,160.2 L452.6,162.4 L455.8,164.6 L458.9,166.7 L462,168.8 L465.1,170.8 L468.2,172.7 L471.4,174.6 L474.5,176.4 L477.6,178.2 L480.8,179.9 L483.9,181.6 L487,183.2 L490.1,184.7 L493.2,186.3 L496.4,187.7 L499.5,189.2 L502.6,190.5 L505.8,191.9 L508.9,193.2 L512,194.5 L515.1,195.7 L518.2,196.9 L521.4,198.1 L524.5,199.2 L527.6,200.3 L530.8,201.3 L533.9,202.4 L537,203.4 L540.1,204.3 L543.2,205.3 L546.4,206.2 L549.5,207.1 L552.6,207.9 L555.8,208.7 L558.9,209.6 L562,210.3 L565.1,211.1 L568.2,211.8 L571.4,212.6 L574.5,213.2 L577.6,213.9 L580.8,214.6 L583.9,215.2 L587,215.8 L590.1,216.4 L593.2,217 L596.4,217.6 L599.5,218.1 L602.6,218.6 L605.8,219.2 L608.9,219.7 L612,220.1" class="fig-curve"/>
+                                                <text x="354" y="65" text-anchor="end" class="fig-label">x₀</text>
+                                                <line x1="362" y1="148" x2="434" y2="148" class="fig-guide"/>
+                                                <line x1="434" y1="148" x2="434" y2="236" class="fig-guide"/>
+                                                <circle cx="434" cy="148" r="3.5" class="fig-arrowhead"/>
+                                                <text x="354" y="152" text-anchor="end" class="fig-label fig-small">x₀/2</text>
+                                                <text x="434" y="254" text-anchor="middle" class="fig-label fig-small">T</text>
+                                                <line x1="362" y1="192" x2="506" y2="192" class="fig-guide"/>
+                                                <line x1="506" y1="192" x2="506" y2="236" class="fig-guide"/>
+                                                <circle cx="506" cy="192" r="3.5" class="fig-arrowhead"/>
+                                                <text x="354" y="196" text-anchor="end" class="fig-label fig-small">x₀/4</text>
+                                                <text x="506" y="254" text-anchor="middle" class="fig-label fig-small">2T</text>
+                                                <line x1="362" y1="214" x2="578" y2="214" class="fig-guide"/>
+                                                <line x1="578" y1="214" x2="578" y2="236" class="fig-guide"/>
+                                                <circle cx="578" cy="214" r="3.5" class="fig-arrowhead"/>
+                                                <text x="354" y="218" text-anchor="end" class="fig-label fig-small">x₀/8</text>
+                                                <text x="578" y="254" text-anchor="middle" class="fig-label fig-small">3T</text>
+                                                <text x="470" y="82" class="fig-label">k &lt; 0</text>
+                                                </svg>
+                    <figcaption><strong>Figura 4.2.1.</strong> À esquerda, crescimento com $k \gt 0$. À direita, decaimento com $k \lt 0$: a cada meia-vida $T$, a quantidade se reduz à metade do valor que tinha no início do intervalo.</figcaption>
+                </figure>
+                <div class="definition-box exemplo" id="ex-4-2-5">
+                    <p><strong>Exemplo 4.2.5 (Meia-vida a partir de uma medida).</strong> Em $10$ anos, desintegraram-se $15\%$ dos núcleos de uma amostra radioativa. Qual é a meia-vida da substância? Que porcentagem resta depois de $100$ anos?</p>
+                    <p><em>Solução.</em> Como $15\%$ dos núcleos se desintegraram, restam $85\%$. Então $e^{10k} = 0{,}85$ e $k = \dfrac{\ln 0{,}85}{10} \approx -0{,}01625$ por ano. A meia-vida é</p>
+                    <p>$$ T = \frac{\ln 2}{|k|} = \frac{10\ln 2}{|\ln 0{,}85|} \approx 42{,}7\ \text{anos}. $$</p>
+                    <p>Como $100$ anos correspondem a dez intervalos de $10$ anos, a fração restante é $0{,}85^{10} \approx 0{,}197$, ou cerca de $20\%$. Se o decaimento fosse linear, com uma perda de $15\%$ da quantidade inicial a cada década, em cerca de $67$ anos não restaria nenhum núcleo do isótopo original.</p>
+                </div>
+
+                <h2 id="datacao">Datação por carbono-14</h2>
+                <p>O carbono-14 é um isótopo radioativo que os raios cósmicos produzem continuamente na atmosfera. Nas plantas, a proporção de carbono-14 no carbono incorporado pela fotossíntese acompanha aproximadamente a da atmosfera. Quando um tecido deixa de trocar carbono com o ambiente, o carbono-14 continua a decair sem ser reposto. A fração restante indica quanto tempo se passou desde então. O método foi criado por Willard Libby no fim da década de 1940.</p>
+                <div class="definition-box aplicacao" id="apl-4-2-6">
+                    <p><strong>Aplicação 4.2.6 (A idade de uma amostra).</strong> Uma medição mostra que um pedaço de madeira conserva $20\%$ do carbono-14 que continha quando deixou de trocar carbono com o ambiente. Há quanto tempo isso ocorreu? E se a fração medida tiver um erro de um ponto percentual?</p>
+                    <p>A meia-vida do carbono-14 é de $5\,730 \pm 40$ anos (Godwin, 1962). Pelo Teorema 4.2.4, $\left(\dfrac12\right)^{t/T} = 0{,}20$. Tomando logaritmos,</p>
+                    <p>$$ t = T\,\frac{\ln 5}{\ln 2} = 5\,730 \cdot \frac{\ln 5}{\ln 2} \approx 13\,300\ \text{anos}. $$</p>
+                    <p>Se a fração verdadeira for $19\%$, a mesma conta dá cerca de $13\,700$ anos; se for $21\%$, cerca de $12\,900$. Nesse caso, um erro de um ponto percentual na medida altera a idade estimada em cerca de $400$ anos.</p>
+                    <p>Quanto mais antiga a amostra, maior é o efeito de um mesmo erro absoluto na fração medida. Depois de dez meias-vidas, cerca de $57$ mil anos, resta menos de $0{,}1\%$ do carbono-14 inicial, e mesmo uma pequena contaminação com carbono recente pode alterar muito a idade estimada. Além disso, a proporção de carbono-14 na atmosfera variou ao longo do tempo. Por isso os laboratórios corrigem a idade calculada com curvas de calibração, construídas a partir de amostras de idade conhecida, como anéis de árvores.</p>
+                </div>
+
+                <h2 id="resfriamento">Resfriamento e aquecimento</h2>
+                <p>Um corpo de temperatura $T(t)$ está num meio de temperatura constante $T_m$. A lei do resfriamento de Newton, vista em <a href="../[0] - Introdução às Equações Diferenciais/[03] - Modelos de Circuitos, Resfriamento, Escoamento e Crescimento.html#resfriamento">1.3</a>, diz que a taxa de variação de $T$ é proporcional a $T - T_m$. Nesta seção, $T$ é temperatura, e não meia-vida.</p>
+                <div class="definition-box teorema" id="teo-4-2-7">
+                    <p><strong>Teorema 4.2.7 (Solução da lei do resfriamento).</strong> A solução de $\dfrac{dT}{dt} = k\,(T - T_m)$, com $k \lt 0$ e $T(0) = T_0$, é</p>
+                    <p>$$ T(t) = T_m + (T_0 - T_m)\,e^{kt}, \tag{4.2.4} $$</p>
+                    <p>e $T(t) \to T_m$ quando $t \to \infty$.</p>
+                </div>
+                <p><em>Demonstração.</em> Seja $x = T - T_m$ a diferença de temperatura. Como $T_m$ é constante, $x' = T' = kx$. Temos $x(0) = T_0 - T_m$ e, pelo Teorema 4.2.1, $x(t) = (T_0 - T_m)\,e^{kt}$. Somando $T_m$, obtemos (4.2.4). Como $k \lt 0$, o fator exponencial tende a zero quando $t$ tende a infinito. $\blacksquare$</p>
+                <p>O corpo esfria se $T_0 \gt T_m$ e se aquece se $T_0 \lt T_m$. Nos dois casos, o módulo da diferença entre a temperatura do corpo e a do meio decai exponencialmente e se reduz à metade a cada intervalo de duração $\dfrac{\ln 2}{|k|}$.</p>
+                <div class="definition-box exemplo" id="ex-4-2-8">
+                    <p><strong>Exemplo 4.2.8 (Um termômetro levado para fora).</strong> Um termômetro que marca $20\ ^\circ\text{C}$ dentro de casa é levado para fora, onde faz $5\ ^\circ\text{C}$. Depois de $1$ minuto, ele marca $12\ ^\circ\text{C}$. Quando marcará $6\ ^\circ\text{C}$?</p>
+                    <p><em>Solução.</em> Temos $T_m = 5$ e $T_0 - T_m = 15$. Por (4.2.4), $T(t) = 5 + 15\,e^{kt}$, com $t$ em minutos. A leitura em $t = 1$ determina $e^k$:</p>
+                    <p>$$ \begin{aligned} 5 + 15\,e^{k} &= 12, \qquad e^{k} = \frac{7}{15}, \\ k &= \ln\frac{7}{15} \approx -0{,}762\ \text{min}^{-1}. \end{aligned} $$</p>
+                    <p>Quando o termômetro marca $6\ ^\circ\text{C}$, a diferença em relação à temperatura ambiente é de $1$ grau e $e^{kt} = \dfrac{1}{15}$. Logo,</p>
+                    <p>$$ t = \frac{-\ln 15}{k} = \frac{\ln 15}{\ln(15/7)} \approx 3{,}55\ \text{min}. $$</p>
+                    <p>Segundo o modelo, o termômetro nunca marca exatamente $5\ ^\circ\text{C}$. Na prática, podemos esperar até que a diferença fique abaixo da resolução do termômetro. Para uma diferença de $0{,}1\ ^\circ\text{C}$, a mesma conta dá $t = \dfrac{\ln 150}{\ln(15/7)} \approx 6{,}6$ minutos.</p>
+                </div>
+                <figure class="lecture-figure" id="fig-4-2-2">
+                    <svg viewBox="0 0 640 276" role="img" aria-label="Duas curvas de temperatura, uma decrescente e outra crescente, que tendem a 5 graus">
+                                                <defs><marker id="seta-4-2-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+                                                <line x1="54" y1="214" x2="624" y2="214" class="fig-axis" marker-end="url(#seta-4-2-2)"/>
+                                                <line x1="62" y1="268" x2="62" y2="14" class="fig-axis" marker-end="url(#seta-4-2-2)"/>
+                                                <text x="604" y="234" text-anchor="end" class="fig-label">t (min)</text>
+                                                <text x="72" y="22" class="fig-label">T (°C)</text>
+                                                <line x1="62" y1="170" x2="608" y2="170" class="fig-guide"/>
+                                                <text x="606" y="188" text-anchor="end" class="fig-label">Tₘ = 5</text>
+<path d="M62,38 L67.5,44.9 L72.9,51.4 L78.4,57.5 L83.8,63.4 L89.3,68.9 L94.8,74.2 L100.2,79.1 L105.7,83.9 L111.1,88.3 L116.6,92.6 L122.1,96.6 L127.5,100.4 L133,104 L138.4,107.5 L143.9,110.7 L149.4,113.8 L154.8,116.7 L160.3,119.5 L165.7,122.1 L171.2,124.6 L176.7,126.9 L182.1,129.2 L187.6,131.3 L193,133.3 L198.5,135.2 L204,137 L209.4,138.7 L214.9,140.4 L220.3,141.9 L225.8,143.4 L231.3,144.7 L236.7,146.1 L242.2,147.3 L247.6,148.5 L253.1,149.6 L258.6,150.7 L264,151.7 L269.5,152.6 L274.9,153.5 L280.4,154.4 L285.9,155.2 L291.3,156 L296.8,156.7 L302.2,157.4 L307.7,158 L313.2,158.7 L318.6,159.2 L324.1,159.8 L329.5,160.3 L335,160.8 L340.5,161.3 L345.9,161.8 L351.4,162.2 L356.8,162.6 L362.3,163 L367.8,163.3 L373.2,163.7 L378.7,164 L384.1,164.3 L389.6,164.6 L395.1,164.9 L400.5,165.2 L406,165.4 L411.4,165.7 L416.9,165.9 L422.4,166.1 L427.8,166.3 L433.3,166.5 L438.7,166.7 L444.2,166.8 L449.7,167 L455.1,167.2 L460.6,167.3 L466,167.5 L471.5,167.6 L477,167.7 L482.4,167.8 L487.9,167.9 L493.3,168 L498.8,168.2 L504.3,168.2 L509.7,168.3 L515.2,168.4 L520.6,168.5 L526.1,168.6 L531.6,168.7 L537,168.7 L542.5,168.8 L547.9,168.9 L553.4,168.9 L558.9,169 L564.3,169 L569.8,169.1 L575.2,169.1 L580.7,169.2 L586.2,169.2 L591.6,169.3 L597.1,169.3 L602.5,169.3 L608,169.4" class="fig-curve"/>
+<path d="M62,258 L67.5,253.4 L72.9,249.1 L78.4,245 L83.8,241.1 L89.3,237.4 L94.8,233.9 L100.2,230.6 L105.7,227.4 L111.1,224.4 L116.6,221.6 L122.1,218.9 L127.5,216.4 L133,214 L138.4,211.7 L143.9,209.5 L149.4,207.5 L154.8,205.5 L160.3,203.7 L165.7,201.9 L171.2,200.3 L176.7,198.7 L182.1,197.2 L187.6,195.8 L193,194.5 L198.5,193.2 L204,192 L209.4,190.8 L214.9,189.8 L220.3,188.7 L225.8,187.8 L231.3,186.8 L236.7,186 L242.2,185.1 L247.6,184.3 L253.1,183.6 L258.6,182.9 L264,182.2 L269.5,181.6 L274.9,181 L280.4,180.4 L285.9,179.9 L291.3,179.4 L296.8,178.9 L302.2,178.4 L307.7,178 L313.2,177.6 L318.6,177.2 L324.1,176.8 L329.5,176.4 L335,176.1 L340.5,175.8 L345.9,175.5 L351.4,175.2 L356.8,174.9 L362.3,174.7 L367.8,174.4 L373.2,174.2 L378.7,174 L384.1,173.8 L389.6,173.6 L395.1,173.4 L400.5,173.2 L406,173.1 L411.4,172.9 L416.9,172.7 L422.4,172.6 L427.8,172.5 L433.3,172.3 L438.7,172.2 L444.2,172.1 L449.7,172 L455.1,171.9 L460.6,171.8 L466,171.7 L471.5,171.6 L477,171.5 L482.4,171.4 L487.9,171.4 L493.3,171.3 L498.8,171.2 L504.3,171.2 L509.7,171.1 L515.2,171.1 L520.6,171 L526.1,170.9 L531.6,170.9 L537,170.8 L542.5,170.8 L547.9,170.8 L553.4,170.7 L558.9,170.7 L564.3,170.6 L569.8,170.6 L575.2,170.6 L580.7,170.6 L586.2,170.5 L591.6,170.5 L597.1,170.5 L602.5,170.4 L608,170.4" class="fig-curve fig-dashed"/>
+                                                <circle cx="140" cy="108.4" r="3.5" class="fig-arrowhead"/>
+                                                <text x="150" y="100.4" class="fig-label fig-small">(1; 12)</text>
+                                                <circle cx="339.2" cy="161.2" r="3.5" class="fig-arrowhead"/>
+                                                <text x="349.2" y="153.2" class="fig-label fig-small">(3,55; 6)</text>
+                                                <text x="52" y="42" text-anchor="end" class="fig-label fig-small">20</text>
+                                                <text x="52" y="262" text-anchor="end" class="fig-label fig-small">−5</text>
+                                                <line x1="218" y1="211" x2="218" y2="217" class="fig-axis"/>
+                                                <text x="218" y="232" text-anchor="middle" class="fig-label fig-small">2</text>
+                                                <line x1="374" y1="211" x2="374" y2="217" class="fig-axis"/>
+                                                <text x="374" y="232" text-anchor="middle" class="fig-label fig-small">4</text>
+                                                <line x1="530" y1="211" x2="530" y2="217" class="fig-axis"/>
+                                                <text x="530" y="232" text-anchor="middle" class="fig-label fig-small">6</text>
+                                                </svg>
+                    <figcaption><strong>Figura 4.2.2.</strong> A curva contínua mostra a temperatura do termômetro do Exemplo 4.2.8, com as leituras de $12$ e $6\ ^\circ\text{C}$. A curva tracejada corresponde a um termômetro idêntico, com temperatura inicial de $-5\ ^\circ\text{C}$. As duas tendem a $T_m = 5\ ^\circ\text{C}$.</figcaption>
+                </figure>
+
+                <h2 id="limites-do-modelo">Até onde vale o modelo</h2>
+                <div class="definition-box observacao" id="obs-4-2-9">
+                    <p><strong>Observação 4.2.9 (Nenhum crescimento é exponencial para sempre).</strong> Suponha que a cultura do Exemplo 4.2.2 comece com uma única bactéria de massa $10^{-12}\ \text{g}$, um valor típico. Em $17$ dias haveria $17 \cdot 8 = 136$ duplicações, e a massa da cultura seria de $2^{136} \cdot 10^{-12}\ \text{g} \approx 9 \times 10^{25}\ \text{kg}$. A massa da Terra é de cerca de $6 \times 10^{24}\ \text{kg}$. O alimento se esgotaria muito antes. A equação $x' = kx$ descreve bem o começo do processo, enquanto nada limita o crescimento.</p>
+                </div>
+                <p>A escassez de recursos do ambiente não afeta o decaimento radioativo. Para modelar o crescimento de uma população com recursos limitados, podemos usar a equação logística, que estudaremos em <a href="[04] - A Equação Logística e Modelos Populacionais.html">4.4</a>. Nela, a taxa de crescimento relativa $P'/P$ diminui à medida que a população aumenta.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 3.2.</li>
+                    <li>GODWIN, H. Half-life of radiocarbon. <strong>Nature</strong>, v. 195, p. 984, 1962.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[03] - Circuitos em Série e Misturas.html">4.3 Circuitos em Série e Misturas</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Trajetórias Ortogonais.html" class="page-nav__btn page-nav__btn--prev" title="4.1 Trajetórias Ortogonais">
@@ -251,6 +394,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#crescimento-e-decaimento">Crescimento, Decaimento e Resfriamento</a></li>
+                    <li><a href="#crescimento-exponencial">Crescimento e decaimento exponenciais</a></li>
+                    <li><a href="#meia-vida">Meia-vida</a></li>
+                    <li><a href="#datacao">Datação por carbono-14</a></li>
+                    <li><a href="#resfriamento">Resfriamento e aquecimento</a></li>
+                    <li><a href="#limites-do-modelo">Até onde vale o modelo</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

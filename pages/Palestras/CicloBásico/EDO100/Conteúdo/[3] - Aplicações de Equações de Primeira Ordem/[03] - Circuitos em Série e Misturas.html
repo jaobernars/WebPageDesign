@@ -231,9 +231,154 @@
                 <h1 id="circuitos-e-misturas">4.3 Circuitos em Série e Misturas</h1>
                 <p class="lead">Equações lineares em circuitos RL e RC, em problemas de mistura em tanques e na queda com resistência do ar.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>A corrente num circuito, o sal dissolvido num tanque e a velocidade de um paraquedista parecem assuntos sem relação. Nos três casos, obtemos uma equação linear de primeira ordem que podemos resolver pelo método de <a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[01] - Equações Lineares de Primeira Ordem.html">3.1</a>. Quando os coeficientes e o segundo membro são constantes, só mudam as letras.</p>
+                <p>Começamos pela solução comum aos três problemas. Depois examinamos cada modelo, inclusive o circuito com fonte de tensão alternada, em que o segundo membro varia com o tempo, e o tanque que vai enchendo, em que varia um coeficiente.</p>
+
+                <h2 id="a-equacao-comum">A equação comum</h2>
+                <div class="definition-box teorema" id="teo-4-3-1">
+                    <p><strong>Teorema 4.3.1 (Aproximação exponencial do equilíbrio).</strong> Sejam $\alpha \gt 0$ e $\beta$ constantes. A solução de $x' + \alpha x = \beta$, com $x(0) = x_0$, é</p>
+                    <p>$$ x(t) = x_\infty + (x_0 - x_\infty)\,e^{-\alpha t}, \qquad x_\infty = \frac{\beta}{\alpha}. \tag{4.3.1} $$</p>
+                    <p>Além disso, $x(t) \to x_\infty$ quando $t \to \infty$.</p>
+                </div>
+                <p><em>Demonstração.</em> Como $\beta = \alpha x_\infty$, a equação é $x' = -\alpha\,(x - x_\infty)$. Essa é a equação da lei do resfriamento, com $k = -\alpha$ e $x_\infty$ no lugar de $T_m$. A fórmula (4.3.1) segue, portanto, do <a href="[02] - Crescimento, Decaimento e Resfriamento.html#teo-4-2-7">Teorema 4.2.7</a>. $\blacksquare$</p>
+                <p>Quando $x = x_\infty$, temos $x' = 0$. Por isso, $x_\infty$ é o valor de equilíbrio. A <em>constante de tempo</em> $\tau = \dfrac{1}{\alpha}$ mede a rapidez da aproximação. A cada intervalo de duração $\tau$, a distância até o equilíbrio é multiplicada por $e^{-1} \approx 0{,}37$. A tabela mostra o que $x$, $\alpha$ e $x_\infty$ representam em cada modelo deste tópico. No caso do tanque, a vazão e a concentração de entrada também são constantes.</p>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Modelo</th><th>$x$</th><th>$\alpha$</th><th>$x_\infty$</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Circuito RL, tensão $E$ constante</td><td>corrente $i$</td><td>$R/L$</td><td>$E/R$</td></tr>
+                            <tr><td>Circuito RC, tensão $E$ constante</td><td>carga $q$</td><td>$1/(RC)$</td><td>$EC$</td></tr>
+                            <tr><td>Tanque de volume $V$ constante</td><td>massa de sal $A$</td><td>vazão$/V$</td><td>$V \cdot$ concentração de entrada</td></tr>
+                            <tr><td>Queda com resistência $kv$</td><td>velocidade $v$</td><td>$k/m$</td><td>$mg/k$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 id="circuitos-em-serie">Circuitos em série</h2>
+                <p>Pela segunda lei de Kirchhoff, vista em <a href="../[0] - Introdução às Equações Diferenciais/[03] - Modelos de Circuitos, Resfriamento, Escoamento e Crescimento.html#circuitos">1.3</a>, a soma das quedas de tensão é igual à tensão $E(t)$ da fonte. Num circuito com resistor e indutor (RL) e num circuito com resistor e capacitor (RC), isso dá, respectivamente,</p>
+                <p>$$ L\,\frac{di}{dt} + Ri = E(t), \qquad R\,\frac{dq}{dt} + \frac{1}{C}\,q = E(t). \tag{4.3.2} $$</p>
+                <p>A primeira equação é para a corrente $i$, e a segunda, para a carga $q$ do capacitor. No circuito RC, depois de achar $q$, obtemos a corrente por $i = \dfrac{dq}{dt}$.</p>
+                <div class="definition-box exemplo" id="ex-4-3-2">
+                    <p><strong>Exemplo 4.3.2 (Quanto tempo a corrente demora a se estabelecer).</strong> Uma fonte de $36\ \text{V}$ alimenta um resistor de $9\ \Omega$ em série com um indutor de $0{,}3\ \text{H}$, e $i(0) = 0$. Ache a corrente e o tempo que ela leva para atingir $90\%$ do valor final.</p>
+                    <p><em>Solução.</em> Dividindo a equação por $L$, obtemos $i' + 30\,i = 120$. Aqui $\alpha = 30\ \text{s}^{-1}$ e $i_\infty = \dfrac{120}{30} = 4\ \text{A}$. Por (4.3.1),</p>
+                    <p>$$ i(t) = 4\,\bigl(1 - e^{-30t}\bigr), $$</p>
+                    <p>com $i$ em ampères e $t$ em segundos. A corrente atinge $90\%$ de $4\ \text{A}$ quando $e^{-30t} = 0{,}1$, isto é,</p>
+                    <p>$$ t = \frac{\ln 10}{30} \approx 0{,}077\ \text{s}. $$</p>
+                    <p>Esse tempo equivale a cerca de $2{,}3$ constantes de tempo. O mesmo vale para qualquer circuito RL com tensão constante não nula e corrente inicial nula, em que o tempo para chegar a $90\%$ é $\tau\ln 10$.</p>
+                </div>
+                <figure class="lecture-figure" id="fig-4-3-1">
+                    <svg viewBox="0 0 640 262" role="img" aria-label="Corrente que cresce a partir de zero e se aproxima de 4 ampères">
+                                                                                <defs><marker id="seta-4-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+                                                                                <line x1="62" y1="232" x2="624" y2="232" class="fig-axis" marker-end="url(#seta-4-3-1)"/>
+                                                                                <line x1="70" y1="240" x2="70" y2="20" class="fig-axis" marker-end="url(#seta-4-3-1)"/>
+                                                                                <text x="616" y="252" class="fig-label fig-it">t</text>
+                                                                                <text x="80" y="28" class="fig-label">i (A)</text>
+                                                                                <line x1="70" y1="56" x2="605.5" y2="56" class="fig-guide"/>
+                                                                                <text x="60" y="60" text-anchor="end" class="fig-label fig-small">4</text>
+<path d="M70,232 L75.4,223.2 L80.7,214.9 L86.1,207 L91.4,199.5 L96.8,192.4 L102.1,185.6 L107.5,179.2 L112.8,173 L118.2,167.2 L123.6,161.7 L128.9,156.4 L134.3,151.4 L139.6,146.7 L145,142.2 L150.3,137.9 L155.7,133.8 L161,130 L166.4,126.3 L171.7,122.8 L177.1,119.5 L182.5,116.3 L187.8,113.3 L193.2,110.5 L198.5,107.8 L203.9,105.2 L209.2,102.7 L214.6,100.4 L219.9,98.2 L225.3,96.1 L230.7,94.1 L236,92.2 L241.4,90.4 L246.7,88.7 L252.1,87.1 L257.4,85.5 L262.8,84.1 L268.1,82.7 L273.5,81.3 L278.8,80.1 L284.2,78.9 L289.6,77.7 L294.9,76.7 L300.3,75.6 L305.6,74.7 L311,73.7 L316.3,72.9 L321.7,72 L327,71.2 L332.4,70.5 L337.8,69.7 L343.1,69.1 L348.5,68.4 L353.8,67.8 L359.2,67.2 L364.5,66.6 L369.9,66.1 L375.2,65.6 L380.6,65.1 L385.9,64.7 L391.3,64.3 L396.7,63.8 L402,63.5 L407.4,63.1 L412.7,62.7 L418.1,62.4 L423.4,62.1 L428.8,61.8 L434.1,61.5 L439.5,61.2 L444.8,61 L450.2,60.7 L455.6,60.5 L460.9,60.3 L466.3,60 L471.6,59.8 L477,59.6 L482.3,59.5 L487.7,59.3 L493,59.1 L498.4,59 L503.8,58.8 L509.1,58.7 L514.5,58.6 L519.8,58.4 L525.2,58.3 L530.5,58.2 L535.9,58.1 L541.2,58 L546.6,57.9 L552,57.8 L557.3,57.7 L562.7,57.6 L568,57.5 L573.4,57.5 L578.7,57.4 L584.1,57.3 L589.4,57.3 L594.8,57.2 L600.1,57.1 L605.5,57.1" class="fig-curve"/>
+                                                                                <line x1="175" y1="120.7" x2="175" y2="232" class="fig-guide"/>
+                                                                                <circle cx="175" cy="120.7" r="3.5" class="fig-arrowhead"/>
+                                                                                <text x="175" y="250" text-anchor="middle" class="fig-label fig-small">τ</text>
+                                                                                <line x1="311.8" y1="73.6" x2="311.8" y2="232" class="fig-guide"/>
+                                                                                <circle cx="311.8" cy="73.6" r="3.5" class="fig-arrowhead"/>
+                                                                                <text x="311.8" y="250" text-anchor="middle" class="fig-label fig-small">2,3 τ</text>
+                                                                                <text x="185" y="134.7" class="fig-label fig-small">63%</text>
+                                                                                <text x="321.8" y="89.6" class="fig-label fig-small">90%</text>
+                                                                                </svg>
+                    <figcaption><strong>Figura 4.3.1.</strong> A corrente do Exemplo 4.3.2 se aproxima de $E/R = 4\ \text{A}$ sem ultrapassar esse valor. Em uma constante de tempo $\tau$, atinge cerca de $63\%$ do valor final e, em $2{,}3\,\tau$, cerca de $90\%$.</figcaption>
+                </figure>
+                <p>Com uma fonte de tensão senoidal, o segundo membro oscila e a solução não tende a um valor constante. Podemos escrevê-la como a soma de um <em>termo transiente</em>, que tende a zero, e de um <em>termo estacionário</em>, que continua a oscilar.</p>
+                <div class="definition-box exemplo" id="ex-4-3-3">
+                    <p><strong>Exemplo 4.3.3 (Circuito RC com fonte alternada).</strong> Um resistor de $200\ \Omega$ e um capacitor de $5 \times 10^{-5}\ \text{F}$, inicialmente descarregado, são ligados em série a uma fonte $E(t) = 100\operatorname{sen}(100t)$, em volts. Ache a carga e a corrente.</p>
+                    <p><em>Solução.</em> Dividindo a segunda equação de (4.3.2) por $R$ e usando $\dfrac{1}{RC} = 100\ \text{s}^{-1}$, obtemos</p>
+                    <p>$$ \frac{dq}{dt} + 100\,q = 0{,}5\operatorname{sen}(100t), \qquad q(0) = 0. $$</p>
+                    <p>Multiplicamos a equação pelo fator de integração $e^{100t}$. No segundo membro, deixamos o fator $0{,}5$ fora da integral e integramos por partes duas vezes:</p>
+                    <p>$$ \begin{aligned} &\int e^{100t}\operatorname{sen}(100t)\,dt \\ &\quad = \frac{e^{100t}}{200}\,\bigl[\operatorname{sen}(100t) - \cos(100t)\bigr] + c. \end{aligned} $$</p>
+                    <p>Multiplicamos essa primitiva por $0{,}5$ e por $e^{-100t}$ para achar a carga. Usamos $q(0) = 0$ para determinar a constante de integração e chegamos a</p>
+                    <p>$$ \begin{aligned} q(t) &= \underbrace{0{,}0025\,\bigl[\operatorname{sen}(100t) - \cos(100t)\bigr]}_{\text{estacionário}} \\ &\quad + \underbrace{0{,}0025\,e^{-100t}}_{\text{transiente}}. \end{aligned} $$</p>
+                    <p>A carga está em coulombs. Derivando, achamos a corrente, em ampères:</p>
+                    <p>$$ i(t) = 0{,}25\,\bigl[\operatorname{sen}(100t) + \cos(100t)\bigr] - 0{,}25\,e^{-100t}. $$</p>
+                    <p>A constante de tempo é $RC = 0{,}01\ \text{s}$. Em $0{,}05\ \text{s}$, antes de a fonte completar um ciclo, o módulo do termo transiente da corrente já caiu para menos de $1\%$ do módulo inicial. Em regime estacionário, a corrente oscila com a frequência da fonte e tem amplitude $0{,}25\sqrt2 \approx 0{,}35\ \text{A}$, pois $\operatorname{sen}\varphi + \cos\varphi = \sqrt2\operatorname{sen}\left(\varphi + \dfrac{\pi}{4}\right)$. Portanto, a corrente está adiantada em $\dfrac{\pi}{4}$ radianos em relação à tensão.</p>
+                </div>
+                <p>Um circuito com indutor e capacitor leva a uma equação de segunda ordem, que resolveremos em <a href="../[6] - Modelos Vibratórios/[04] - Circuitos Elétricos e Sistemas Análogos.html">7.4</a>.</p>
+
+                <h2 id="misturas">Problemas de mistura</h2>
+                <p>Um tanque contém água com sal. Uma solução de concentração conhecida entra por cima, a mistura é agitada e parte dela sai por baixo. Para determinar a massa de sal $A(t)$ em cada instante, fazemos um balanço entre as quantidades de sal que entram e saem por minuto:</p>
+                <p>$$ \frac{dA}{dt} = (\text{taxa de entrada}) - (\text{taxa de saída}). \tag{4.3.3} $$</p>
+                <p>Cada parcela é o produto da vazão, em litros por minuto, pela concentração, em gramas por litro. Como supomos que a mistura seja homogênea, a concentração na saída é igual à do tanque, $\dfrac{A(t)}{V(t)}$, em que $V(t)$ é o volume de líquido no tanque.</p>
+                <figure class="lecture-figure" id="fig-4-3-2">
+                    <svg viewBox="0 0 640 256" role="img" aria-label="Tanque com um cano de entrada no alto e um de saída embaixo, com vazões e concentrações">
+                                                                                <defs><marker id="seta-4-3-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+                                                                                <rect x="230" y="104" width="180" height="130" class="fig-band"/>
+                                                                                <line x1="230" y1="66" x2="230" y2="234" class="fig-axis"/>
+                                                                                <line x1="410" y1="66" x2="410" y2="204" class="fig-axis"/>
+                                                                                <line x1="230" y1="234" x2="410" y2="234" class="fig-axis"/>
+                                                                                <line x1="230" y1="104" x2="410" y2="104" class="fig-guide"/>
+                                                                                <line x1="410" y1="204" x2="450" y2="204" class="fig-axis"/>
+                                                                                <line x1="410" y1="234" x2="450" y2="234" class="fig-axis"/>
+                                                                                <line x1="150" y1="24" x2="280" y2="24" class="fig-axis"/>
+                                                                                <line x1="150" y1="50" x2="254" y2="50" class="fig-axis"/>
+                                                                                <line x1="280" y1="24" x2="280" y2="62" class="fig-axis"/>
+                                                                                <line x1="254" y1="50" x2="254" y2="62" class="fig-axis"/>
+                                                                                <line x1="267" y1="60" x2="267" y2="98" class="fig-axis" marker-end="url(#seta-4-3-2)"/>
+                                                                                <line x1="434" y1="219" x2="486" y2="219" class="fig-axis" marker-end="url(#seta-4-3-2)"/>
+                                                                                <line x1="164" y1="37" x2="236" y2="37" class="fig-axis" marker-end="url(#seta-4-3-2)"/>
+                                                                                <text x="140" y="33" text-anchor="end" class="fig-label">entrada: 12 L/min</text>
+                                                                                <text x="140" y="53" text-anchor="end" class="fig-label">1,5 g/L</text>
+                                                                                <text x="320" y="160" text-anchor="middle" class="fig-label">600 L</text>
+                                                                                <text x="320" y="182" text-anchor="middle" class="fig-label">A(t) gramas de sal</text>
+                                                                                <text x="494" y="214" class="fig-label">saída: 12 L/min</text>
+                                                                                <text x="494" y="234" class="fig-label">A/600 g/L</text>
+                                                                                </svg>
+                    <figcaption><strong>Figura 4.3.2.</strong> O balanço de sal no tanque do Exemplo 4.3.4. A vazão é a mesma na entrada e na saída, e o volume não muda. A concentração de saída, $A/600$, varia com o tempo.</figcaption>
+                </figure>
+                <div class="definition-box exemplo" id="ex-4-3-4">
+                    <p><strong>Exemplo 4.3.4 (Diluir uma salmoura).</strong> Um tanque tem $600$ litros de água com $3\,000\ \text{g}$ de sal. Entram $12$ litros por minuto de uma solução com $1{,}5\ \text{g/L}$, e a mistura sai à mesma vazão. Ache $A(t)$. Quando a concentração no tanque chega a $2\ \text{g/L}$?</p>
+                    <p><em>Solução.</em> Entram $12 \cdot 1{,}5 = 18$ gramas de sal por minuto. Como o volume é sempre de $600$ litros, saem $12 \cdot \dfrac{A}{600} = \dfrac{A}{50}$ gramas por minuto. O balanço (4.3.3) é</p>
+                    <p>$$ \frac{dA}{dt} + \frac{A}{50} = 18, \qquad A(0) = 3\,000. $$</p>
+                    <p>Como $\alpha = \dfrac{1}{50}$, o valor de equilíbrio é $A_\infty = 18 \cdot 50 = 900\ \text{g}$. Por (4.3.1),</p>
+                    <p>$$ A(t) = 900 + 2\,100\,e^{-t/50}. $$</p>
+                    <p>No equilíbrio, a concentração é $\dfrac{900}{600} = 1{,}5\ \text{g/L}$, igual à da solução que entra. A concentração no tanque chega a $2\ \text{g/L}$ quando $A = 1\,200\ \text{g}$. Logo,</p>
+                    <p>$$ 2\,100\,e^{-t/50} = 300, \qquad t = 50\ln 7 \approx 97\ \text{min}. $$</p>
+                </div>
+                <p>Se as vazões de entrada e de saída são constantes, positivas e diferentes, o volume varia com o tempo. A equação continua linear, mas o coeficiente de $A$, dado pela vazão de saída dividida pelo volume, também varia. Por isso, a fórmula (4.3.1) não se aplica.</p>
+                <div class="definition-box exemplo" id="ex-4-3-5">
+                    <p><strong>Exemplo 4.3.5 (Um tanque que vai enchendo).</strong> Um tanque com capacidade de $500$ litros contém $200$ litros de água pura. Entram $4$ litros por minuto de uma solução com $2{,}5\ \text{g/L}$, e saem $3$ litros por minuto da mistura. Quanto sal há no tanque quando ele fica cheio?</p>
+                    <p><em>Solução.</em> Como o volume aumenta $1$ litro por minuto, temos $V(t) = 200 + t$. O tanque fica cheio em $t = 300\ \text{min}$. Até esse instante, o balanço de sal é</p>
+                    <p>$$ \frac{dA}{dt} + \frac{3}{200 + t}\,A = 10, \qquad A(0) = 0. $$</p>
+                    <p>O fator de integração é $e^{3\ln(200 + t)} = (200 + t)^3$. Multiplicamos a equação por ele e integramos:</p>
+                    <p>$$ \begin{aligned} \frac{d}{dt}\bigl[(200 + t)^3A\bigr] &= 10\,(200 + t)^3, \\ (200 + t)^3A &= 2{,}5\,(200 + t)^4 + c. \end{aligned} $$</p>
+                    <p>A condição inicial dá $c = -2{,}5 \cdot 200^4$. Dividindo os dois membros por $(200 + t)^3$, obtemos</p>
+                    <p>$$ A(t) = 2{,}5\,(200 + t) - 500\left(\frac{200}{200 + t}\right)^3. $$</p>
+                    <p>Quando o tanque enche, $A(300) = 1\,250 - 500 \cdot (0{,}4)^3 = 1\,250 - 32 = 1\,218\ \text{g}$. A primeira parcela de $A(t)$ é a massa que haveria se todo o líquido tivesse a concentração de entrada. O termo subtraído mede quanto falta para atingir essa massa e diminui à medida que a água inicialmente presente no tanque sai com a mistura.</p>
+                </div>
+
+                <h2 id="queda-com-resistencia">Queda com resistência do ar</h2>
+                <p>Um corpo de massa $m$ cai sob a ação do peso $mg$ e da resistência do ar, que se opõe ao movimento e tem módulo $kv$ durante a descida, com $k \gt 0$. Com o sentido positivo para baixo, a segunda lei de Newton é</p>
+                <p>$$ m\,\frac{dv}{dt} = mg - kv. \tag{4.3.4} $$</p>
+                <div class="definition-box teorema" id="teo-4-3-6">
+                    <p><strong>Teorema 4.3.6 (Velocidade terminal).</strong> A solução de (4.3.4) com $v(0) = v_0$ é</p>
+                    <p>$$ v(t) = \frac{mg}{k} + \left(v_0 - \frac{mg}{k}\right)e^{-kt/m}, \tag{4.3.5} $$</p>
+                    <p>e, qualquer que seja $v_0$, $v(t) \to \dfrac{mg}{k}$ quando $t \to \infty$.</p>
+                </div>
+                <p><em>Demonstração.</em> Dividindo por $m$, obtemos $v' + \dfrac{k}{m}\,v = g$. É a equação do Teorema 4.3.1 com $\alpha = \dfrac{k}{m}$ e $\beta = g$, e $\dfrac{\beta}{\alpha} = \dfrac{mg}{k}$. $\blacksquare$</p>
+                <p>Na velocidade terminal, a resistência equilibra o peso e a aceleração é nula. Se o corpo parte do repouso, sua velocidade aumenta e se aproxima da velocidade terminal sem atingi-la. Se já cai com velocidade superior à terminal, ele desacelera, como acontece quando um paraquedas se abre.</p>
+                <div class="definition-box aplicacao" id="apl-4-3-7">
+                    <p><strong>Aplicação 4.3.7 (O paraquedas).</strong> Um paraquedista de $80\ \text{kg}$, com o equipamento, cai a $50\ \text{m/s}$ quando o paraquedas se abre. A partir daí, a resistência é $kv$ com $k = 160\ \text{kg/s}$. Qual é a velocidade terminal? Quanto tempo leva para que a diferença entre a velocidade do paraquedista e a terminal fique abaixo de $1\%$ da velocidade terminal? Use $g = 9{,}8\ \text{m/s}^2$; os valores de $k$ e de $v_0$ são ilustrativos.</p>
+                    <p>A velocidade terminal é $\dfrac{mg}{k} = \dfrac{80 \cdot 9{,}8}{160} = 4{,}9\ \text{m/s}$, e $\dfrac{k}{m} = 2\ \text{s}^{-1}$. Por (4.3.5),</p>
+                    <p>$$ v(t) = 4{,}9 + 45{,}1\,e^{-2t}. $$</p>
+                    <p>A diferença para a velocidade terminal fica menor que $1\%$ dela quando $45{,}1\,e^{-2t} \lt 0{,}049$, ou seja, depois de $t = \frac12\ln\dfrac{45{,}1}{0{,}049} \approx 3{,}4\ \text{s}$. Se a queda após a abertura durar mais que isso, ele chegará ao solo a cerca de $4{,}9\ \text{m/s}$. Sem resistência do ar, um corpo solto do repouso atinge essa velocidade após cair pouco mais de $1{,}2\ \text{m}$.</p>
+                    <p>A aceleração inicial revela uma limitação do modelo. Em $t = 0$, teríamos $9{,}8 - 2 \cdot 50 \approx -90\ \text{m/s}^2$, uma aceleração para cima de módulo cerca de nove vezes o da gravidade. Na realidade, o paraquedas se abre aos poucos. Além disso, em velocidades altas, uma resistência proporcional a $v^2$ costuma descrever melhor a ação do ar do que a lei linear $kv$.</p>
+                </div>
+                <p>Em <a href="../[10] - Aplicações da Transformada de Laplace/[02] - Equação de Volterra, Circuitos e Vigas.html">11.2</a>, veremos como resolver as equações dos circuitos em série com a transformada de Laplace. Esse método é útil quando a fonte é ligada e desligada.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 3.2.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[04] - A Equação Logística e Modelos Populacionais.html">4.4 A Equação Logística e Modelos Populacionais</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Crescimento, Decaimento e Resfriamento.html" class="page-nav__btn page-nav__btn--prev" title="4.2 Crescimento, Decaimento e Resfriamento">
@@ -251,6 +396,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#circuitos-e-misturas">Circuitos em Série e Misturas</a></li>
+                    <li><a href="#a-equacao-comum">A equação comum</a></li>
+                    <li><a href="#circuitos-em-serie">Circuitos em série</a></li>
+                    <li><a href="#misturas">Problemas de mistura</a></li>
+                    <li><a href="#queda-com-resistencia">Queda com resistência do ar</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

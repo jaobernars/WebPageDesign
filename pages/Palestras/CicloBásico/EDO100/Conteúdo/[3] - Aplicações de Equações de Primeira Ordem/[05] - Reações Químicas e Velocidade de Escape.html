@@ -231,9 +231,156 @@
                 <h1 id="reacoes-quimicas">4.5 Reações Químicas e Velocidade de Escape</h1>
                 <p class="lead">Reações químicas de segunda ordem pela lei de ação das massas e a velocidade de escape de um foguete.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Este tópico reúne dois problemas não lineares. No primeiro, duas substâncias se combinam para formar uma terceira. A taxa da reação depende de quanto resta de cada reagente. No segundo, um projétil sobe tanto que precisamos levar em conta a variação da gravidade com a altura.</p>
+                <p>Quando há um reagente em excesso, usamos frações parciais, como na equação logística de <a href="[04] - A Equação Logística e Modelos Populacionais.html">4.4</a>. A equação do projétil é de segunda ordem. Como o tempo não aparece explicitamente, podemos reduzi-la a uma equação separável com a substituição de <a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[03] - Substituições.html#sem-x">3.3</a>.</p>
+
+                <h2 id="lei-de-acao-das-massas">Reações de segunda ordem</h2>
+                <p>Quando uma única substância se decompõe, a taxa costuma ser proporcional à quantidade que resta, e temos o decaimento exponencial de <a href="[02] - Crescimento, Decaimento e Resfriamento.html">4.2</a>. É uma reação de <em>primeira ordem</em>. Suponha agora que uma molécula de $A$ reaja com uma de $B$ para formar $C$ em uma única etapa irreversível. Numa mistura homogênea, a temperatura e volume constantes, dobrar a quantidade de $A$ sem alterar a de $B$ dobra, em média, o número de encontros por unidade de tempo. O mesmo vale para $B$. Isso sugere que a taxa seja proporcional ao produto das duas quantidades. Como os expoentes dessas quantidades somam dois, a reação é de segunda ordem.</p>
+                <p>Seja $X(t)$ a massa de $C$ formada até o instante $t$. Suponha que $C$ seja formado por $M$ partes de $A$ para $N$ partes de $B$, em massa. Para formar $X$ gramas de $C$, a reação consome $\dfrac{M}{M + N}X$ gramas de $A$ e $\dfrac{N}{M + N}X$ gramas de $B$. Se havia $a_0$ gramas de $A$ e $b_0$ gramas de $B$ no início, restam</p>
+                <p>$$ a_0 - \frac{M}{M + N}\,X \quad \text{e} \quad b_0 - \frac{N}{M + N}\,X. $$</p>
+                <div class="definition-box teorema" id="teo-4-5-1">
+                    <p><strong>Teorema 4.5.1 (Lei de ação das massas).</strong> Se a taxa da reação é proporcional ao produto das quantidades de $A$ e $B$ que restam, então</p>
+                    <p>$$ \frac{dX}{dt} = k\,(\alpha - X)(\beta - X), \qquad k \gt 0, \tag{4.5.1} $$</p>
+                    <p>em que $\alpha = \dfrac{M + N}{M}\,a_0$ e $\beta = \dfrac{M + N}{N}\,b_0$.</p>
+                </div>
+                <p><em>Ideia.</em> Para essa reação, a lei de ação das massas estabelece que a taxa é proporcional ao produto das concentrações. Como o volume é constante, cada concentração é proporcional à massa restante. Colocamos $\dfrac{M}{M + N}$ e $\dfrac{N}{M + N}$ em evidência nos respectivos fatores e incorporamos essas frações à constante de proporcionalidade.</p>
+                <p>A massa de $C$ que se formaria com o consumo total de $A$ é $\alpha$ e, com o consumo total de $B$, é $\beta$. O menor desses valores determina a massa máxima de $C$ que se pode formar.</p>
+                <div class="definition-box teorema" id="teo-4-5-2">
+                    <p><strong>Teorema 4.5.2 (Quantidade formada).</strong> Considere (4.5.1) com $X(0) = 0$, $k \gt 0$ e $0 \lt \alpha \le \beta$. Para $t \ge 0$, a solução é</p>
+                    <p>$$ \begin{aligned} X(t) &= \frac{\alpha\beta\,(1 - E)}{\beta - \alpha E}, \quad E = e^{-(\beta - \alpha)kt}, & \text{se } \alpha \lt \beta; \\[4pt] X(t) &= \alpha - \frac{\alpha}{1 + \alpha kt}, & \text{se } \alpha = \beta. \end{aligned} \tag{4.5.2} $$</p>
+                    <p>Nos dois casos, $X$ é crescente e tende a $\alpha$ quando $t \to \infty$.</p>
+                </div>
+                <p><em>Demonstração.</em> As funções constantes $X = \alpha$ e $X = \beta$ são soluções de (4.5.1). Por unicidade, a solução que parte de $0$ nunca chega a $\alpha$. Logo $X \lt \alpha \le \beta$, os dois fatores são positivos e $X$ é crescente.</p>
+                <p>Se $\alpha \lt \beta$, usamos frações parciais:</p>
+                <p>$$ \frac{1}{(\alpha - X)(\beta - X)} = \frac{1}{\beta - \alpha}\left(\frac{1}{\alpha - X} - \frac{1}{\beta - X}\right). $$</p>
+                <p>Separando as variáveis, integrando e usando $X(0) = 0$, obtemos</p>
+                <p>$$ \ln\frac{\beta - X}{\alpha - X} = (\beta - \alpha)\,kt + \ln\frac{\beta}{\alpha}, \qquad \frac{\beta - X}{\alpha - X} = \frac{\beta}{\alpha E}. \tag{4.5.3} $$</p>
+                <p>Então $\alpha E\,(\beta - X) = \beta\,(\alpha - X)$, e basta isolar $X$.</p>
+                <p>Se $\alpha = \beta$, a equação é $X' = k\,(\alpha - X)^2$. Nesse caso, podemos integrar diretamente e usar $X(0) = 0$ para obter</p>
+                <p>$$ \frac{1}{\alpha - X} = kt + \frac{1}{\alpha}, \qquad \alpha - X = \frac{\alpha}{1 + \alpha kt}. $$</p>
+                <p>Quando $t \to \infty$, $E \to 0$ no primeiro caso e $\dfrac{\alpha}{1 + \alpha kt} \to 0$ no segundo. Nos dois, $X \to \alpha$. $\blacksquare$</p>
+                <div class="definition-box exemplo" id="ex-4-5-3">
+                    <p><strong>Exemplo 4.5.3 (Um reagente em excesso).</strong> Um composto $C$ é formado por $2$ partes de $A$ para $3$ partes de $B$, em massa. Misturam-se $40\ \text{g}$ de $A$ e $90\ \text{g}$ de $B$, e em $10$ minutos se formam $50\ \text{g}$ de $C$. Quanto de $C$ haverá em $20$ minutos? Quanto de cada reagente resta depois de muito tempo?</p>
+                    <p><em>Solução.</em> Aqui $\alpha = \dfrac52 \cdot 40 = 100$ e $\beta = \dfrac53 \cdot 90 = 150$. A substância $A$ limita a reação. Com $X(10) = 50$, a segunda igualdade de (4.5.3) dá</p>
+                    <p>$$ \frac{150 - 50}{100 - 50} = \frac{150}{100\,E(10)}, \qquad E(10) = \frac34. $$</p>
+                    <p>Como $E$ é uma exponencial em $t$ com $E(0) = 1$, temos $E(t) = \left(\dfrac34\right)^{t/10}$. A fórmula (4.5.2) se simplifica para</p>
+                    <p>$$ X(t) = \frac{15\,000\,(1 - E)}{150 - 100E} = \frac{300\,(1 - E)}{3 - 2E}. $$</p>
+                    <p>Em $t = 20$, $E = \dfrac{9}{16}$ e $X(20) = \dfrac{300 \cdot 7/16}{3 - 9/8} = 70\ \text{g}$. Nos primeiros dez minutos, formaram-se $50\ \text{g}$ e, nos dez seguintes, apenas $20\ \text{g}$, pois a quantidade de cada reagente diminuiu.</p>
+                    <p>Quando $t \to \infty$, $X \to 100\ \text{g}$ e a massa restante de $A$ tende a zero. No limite, são consumidos $\dfrac35 \cdot 100 = 60\ \text{g}$ de $B$ e restam $30\ \text{g}$.</p>
+                </div>
+                <figure class="lecture-figure" id="fig-4-5-1">
+                    <svg viewBox="0 0 640 266" role="img" aria-label="Massa formada que cresce, passa por 50 e 70 gramas e tende a 100 gramas">
+                                                <defs><marker id="seta-4-5-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+                                                <line x1="62" y1="236" x2="626" y2="236" class="fig-axis" marker-end="url(#seta-4-5-1)"/>
+                                                <line x1="70" y1="244" x2="70" y2="12" class="fig-axis" marker-end="url(#seta-4-5-1)"/>
+                                                <text x="620" y="256" text-anchor="end" class="fig-label">t (min)</text>
+                                                <text x="80" y="20" class="fig-label">X (g)</text>
+                                                <line x1="70" y1="100" x2="598" y2="100" class="fig-guide"/>
+                                                <text x="598" y="93" text-anchor="end" class="fig-label">α = 100</text>
+                                                <line x1="70" y1="32" x2="598" y2="32" class="fig-guide"/>
+                                                <text x="598" y="25" text-anchor="end" class="fig-label">β = 150</text>
+<path d="M70,236 L75.3,227.1 L80.6,219.2 L85.8,212 L91.1,205.5 L96.4,199.6 L101.7,194.2 L107,189.2 L112.2,184.7 L117.5,180.5 L122.8,176.6 L128.1,173 L133.4,169.6 L138.6,166.5 L143.9,163.5 L149.2,160.8 L154.5,158.2 L159.8,155.8 L165,153.5 L170.3,151.4 L175.6,149.4 L180.9,147.5 L186.2,145.7 L191.4,144 L196.7,142.3 L202,140.8 L207.3,139.3 L212.6,137.9 L217.8,136.6 L223.1,135.3 L228.4,134.1 L233.7,133 L239,131.9 L244.2,130.8 L249.5,129.8 L254.8,128.9 L260.1,127.9 L265.4,127 L270.6,126.2 L275.9,125.4 L281.2,124.6 L286.5,123.8 L291.8,123.1 L297,122.4 L302.3,121.7 L307.6,121.1 L312.9,120.5 L318.2,119.9 L323.4,119.3 L328.7,118.7 L334,118.2 L339.3,117.7 L344.6,117.2 L349.8,116.7 L355.1,116.2 L360.4,115.7 L365.7,115.3 L371,114.9 L376.2,114.5 L381.5,114.1 L386.8,113.7 L392.1,113.3 L397.4,113 L402.6,112.6 L407.9,112.3 L413.2,111.9 L418.5,111.6 L423.8,111.3 L429,111 L434.3,110.7 L439.6,110.4 L444.9,110.2 L450.2,109.9 L455.4,109.6 L460.7,109.4 L466,109.2 L471.3,108.9 L476.6,108.7 L481.8,108.5 L487.1,108.3 L492.4,108 L497.7,107.8 L503,107.6 L508.2,107.4 L513.5,107.3 L518.8,107.1 L524.1,106.9 L529.4,106.7 L534.6,106.6 L539.9,106.4 L545.2,106.2 L550.5,106.1 L555.8,105.9 L561,105.8 L566.3,105.6 L571.6,105.5 L576.9,105.4 L582.2,105.2 L587.4,105.1 L592.7,105 L598,104.9" class="fig-curve"/>
+                                                <line x1="136" y1="168" x2="136" y2="236" class="fig-guide"/>
+                                                <line x1="70" y1="168" x2="136" y2="168" class="fig-guide"/>
+                                                <circle cx="136" cy="168" r="3.5" class="fig-arrowhead"/>
+                                                <text x="136" y="254" text-anchor="middle" class="fig-label fig-small">10</text>
+                                                <text x="60" y="172" text-anchor="end" class="fig-label fig-small">50</text>
+                                                <line x1="202" y1="140.8" x2="202" y2="236" class="fig-guide"/>
+                                                <line x1="70" y1="140.8" x2="202" y2="140.8" class="fig-guide"/>
+                                                <circle cx="202" cy="140.8" r="3.5" class="fig-arrowhead"/>
+                                                <text x="202" y="254" text-anchor="middle" class="fig-label fig-small">20</text>
+                                                <text x="60" y="144.8" text-anchor="end" class="fig-label fig-small">70</text>
+                                                </svg>
+                    <figcaption><strong>Figura 4.5.1.</strong> No Exemplo 4.5.3, a massa de $C$ tende a $\alpha = 100\ \text{g}$, limite imposto pela quantidade inicial de $A$. Para formar $\beta = 150\ \text{g}$ de $C$, seria preciso mais $A$.</figcaption>
+                </figure>
+                <div class="definition-box exemplo" id="ex-4-5-4">
+                    <p><strong>Exemplo 4.5.4 (Reagentes na proporção exata).</strong> Em outra reação, $C$ é formado por partes iguais de $A$ e $B$. Misturam-se $30\ \text{g}$ de cada um, e em $5$ minutos se formam $20\ \text{g}$ de $C$. Ache $X(t)$ e o tempo necessário para formar $90\%$ da massa máxima de $C$.</p>
+                    <p><em>Solução.</em> Temos $\alpha = \beta = 2 \cdot 30 = 60$. Pela segunda fórmula de (4.5.2), $\alpha - X(5) = 40 = \dfrac{60}{1 + 300k}$. Logo $300k = \dfrac12$, $k = \dfrac{1}{600}$ e $\alpha k = \dfrac{1}{10}$. Portanto</p>
+                    <p>$$ X(t) = 60 - \frac{60}{1 + t/10} = \frac{60\,t}{t + 10}. $$</p>
+                    <p>Para saber quando se formam $90\%$ do total, ou $54\ \text{g}$, resolvemos $60t = 54\,(t + 10)$ e obtemos $t = 90$ minutos.</p>
+                    <p>Como resta a mesma massa de cada reagente, a taxa de reação é proporcional ao quadrado dessa massa. Para valores grandes de $t$, a diferença $60 - X$ diminui como $\dfrac{1}{t}$, muito mais devagar que uma exponencial decrescente. Já no Exemplo 4.5.3, o excesso de $B$ mantém o segundo fator de (4.5.1) longe de zero, e a massa de $C$ se aproxima do limite exponencialmente.</p>
+                </div>
+
+                <h2 id="velocidade-de-escape">Velocidade de escape</h2>
+                <p>Perto da superfície da Terra, o peso de um corpo varia pouco com a altura. Para entender o que acontece a grandes altitudes, usamos a lei da gravitação, segundo a qual a intensidade da força é inversamente proporcional ao quadrado da distância $y$ até o centro do planeta. Se $R$ é o raio e $g$ é a aceleração da gravidade na superfície, a aceleração à distância $y$ é $-g\,\dfrac{R^2}{y^2}$, que vale $-g$ em $y = R$.</p>
+                <p>Um projétil é lançado da superfície, na vertical, com velocidade $v_0 \gt 0$. Desprezamos a resistência do ar e a rotação do planeta. O movimento satisfaz</p>
+                <p>$$ \frac{d^2y}{dt^2} = -\frac{gR^2}{y^2}, \qquad y(0) = R, \quad y'(0) = v_0. \tag{4.5.4} $$</p>
+                <p>A massa do projétil se cancela ao igualarmos a força gravitacional ao produto da massa pela aceleração. Qual é o menor valor de $v_0$ para que o projétil nunca volte?</p>
+                <div class="definition-box teorema" id="teo-4-5-5">
+                    <p><strong>Teorema 4.5.5 (Velocidade de escape).</strong> Enquanto o projétil sobe, a velocidade $v$ à distância $y$ do centro satisfaz</p>
+                    <p>$$ v^2 = v_0^2 - 2gR + \frac{2gR^2}{y}. \tag{4.5.5} $$</p>
+                    <p>O projétil se afasta indefinidamente se e só se $v_0 \ge v_e$, em que</p>
+                    <p>$$ v_e = \sqrt{2gR}. \tag{4.5.6} $$</p>
+                </div>
+                <p><em>Demonstração.</em> <strong>Passo 1. Reduzir a ordem.</strong> O tempo não aparece explicitamente em (4.5.4). Enquanto $v \gt 0$, a distância $y$ aumenta e podemos escrever $v$ em função de $y$. Pela regra da cadeia,</p>
+                <p>$$ \frac{d^2y}{dt^2} = \frac{dv}{dt} = \frac{dv}{dy}\,\frac{dy}{dt} = v\,\frac{dv}{dy}. $$</p>
+                <p>A equação passa a ser $v\,\dfrac{dv}{dy} = -\dfrac{gR^2}{y^2}$, que é separável.</p>
+                <p><strong>Passo 2. Integrar.</strong> Entre o lançamento e um ponto qualquer da subida, temos</p>
+                <p>$$ \begin{aligned} \int_{v_0}^{v} u\,du &= -gR^2\int_R^y \frac{ds}{s^2}, \\ \frac{v^2 - v_0^2}{2} &= gR^2\left(\frac{1}{y} - \frac{1}{R}\right). \end{aligned} $$</p>
+                <p>Multiplicando por $2$, chegamos a (4.5.5).</p>
+                <p><strong>Passo 3. Quando $v_0 \lt v_e$, o projétil para e volta.</strong> Nesse caso $v_0^2 - 2gR \lt 0$. O segundo membro de (4.5.5) decresce com $y$ e se anula numa certa distância $y_{\max}$. O projétil não pode ultrapassá-la, pois $v^2$ seria negativo. Durante a subida, o módulo da aceleração é pelo menos $gR^2/y_{\max}^2$. Por isso, a velocidade chega a zero em tempo finito e, como a aceleração continua dirigida para baixo, o projétil começa a cair.</p>
+                <p><strong>Passo 4. Quando $v_0 \ge v_e$, ele não volta.</strong> Agora $v^2 \ge \dfrac{2gR^2}{y} \gt 0$, e a velocidade nunca se anula. Como a aceleração é negativa, $v \le v_0$ e $y \le R + v_0t$. Em qualquer intervalo de tempo finito, $y$ e $v$ permanecem limitados e $y \ge R$. Assim, podemos prolongar a solução para todo $t \ge 0$. Se a distância nunca ultrapassasse algum valor $Y$, teríamos $v \ge \sqrt{2gR^2/Y}$ o tempo todo. Com essa velocidade mínima positiva, o projétil ultrapassaria $Y$ em tempo finito, uma contradição. Logo $y \to \infty$. $\blacksquare$</p>
+                <p>A equação (4.5.5) expressa a conservação da energia mecânica. Se a multiplicarmos por $\dfrac{m}{2}$, em que $m$ é a massa do projétil, vemos que a perda de energia cinética é igual ao trabalho realizado contra a gravidade. Na velocidade de escape, a energia cinética inicial é igual ao limite desse trabalho quando a distância ao centro do planeta tende ao infinito.</p>
+                <figure class="lecture-figure" id="fig-4-5-2">
+                    <svg viewBox="0 0 640 262" role="img" aria-label="Três curvas de velocidade contra distância; a mais baixa chega a zero e as outras não">
+                                                <defs><marker id="seta-4-5-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+                                                <line x1="72" y1="232" x2="626" y2="232" class="fig-axis" marker-end="url(#seta-4-5-2)"/>
+                                                <line x1="80" y1="240" x2="80" y2="14" class="fig-axis" marker-end="url(#seta-4-5-2)"/>
+                                                <text x="618" y="252" class="fig-label fig-it">y</text>
+                                                <text x="90" y="22" class="fig-label fig-it">v</text>
+<path d="M80,105.6 L82,108.5 L84,111.2 L86,113.8 L87.9,116.4 L89.9,118.8 L91.8,121.1 L93.7,123.4 L95.6,125.6 L97.5,127.7 L99.3,129.7 L101.1,131.7 L103,133.6 L104.8,135.5 L106.6,137.3 L108.3,139.1 L110.1,140.8 L111.8,142.5 L113.5,144.1 L115.3,145.7 L116.9,147.2 L118.6,148.7 L120.3,150.2 L121.9,151.6 L123.5,153 L125.1,154.4 L126.7,155.8 L128.3,157.1 L129.8,158.4 L131.4,159.7 L132.9,160.9 L134.4,162.1 L135.9,163.3 L137.3,164.5 L138.8,165.7 L140.2,166.8 L141.7,167.9 L143.1,169 L144.4,170.1 L145.8,171.2 L147.2,172.2 L148.5,173.3 L149.8,174.3 L151.1,175.3 L152.4,176.3 L153.7,177.3 L154.9,178.2 L156.2,179.2 L157.4,180.1 L158.6,181.1 L159.8,182 L160.9,182.9 L162.1,183.8 L163.2,184.7 L164.3,185.5 L165.4,186.4 L166.5,187.3 L167.6,188.1 L168.6,189 L169.7,189.8 L170.7,190.6 L171.7,191.4 L172.6,192.3 L173.6,193.1 L174.6,193.8 L175.5,194.6 L176.4,195.4 L177.3,196.2 L178.2,197 L179.1,197.7 L179.9,198.5 L180.7,199.2 L181.5,200 L182.3,200.7 L183.1,201.5 L183.9,202.2 L184.6,202.9 L185.4,203.6 L186.1,204.3 L186.8,205.1 L187.5,205.8 L188.1,206.5 L188.8,207.2 L189.4,207.9 L190,208.6 L190.6,209.3 L191.2,209.9 L191.7,210.6 L192.3,211.3 L192.8,212 L193.3,212.6 L193.8,213.3 L194.3,214 L194.8,214.7 L195.2,215.3 L195.6,216 L196.1,216.6 L196.4,217.3 L196.8,217.9 L197.2,218.6 L197.5,219.2 L197.9,219.9 L198.2,220.5 L198.5,221.2 L198.7,221.8 L199,222.5 L199.2,223.1 L199.5,223.8 L199.7,224.4 L199.9,225 L200,225.7 L200.2,226.3 L200.4,226.9 L200.5,227.6 L200.6,228.2 L200.7,228.8 L200.8,229.5 L200.8,230.1 L200.9,230.7 L200.9,231.4 L200.9,232" class="fig-curve fig-dashed"/>
+                                                <text x="70" y="109.6" text-anchor="end" class="fig-label fig-small">0,8 vₑ</text>
+<path d="M80,74 L88.6,83.1 L97.1,90.7 L105.5,97.3 L113.9,102.9 L122.2,107.9 L130.4,112.3 L138.5,116.2 L146.6,119.7 L154.6,122.9 L162.5,125.8 L170.4,128.5 L178.2,130.9 L185.9,133.2 L193.6,135.3 L201.1,137.3 L208.6,139.1 L216.1,140.8 L223.4,142.4 L230.7,143.9 L237.9,145.3 L245.1,146.7 L252.1,147.9 L259.1,149.1 L266,150.3 L272.9,151.3 L279.7,152.4 L286.4,153.3 L293,154.3 L299.6,155.2 L306.1,156 L312.5,156.8 L318.9,157.6 L325.2,158.4 L331.4,159.1 L337.5,159.8 L343.6,160.4 L349.6,161.1 L355.5,161.7 L361.3,162.3 L367.1,162.9 L372.8,163.4 L378.5,163.9 L384,164.4 L389.5,164.9 L394.9,165.4 L400.3,165.9 L405.5,166.3 L410.8,166.8 L415.9,167.2 L420.9,167.6 L425.9,168 L430.8,168.3 L435.7,168.7 L440.5,169.1 L445.2,169.4 L449.8,169.7 L454.4,170.1 L458.8,170.4 L463.3,170.7 L467.6,171 L471.9,171.2 L476.1,171.5 L480.2,171.8 L484.3,172 L488.2,172.3 L492.1,172.5 L496,172.8 L499.8,173 L503.5,173.2 L507.1,173.4 L510.6,173.7 L514.1,173.9 L517.5,174.1 L520.9,174.2 L524.1,174.4 L527.3,174.6 L530.4,174.8 L533.5,174.9 L536.5,175.1 L539.4,175.3 L542.2,175.4 L545,175.6 L547.7,175.7 L550.3,175.8 L552.8,176 L555.3,176.1 L557.7,176.2 L560,176.3 L562.3,176.5 L564.5,176.6 L566.6,176.7 L568.7,176.8 L570.6,176.9 L572.5,177 L574.4,177.1 L576.1,177.1 L577.8,177.2 L579.4,177.3 L581,177.4 L582.4,177.4 L583.8,177.5 L585.2,177.6 L586.4,177.6 L587.6,177.7 L588.7,177.7 L589.8,177.8 L590.7,177.8 L591.6,177.9 L592.5,177.9 L593.2,178 L593.9,178 L594.5,178 L595,178 L595.5,178.1 L595.9,178.1 L596.2,178.1 L596.5,178.1 L596.7,178.1 L596.8,178.1 L596.8,178.1" class="fig-curve"/>
+                                                <text x="70" y="78" text-anchor="end" class="fig-label fig-small">vₑ</text>
+<path d="M80,42.4 L88.6,49.9 L97.1,56.1 L105.5,61.3 L113.9,65.7 L122.2,69.5 L130.4,72.9 L138.5,75.8 L146.6,78.4 L154.6,80.7 L162.5,82.8 L170.4,84.7 L178.2,86.4 L185.9,88 L193.6,89.4 L201.1,90.7 L208.6,91.9 L216.1,93.1 L223.4,94.1 L230.7,95.1 L237.9,96 L245.1,96.8 L252.1,97.6 L259.1,98.4 L266,99.1 L272.9,99.7 L279.7,100.4 L286.4,101 L293,101.5 L299.6,102.1 L306.1,102.6 L312.5,103 L318.9,103.5 L325.2,103.9 L331.4,104.3 L337.5,104.7 L343.6,105.1 L349.6,105.5 L355.5,105.8 L361.3,106.1 L367.1,106.4 L372.8,106.7 L378.5,107 L384,107.3 L389.5,107.6 L394.9,107.8 L400.3,108.1 L405.5,108.3 L410.8,108.5 L415.9,108.8 L420.9,109 L425.9,109.2 L430.8,109.4 L435.7,109.6 L440.5,109.7 L445.2,109.9 L449.8,110.1 L454.4,110.3 L458.8,110.4 L463.3,110.6 L467.6,110.7 L471.9,110.9 L476.1,111 L480.2,111.1 L484.3,111.3 L488.2,111.4 L492.1,111.5 L496,111.6 L499.8,111.7 L503.5,111.8 L507.1,111.9 L510.6,112 L514.1,112.1 L517.5,112.2 L520.9,112.3 L524.1,112.4 L527.3,112.5 L530.4,112.6 L533.5,112.7 L536.5,112.7 L539.4,112.8 L542.2,112.9 L545,113 L547.7,113 L550.3,113.1 L552.8,113.2 L555.3,113.2 L557.7,113.3 L560,113.3 L562.3,113.4 L564.5,113.4 L566.6,113.5 L568.7,113.5 L570.6,113.6 L572.5,113.6 L574.4,113.7 L576.1,113.7 L577.8,113.7 L579.4,113.8 L581,113.8 L582.4,113.8 L583.8,113.9 L585.2,113.9 L586.4,113.9 L587.6,114 L588.7,114 L589.8,114 L590.7,114 L591.6,114 L592.5,114.1 L593.2,114.1 L593.9,114.1 L594.5,114.1 L595,114.1 L595.5,114.1 L595.9,114.1 L596.2,114.1 L596.5,114.2 L596.7,114.2 L596.8,114.2 L596.8,114.2" class="fig-curve fig-dashed"/>
+                                                <text x="70" y="46.4" text-anchor="end" class="fig-label fig-small">1,2 vₑ</text>
+                                                <circle cx="200.9" cy="232" r="3.5" class="fig-arrowhead"/>
+                                                <text x="200.9" y="250" text-anchor="middle" class="fig-label fig-small">2,8R</text>
+                                                <text x="80" y="254" text-anchor="middle" class="fig-label fig-small">R</text>
+                                                <line x1="284" y1="229" x2="284" y2="235" class="fig-axis"/>
+                                                <text x="284" y="250" text-anchor="middle" class="fig-label fig-small">4R</text>
+                                                <line x1="420" y1="229" x2="420" y2="235" class="fig-axis"/>
+                                                <text x="420" y="250" text-anchor="middle" class="fig-label fig-small">6R</text>
+                                                <line x1="556" y1="229" x2="556" y2="235" class="fig-axis"/>
+                                                <text x="556" y="250" text-anchor="middle" class="fig-label fig-small">8R</text>
+                                                </svg>
+                    <figcaption><strong>Figura 4.5.2.</strong> Velocidade em função da distância ao centro, para três velocidades de lançamento. Com $v_0 = 0{,}8\,v_e$, o projétil para em $y \approx 2{,}8R$. Com $v_0 = v_e$, a velocidade tende a zero, mas não se anula. Com $v_0 = 1{,}2\,v_e$, ela tende a um valor positivo.</figcaption>
+                </figure>
+                <div class="definition-box exemplo" id="ex-4-5-6">
+                    <p><strong>Exemplo 4.5.6 (Altura máxima com gravidade variável).</strong> Um projétil é lançado verticalmente para cima da superfície da Terra a $5\ \text{km/s}$. Despreze a resistência do ar. Que altura ele atinge? Compare com a previsão para gravidade constante. Use $R = 6\,371\ \text{km}$ e $g = 9{,}82\ \text{m/s}^2$.</p>
+                    <p><em>Solução.</em> Como $v = 0$ na altura máxima, substituímos esse valor em (4.5.5), escrevemos $2gR = v_e^2$ e isolamos $y$:</p>
+                    <p>$$ \frac{v_e^2R}{y_{\max}} = v_e^2 - v_0^2, \qquad y_{\max} = \frac{R}{1 - \lambda}, \quad \lambda = \frac{v_0^2}{v_e^2}. $$</p>
+                    <p>A altura acima da superfície é $H = y_{\max} - R = \dfrac{\lambda R}{1 - \lambda}$. Em unidades do SI, $v_e^2 = 2 \cdot 9{,}82 \cdot 6{,}371 \times 10^6 \approx 1{,}251 \times 10^8$ e $v_0^2 = 2{,}5 \times 10^7$. Então $\lambda \approx 0{,}1998$ e</p>
+                    <p>$$ H \approx \frac{0{,}1998}{0{,}8002} \cdot 6\,371 \approx 1\,591\ \text{km}. $$</p>
+                    <p>Com gravidade constante, a altura seria $\dfrac{v_0^2}{2g} = \lambda R \approx 1\,273\ \text{km}$. O projétil sobe cerca de $25\%$ a mais porque a gravidade diminui com a altura. Quando a velocidade inicial é pequena em comparação com a de escape, $\lambda$ é quase zero e $\dfrac{\lambda R}{1 - \lambda} \approx \lambda R$. Nesse caso, as duas previsões são praticamente iguais.</p>
+                </div>
+                <div class="definition-box aplicacao" id="apl-4-5-7">
+                    <p><strong>Aplicação 4.5.7 (Terra, Lua e Marte).</strong> Calcule a velocidade de escape desses três corpos com os raios médios e os valores de $g$ das tabelas da NASA (Williams).</p>
+                    <p>Basta aplicar $v_e = \sqrt{2gR}$, com $R$ em metros. Para a Terra,</p>
+                    <p>$$ v_e = \sqrt{2 \cdot 9{,}82 \cdot 6{,}371 \times 10^6} \approx 1{,}12 \times 10^4\ \text{m/s}. $$</p>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr><th>Corpo</th><th>$R$ (km)</th><th>$g$ (m/s²)</th><th>$v_e$ (km/s)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Terra</td><td>$6\,371$</td><td>$9{,}82$</td><td>$11{,}2$</td></tr>
+                                <tr><td>Marte</td><td>$3\,389{,}5$</td><td>$3{,}73$</td><td>$5{,}0$</td></tr>
+                                <tr><td>Lua</td><td>$1\,737{,}4$</td><td>$1{,}62$</td><td>$2{,}4$</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Os resultados concordam com as velocidades de escape publicadas nas mesmas tabelas. Escapar da Lua exige pouco mais de um quinto da velocidade necessária na Terra. Como a energia cinética é proporcional ao quadrado da velocidade, a energia por quilograma necessária para escapar da Terra é cerca de $22$ vezes a necessária para escapar da Lua.</p>
+                    <p>Na Terra, o cálculo ignora a atmosfera. Um foguete não precisa atingir $v_e$ no instante do lançamento, pois os motores continuam a impulsioná-lo durante a subida. A fórmula vale para um corpo que se move apenas sob a ação da gravidade.</p>
+                </div>
+                <p>Com isso terminamos as aplicações das equações de primeira ordem. Em <a href="../[6] - Modelos Vibratórios/[01] - Movimento Harmônico Simples.html">7.1</a>, voltaremos a usar a segunda lei de Newton para estudar o movimento oscilatório.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 3.3.</li>
+                    <li>WILLIAMS, D. R. <strong>Planetary fact sheets</strong>. Greenbelt: NASA Goddard Space Flight Center. Disponível em: https://nssdc.gsfc.nasa.gov/planetary/factsheet/. Acesso em: 26 dez. 2026.</li>
+                </ol>
+                <p>Próximo tópico: <a href="../../Listas de Exercícios/[04] - 4ª Lista de Exercícios.html">4ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[04] - A Equação Logística e Modelos Populacionais.html" class="page-nav__btn page-nav__btn--prev" title="4.4 A Equação Logística e Modelos Populacionais">
@@ -251,6 +398,8 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#reacoes-quimicas">Reações Químicas e Velocidade de Escape</a></li>
+                    <li><a href="#lei-de-acao-das-massas">Reações de segunda ordem</a></li>
+                    <li><a href="#velocidade-de-escape">Velocidade de escape</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

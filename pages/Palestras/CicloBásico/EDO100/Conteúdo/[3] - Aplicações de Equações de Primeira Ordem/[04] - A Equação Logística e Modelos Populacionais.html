@@ -231,9 +231,138 @@
                 <h1 id="equacao-logistica">4.4 A Equação Logística e Modelos Populacionais</h1>
                 <p class="lead">O crescimento limitado: a equação logística, sua solução, o ponto de inflexão, as curvas de Gompertz e a dinâmica populacional.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>O crescimento exponencial de <a href="[02] - Crescimento, Decaimento e Resfriamento.html">4.2</a> descreve bem o começo de muitos processos, mas prevê uma população sem limite. Em <a href="../[0] - Introdução às Equações Diferenciais/[03] - Modelos de Circuitos, Resfriamento, Escoamento e Crescimento.html#logistica">1.3</a> corrigimos o modelo: a taxa de crescimento por indivíduo diminui à medida que a população aumenta. O resultado é a equação logística, proposta por Pierre-François Verhulst por volta de 1840.</p>
+                <p>Neste tópico, resolvemos a equação por separação de variáveis, descrevemos a forma das soluções e usamos o modelo em três situações: a propagação de um boato, a pesca e a população do Brasil. Também comparamos a curva logística com a de Gompertz.</p>
+
+                <h2 id="solucao-da-logistica">A solução da equação logística</h2>
+                <p>A equação é</p>
+                <p>$$ \frac{dP}{dt} = P\,(a - bP), \qquad a, b \gt 0. \tag{4.4.1} $$</p>
+                <p>O termo $aP$ representa a taxa de crescimento sem restrições, e $-bP^2$ representa o efeito da competição entre os indivíduos, que se intensifica à medida que a população cresce. As funções constantes $P = 0$ e $P = \dfrac{a}{b}$ são soluções.</p>
+                <div class="definition-box teorema" id="teo-4-4-1">
+                    <p><strong>Teorema 4.4.1 (Solução da equação logística).</strong> Se $P(0) = P_0 \gt 0$, a solução de (4.4.1) existe para todo $t \ge 0$ e é</p>
+                    <p>$$ P(t) = \frac{aP_0}{bP_0 + (a - bP_0)\,e^{-at}}. \tag{4.4.2} $$</p>
+                    <p>Além disso, $P(t) \to \dfrac{a}{b}$ quando $t \to \infty$.</p>
+                </div>
+                <p><em>Demonstração.</em> No <a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[02] - Equações de Bernoulli, Riccati e Clairaut.html#ex-3-2-4">Exemplo 3.2.4</a>, chegamos a essa fórmula tratando (4.4.1) como uma equação de Bernoulli. Aqui separamos as variáveis. Se $P_0 = \dfrac{a}{b}$, a solução é constante, e a fórmula dá esse valor. Suponha que $P_0 \ne \dfrac{a}{b}$. Por unicidade (<a href="../[1] - Equações de Primeira Ordem/[01] - Problema de Valor Inicial, Existência e Unicidade.html#cor-2-1-6">Corolário 2.1.6</a>), $P$ nunca atinge os valores $0$ e $\dfrac{a}{b}$, e podemos dividir por $P(a - bP)$. Em frações parciais,</p>
+                <p>$$ \frac{1}{P\,(a - bP)} = \frac{1}{a}\left(\frac{1}{P} + \frac{b}{a - bP}\right). $$</p>
+                <p>Ao integrar a equação separada e multiplicar por $a$, obtemos</p>
+                <p>$$ \ln\left|\frac{P}{a - bP}\right| = at + c_1, \qquad \frac{P}{a - bP} = C\,e^{at}. $$</p>
+                <p>Na segunda igualdade, a constante $C$ incorpora o sinal do quociente. Pela condição inicial, $C = \dfrac{P_0}{a - bP_0}$. Isolando $P$, encontramos $P = \dfrac{aC\,e^{at}}{1 + bC\,e^{at}}$. Substituímos $C$ e multiplicamos o numerador e o denominador por $(a - bP_0)\,e^{-at}$ para chegar a (4.4.2). Como o denominador é $bP_0(1 - e^{-at}) + a\,e^{-at} \gt 0$ para todo $t \ge 0$, a solução existe em todo esse intervalo. Quando $t \to \infty$, o denominador tende a $bP_0$, e $P \to \dfrac{a}{b}$. $\blacksquare$</p>
+                <p>O limite $\dfrac{a}{b}$ é a população que o ambiente sustenta. Se denotarmos esse limite por $K$, a equação fica $P' = aP\left(1 - \dfrac{P}{K}\right)$, forma comum em biologia. Em termos de $K$, a solução é</p>
+                <p>$$ P(t) = \frac{K}{1 + B\,e^{-at}}, \qquad B = \frac{K - P_0}{P_0}. \tag{4.4.3} $$</p>
+                <div class="definition-box exemplo" id="ex-4-4-2">
+                    <p><strong>Exemplo 4.4.2 (Um boato na escola).</strong> Numa escola de $2\,000$ alunos, $20$ conhecem um boato. Dois dias depois, $200$ já o conhecem. Suponha que a taxa com que ele se espalha seja proporcional ao produto do número de alunos que o conhecem pelo número dos que não o conhecem. Quantos alunos conhecerão o boato depois de quatro dias? Quanto tempo levará para que $90\%$ dos alunos o conheçam?</p>
+                    <p><em>Solução.</em> Se $P(t)$ é o número de alunos que conhecem o boato após $t$ dias, temos $P' = bP\,(2\,000 - P)$. Essa é a equação logística com $a = 2\,000\,b$ e $K = 2\,000$. Como $P_0 = 20$, segue que $B = \dfrac{1\,980}{20} = 99$. Assim,</p>
+                    <p>$$ P(t) = \frac{2\,000}{1 + 99\,e^{-at}}. $$</p>
+                    <p>A condição $P(2) = 200$ dá $1 + 99\,e^{-2a} = 10$, isto é, $e^{-2a} = \dfrac{1}{11}$ e $a = \dfrac{\ln 11}{2} \approx 1{,}2$ por dia. Como $e^{-4a} = \dfrac{1}{121}$, após quatro dias o modelo prevê</p>
+                    <p>$$ P(4) = \frac{2\,000}{1 + \frac{99}{121}} = \frac{2\,000}{\frac{20}{11}} = 1\,100. $$</p>
+                    <p>Quando $90\%$ dos alunos conhecem o boato, $P = 1\,800$ e $1 + 99\,e^{-at} = \dfrac{10}{9}$. Logo $e^{-at} = \dfrac{1}{891}$ e</p>
+                    <p>$$ t = \frac{\ln 891}{a} = \frac{2\ln 891}{\ln 11} \approx 5{,}7\ \text{dias}. $$</p>
+                    <p>O número de alunos que conheciam o boato foi multiplicado por $10$ nos dois primeiros dias e por $5{,}5$ nos dois seguintes. Um modelo exponencial ajustado aos mesmos dados daria $2\,000$ alunos depois de quatro dias, a escola inteira.</p>
+                </div>
+
+                <h2 id="graficos">A forma das soluções</h2>
+                <p>Para esboçar os gráficos das soluções, examinamos os sinais de $P'$ e $P''$. Como vimos em 1.3, $P$ cresce se $0 \lt P \lt \dfrac{a}{b}$ e decresce se $P \gt \dfrac{a}{b}$. Podemos determinar o sinal de $P''$ diretamente pela equação, sem usar a fórmula da solução.</p>
+                <div class="definition-box teorema" id="teo-4-4-3">
+                    <p><strong>Teorema 4.4.3 (Ponto de inflexão).</strong> Seja $P$ uma solução positiva não constante de (4.4.1). Num instante interior ao intervalo considerado, o gráfico tem um ponto de inflexão se, e somente se, $P = \dfrac{a}{2b}$, metade do valor limite. É nesse ponto que o crescimento é mais rápido.</p>
+                </div>
+                <p><em>Demonstração.</em> Derivamos $P' = aP - bP^2$ em relação a $t$ e substituímos $P'$:</p>
+                <p>$$ \begin{aligned} P'' &= aP' - 2bPP' = (a - 2bP)\,P' \\ &= P\,(a - bP)(a - 2bP). \end{aligned} $$</p>
+                <p>Como uma solução não constante nunca atinge $0$ nem $\dfrac{a}{b}$, temos $P'' = 0$ se, e somente se, $P = \dfrac{a}{2b}$. Se a solução passa por esse valor, ela permanece entre $0$ e $\dfrac{a}{b}$ e, portanto, é crescente. Antes da passagem, $P \lt \dfrac{a}{2b}$ e $P'' \gt 0$. Depois, $P'' \lt 0$. A concavidade muda, e $P'$ tem ali o seu valor máximo. $\blacksquare$</p>
+                <p>Para $t \ge 0$, os gráficos das soluções positivas não constantes têm três formas possíveis:</p>
+                <ul>
+                    <li>se $0 \lt P_0 \lt \dfrac{a}{2b}$, o gráfico tem a forma de um S, pois o crescimento acelera até o ponto de inflexão e depois desacelera;</li>
+                    <li>se $\dfrac{a}{2b} \le P_0 \lt \dfrac{a}{b}$, a população cresce cada vez mais devagar;</li>
+                    <li>se $P_0 \gt \dfrac{a}{b}$, a população diminui em direção a $\dfrac{a}{b}$, cada vez mais devagar.</li>
+                </ul>
+                <figure class="lecture-figure" id="fig-4-4-1">
+                    <svg viewBox="0 0 640 280" role="img" aria-label="Quatro soluções que tendem ao mesmo valor; as duas mais baixas têm forma de S">
+                                                <defs><marker id="seta-4-4-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+                                                <line x1="68" y1="250" x2="626" y2="250" class="fig-axis" marker-end="url(#seta-4-4-1)"/>
+                                                <line x1="76" y1="258" x2="76" y2="14" class="fig-axis" marker-end="url(#seta-4-4-1)"/>
+                                                <text x="616" y="270" class="fig-label fig-it">t</text>
+                                                <text x="86" y="22" class="fig-label fig-it">P</text>
+                                                <line x1="76" y1="108" x2="608.8" y2="108" class="fig-guide"/>
+                                                <line x1="76" y1="179" x2="608.8" y2="179" class="fig-guide"/>
+                                                <text x="66" y="112" text-anchor="end" class="fig-label">a/b</text>
+                                                <text x="66" y="183" text-anchor="end" class="fig-label">a/(2b)</text>
+<path d="M76,245.7 L80.4,245.5 L84.9,245.2 L89.3,244.9 L93.8,244.6 L98.2,244.3 L102.6,244 L107.1,243.6 L111.5,243.2 L116,242.8 L120.4,242.4 L124.8,242 L129.3,241.5 L133.7,241 L138.2,240.5 L142.6,240 L147,239.4 L151.5,238.8 L155.9,238.1 L160.4,237.5 L164.8,236.8 L169.2,236 L173.7,235.3 L178.1,234.5 L182.6,233.6 L187,232.7 L191.4,231.8 L195.9,230.8 L200.3,229.8 L204.8,228.7 L209.2,227.6 L213.6,226.5 L218.1,225.3 L222.5,224 L227,222.7 L231.4,221.4 L235.8,220 L240.3,218.5 L244.7,217 L249.2,215.5 L253.6,213.9 L258,212.3 L262.5,210.6 L266.9,208.8 L271.4,207.1 L275.8,205.2 L280.2,203.4 L284.7,201.5 L289.1,199.6 L293.6,197.6 L298,195.6 L302.4,193.6 L306.9,191.5 L311.3,189.4 L315.8,187.3 L320.2,185.2 L324.6,183.1 L329.1,181 L333.5,178.9 L338,176.7 L342.4,174.6 L346.8,172.5 L351.3,170.4 L355.7,168.3 L360.2,166.2 L364.6,164.2 L369,162.1 L373.5,160.2 L377.9,158.2 L382.4,156.3 L386.8,154.4 L391.2,152.5 L395.7,150.7 L400.1,148.9 L404.6,147.2 L409,145.5 L413.4,143.9 L417.9,142.3 L422.3,140.8 L426.8,139.3 L431.2,137.8 L435.6,136.5 L440.1,135.1 L444.5,133.8 L449,132.6 L453.4,131.4 L457.8,130.2 L462.3,129.1 L466.7,128.1 L471.2,127.1 L475.6,126.1 L480,125.2 L484.5,124.3 L488.9,123.4 L493.4,122.6 L497.8,121.9 L502.2,121.1 L506.7,120.4 L511.1,119.8 L515.6,119.1 L520,118.5 L524.4,118 L528.9,117.4 L533.3,116.9 L537.8,116.4 L542.2,116 L546.6,115.5 L551.1,115.1 L555.5,114.7 L560,114.3 L564.4,114 L568.8,113.6 L573.3,113.3 L577.7,113 L582.2,112.7 L586.6,112.5 L591,112.2 L595.5,112 L599.9,111.8 L604.4,111.5 L608.8,111.3" class="fig-curve"/>
+                                                <circle cx="333.2" cy="179" r="3.5" class="fig-arrowhead"/>
+<path d="M76,230.1 L80.4,229.1 L84.9,228 L89.3,226.8 L93.8,225.7 L98.2,224.4 L102.6,223.1 L107.1,221.8 L111.5,220.4 L116,219 L120.4,217.5 L124.8,216 L129.3,214.4 L133.7,212.8 L138.2,211.1 L142.6,209.4 L147,207.6 L151.5,205.8 L155.9,204 L160.4,202.1 L164.8,200.2 L169.2,198.2 L173.7,196.2 L178.1,194.2 L182.6,192.2 L187,190.1 L191.4,188 L195.9,185.9 L200.3,183.8 L204.8,181.7 L209.2,179.5 L213.6,177.4 L218.1,175.3 L222.5,173.2 L227,171.1 L231.4,169 L235.8,166.9 L240.3,164.8 L244.7,162.8 L249.2,160.8 L253.6,158.8 L258,156.9 L262.5,155 L266.9,153.1 L271.4,151.3 L275.8,149.5 L280.2,147.8 L284.7,146.1 L289.1,144.4 L293.6,142.8 L298,141.3 L302.4,139.8 L306.9,138.3 L311.3,136.9 L315.8,135.5 L320.2,134.2 L324.6,133 L329.1,131.8 L333.5,130.6 L338,129.5 L342.4,128.4 L346.8,127.4 L351.3,126.4 L355.7,125.5 L360.2,124.6 L364.6,123.7 L369,122.9 L373.5,122.1 L377.9,121.4 L382.4,120.7 L386.8,120 L391.2,119.3 L395.7,118.7 L400.1,118.1 L404.6,117.6 L409,117.1 L413.4,116.6 L417.9,116.1 L422.3,115.7 L426.8,115.2 L431.2,114.8 L435.6,114.5 L440.1,114.1 L444.5,113.8 L449,113.4 L453.4,113.1 L457.8,112.8 L462.3,112.6 L466.7,112.3 L471.2,112.1 L475.6,111.8 L480,111.6 L484.5,111.4 L488.9,111.2 L493.4,111 L497.8,110.9 L502.2,110.7 L506.7,110.5 L511.1,110.4 L515.6,110.3 L520,110.1 L524.4,110 L528.9,109.9 L533.3,109.8 L537.8,109.7 L542.2,109.6 L546.6,109.5 L551.1,109.4 L555.5,109.3 L560,109.2 L564.4,109.2 L568.8,109.1 L573.3,109 L577.7,109 L582.2,108.9 L586.6,108.9 L591,108.8 L595.5,108.8 L599.9,108.7 L604.4,108.7 L608.8,108.6" class="fig-curve"/>
+                                                <circle cx="210.3" cy="179" r="3.5" class="fig-arrowhead"/>
+<path d="M76,156.3 L80.4,154.4 L84.9,152.5 L89.3,150.7 L93.8,148.9 L98.2,147.2 L102.6,145.5 L107.1,143.9 L111.5,142.3 L116,140.8 L120.4,139.3 L124.8,137.9 L129.3,136.5 L133.7,135.1 L138.2,133.8 L142.6,132.6 L147,131.4 L151.5,130.2 L155.9,129.1 L160.4,128.1 L164.8,127.1 L169.2,126.1 L173.7,125.2 L178.1,124.3 L182.6,123.4 L187,122.6 L191.4,121.9 L195.9,121.1 L200.3,120.4 L204.8,119.8 L209.2,119.1 L213.6,118.5 L218.1,118 L222.5,117.4 L227,116.9 L231.4,116.4 L235.8,116 L240.3,115.5 L244.7,115.1 L249.2,114.7 L253.6,114.3 L258,114 L262.5,113.7 L266.9,113.3 L271.4,113 L275.8,112.8 L280.2,112.5 L284.7,112.2 L289.1,112 L293.6,111.8 L298,111.6 L302.4,111.3 L306.9,111.2 L311.3,111 L315.8,110.8 L320.2,110.6 L324.6,110.5 L329.1,110.4 L333.5,110.2 L338,110.1 L342.4,110 L346.8,109.9 L351.3,109.8 L355.7,109.7 L360.2,109.6 L364.6,109.5 L369,109.4 L373.5,109.3 L377.9,109.2 L382.4,109.2 L386.8,109.1 L391.2,109 L395.7,109 L400.1,108.9 L404.6,108.9 L409,108.8 L413.4,108.8 L417.9,108.7 L422.3,108.7 L426.8,108.6 L431.2,108.6 L435.6,108.6 L440.1,108.5 L444.5,108.5 L449,108.5 L453.4,108.4 L457.8,108.4 L462.3,108.4 L466.7,108.4 L471.2,108.3 L475.6,108.3 L480,108.3 L484.5,108.3 L488.9,108.3 L493.4,108.3 L497.8,108.2 L502.2,108.2 L506.7,108.2 L511.1,108.2 L515.6,108.2 L520,108.2 L524.4,108.2 L528.9,108.2 L533.3,108.2 L537.8,108.1 L542.2,108.1 L546.6,108.1 L551.1,108.1 L555.5,108.1 L560,108.1 L564.4,108.1 L568.8,108.1 L573.3,108.1 L577.7,108.1 L582.2,108.1 L586.6,108.1 L591,108.1 L595.5,108.1 L599.9,108.1 L604.4,108.1 L608.8,108.1" class="fig-curve"/>
+<path d="M76,29.9 L80.4,36.7 L84.9,42.8 L89.3,48.2 L93.8,53 L98.2,57.4 L102.6,61.3 L107.1,64.8 L111.5,68 L116,71 L120.4,73.7 L124.8,76.1 L129.3,78.4 L133.7,80.4 L138.2,82.3 L142.6,84.1 L147,85.7 L151.5,87.2 L155.9,88.5 L160.4,89.8 L164.8,91 L169.2,92.1 L173.7,93.1 L178.1,94.1 L182.6,95 L187,95.8 L191.4,96.6 L195.9,97.3 L200.3,97.9 L204.8,98.6 L209.2,99.2 L213.6,99.7 L218.1,100.2 L222.5,100.7 L227,101.1 L231.4,101.5 L235.8,101.9 L240.3,102.3 L244.7,102.7 L249.2,103 L253.6,103.3 L258,103.6 L262.5,103.8 L266.9,104.1 L271.4,104.3 L275.8,104.5 L280.2,104.7 L284.7,104.9 L289.1,105.1 L293.6,105.3 L298,105.4 L302.4,105.6 L306.9,105.7 L311.3,105.9 L315.8,106 L320.2,106.1 L324.6,106.2 L329.1,106.3 L333.5,106.4 L338,106.5 L342.4,106.6 L346.8,106.7 L351.3,106.8 L355.7,106.8 L360.2,106.9 L364.6,107 L369,107 L373.5,107.1 L377.9,107.1 L382.4,107.2 L386.8,107.2 L391.2,107.3 L395.7,107.3 L400.1,107.4 L404.6,107.4 L409,107.4 L413.4,107.5 L417.9,107.5 L422.3,107.5 L426.8,107.6 L431.2,107.6 L435.6,107.6 L440.1,107.6 L444.5,107.7 L449,107.7 L453.4,107.7 L457.8,107.7 L462.3,107.7 L466.7,107.7 L471.2,107.8 L475.6,107.8 L480,107.8 L484.5,107.8 L488.9,107.8 L493.4,107.8 L497.8,107.8 L502.2,107.8 L506.7,107.9 L511.1,107.9 L515.6,107.9 L520,107.9 L524.4,107.9 L528.9,107.9 L533.3,107.9 L537.8,107.9 L542.2,107.9 L546.6,107.9 L551.1,107.9 L555.5,107.9 L560,107.9 L564.4,107.9 L568.8,107.9 L573.3,107.9 L577.7,107.9 L582.2,107.9 L586.6,107.9 L591,108 L595.5,108 L599.9,108 L604.4,108 L608.8,108" class="fig-curve"/>
+                                                </svg>
+                    <figcaption><strong>Figura 4.4.1.</strong> Soluções da equação logística com valores iniciais diferentes. Todas tendem a $a/b$. Nas curvas que começam abaixo de $a/(2b)$, os pontos marcados indicam onde a concavidade muda.</figcaption>
+                </figure>
+
+                <h2 id="colheita">Pesca e colheita</h2>
+                <p>Se retiramos indivíduos de uma população logística a uma taxa constante $h$, como ocorre na pesca, a equação passa a ser $P' = P\,(a - bP) - h$. Sem resolver a equação, podemos encontrar os equilíbrios pelas raízes do segundo membro e determinar, pelo sinal de $P'$, em que intervalos a população cresce ou diminui.</p>
+                <div class="definition-box exemplo" id="ex-4-4-4">
+                    <p><strong>Exemplo 4.4.4 (Quanto se pode pescar).</strong> Sem pesca, a massa de peixes de um lago, em toneladas, segue $P' = P\,(0{,}5 - 0{,}0005\,P)$, com $t$ em anos. O que acontece se forem pescadas $80$ toneladas por ano? Qual é a maior taxa constante de pesca que o lago suporta?</p>
+                    <p><em>Solução.</em> Sem pesca, o limite é $\dfrac{0{,}5}{0{,}0005} = 1\,000$ toneladas. Com $h = 80$, os equilíbrios são as raízes de $0{,}0005\,P^2 - 0{,}5\,P + 80 = 0$:</p>
+                    <p>$$ P = \frac{0{,}5 \pm \sqrt{0{,}25 - 0{,}16}}{0{,}001} = \frac{0{,}5 \pm 0{,}3}{0{,}001}, $$</p>
+                    <p>ou seja, $P = 200$ e $P = 800$. O gráfico de $P'$ em função de $P$ é uma parábola com concavidade para baixo. Assim, $P'$ é positivo entre as raízes e negativo fora delas. Se $P_0 \gt 200$, o estoque tende a $800$ toneladas. Se $P_0 = 200$, permanece constante. Se $0 \lt P_0 \lt 200$, o estoque diminui e, enquanto houver peixes, $P'(t) \le P'(0) \lt 0$, pois a parábola é crescente nesse intervalo. Portanto, o estoque se esgota em tempo finito.</p>
+                    <p>Para uma taxa $h$ qualquer, o discriminante é $0{,}25 - 0{,}002\,h$. Há equilíbrio se, e somente se, o discriminante é não negativo, ou seja, se $h \le 125$ toneladas por ano. A taxa de crescimento natural $P\,(0{,}5 - 0{,}0005\,P)$ atinge o máximo de $125$ em $P = 500$, metade do limite sem pesca. Se $h \gt 125$, temos $P' \le 125 - h \lt 0$, e qualquer estoque inicial se esgota em tempo finito.</p>
+                    <p>A taxa máxima de $125$ toneladas por ano só é sustentável se o estoque inicial for de pelo menos $500$ toneladas. Com $h = 125$, um estoque inicial de $500$ toneladas permanece constante, e um estoque maior diminui e tende a esse valor. Uma queda abaixo desse nível leva ao esgotamento do estoque se a pesca continuar à mesma taxa.</p>
+                </div>
+
+                <h2 id="gompertz">Curvas de Gompertz</h2>
+                <p>Outra maneira de limitar o crescimento é fazer a taxa por indivíduo diminuir com o logaritmo da população:</p>
+                <p>$$ \frac{dP}{dt} = P\,(a - b\ln P), \qquad a, b \gt 0. \tag{4.4.4} $$</p>
+                <div class="definition-box teorema" id="teo-4-4-5">
+                    <p><strong>Teorema 4.4.5 (Solução da equação de Gompertz).</strong> Se $P(0) = P_0 \gt 0$, a solução de (4.4.4) é</p>
+                    <p>$$ P(t) = e^{a/b}\,e^{-c\,e^{-bt}}, \qquad c = \frac{a}{b} - \ln P_0, \tag{4.4.5} $$</p>
+                    <p>e $P(t) \to e^{a/b}$ quando $t \to \infty$.</p>
+                </div>
+                <p><em>Ideia.</em> A substituição $u = \ln P$ torna a equação linear, pois $u' = \dfrac{P'}{P} = a - bu$. Pelo <a href="[03] - Circuitos em Série e Misturas.html#teo-4-3-1">Teorema 4.3.1</a>, $u = \dfrac{a}{b} - c\,e^{-bt}$, com $c = \dfrac{a}{b} - u(0)$. Voltando a $P = e^u$, chegamos a (4.4.5).</p>
+                <p>Quando $0 \lt P_0 \lt \dfrac{e^{a/b}}{e}$, o gráfico também tem a forma de um S, mas não apresenta a simetria da curva logística em torno do ponto de inflexão. Como mostra o próximo exemplo, a concavidade muda antes que a população atinja metade do valor limite. Curvas de Gompertz são usadas, entre outras coisas, para descrever o crescimento de tumores.</p>
+                <div class="definition-box exemplo" id="ex-4-4-6">
+                    <p><strong>Exemplo 4.4.6 (Crescimento de um tumor).</strong> O volume $P$ de um tumor, em $\text{cm}^3$, segue a equação de Gompertz com $b = 0{,}05$ por dia, volume inicial de $1\ \text{cm}^3$ e volume limite de $200\ \text{cm}^3$. Quando o crescimento é mais rápido e qual é o volume nesse dia? Os dados são ilustrativos.</p>
+                    <p><em>Solução.</em> O limite dá $\dfrac{a}{b} = \ln 200$, e, como $\ln P_0 = 0$, temos $c = \ln 200 \approx 5{,}3$. Portanto</p>
+                    <p>$$ P(t) = 200\,e^{-c\,e^{-0{,}05t}}. $$</p>
+                    <p>Para achar o máximo de $P'$, derivamos (4.4.4):</p>
+                    <p>$$ P'' = P'\,(a - b\ln P) - bP' = P'\,(a - b - b\ln P). $$</p>
+                    <p>Como $P' \gt 0$, o fator $a - b - b\ln P$ decresce, e $P''$ passa de positivo a negativo quando $\ln P = \dfrac{a}{b} - 1$, isto é, quando $P = \dfrac{e^{a/b}}{e} = \dfrac{200}{e} \approx 74\ \text{cm}^3$. Na fórmula de $P(t)$, isso significa $c\,e^{-0{,}05t} = 1$, e</p>
+                    <p>$$ t = \frac{\ln c}{0{,}05} = 20\ln(\ln 200) \approx 33\ \text{dias}. $$</p>
+                    <p>No ponto de inflexão, o volume corresponde a $\dfrac1e \approx 37\%$ do valor limite na curva de Gompertz e a $50\%$ na curva logística.</p>
+                </div>
+
+                <h2 id="populacao-do-brasil">A população do Brasil</h2>
+                <p>Podemos tentar determinar os três parâmetros $K$, $a$ e $B$ a partir de três observações. O cálculo se simplifica quando os instantes de observação são igualmente espaçados. Pela fórmula (4.4.3), $w = \dfrac1P$ é a soma de uma constante com uma exponencial:</p>
+                <p>$$ w(t) = \frac{1}{K} + \frac{B}{K}\,e^{-at}. $$</p>
+                <p>Para uma solução não constante, a razão entre cada variação de $w$ e a anterior é $e^{-as}$, em que $s$ é o intervalo entre as observações. Essa razão determina $a$. Para que o ajuste seja possível, ela deve estar estritamente entre $0$ e $1$, e o valor calculado para $1/K$ deve ser positivo.</p>
+                <div class="definition-box aplicacao" id="apl-4-4-7">
+                    <p><strong>Aplicação 4.4.7 (Um modelo logístico para os censos).</strong> Os censos registraram, em milhões de habitantes, $51{,}9$ em 1950, $119{,}0$ em 1980 e $190{,}8$ em 2010 (IBGE, 2023). Ajuste uma curva logística a esses três valores e compare-a com os outros censos.</p>
+                    <p>Com $t$ em anos a partir de 1950, obtemos $w_0 \approx 0{,}019268$, $w_1 \approx 0{,}008403$ e $w_2 \approx 0{,}005241$. O quociente das diferenças é</p>
+                    <p>$$ \begin{aligned} e^{-30a} &= \frac{w_1 - w_2}{w_0 - w_1} \approx 0{,}2911, \\ a &\approx 0{,}0411\ \text{por ano}. \end{aligned} $$</p>
+                    <p>De $w_0 - w_1 = \dfrac{B}{K}\,(1 - e^{-30a})$ obtemos $\dfrac{B}{K} \approx 0{,}015325$, e então $\dfrac1K = w_0 - \dfrac{B}{K} \approx 0{,}003943$. Logo $K \approx 254$ milhões, $B \approx 3{,}89$ e</p>
+                    <p>$$ P(t) \approx \frac{254}{1 + 3{,}89\,e^{-0{,}0411t}}. $$</p>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr><th>Ano</th><th>Censo (milhões)</th><th>Modelo (milhões)</th><th>Diferença</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1960</td><td>$70{,}1$</td><td>$70{,}9$</td><td>$1{,}2\%$</td></tr>
+                                <tr><td>1970</td><td>$93{,}1$</td><td>$93{,}7$</td><td>$0{,}6\%$</td></tr>
+                                <tr><td>1991</td><td>$146{,}8$</td><td>$147{,}5$</td><td>$0{,}5\%$</td></tr>
+                                <tr><td>2000</td><td>$169{,}8$</td><td>$169{,}4$</td><td>$-0{,}2\%$</td></tr>
+                                <tr><td>2022</td><td>$203{,}1$</td><td>$211{,}2$</td><td>$4{,}0\%$</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Na tabela, usamos os parâmetros sem arredondamento. Nos quatro censos intermediários, o maior erro relativo do modelo foi de cerca de $1{,}2\%$, em 1960. A inflexão ocorre por volta de 1983, quando a população do modelo atinge $\dfrac{K}{2} \approx 127$ milhões. Já em 2022, a estimativa supera o resultado do censo em cerca de $8$ milhões de pessoas.</p>
+                    <p>O ajuste não prova que a população brasileira obedece à equação logística. A equação supõe que $a$ e $b$ são constantes, mas a natalidade depende de urbanização, escolaridade e acesso a métodos contraceptivos, que mudaram muito nesse período. O valor de $K$ depende dos dados usados no ajuste e não deve ser interpretado como um limite para a população futura.</p>
+                </div>
+                <p>A separação de variáveis com frações parciais volta em <a href="[05] - Reações Químicas e Velocidade de Escape.html">4.5</a>, agora nas reações químicas.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 3.3 e ensaio “Dinâmica populacional”.</li>
+                    <li>IBGE. <strong>Censo demográfico 2022</strong>: população e domicílios: primeiros resultados. Rio de Janeiro: IBGE, 2023. Tabela 1.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[05] - Reações Químicas e Velocidade de Escape.html">4.5 Reações Químicas e Velocidade de Escape</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[03] - Circuitos em Série e Misturas.html" class="page-nav__btn page-nav__btn--prev" title="4.3 Circuitos em Série e Misturas">
@@ -251,6 +380,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#equacao-logistica">A Equação Logística e Modelos Populacionais</a></li>
+                    <li><a href="#solucao-da-logistica">A solução da equação logística</a></li>
+                    <li><a href="#graficos">A forma das soluções</a></li>
+                    <li><a href="#colheita">Pesca e colheita</a></li>
+                    <li><a href="#gompertz">Curvas de Gompertz</a></li>
+                    <li><a href="#populacao-do-brasil">A população do Brasil</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
