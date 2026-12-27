@@ -229,11 +229,126 @@
             <div class="prose">
 
                 <h1 id="coeficientes-indeterminados">6.2 Coeficientes Indeterminados por Superposição</h1>
-                <p class="lead">Como adivinhar a forma de uma solução particular quando o termo forçante é polinômio, exponencial, seno ou cosseno.</p>
+                <p class="lead">Como escolher a forma de uma solução particular quando o segundo membro é um polinômio, uma exponencial, um seno ou um cosseno.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Vimos em <a href="../[4] - Teoria das Equações Lineares de Ordem Superior/[03] - Soluções de Equações Lineares.html#teo-5-3-8">5.3</a> que a solução geral de uma equação linear não homogênea é $y = y_c + y_p$. Quando os coeficientes são constantes, obtemos a função complementar $y_c$ a partir das raízes da equação auxiliar, como em <a href="[01] - Equações Homogêneas com Coeficientes Constantes.html#teo-6-1-2">6.1</a>. Vamos determinar uma solução particular $y_p$ para equações da forma</p>
+                <p>$$ ay'' + by' + cy = g(x), \tag{6.2.1} $$</p>
+                <p>em que $a$, $b$ e $c$ são constantes reais, $a \ne 0$ e $g$ é uma soma de produtos de polinômios e funções dos tipos $e^{\alpha x}$, $\cos\beta x$ e $\operatorname{sen}\beta x$, com $\alpha$ e $\beta$ reais.</p>
+                <p>Escolhemos a forma de $y_p$ de acordo com $g$ e determinamos os coeficientes desconhecidos por substituição na equação. Se a forma escolhida incluir soluções da equação homogênea, será preciso ajustá-la.</p>
+
+                <h2 id="a-ideia">A ideia do método</h2>
+                <p>As derivadas de um polinômio são polinômios. As derivadas de $e^{\alpha x}$ são múltiplos de $e^{\alpha x}$. Quando derivamos $\cos\beta x$ e $\operatorname{sen}\beta x$, obtemos múltiplos dessas duas funções. Portanto, se $y_p$ é de um desses tipos, $ay_p'' + by_p' + cy_p$ é do mesmo tipo. Isso sugere procurar $y_p$ com a mesma forma de $g$.</p>
+                <div class="definition-box exemplo" id="ex-6-2-1">
+                    <p><strong>Exemplo 6.2.1 (Segundo membro polinomial).</strong> Ache a solução geral de $y'' - 3y' + 2y = 4x^2 - 1$.</p>
+                    <p><em>Solução.</em> A equação auxiliar $m^2 - 3m + 2 = (m - 1)(m - 2) = 0$ dá $y_c = c_1e^x + c_2e^{2x}$.</p>
+                    <p>O segundo membro é um polinômio de grau $2$. Procuramos $y_p$ entre os polinômios de grau $2$, com todos os termos:</p>
+                    <p>$$ y_p = Ax^2 + Bx + C, \qquad y_p' = 2Ax + B, \qquad y_p'' = 2A. $$</p>
+                    <p>Substituímos na equação e agrupamos os termos de mesmo grau em $x$:</p>
+                    <p>$$ \begin{aligned} & 2A - 3(2Ax + B) + 2(Ax^2 + Bx + C) \\ &\quad = 2Ax^2 + (2B - 6A)x + (2A - 3B + 2C). \end{aligned} $$</p>
+                    <p>Este polinômio deve ser igual a $4x^2 - 1$ para todo $x$. Igualamos, então, os coeficientes correspondentes dos dois polinômios:</p>
+                    <p>$$ 2A = 4, \qquad 2B - 6A = 0, \qquad 2A - 3B + 2C = -1. $$</p>
+                    <p>Logo, $A = 2$, $B = 6$ e $C = \dfrac{13}{2}$. A solução geral é</p>
+                    <p>$$ y = c_1e^x + c_2e^{2x} + 2x^2 + 6x + \frac{13}{2}. $$</p>
+                </div>
+                <p>O termo em $x$ não aparece em $g$, mas é necessário em $y_p$. A derivada de $Ax^2$ produz um termo em $x$, e só com $Bx$ podemos cancelá-lo. Por isso, a tentativa deve incluir todas as potências até o grau de $g$. Pela mesma razão, a tentativa deve incluir o seno e o cosseno, mesmo que só um deles apareça em $g$.</p>
+                <div class="definition-box exemplo" id="ex-6-2-2">
+                    <p><strong>Exemplo 6.2.2 (Segundo membro com cosseno).</strong> Ache a solução geral de $y'' + 2y' + 2y = 10\cos x$.</p>
+                    <p><em>Solução.</em> As raízes de $m^2 + 2m + 2 = 0$ são $-1 \pm i$, e $y_c = e^{-x}(c_1\cos x + c_2\operatorname{sen} x)$. Procuramos</p>
+                    <p>$$ y_p = A\cos x + B\operatorname{sen} x. $$</p>
+                    <p>Então $y_p' = -A\operatorname{sen} x + B\cos x$ e $y_p'' = -A\cos x - B\operatorname{sen} x$. Substituindo na equação e agrupando os termos em seno e cosseno, obtemos</p>
+                    <p>$$ (A + 2B)\cos x + (B - 2A)\operatorname{sen} x = 10\cos x. $$</p>
+                    <p>Como $\cos x$ e $\operatorname{sen} x$ são linearmente independentes, podemos igualar os coeficientes: $A + 2B = 10$ e $B - 2A = 0$. Logo, $A = 2$ e $B = 4$. A solução geral é</p>
+                    <p>$$ y = e^{-x}(c_1\cos x + c_2\operatorname{sen} x) + 2\cos x + 4\operatorname{sen} x. $$</p>
+                    <p>Se tivéssemos tentado só $A\cos x$, precisaríamos de $A = 10$ e, ao mesmo tempo, de $A = 0$ para eliminar o seno, o que é impossível.</p>
+                </div>
+                <p>O método não se aplica a segundos membros como $\ln x$, $\dfrac1x$ e $\operatorname{tg} x$. Em cada caso, é impossível escrever a função e todas as suas derivadas como combinações lineares de um mesmo conjunto finito de funções. Nesses casos, usamos o método da variação dos parâmetros, apresentado em <a href="[05] - Variação dos Parâmetros.html">6.5</a>.</p>
+
+                <h2 id="duplicacao">Quando a tentativa contém soluções da equação homogênea</h2>
+                <p>Se a forma escolhida para $y_p$ só produzir soluções da equação homogênea, o primeiro membro será zero, qualquer que seja $g$.</p>
+                <div class="definition-box exemplo" id="ex-6-2-3">
+                    <p><strong>Exemplo 6.2.3 (A primeira tentativa falha).</strong> Ache a solução geral de $y'' - 4y = 8e^{2x}$.</p>
+                    <p><em>Solução.</em> A forma de $g$ sugere $y_p = Ae^{2x}$. Substituindo, encontramos</p>
+                    <p>$$ 4Ae^{2x} - 4Ae^{2x} = 0, $$</p>
+                    <p>e não $8e^{2x}$. A tentativa falha para qualquer valor de $A$. De fato, as raízes de $m^2 - 4 = 0$ são $\pm2$, e $y_c = c_1e^{2x} + c_2e^{-2x}$. A função $Ae^{2x}$ é solução da equação homogênea.</p>
+                    <p>No caso de uma raiz dupla, obtivemos a segunda solução multiplicando a primeira por $x$. Vamos usar o mesmo fator aqui:</p>
+                    <p>$$ y_p = Ax\,e^{2x}, \qquad y_p' = A(2x + 1)\,e^{2x}, \qquad y_p'' = A(4x + 4)\,e^{2x}. $$</p>
+                    <p>Após a substituição, os termos com $x$ se cancelam e resta $4Ae^{2x} = 8e^{2x}$. Logo, $A = 2$ e a solução geral é</p>
+                    <p>$$ y = c_1e^{2x} + c_2e^{-2x} + 2x\,e^{2x}. $$</p>
+                </div>
+                <p>Se $e^{2x}$ e $xe^{2x}$ fossem ambas soluções da equação homogênea, multiplicar por $x$ não bastaria, e o fator seria $x^2$. A equação do <a href="../[4] - Teoria das Equações Lineares de Ordem Superior/[04] - Redução de Ordem.html#ex-5-4-5">Exemplo 5.4.5</a>, $y'' - 6y' + 9y = 12x\,e^{3x}$, está nessa situação. Como a raiz $3$ é dupla, a tentativa é $x^2(Ax + B)\,e^{3x}$. A solução particular obtida naquele exemplo, $2x^3e^{3x}$, corresponde a $A = 2$ e $B = 0$.</p>
+
+                <h2 id="regra">A regra para escolher a tentativa</h2>
+                <p>O teorema a seguir reúne todos os casos e vale para equações de qualquer ordem.</p>
+                <div class="definition-box teorema" id="teo-6-2-4">
+                    <p><strong>Teorema 6.2.4 (Forma da solução particular).</strong> Considere uma equação linear com coeficientes constantes reais e segundo membro</p>
+                    <p>$$ g(x) = e^{\alpha x}\bigl[P(x)\cos\beta x + Q(x)\operatorname{sen}\beta x\bigr], \tag{6.2.2} $$</p>
+                    <p>em que $\alpha$ e $\beta$ são reais, $\beta \ge 0$, e $P$ e $Q$ são polinômios reais de grau menor ou igual a $N$, um dos quais pode ser nulo. Seja $s$ a multiplicidade de $\alpha + i\beta$ como raiz da equação auxiliar, com $s = 0$ se esse número não for raiz. Então existe uma solução particular da forma</p>
+                    <p>$$ y_p = x^s\,e^{\alpha x}\bigl[p(x)\cos\beta x + q(x)\operatorname{sen}\beta x\bigr], \tag{6.2.3} $$</p>
+                    <p>em que $p$ e $q$ são polinômios de grau menor ou igual a $N$. Se $\beta = 0$, não há termos com seno, e $y_p = x^s\,e^{\alpha x}p(x)$.</p>
+                </div>
+                <p><em>Ideia.</em> Para $s = 0$, usamos a mesma forma de $g$, com todos os termos. Quando $\alpha + i\beta$ é raiz, parte da tentativa é solução da equação homogênea, e $x^s$ é a menor potência que elimina essa coincidência. A justificativa será dada em <a href="[04] - Coeficientes Indeterminados por Anuladores.html">6.4</a>, com os anuladores que veremos no próximo tópico.</p>
+                <p>A tabela mostra as tentativas para os tipos mais comuns de $g$ quando $s = 0$. Se $\alpha + i\beta$ for raiz, multiplicamos por $x^s$ toda a expressão da linha correspondente.</p>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>$g(x)$</th><th>$\alpha + i\beta$</th><th>Tentativa para $y_p$</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>constante</td><td>$0$</td><td>$A$</td></tr>
+                            <tr><td>polinômio de grau $2$</td><td>$0$</td><td>$Ax^2 + Bx + C$</td></tr>
+                            <tr><td>$e^{\alpha x}$</td><td>$\alpha$</td><td>$Ae^{\alpha x}$</td></tr>
+                            <tr><td>$x\,e^{\alpha x}$</td><td>$\alpha$</td><td>$(Ax + B)\,e^{\alpha x}$</td></tr>
+                            <tr><td>$\cos\beta x$ ou $\operatorname{sen}\beta x$</td><td>$i\beta$</td><td>$A\cos\beta x + B\operatorname{sen}\beta x$</td></tr>
+                            <tr><td>$x\cos\beta x$ ou $x\operatorname{sen}\beta x$</td><td>$i\beta$</td><td>$(Ax + B)\cos\beta x + (Cx + D)\operatorname{sen}\beta x$</td></tr>
+                            <tr><td>$e^{\alpha x}\cos\beta x$ ou $e^{\alpha x}\operatorname{sen}\beta x$</td><td>$\alpha + i\beta$</td><td>$e^{\alpha x}(A\cos\beta x + B\operatorname{sen}\beta x)$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Quando $g$ é uma soma, reunimos primeiro as parcelas com o mesmo valor de $\alpha + i\beta$. Por exemplo, para $x\,e^x + e^x = (x + 1)\,e^x$, basta uma tentativa. Em seguida, somamos as tentativas de cada grupo, de acordo com o <a href="../[4] - Teoria das Equações Lineares de Ordem Superior/[03] - Soluções de Equações Lineares.html#teo-5-3-10">Teorema 5.3.10</a>. É dessa superposição que vem o nome do método. Determinamos o fator $x^s$ separadamente para cada grupo e o aplicamos apenas à tentativa correspondente.</p>
+                <div class="definition-box exemplo" id="ex-6-2-5">
+                    <p><strong>Exemplo 6.2.5 (Escolher a forma).</strong> Escreva a forma de uma solução particular de $y'' + 9y = g(x)$ para (a) $g(x) = x^2e^{-x}$; (b) $g(x) = e^x\operatorname{sen} 3x$; (c) $g(x) = x - 5\cos 3x$.</p>
+                    <p><em>Solução.</em> As raízes da equação auxiliar $m^2 + 9 = 0$ são $\pm3i$, e $y_c = c_1\cos 3x + c_2\operatorname{sen} 3x$.</p>
+                    <p>(a) Aqui $\alpha + i\beta = -1$, que não é raiz. O polinômio que multiplica a exponencial tem grau $2$. Logo,</p>
+                    <p>$$ y_p = (Ax^2 + Bx + C)\,e^{-x}. $$</p>
+                    <p>(b) O número $1 + 3i$ não é raiz. Embora $\operatorname{sen} 3x$ apareça em $y_c$, em $g$ ele vem multiplicado por $e^x$. Logo,</p>
+                    <p>$$ y_p = e^x(A\cos 3x + B\operatorname{sen} 3x). $$</p>
+                    <p>(c) À parcela $x$ corresponde o número $0$, que não é raiz. A tentativa é $Ax + B$. À parcela $-5\cos 3x$ corresponde o número $3i$, que é raiz simples. Multiplicamos por $x$ apenas a tentativa para essa parcela:</p>
+                    <p>$$ y_p = Ax + B + x\,(C\cos 3x + D\operatorname{sen} 3x). $$</p>
+                </div>
+                <div class="definition-box exemplo" id="ex-6-2-6">
+                    <p><strong>Exemplo 6.2.6 (Um problema de valor inicial).</strong> Resolva $y'' + 4y = 16x\cos 2x$, com $y(0) = 1$ e $y'(0) = 5$.</p>
+                    <p><em>Solução.</em> As raízes da equação auxiliar são $\pm2i$, e $y_c = c_1\cos 2x + c_2\operatorname{sen} 2x$. Para esse $g$, o valor de $\alpha + i\beta$ é $2i$, uma raiz simples, e o polinômio tem grau $1$. A tentativa é</p>
+                    <p>$$ y_p = x\bigl[(Ax + B)\cos 2x + (Cx + D)\operatorname{sen} 2x\bigr]. $$</p>
+                    <p>Para simplificar os cálculos, escrevemos $y_p = u\cos 2x + v\operatorname{sen} 2x$, com $u = Ax^2 + Bx$ e $v = Cx^2 + Dx$. Derivamos duas vezes e somamos $4y_p$. Os termos em $u$ e $v$ sem derivadas se cancelam:</p>
+                    <p>$$ y_p'' + 4y_p = (u'' + 4v')\cos 2x + (v'' - 4u')\operatorname{sen} 2x. $$</p>
+                    <p>Podemos igualar separadamente os polinômios que multiplicam o cosseno e o seno. Nos pontos em que $\operatorname{sen} 2x = 0$, os polinômios que multiplicam o cosseno nos dois membros têm o mesmo valor. Como isso ocorre em infinitos pontos, esses polinômios são idênticos. Para o seno, basta considerar os pontos em que $\cos 2x = 0$. Obtemos, assim, $u'' + 4v' = 16x$ e $v'' - 4u' = 0$, isto é,</p>
+                    <p>$$ \begin{aligned} 8Cx + (2A + 4D) &= 16x, \\ -8Ax + (2C - 4B) &= 0. \end{aligned} $$</p>
+                    <p>Igualando os coeficientes, encontramos $C = 2$, $A = 0$, $D = 0$ e $B = 1$. A solução geral é</p>
+                    <p>$$ y = c_1\cos 2x + c_2\operatorname{sen} 2x + x\cos 2x + 2x^2\operatorname{sen} 2x. $$</p>
+                    <p>Agora aplicamos as condições iniciais à soma de $y_c$ com a solução particular. De $y(0) = 1$, obtemos $c_1 = 1$. Em $x = 0$, a derivada de $c_2\operatorname{sen} 2x$ vale $2c_2$, a de $x\cos 2x$ vale $1$, e as derivadas dos demais termos são nulas. Logo, $2c_2 + 1 = 5$ e $c_2 = 2$. A solução é</p>
+                    <p>$$ y = (x + 1)\cos 2x + (2x^2 + 2)\operatorname{sen} 2x. $$</p>
+                </div>
+
+                <h2 id="circuito">Um circuito com fonte de tensão alternada</h2>
+                <p>Em <a href="../[0] - Introdução às Equações Diferenciais/[03] - Modelos de Circuitos, Resfriamento, Escoamento e Crescimento.html#circuitos">1.3</a>, vimos que a carga $q(t)$ no capacitor de um circuito LRC em série satisfaz $Lq'' + Rq' + \dfrac qC = E(t)$. Se a fonte for senoidal, podemos usar o método deste tópico para determinar a corrente em regime permanente.</p>
+                <div class="definition-box aplicacao" id="apl-6-2-7">
+                    <p><strong>Aplicação 6.2.7 (Corrente estacionária num circuito LRC).</strong> Um circuito em série tem $L = 0{,}1\ \text{H}$, $R = 30\ \Omega$, $C = 2 \times 10^{-4}\ \text{F}$ e uma fonte de tensão $E(t) = 100\operatorname{sen} 100t$, em volts, com $t$ em segundos (valores ilustrativos). Qual é a amplitude da corrente em regime permanente?</p>
+                    <p>Como $\dfrac1C = 5000\ \text{F}^{-1}$, a equação é $0{,}1q'' + 30q' + 5000q = 100\operatorname{sen} 100t$. Multiplicamos por $10$:</p>
+                    <p>$$ q'' + 300q' + 50\,000q = 1000\operatorname{sen} 100t. $$</p>
+                    <p>As raízes da equação auxiliar são $-150 \pm 50\sqrt{11}\,i$. Tanto $q_c$ quanto $q_c'$ são produtos de $e^{-150t}$ por funções limitadas e tendem a zero. Em apenas $0{,}04\ \text{s}$, o fator exponencial já vale $e^{-6} \approx 0{,}0025$. Para determinar a corrente em regime permanente, basta calcular $q_p'$.</p>
+                    <p>Como $100i$ não é raiz, tentamos $q_p = A\cos 100t + B\operatorname{sen} 100t$. Substituindo e igualando os coeficientes de $\cos 100t$ e de $\operatorname{sen} 100t$, obtemos</p>
+                    <p>$$ \begin{aligned} 40\,000A + 30\,000B &= 0, \\ -30\,000A + 40\,000B &= 1000. \end{aligned} $$</p>
+                    <p>Logo, $A = -0{,}012$ e $B = 0{,}016$, em coulombs. A corrente é a derivada da carga:</p>
+                    <p>$$ i_p = q_p' = 1{,}6\cos 100t + 1{,}2\operatorname{sen} 100t \quad (\text{em ampères}). $$</p>
+                    <p>Para $\gamma \gt 0$, a amplitude de $a\cos\gamma t + b\operatorname{sen}\gamma t$ é $\sqrt{a^2 + b^2}$. Portanto, a corrente oscila com amplitude $\sqrt{1{,}6^2 + 1{,}2^2} = 2\ \text{A}$ e com a mesma frequência da fonte.</p>
+                </div>
+                <p>As condições iniciais só influenciam a parcela $q_c$, que tende a zero. Por isso, a corrente em regime permanente, chamada de <em>corrente estacionária</em>, independe da carga e da corrente iniciais. Estudaremos como a amplitude dessa corrente varia com a frequência da fonte em <a href="../[6] - Modelos Vibratórios/[04] - Circuitos Elétricos e Sistemas Análogos.html">7.4</a>. O fator $x$ que apareceu nos Exemplos 6.2.3 e 6.2.6 voltará em <a href="../[6] - Modelos Vibratórios/[03] - Movimento Forçado e Ressonância.html">7.3</a>, no estudo da ressonância.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 4.4.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[03] - Operadores Diferenciais e Anuladores.html">6.3 Operadores Diferenciais e Anuladores</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Equações Homogêneas com Coeficientes Constantes.html" class="page-nav__btn page-nav__btn--prev" title="6.1 Equações Homogêneas com Coeficientes Constantes">
@@ -251,6 +366,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#coeficientes-indeterminados">Coeficientes Indeterminados por Superposição</a></li>
+                    <li><a href="#a-ideia">A ideia do método</a></li>
+                    <li><a href="#duplicacao">Quando a tentativa contém soluções da equação homogênea</a></li>
+                    <li><a href="#regra">A regra para escolher a tentativa</a></li>
+                    <li><a href="#circuito">Um circuito com fonte de tensão alternada</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

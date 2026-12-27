@@ -231,9 +231,126 @@
                 <h1 id="operadores-diferenciais">6.3 Operadores Diferenciais e Anuladores</h1>
                 <p class="lead">O operador D, a fatoração de operadores com coeficientes constantes e os operadores que anulam cada tipo de função.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Em <a href="[02] - Coeficientes Indeterminados por Superposição.html#teo-6-2-4">6.2</a>, usamos uma regra para determinar a forma da solução particular, mas não a demonstramos. Para justificar essa regra, vamos estudar a soma, o produto e a fatoração de operadores diferenciais.</p>
+                <p>Com essa linguagem, a equação $y'' + by' + cy = 0$ diz que certo operador transforma $y$ na função nula. Podemos inverter o problema. Em vez de procurar as soluções de uma equação, partimos de uma função, como $x^2e^{4x}$, e procuramos um operador que a anule. A resposta será usada em <a href="[04] - Coeficientes Indeterminados por Anuladores.html">6.4</a> para resolver equações não homogêneas.</p>
+
+                <h2 id="operador-d">O operador D</h2>
+                <p>Denotamos por $D$ o operador de derivação em relação a $x$, de modo que $Dy = y'$. As potências de $D$ indicam derivações sucessivas. Assim, $D^2y = D(Dy) = y''$ e, em geral, $D^ny = y^{(n)}$. Na soma com $D$, um número representa o operador de multiplicação por esse número. Por exemplo,</p>
+                <p>$$ (D + 3)\,y = y' + 3y, \qquad (D^2 - 4D)\,y = y'' - 4y'. $$</p>
+                <div class="definition-box" id="def-6-3-1">
+                    <p><strong>Definição 6.3.1 (Operador diferencial com coeficientes constantes).</strong> Dado um polinômio $P(m) = a_nm^n + \cdots + a_1m + a_0$, com coeficientes constantes reais e $a_n \ne 0$, o <em>operador diferencial</em> $P(D)$, de ordem $n$, é definido por</p>
+                    <p>$$ P(D)\,y = a_ny^{(n)} + \cdots + a_1y' + a_0y, \tag{6.3.1} $$</p>
+                    <p>para toda função $y$ com derivadas até a ordem $n$.</p>
+                </div>
+                <p>Se $L = P(D)$, podemos escrever a equação linear com coeficientes constantes na forma $L(y) = g(x)$. A equação auxiliar é $P(m) = 0$. Como a derivação preserva somas e a multiplicação por constantes, o operador $L$ é <em>linear</em>:</p>
+                <p>$$ L(c_1y_1 + c_2y_2) = c_1L(y_1) + c_2L(y_2). \tag{6.3.2} $$</p>
+
+                <h2 id="fatoracao">Fatoração de operadores</h2>
+                <p>O produto de dois operadores é a composição deles. Aplicamos primeiro o operador da direita. Vejamos o que acontece com dois fatores de primeira ordem:</p>
+                <p>$$ \begin{aligned} (D - a)(D - b)\,y &= (D - a)(y' - by) \\ &= y'' - by' - ay' + aby \\ &= \bigl[D^2 - (a + b)D + ab\bigr]y. \end{aligned} $$</p>
+                <p>Obtemos o mesmo resultado que no produto $(m - a)(m - b) = m^2 - (a + b)m + ab$, com $D$ no lugar de $m$. Como ele não muda quando trocamos $a$ e $b$ de lugar, a ordem dos fatores não importa.</p>
+                <div class="definition-box teorema" id="teo-6-3-2">
+                    <p><strong>Teorema 6.3.2 (Produto de operadores).</strong> Sejam $P$ e $Q$ polinômios com coeficientes constantes e $R(m) = P(m)\,Q(m)$ o produto deles. Então, para toda função $y$ com derivadas até a ordem correspondente ao grau do produto,</p>
+                    <p>$$ P(D)\bigl[Q(D)\,y\bigr] = R(D)\,y = Q(D)\bigl[P(D)\,y\bigr]. \tag{6.3.3} $$</p>
+                </div>
+                <p><em>Ideia.</em> Repetimos o cálculo anterior termo a termo. Como os coeficientes são constantes, eles saem das derivadas. Além disso, $D^jD^k = D^{j+k}$, como ocorre com as potências de $m$. Por isso, fatorar $P(D)$ é o mesmo que fatorar o polinômio $P(m)$, e os fatores podem ser escritos em qualquer ordem.</p>
+                <div class="definition-box exemplo" id="ex-6-3-3">
+                    <p><strong>Exemplo 6.3.3 (Fatorar e aplicar).</strong> Fatore $D^2 + D - 6$ e aplique o operador a $y = e^x + x$, um fator de cada vez.</p>
+                    <p><em>Solução.</em> Como $m^2 + m - 6 = (m + 3)(m - 2)$, temos $D^2 + D - 6 = (D + 3)(D - 2)$. Primeiro aplicamos o fator da direita:</p>
+                    <p>$$ (D - 2)(e^x + x) = (e^x + 1) - 2(e^x + x) = -e^x + 1 - 2x. $$</p>
+                    <p>Depois aplicamos $D + 3$ ao resultado:</p>
+                    <p>$$ \begin{aligned} (D + 3)(-e^x + 1 - 2x) &= (-e^x - 2) + 3(-e^x + 1 - 2x) \\ &= -4e^x + 1 - 6x. \end{aligned} $$</p>
+                    <p>A conta direta confirma o resultado: $y'' + y' - 6y = e^x + (e^x + 1) - 6(e^x + x) = -4e^x + 1 - 6x$.</p>
+                </div>
+                <div class="definition-box observacao" id="obs-6-3-4">
+                    <p><strong>Observação 6.3.4 (Coeficientes variáveis).</strong> O teorema depende de os coeficientes serem constantes. Se um deles varia, a ordem pode mudar o resultado. Por exemplo, $D(x\,Dy) = (xy')' = xy'' + y'$, enquanto $x\,D(Dy) = xy''$.</p>
+                </div>
+
+                <h2 id="anuladores">Anuladores</h2>
+                <div class="definition-box" id="def-6-3-5">
+                    <p><strong>Definição 6.3.5 (Anulador).</strong> Um operador diferencial $L$ não nulo e com coeficientes constantes é um <em>anulador</em> da função $f$ num intervalo $I$ se $L(f) = 0$ em $I$.</p>
+                </div>
+                <p>Um operador $L$ anula $f$ se, e somente se, $f$ é solução da equação homogênea $L(y) = 0$. Por exemplo, $D^2$ anula $5x - 1$, porque a segunda derivada dessa função é zero. Em geral, $D^n$ anula todo polinômio de grau menor que $n$.</p>
+                <div class="definition-box teorema" id="teo-6-3-6">
+                    <p><strong>Teorema 6.3.6 (Uma exponencial como fator).</strong> Se $\alpha$ é uma constante e $u$ tem derivadas até a ordem $n$, então</p>
+                    <p>$$ (D - \alpha)^n\bigl(e^{\alpha x}u\bigr) = e^{\alpha x}D^nu. \tag{6.3.4} $$</p>
+                </div>
+                <p><em>Demonstração.</em> Usamos indução em $n$. Para $n = 1$, a regra do produto dá</p>
+                <p>$$ (D - \alpha)\bigl(e^{\alpha x}u\bigr) = \alpha e^{\alpha x}u + e^{\alpha x}u' - \alpha e^{\alpha x}u = e^{\alpha x}Du. $$</p>
+                <p>Suponhamos que a fórmula valha para $n$ e que $u$ tenha derivadas até a ordem $n + 1$. Aplicamos $D - \alpha$ aos dois membros de (6.3.4) e usamos o caso $n = 1$ com $D^nu$ no lugar de $u$:</p>
+                <p>$$ (D - \alpha)^{n+1}\bigl(e^{\alpha x}u\bigr) = (D - \alpha)\bigl(e^{\alpha x}D^nu\bigr) = e^{\alpha x}D^{n+1}u. $$</p>
+                <p>A fórmula vale para $n + 1$ e, portanto, para todo $n \ge 1$. $\blacksquare$</p>
+                <div class="definition-box teorema" id="cor-6-3-7">
+                    <p><strong>Corolário 6.3.7 (Anulador de $x^ke^{\alpha x}$).</strong> O operador $(D - \alpha)^n$ anula as funções $e^{\alpha x},\ x\,e^{\alpha x},\ \dots,\ x^{n-1}e^{\alpha x}$.</p>
+                </div>
+                <p><em>Demonstração.</em> Tomamos $u = x^k$ em (6.3.4), com $k \lt n$. Como $D^nx^k = 0$, o segundo membro é zero. $\blacksquare$</p>
+                <p>Quando $\alpha = 0$, voltamos ao operador $D^n$ e aos polinômios.</p>
+                <div class="definition-box teorema" id="teo-6-3-8">
+                    <p><strong>Teorema 6.3.8 (Anulador de $x^ke^{\alpha x}\cos\beta x$ e $x^ke^{\alpha x}\operatorname{sen}\beta x$).</strong> Sejam $\alpha$ e $\beta$ reais, com $\beta \gt 0$. O operador</p>
+                    <p>$$ \bigl[D^2 - 2\alpha D + (\alpha^2 + \beta^2)\bigr]^n \tag{6.3.5} $$</p>
+                    <p>anula as funções $x^ke^{\alpha x}\cos\beta x$ e $x^ke^{\alpha x}\operatorname{sen}\beta x$ para $k = 0, 1, \dots, n - 1$.</p>
+                </div>
+                <p><em>Demonstração.</em> <strong>Passo 1.</strong> Colocamos a exponencial em evidência. Ao completar o quadrado, escrevemos o operador entre colchetes como $(D - \alpha)^2 + \beta^2$. Pela fórmula (6.3.4) com $n = 2$,</p>
+                <p>$$ \bigl[(D - \alpha)^2 + \beta^2\bigr]\bigl(e^{\alpha x}v\bigr) = e^{\alpha x}(D^2 + \beta^2)\,v. $$</p>
+                <p>Aplicando esse resultado $n$ vezes, vemos que basta provar que $(D^2 + \beta^2)^n$ anula $v = x^k\cos\beta x$ e $v = x^k\operatorname{sen}\beta x$ para $k \lt n$.</p>
+                <p><strong>Passo 2.</strong> Para $k = 0$, uma aplicação é suficiente:</p>
+                <p>$$ (D^2 + \beta^2)\cos\beta x = -\beta^2\cos\beta x + \beta^2\cos\beta x = 0, $$</p>
+                <p>e o mesmo ocorre com o seno. Para $k = 1$, derivamos cada produto duas vezes e obtemos</p>
+                <p>$$ \begin{aligned} (D^2 + \beta^2)(x\cos\beta x) &= -2\beta\operatorname{sen}\beta x, \\ (D^2 + \beta^2)(x\operatorname{sen}\beta x) &= 2\beta\cos\beta x. \end{aligned} $$</p>
+                <p>Para $k \ge 2$, a mesma conta dá</p>
+                <p>$$ \begin{aligned} (D^2 + \beta^2)(x^k\cos\beta x) &= k(k - 1)x^{k-2}\cos\beta x \\ &\quad - 2k\beta x^{k-1}\operatorname{sen}\beta x, \\ (D^2 + \beta^2)(x^k\operatorname{sen}\beta x) &= k(k - 1)x^{k-2}\operatorname{sen}\beta x \\ &\quad + 2k\beta x^{k-1}\cos\beta x. \end{aligned} $$</p>
+                <p>Em todos os casos, cada aplicação de $D^2 + \beta^2$ reduz em pelo menos uma unidade o expoente de $x$. Depois de $k$ aplicações, só podem restar múltiplos de $\cos\beta x$ e $\operatorname{sen}\beta x$, e mais uma aplicação os anula. Portanto, $k + 1$ aplicações bastam, e $k + 1 \le n$. $\blacksquare$</p>
+                <p>Com esses resultados, demonstramos parte do <a href="[01] - Equações Homogêneas com Coeficientes Constantes.html#teo-6-1-5">Teorema 6.1.5</a>. Se $m$ é uma raiz real de multiplicidade $k$ da equação auxiliar, $(D - m)^k$ é um fator do operador da equação. Pelo Teorema 6.3.2, esse fator pode ser aplicado primeiro. Ele anula $e^{mx}, x\,e^{mx}, \dots, x^{k-1}e^{mx}$, que são, portanto, soluções da equação. Para um par de raízes complexas, usamos o fator (6.3.5) e seguimos o mesmo raciocínio.</p>
+
+                <h2 id="somas">Anulador de uma soma</h2>
+                <div class="definition-box teorema" id="teo-6-3-9">
+                    <p><strong>Teorema 6.3.9 (Anulador de uma soma).</strong> Sejam $L_1$ e $L_2$ operadores diferenciais com coeficientes constantes. Se $L_1$ anula $f_1$ e $L_2$ anula $f_2$ num mesmo intervalo, então $L_1L_2$ anula $c_1f_1 + c_2f_2$ nesse intervalo, quaisquer que sejam as constantes $c_1$ e $c_2$.</p>
+                </div>
+                <p><em>Demonstração.</em> As funções $f_1$ e $f_2$ são soluções de equações homogêneas com coeficientes constantes. Em cada equação, a derivada de maior ordem é uma combinação linear da função e de suas derivadas de ordem inferior. Por isso, podemos derivar sucessivamente e obter derivadas de todas as ordens. Usamos a linearidade e o Teorema 6.3.2 para trocar a ordem dos operadores na primeira parcela:</p>
+                <p>$$ \begin{aligned} L_1L_2(c_1f_1 + c_2f_2) &= c_1L_2\bigl[L_1(f_1)\bigr] + c_2L_1\bigl[L_2(f_2)\bigr] \\ &= c_1L_2(0) + c_2L_1(0) = 0. \quad \blacksquare \end{aligned} $$</p>
+                <p>A tabela reúne os anuladores das funções que aparecem no método dos coeficientes indeterminados. Nela, $k$ é um inteiro não negativo, $\alpha$ é real e $\beta \gt 0$.</p>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Função</th><th>Anulador</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>polinômio de grau $k$</td><td>$D^{k+1}$</td></tr>
+                            <tr><td>$e^{\alpha x}$</td><td>$D - \alpha$</td></tr>
+                            <tr><td>$x^ke^{\alpha x}$</td><td>$(D - \alpha)^{k+1}$</td></tr>
+                            <tr><td>$\cos\beta x$ ou $\operatorname{sen}\beta x$</td><td>$D^2 + \beta^2$</td></tr>
+                            <tr><td>$x^k\cos\beta x$ ou $x^k\operatorname{sen}\beta x$</td><td>$(D^2 + \beta^2)^{k+1}$</td></tr>
+                            <tr><td>$x^ke^{\alpha x}\cos\beta x$ ou $x^ke^{\alpha x}\operatorname{sen}\beta x$</td><td>$\bigl[D^2 - 2\alpha D + (\alpha^2 + \beta^2)\bigr]^{k+1}$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="definition-box exemplo" id="ex-6-3-10">
+                    <p><strong>Exemplo 6.3.10 (Polinômio e exponencial).</strong> Ache um anulador de $f(x) = 3 - 2x + x^2e^{4x}$.</p>
+                    <p><em>Solução.</em> O polinômio $3 - 2x$ tem grau $1$ e é anulado por $D^2$. Para $x^2e^{4x}$, temos $\alpha = 4$ e $k = 2$, e o anulador é $(D - 4)^3$. Pelo Teorema 6.3.9, o produto $D^2(D - 4)^3$ anula $f$.</p>
+                </div>
+                <div class="definition-box exemplo" id="ex-6-3-11">
+                    <p><strong>Exemplo 6.3.11 (Senos e cossenos).</strong> Ache um anulador de $f(x) = 5e^{2x}\cos 3x - x\operatorname{sen} x$.</p>
+                    <p><em>Solução.</em> Na primeira parcela, $\alpha = 2$, $\beta = 3$ e $k = 0$. Como $2\alpha = 4$ e $\alpha^2 + \beta^2 = 13$, o anulador é $D^2 - 4D + 13$. Na segunda, $\alpha = 0$, $\beta = 1$ e $k = 1$, e o anulador é $(D^2 + 1)^2$. Um anulador de $f$ é</p>
+                    <p>$$ (D^2 - 4D + 13)(D^2 + 1)^2. $$</p>
+                </div>
+                <p>Para um produto de senos e cossenos, não basta multiplicar os anuladores dos fatores. O mais simples é usar uma identidade trigonométrica para transformar o produto em soma e depois consultar a tabela.</p>
+                <div class="definition-box exemplo" id="ex-6-3-12">
+                    <p><strong>Exemplo 6.3.12 (Quadrado do cosseno).</strong> Ache um anulador de $f(x) = \cos^2 3x$.</p>
+                    <p><em>Solução.</em> Da identidade $\cos^2\theta = \dfrac{1 + \cos 2\theta}{2}$, com $\theta = 3x$, vem</p>
+                    <p>$$ \cos^2 3x = \frac12 + \frac12\cos 6x. $$</p>
+                    <p>A constante é anulada por $D$, e $\cos 6x$, por $D^2 + 36$. Logo, $D(D^2 + 36) = D^3 + 36D$ anula $f$. De fato, $f' = -3\operatorname{sen} 6x$, $f''' = 108\operatorname{sen} 6x$ e $f''' + 36f' = 0$. O operador $D^2 + 9$, que anula $\cos 3x$, não anula o seu quadrado.</p>
+                </div>
+                <div class="definition-box observacao" id="obs-6-3-13">
+                    <p><strong>Observação 6.3.13 (O anulador de menor ordem).</strong> Basta conhecer um anulador de uma função para obter infinitos outros. Se $L$ anula $f$, então $DL$, $(D - 1)L$ e qualquer outro múltiplo não nulo de $L$ também a anulam. Damos preferência ao anulador de menor ordem. No caso de uma soma, evitamos repetir fatores comuns aos anuladores das parcelas. Por exemplo, para $e^x + x\,e^x$, basta $(D - 1)^2$, que anula as duas parcelas. Assim, evitaremos introduzir funções desnecessárias ao usar os anuladores em <a href="[04] - Coeficientes Indeterminados por Anuladores.html">6.4</a>.</p>
+                </div>
+                <p>Pelo <a href="[01] - Equações Homogêneas com Coeficientes Constantes.html#teo-6-1-5">Teorema 6.1.5</a>, as funções anuladas por operadores com coeficientes constantes são exatamente as combinações lineares de $x^ke^{\alpha x}\cos\beta x$ e $x^ke^{\alpha x}\operatorname{sen}\beta x$, com $k$ inteiro não negativo, $\alpha$ real e $\beta \ge 0$. Todas essas combinações são limitadas em intervalos limitados. Já $\ln x$ e $\dfrac1x$ são ilimitadas nas proximidades de $x = 0$, e $\operatorname{tg} x$ é ilimitada nas proximidades de $x = \dfrac\pi2$. Logo, $\ln x$ e $\dfrac1x$ não têm anulador em $(0, \infty)$, e $\operatorname{tg} x$ não tem anulador em $\left(-\dfrac\pi2, \dfrac\pi2\right)$. Por isso, o método dos coeficientes indeterminados não se aplica a essas funções.</p>
+                <p>No próximo tópico, aplicaremos um anulador de $g$ aos dois membros de $L(y) = g(x)$. O segundo membro se anula e obtemos uma equação homogênea de ordem maior, que já sabemos resolver. Toda solução da equação original satisfaz a nova equação, mas a recíproca é falsa. Por exemplo, ao aplicar $D$ a $y' = 1$, obtemos $y'' = 0$, que também admite a solução $y = 5x$. Por isso, usaremos a nova equação apenas para determinar a forma de $y_p$. Calcularemos os coeficientes na equação original.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ZILL, D. G.; CULLEN, M. R. <strong>Equações diferenciais</strong>. Tradução de Antonio Zumpano. 3. ed. São Paulo: Pearson Makron Books, 2001. v. 1. Seção 4.5.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[04] - Coeficientes Indeterminados por Anuladores.html">6.4 Coeficientes Indeterminados por Anuladores</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Coeficientes Indeterminados por Superposição.html" class="page-nav__btn page-nav__btn--prev" title="6.2 Coeficientes Indeterminados por Superposição">
@@ -251,6 +368,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#operadores-diferenciais">Operadores Diferenciais e Anuladores</a></li>
+                    <li><a href="#operador-d">O operador D</a></li>
+                    <li><a href="#fatoracao">Fatoração de operadores</a></li>
+                    <li><a href="#anuladores">Anuladores</a></li>
+                    <li><a href="#somas">Anulador de uma soma</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
