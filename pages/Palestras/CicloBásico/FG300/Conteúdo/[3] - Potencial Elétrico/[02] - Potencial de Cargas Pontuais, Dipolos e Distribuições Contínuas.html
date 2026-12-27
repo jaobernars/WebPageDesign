@@ -234,11 +234,225 @@
             <div class="prose">
 
                 <h1 id="potencial-de-cargas">4.2 Potencial de Cargas Pontuais, Dipolos e Distribuições Contínuas</h1>
-                <p class="lead">O potencial de uma partícula, de um grupo de partículas, de um dipolo e de distribuições contínuas de carga.</p>
+                <p class="lead">O potencial de uma partícula, de um grupo de partículas, de um dipolo, de uma barra e de um disco carregados.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No <a href="[01] - Potencial Elétrico e Superfícies Equipotenciais.html">tópico anterior</a>, vimos como obter a diferença de potencial entre dois pontos a partir do campo. Agora aplicamos esse resultado ao campo de uma partícula. Para calcular o potencial das demais distribuições, somamos as contribuições de cada carga, com os respectivos sinais. Essa soma algébrica é mais simples que a soma vetorial dos campos no capítulo 2.</p>
+                <p>Neste tópico, as cargas que criam o potencial estão fixas no vácuo. Se elas ocupam uma região limitada, tomamos $V = 0$ no infinito. A Observação 4.2.9 mostra por que essa escolha não serve para um fio infinito.</p>
+
+                <h2 id="potencial-de-uma-particula">Potencial de uma partícula</h2>
+                <div class="definition-box teorema" id="teo-4-2-1">
+                    <p><strong>Teorema 4.2.1 (Potencial de uma partícula).</strong> Com $V = 0$ no infinito, o potencial criado por uma partícula de carga $q$ num ponto à distância $r \gt 0$ dela é</p>
+                    <p>$$ V = \frac{1}{4\pi\varepsilon_0}\,\frac{q}{r} = \frac{kq}{r}. \tag{4.2.1} $$</p>
+                    <p>O sinal de $V$ é o mesmo de $q$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Seja $P$ um ponto a uma distância $r$ da partícula. Por <a href="[01] - Potencial Elétrico e Superfícies Equipotenciais.html#teo-4-1-9">(4.1.7)</a>, a diferença de potencial não depende do caminho. Escolhemos a semirreta radial que parte de $P$ e se afasta da partícula. Nela, $d\vec s = \hat r\,dr'$, em que $r'$ é a distância de um ponto do caminho à partícula. O campo nesse ponto é $\vec E = (kq/r'^2)\,\hat r$, e $\vec E \cdot d\vec s = (kq/r'^2)\,dr'$. Então</p>
+                <p>$$ V_\infty - V_P = -\int_r^\infty \frac{kq}{r'^2}\,dr' = -kq\left[-\frac{1}{r'}\right]_r^\infty = -\frac{kq}{r}. $$</p>
+                <p>Como $V_\infty = 0$, obtemos $V_P = kq/r$. O resultado vale para ambos os sinais de $q$. $\blacksquare$</p>
+
+                <p>O potencial é proporcional a $1/r$, e o módulo do campo, a $1/r^2$. Ao dobrar a distância, o módulo do potencial cai à metade e o do campo, à quarta parte. As equipotenciais são esferas centradas na partícula.</p>
+                <p>Fora de uma casca esférica ou de uma esfera, ambas uniformemente carregadas, o campo é igual ao de uma partícula de mesma carga situada no centro (<a href="../[2] - Lei de Gauss/[03] - Simetria Planar e Simetria Esférica.html#cor-3-3-7">Corolário 3.3.7</a>). Na demonstração, integramos o campo apenas de $P$ até o infinito. Portanto, (4.2.1) também dá o potencial fora desses corpos, com $r$ medido a partir do centro. Na superfície, de raio $R$, o potencial é $kq/R$. Na superfície da casca, o campo é descontínuo, mas o potencial é contínuo, pois a integral de um campo finito tende a zero quando o comprimento do percurso tende a zero.</p>
+
+                <h2 id="grupo-de-particulas">Potencial de um grupo de partículas</h2>
+                <div class="definition-box teorema" id="cor-4-2-2">
+                    <p><strong>Corolário 4.2.2 (Superposição dos potenciais).</strong> O potencial de $n$ partículas num ponto $P$ que nenhuma delas ocupa é a soma algébrica dos potenciais que cada uma criaria isoladamente:</p>
+                    <p>$$ V = \sum_{i=1}^{n} V_i = \frac{1}{4\pi\varepsilon_0}\sum_{i=1}^{n}\frac{q_i}{r_i}, \tag{4.2.2} $$</p>
+                    <p>em que $r_i$ é a distância da partícula de carga $q_i$ até $P$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> O campo total é a soma dos campos, $\vec E = \vec E_1 + \cdots + \vec E_n$. Escolhemos um caminho de $P$ ao infinito que não passe por nenhuma partícula. No infinito, todos os potenciais são nulos. Como a integral de uma soma é a soma das integrais,</p>
+                <p>$$ V = \int_P^\infty \vec E \cdot d\vec s = \sum_{i=1}^{n}\int_P^\infty \vec E_i \cdot d\vec s = \sum_{i=1}^{n} V_i. \;\;\blacksquare $$</p>
+
+                <p>Cada carga entra em (4.2.2) com o seu sinal. Duas partículas de mesma carga e à mesma distância de $P$ contribuem igualmente para o potencial, qualquer que seja a direção.</p>
+
+                <div class="definition-box exemplo" id="ex-4-2-3">
+                    <p><strong>Exemplo 4.2.3 (Três partículas nos vértices de um retângulo).</strong> Um retângulo $ABCD$ tem lados $AB = 8{,}0\ \text{cm}$ e $BC = 6{,}0\ \text{cm}$. Há partículas fixas em três dos vértices, com cargas $q_A = +2{,}0\ \text{nC}$, $q_B = -3{,}0\ \text{nC}$ e $q_C = +4{,}0\ \text{nC}$. Calcule o potencial (a) no centro do retângulo e (b) no vértice vazio $D$. (c) Que trabalho um agente externo realiza para trazer uma partícula de carga $+1{,}0\ \text{nC}$ do infinito até o centro, com velocidades inicial e final nulas?</p>
+                    <p><em>Solução.</em> (a) A diagonal mede $\sqrt{(8{,}0\ \text{cm})^2 + (6{,}0\ \text{cm})^2} = 10\ \text{cm}$. Como o centro está à mesma distância $r = 5{,}0\ \text{cm}$ dos quatro vértices, podemos somar as cargas antes de calcular o potencial:</p>
+                    <p>$$ \begin{aligned} V &= \frac{k\,(q_A + q_B + q_C)}{r} \\ &= \frac{(8{,}99 \times 10^9\ \text{N·m}^2/\text{C}^2)(3{,}0 \times 10^{-9}\ \text{C})}{5{,}0 \times 10^{-2}\ \text{m}} = 5{,}4 \times 10^2\ \text{V}. \end{aligned} $$</p>
+                    <p>(b) O vértice $D$ está a $BC = 6{,}0\ \text{cm}$ de $A$, a $10\ \text{cm}$ de $B$ e a $AB = 8{,}0\ \text{cm}$ de $C$:</p>
+                    <p>$$ \begin{aligned} V_D &= k\left(\frac{q_A}{r_A} + \frac{q_B}{r_B} + \frac{q_C}{r_C}\right) \\ &= k\left(\frac{2{,}0}{0{,}060} - \frac{3{,}0}{0{,}10} + \frac{4{,}0}{0{,}080}\right) \times 10^{-9}\ \text{C/m} \\ &= (8{,}99 \times 10^9\ \text{N·m}^2/\text{C}^2)(53{,}3 \times 10^{-9}\ \text{C/m}) = 4{,}8 \times 10^2\ \text{V}. \end{aligned} $$</p>
+                    <p>(c) Por <a href="[01] - Potencial Elétrico e Superfícies Equipotenciais.html#movimento-e-energia">(4.1.6)</a>, com $V_i = 0$ no infinito e $V_f = 5{,}4 \times 10^2\ \text{V}$,</p>
+                    <p>$$ W_{\text{ext}} = q\,(V_f - V_i) = (1{,}0 \times 10^{-9}\ \text{C})(5{,}4 \times 10^2\ \text{V}) = 5{,}4 \times 10^{-7}\ \text{J}. $$</p>
+                </div>
+
+                <p>Um potencial nulo não implica um campo nulo. No ponto médio entre duas partículas de cargas $+q$ e $-q$, as contribuições para $V$ se cancelam, mas os dois campos têm o mesmo sentido e se somam. No ponto médio entre duas partículas de cargas iguais, o campo é nulo e o potencial é diferente de zero.</p>
+
+                <h2 id="potencial-do-dipolo">Potencial de um dipolo elétrico</h2>
+                <p>O <a href="../[1] - Campos Elétricos/[01] - O Campo Elétrico de Cargas Pontuais e do Dipolo.html#def-2-1-9">dipolo elétrico</a> é formado por duas partículas de cargas $+q$ e $-q$ separadas por uma distância $d$. No capítulo 2, calculamos o seu campo apenas no eixo e na mediatriz. A partir do potencial, podemos calcular o campo em qualquer direção.</p>
+                <p>Usamos a distância $r$ do centro do dipolo ao ponto $P$ e o ângulo $\theta$ entre o momento dipolar $\vec p$ e o vetor que vai do centro a $P$. As distâncias de $P$ às cargas positiva e negativa são $r_+$ e $r_-$ (Figura 4.2.1).</p>
+
+                <figure class="lecture-figure" id="fig-4-2-1">
+                    <svg viewBox="0 0 640 330" role="img" aria-label="Dipolo sobre o eixo z, com a carga negativa à esquerda e a positiva à direita, separadas por d. O ponto P, no alto à direita, está à distância r do centro, na direção que faz o ângulo teta com o momento dipolar, e às distâncias r mais e r menos das cargas. Um trecho em destaque na reta de menos q a P marca a diferença entre r menos e r mais">
+<defs><marker id="seta-4-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="20" y1="250" x2="625" y2="250" class="fig-axis" marker-end="url(#seta-4-2-1)"/>
+<text x="622" y="270" text-anchor="middle" class="fig-label fig-it">z</text>
+<line x1="160" y1="250" x2="560" y2="45" class="fig-axis"/>
+<line x1="100.1" y1="245.6" x2="560" y2="45" class="fig-axis"/>
+<line x1="239.3" y1="244.2" x2="560" y2="45" class="fig-axis"/>
+<line x1="100.1" y1="245.6" x2="203.9" y2="200.3" class="fig-curve"/>
+<line x1="203.9" y1="200.3" x2="230" y2="250" class="fig-guide"/>
+<text x="143" y="209.2" text-anchor="end" class="fig-label fig-it">r₋ − r₊</text>
+<circle cx="90" cy="250" r="11" class="fig-shape"/>
+<line x1="85" y1="250" x2="95" y2="250" class="fig-axis"/>
+<text x="90" y="280" text-anchor="middle" class="fig-label">−q</text>
+<circle cx="230" cy="250" r="11" class="fig-shape"/>
+<line x1="225" y1="250" x2="235" y2="250" class="fig-axis"/>
+<text x="230" y="280" text-anchor="middle" class="fig-label">+q</text>
+<line x1="230" y1="245" x2="230" y2="255" class="fig-axis"/>
+<line x1="160" y1="298" x2="90" y2="298" class="fig-axis" marker-end="url(#seta-4-2-1)"/>
+<line x1="160" y1="298" x2="230" y2="298" class="fig-axis" marker-end="url(#seta-4-2-1)"/>
+<text x="160" y="316" text-anchor="middle" class="fig-label fig-it">d</text>
+<circle cx="160" cy="250" r="3" class="fig-arrowhead"/>
+<line x1="128" y1="272" x2="192" y2="272" class="fig-curve" marker-end="url(#seta-4-2-1)"/>
+<text x="160" y="288" text-anchor="middle" class="fig-label fig-it">p</text>
+<path d="M204,250 A44,44 0 0 0 199.2,229.9" class="fig-axis"/>
+<text x="210" y="241" class="fig-label fig-it">θ</text>
+<circle cx="560" cy="45" r="4.5" class="fig-arrowhead"/>
+<text x="570" y="41" class="fig-label fig-it">P</text>
+<text x="340.5" y="129.2" text-anchor="end" class="fig-label fig-it">r₋</text>
+<text x="332" y="177.1" text-anchor="middle" class="fig-label fig-it">r</text>
+<text x="390.5" y="169.8" class="fig-label fig-it">r₊</text>
+</svg>
+                    <figcaption>Figura 4.2.1. Um ponto $P$ no campo de um dipolo, com $\theta \lt 90°$. O trecho destacado em $r_-$ tem comprimento $r_- - r_+$. Quando $P$ está muito longe, os segmentos $r_+$, $r$ e $r_-$ são quase paralelos, e essa diferença é aproximadamente $d\cos\theta$.</figcaption>
+                </figure>
+
+                <div class="definition-box teorema" id="teo-4-2-4">
+                    <p><strong>Teorema 4.2.4 (Potencial de um dipolo).</strong> A distâncias $r$ muito maiores que a separação $d$ das cargas, o potencial de um dipolo de momento $p = qd$ é</p>
+                    <p>$$ V \approx \frac{1}{4\pi\varepsilon_0}\,\frac{p\cos\theta}{r^2}. \tag{4.2.3} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Por (4.2.2), o potencial exato é</p>
+                <p>$$ V = kq\left(\frac{1}{r_+} - \frac{1}{r_-}\right) = kq\,\frac{r_- - r_+}{r_-\,r_+}. $$</p>
+                <p>As cargas estão a uma distância $d/2$ do centro. Aplicamos a lei dos cossenos aos triângulos formados pelo centro, por $P$ e por cada carga. O ângulo no centro é $\theta$ para a carga positiva e $180° - \theta$ para a negativa:</p>
+                <p>$$ r_\pm^2 = r^2 + \frac{d^2}{4} \mp rd\cos\theta. $$</p>
+                <p>Subtraindo uma equação da outra, obtemos $r_-^2 - r_+^2 = 2rd\cos\theta$. Como o primeiro membro é $(r_- - r_+)(r_- + r_+)$, temos</p>
+                <p>$$ r_- - r_+ = \frac{2rd\cos\theta}{r_- + r_+}. $$</p>
+                <p>Até aqui, não fizemos aproximações. Quando $r \gg d$, as duas distâncias são praticamente iguais a $r$. Logo, $r_- + r_+ \approx 2r$ e $r_-\,r_+ \approx r^2$. A primeira aproximação dá $r_- - r_+ \approx d\cos\theta$, e o potencial fica</p>
+                <p>$$ V \approx kq\,\frac{d\cos\theta}{r^2} = \frac{1}{4\pi\varepsilon_0}\,\frac{p\cos\theta}{r^2}. \;\;\blacksquare $$</p>
+
+                <p>O potencial é positivo do lado da carga positiva ($\theta \lt 90°$) e negativo do outro lado. No plano que passa pelo centro e é perpendicular ao eixo, $\theta = 90°$ e $V = 0$. Nesse plano, o resultado é exato, mesmo perto do dipolo, porque cada ponto está à mesma distância das duas cargas.</p>
+                <p>Longe do dipolo, em qualquer outra direção fixa, o módulo do potencial diminui como $1/r^2$, mais depressa que o de uma partícula. Assim como no cálculo do campo, as contribuições das duas cargas quase se cancelam.</p>
+
+                <div class="definition-box exemplo" id="ex-4-2-5">
+                    <p><strong>Exemplo 4.2.5 (Aproximação e soma exata).</strong> Um dipolo tem cargas de $\pm 1{,}0\ \text{nC}$ separadas por $2{,}0\ \text{cm}$. Calcule o potencial na direção $\theta = 60°$, (a) a $1{,}0\ \text{m}$ do centro, pela aproximação (4.2.3) e pela soma exata; (b) a $5{,}0\ \text{cm}$ do centro, pelos mesmos métodos.</p>
+                    <p><em>Solução.</em> (a) O momento dipolar é $p = (1{,}0 \times 10^{-9}\ \text{C})(2{,}0 \times 10^{-2}\ \text{m}) = 2{,}0 \times 10^{-11}\ \text{C·m}$. Pela aproximação,</p>
+                    <p>$$ \begin{aligned} V &\approx \frac{(8{,}99 \times 10^9\ \text{N·m}^2/\text{C}^2)(2{,}0 \times 10^{-11}\ \text{C·m})\cos 60°}{(1{,}0\ \text{m})^2} \\ &= 0{,}090\ \text{V}. \end{aligned} $$</p>
+                    <p>Para a soma exata, calculamos as distâncias com alguns algarismos a mais, porque vamos subtrair dois números quase iguais. Com $d/2 = 0{,}010\ \text{m}$ e $rd\cos 60° = 0{,}010\ \text{m}^2$,</p>
+                    <p>$$ \begin{aligned} r_+ &= \sqrt{1 + 0{,}0001 - 0{,}010}\ \text{m} = 0{,}995038\ \text{m}, \\ r_- &= \sqrt{1 + 0{,}0001 + 0{,}010}\ \text{m} = 1{,}005037\ \text{m}. \end{aligned} $$</p>
+                    <p>O potencial é</p>
+                    <p>$$ V = kq\left(\frac{1}{r_+} - \frac{1}{r_-}\right) = (8{,}99\ \text{V·m})(0{,}0100\ \text{m}^{-1}) = 0{,}090\ \text{V}. $$</p>
+                    <p>Com dois algarismos significativos, os valores são iguais. Se fizermos as contas sem arredondar as distâncias, a diferença entre eles é menor que $0{,}01\%$.</p>
+                    <p>(b) A $5{,}0\ \text{cm}$, a aproximação dá $V \approx 36\ \text{V}$. As distâncias exatas são $r_+ = \sqrt{25 + 1 - 5}\ \text{cm} = 4{,}58\ \text{cm}$ e $r_- = \sqrt{25 + 1 + 5}\ \text{cm} = 5{,}57\ \text{cm}$, e a soma dá</p>
+                    <p>$$ V = (8{,}99\ \text{V·m})\left(\frac{1}{0{,}0458\ \text{m}} - \frac{1}{0{,}0557\ \text{m}}\right) = 35\ \text{V}. $$</p>
+                    <p>A distância ao centro é só $2{,}5$ vezes a separação das cargas. Sem arredondar as distâncias, os valores são $36{,}0\ \text{V}$ e $34{,}7\ \text{V}$, e o erro da aproximação é de $3{,}6\%$.</p>
+                </div>
+
+                <div class="definition-box observacao" id="obs-4-2-6">
+                    <p><strong>Observação 4.2.6 (Dipolo induzido).</strong> Algumas moléculas, como a da água, têm um momento dipolar permanente: os centros das cargas positivas e negativas não coincidem. Em outras moléculas e nos átomos isolados, os dois centros coincidem, e o momento dipolar é nulo. Quando colocamos um desses átomos num campo elétrico, a força sobre os elétrons tem sentido oposto ao do campo e a força sobre o núcleo tem o sentido do campo. Os centros de carga se separam e surge um <em>momento dipolar induzido</em> no sentido do campo. Ele desaparece quando o campo é retirado.</p>
+                </div>
+
+                <h2 id="distribuicoes-continuas">Distribuições contínuas de carga</h2>
+                <p>Para um corpo com carga distribuída, seguimos o <a href="../[1] - Campos Elétricos/[02] - O Campo de uma Linha de Carga e de um Disco.html#roteiro">roteiro do tópico 2.2</a>. Dividimos o corpo em elementos de carga $dq$ e tratamos cada um como uma partícula, com potencial $dV = k\,dq/r$. O potencial total é a integral</p>
+                <p>$$ V = \int dV = \frac{1}{4\pi\varepsilon_0}\int\frac{dq}{r}, \tag{4.2.4} $$</p>
+                <p>em que $r$ é a distância do elemento ao ponto $P$. Se $P$ pertence ao próprio corpo, $r$ pode chegar a zero, e é preciso verificar se a integral converge. Como o potencial é escalar, dispensamos a decomposição em componentes usada no cálculo de $d\vec E$.</p>
+
+                <h3 id="barra">Barra uniformemente carregada</h3>
+                <p>Colocamos a barra sobre o eixo $x$, com a origem na projeção ortogonal de $P$ sobre esse eixo (Figura 4.2.2). A distância de $P$ ao eixo é $a$, e a barra vai de $x_1$ a $x_2$. Essas coordenadas podem ser negativas.</p>
+
+                <figure class="lecture-figure" id="fig-4-2-2">
+                    <svg viewBox="0 0 640 280" role="img" aria-label="Barra sobre o eixo x, de x1, à esquerda da origem, a x2, à direita. O ponto P está acima da origem, à distância a da barra. Um elemento de carga dq na posição x está ligado a P por um segmento de comprimento r">
+<defs><marker id="seta-4-2-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="20" y1="215" x2="625" y2="215" class="fig-axis" marker-end="url(#seta-4-2-2)"/>
+<text x="622" y="235" text-anchor="middle" class="fig-label fig-it">x</text>
+<rect x="110" y="209" width="400" height="12" class="fig-shape fig-band"/>
+<rect x="393" y="209" width="14" height="12" class="fig-arrowhead"/>
+<line x1="230" y1="209" x2="230" y2="55" class="fig-axis fig-dashed"/>
+<text x="220" y="139" text-anchor="end" class="fig-label fig-it">a</text>
+<line x1="400" y1="209" x2="230" y2="55" class="fig-curve"/>
+<text x="327" y="129" class="fig-label fig-it">r</text>
+<circle cx="230" cy="55" r="4.5" class="fig-arrowhead"/>
+<text x="218" y="57" text-anchor="end" class="fig-label fig-it">P</text>
+<line x1="110" y1="223" x2="110" y2="229" class="fig-axis"/>
+<text x="110" y="247" text-anchor="middle" class="fig-label fig-it">x₁</text>
+<line x1="230" y1="223" x2="230" y2="229" class="fig-axis"/>
+<text x="230" y="247" text-anchor="middle" class="fig-label">0</text>
+<line x1="400" y1="223" x2="400" y2="229" class="fig-axis"/>
+<text x="400" y="247" text-anchor="middle" class="fig-label fig-it">x</text>
+<line x1="510" y1="223" x2="510" y2="229" class="fig-axis"/>
+<text x="510" y="247" text-anchor="middle" class="fig-label fig-it">x₂</text>
+<text x="414" y="199" class="fig-label fig-it">dq = λ dx</text>
+</svg>
+                    <figcaption>Figura 4.2.2. Barra com carga uniforme sobre o eixo $x$, de $x_1$ a $x_2$. O elemento $dq$, na posição $x$, está à distância $r = \sqrt{x^2 + a^2}$ do ponto $P$.</figcaption>
+                </figure>
+
+                <div class="definition-box teorema" id="teo-4-2-7">
+                    <p><strong>Teorema 4.2.7 (Potencial de uma barra).</strong> Uma barra fina de densidade linear de carga uniforme $\lambda$ se estende ao longo do eixo $x$ de $x_1$ a $x_2$. Num ponto $P$ do eixo $y$ a uma distância $a \gt 0$ da origem, o potencial da barra é</p>
+                    <p>$$ V = \frac{\lambda}{4\pi\varepsilon_0}\,\ln\frac{x_2 + \sqrt{x_2^2 + a^2}}{x_1 + \sqrt{x_1^2 + a^2}}. \tag{4.2.5} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> O elemento de comprimento $dx$ na posição $x$ tem carga $dq = \lambda\,dx$ e está à distância $r = \sqrt{x^2 + a^2}$ de $P$. Como a densidade é constante, podemos colocá-la fora da integral:</p>
+                <p>$$ V = k\lambda\int_{x_1}^{x_2}\frac{dx}{\sqrt{x^2 + a^2}}. $$</p>
+                <p>Uma primitiva do integrando é</p>
+                <p>$$ F(x) = \ln\frac{x + \sqrt{x^2 + a^2}}{a}. $$</p>
+                <p>O argumento do logaritmo é adimensional e sempre positivo, pois $\sqrt{x^2 + a^2} \gt |x|$. Para verificar que obtivemos uma primitiva, derivamos:</p>
+                <p>$$ \begin{aligned} F'(x) &= \frac{1 + x/\sqrt{x^2 + a^2}}{x + \sqrt{x^2 + a^2}} \\ &= \frac{1}{\sqrt{x^2 + a^2}}. \end{aligned} $$</p>
+                <p>Na diferença $F(x_2) - F(x_1)$, o fator $a$ se cancela, e resta o logaritmo de (4.2.5). $\blacksquare$</p>
+
+                <p>Se a projeção de $P$ sobre o eixo coincide com uma das extremidades de uma barra de comprimento $L$, fazemos $x_1 = 0$ e $x_2 = L$, e o potencial é $V = k\lambda\ln\left[(L + \sqrt{L^2 + a^2})/a\right]$. Se $P$ está na mediatriz, $x_1 = -L/2$ e $x_2 = L/2$. Nesse caso, é mais prático somar os potenciais de duas barras de comprimento $L/2$, cada uma com uma extremidade na origem.</p>
+
+                <div class="definition-box exemplo" id="ex-4-2-8">
+                    <p><strong>Exemplo 4.2.8 (Potencial na mediatriz de uma barra).</strong> Uma barra fina de $30\ \text{cm}$ tem densidade linear uniforme $\lambda = 5{,}0\ \text{nC/m}$. (a) Calcule o potencial num ponto da mediatriz, a $10\ \text{cm}$ da barra. (b) Compare com o potencial que toda a carga criaria nesse ponto se estivesse concentrada no centro da barra.</p>
+                    <p><em>Solução.</em> (a) As duas metades da barra, de comprimento $L/2 = 15\ \text{cm}$, dão contribuições iguais. Com $a = 10\ \text{cm}$,</p>
+                    <p>$$ \begin{aligned} V &= 2k\lambda\ln\frac{L/2 + \sqrt{(L/2)^2 + a^2}}{a} \\ &= 2k\lambda\ln\frac{15\ \text{cm} + \sqrt{(15\ \text{cm})^2 + (10\ \text{cm})^2}}{10\ \text{cm}} \\ &= 2k\lambda\ln 3{,}30. \end{aligned} $$</p>
+                    <p>O fator $2k\lambda$ vale $2\,(8{,}99 \times 10^9\ \text{N·m}^2/\text{C}^2)(5{,}0 \times 10^{-9}\ \text{C/m}) = 89{,}9\ \text{V}$, e $\ln 3{,}30 = 1{,}19$. Logo, $V = 1{,}1 \times 10^2\ \text{V}$.</p>
+                    <p>(b) A carga da barra é $q = \lambda L = 1{,}5\ \text{nC}$. Se toda a carga estivesse concentrada no centro da barra, o potencial seria</p>
+                    <p>$$ V' = \frac{kq}{a} = \frac{(8{,}99 \times 10^9\ \text{N·m}^2/\text{C}^2)(1{,}5 \times 10^{-9}\ \text{C})}{0{,}10\ \text{m}} = 1{,}3 \times 10^2\ \text{V}. $$</p>
+                    <p>Esse potencial é maior porque, na barra, quase toda a carga está a mais de $10\ \text{cm}$ do ponto.</p>
+                </div>
+
+                <div class="definition-box observacao" id="obs-4-2-9">
+                    <p><strong>Observação 4.2.9 (Fio infinito).</strong> Se mantivermos $\lambda$ constante e fizermos $x_1 \to -\infty$ e $x_2 \to +\infty$, o logaritmo em (4.2.5) crescerá sem limite. Podemos entender o motivo pelo <a href="../[2] - Lei de Gauss/[02] - Condutores Carregados e Simetria Cilíndrica.html#teo-3-2-7">campo do fio infinito</a>, $E_r = \lambda/2\pi\varepsilon_0 r$. Entre dois pontos às distâncias $r_1$ e $r_2$ do fio,</p>
+                    <p>$$ V_2 - V_1 = -\int_{r_1}^{r_2}\frac{\lambda}{2\pi\varepsilon_0 r}\,dr = -\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{r_2}{r_1}. $$</p>
+                    <p>Quando $r_2 \to \infty$, o módulo da diferença de potencial também cresce sem limite. Por isso, devemos escolher o zero do potencial a uma distância finita do fio infinito. O mesmo cuidado vale para o plano infinito com carga uniforme.</p>
+                </div>
+
+                <h3 id="disco">Disco uniformemente carregado</h3>
+                <div class="definition-box teorema" id="teo-4-2-10">
+                    <p><strong>Teorema 4.2.10 (Potencial no eixo de um disco).</strong> Considere um disco fino de raio $R$ e densidade superficial de carga uniforme $\sigma$. Num ponto do eixo do disco com coordenada $z$ medida a partir do centro, o potencial é</p>
+                    <p>$$ V = \frac{\sigma}{2\varepsilon_0}\left(\sqrt{z^2 + R^2} - |z|\right). \tag{4.2.6} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Dividimos o disco em anéis de raio $\rho$ e largura $d\rho$, com carga $dq = \sigma\,2\pi\rho\,d\rho$. Todos os pontos de um anel estão à mesma distância $\sqrt{z^2 + \rho^2}$ do ponto do eixo, e o potencial do anel é</p>
+                <p>$$ dV = \frac{1}{4\pi\varepsilon_0}\,\frac{\sigma\,2\pi\rho\,d\rho}{\sqrt{z^2 + \rho^2}} = \frac{\sigma}{4\varepsilon_0}\,\frac{2\rho\,d\rho}{\sqrt{z^2 + \rho^2}}. $$</p>
+                <p>Somamos as contribuições dos anéis de $\rho = 0$ a $\rho = R$. Fazendo $u = z^2 + \rho^2$, temos $du = 2\rho\,d\rho$ e obtemos</p>
+                <p>$$ \begin{aligned} V &= \frac{\sigma}{4\varepsilon_0}\int_{z^2}^{z^2 + R^2} u^{-1/2}\,du = \frac{\sigma}{4\varepsilon_0}\left[2\sqrt u\right]_{z^2}^{z^2 + R^2} \\ &= \frac{\sigma}{2\varepsilon_0}\left(\sqrt{z^2 + R^2} - |z|\right), \end{aligned} $$</p>
+                <p>porque $\sqrt{z^2} = |z|$. No centro do disco ($z = 0$), a distância a cada anel é igual ao raio $\rho$ do anel. Esse fator no denominador se cancela com o fator $\rho$ no numerador. A integral converge e a fórmula também vale no centro. $\blacksquare$</p>
+
+                <p>No centro, o potencial é $\sigma R/2\varepsilon_0$. Para calcular o potencial a grandes distâncias do disco, multiplicamos e dividimos a diferença em (4.2.6) por $\sqrt{z^2 + R^2} + |z|$:</p>
+                <p>$$ V = \frac{\sigma}{2\varepsilon_0}\,\frac{R^2}{\sqrt{z^2 + R^2} + |z|}. $$</p>
+                <p>Quando $|z| \gg R$, o denominador é aproximadamente $2|z|$, e</p>
+                <p>$$ V \approx \frac{\sigma R^2}{4\varepsilon_0|z|} = \frac{1}{4\pi\varepsilon_0}\,\frac{\pi R^2\sigma}{|z|} = \frac{kq}{|z|}, $$</p>
+                <p>em que $q = \pi R^2\sigma$. É o potencial de uma partícula com a carga do disco.</p>
+
+                <div class="definition-box exemplo" id="ex-4-2-11">
+                    <p><strong>Exemplo 4.2.11 (Um elétron atraído por um disco).</strong> Um disco isolante de raio $6{,}0\ \text{cm}$ tem densidade superficial de carga uniforme $\sigma = 2{,}0\ \mu\text{C/m}^2$ e está fixo no vácuo. (a) Calcule o potencial no eixo, a $8{,}0\ \text{cm}$ do centro, e no próprio centro. (b) Um elétron é solto no primeiro ponto. Com que energia cinética ele chega ao disco?</p>
+                    <p><em>Solução.</em> (a) O fator comum é</p>
+                    <p>$$ \frac{\sigma}{2\varepsilon_0} = \frac{2{,}0 \times 10^{-6}\ \text{C/m}^2}{2\,(8{,}85 \times 10^{-12}\ \text{C}^2/\text{N·m}^2)} = 1{,}13 \times 10^5\ \text{V/m}. $$</p>
+                    <p>Em $z = 8{,}0\ \text{cm}$, $\sqrt{z^2 + R^2} = 10\ \text{cm}$, e</p>
+                    <p>$$ V = (1{,}13 \times 10^5\ \text{V/m})(0{,}10\ \text{m} - 0{,}080\ \text{m}) = 2{,}3 \times 10^3\ \text{V}. $$</p>
+                    <p>No centro, $V_0 = (1{,}13 \times 10^5\ \text{V/m})(0{,}060\ \text{m}) = 6{,}8 \times 10^3\ \text{V}$.</p>
+                    <p>(b) O disco tem carga positiva e atrai o elétron ao longo do eixo, no sentido em que o potencial aumenta. A diferença de potencial é $\Delta V = V_0 - V = (1{,}13 \times 10^5\ \text{V/m})(0{,}040\ \text{m}) = 4{,}5 \times 10^3\ \text{V}$. Pela equação <a href="[01] - Potencial Elétrico e Superfícies Equipotenciais.html#movimento-e-energia">(4.1.5)</a>, como $q = -e$ e o elétron parte do repouso, obtemos</p>
+                    <p>$$ K_f = -(-e)\,\Delta V = 4{,}5 \times 10^3\ \text{eV} = 7{,}2 \times 10^{-16}\ \text{J}. $$</p>
+                    <p>Como o campo do disco não é uniforme, a força varia ao longo do percurso. Pela segunda lei, teríamos de integrar uma aceleração variável. Pelo método da energia, basta conhecer a diferença de potencial entre os pontos inicial e final.</p>
+                </div>
+
+                <p>Usamos o campo de uma partícula para obter o seu potencial. Depois, com a superposição, calculamos o potencial das outras distribuições sem precisar do campo total. No <a href="[03] - Cálculo do Campo a Partir do Potencial.html">próximo tópico</a>, veremos como obter o campo derivando o potencial. Com esse método, calcularemos o campo distante do dipolo em qualquer direção e o campo do disco no seu eixo.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>HALLIDAY, D.; RESNICK, R.; WALKER, J. <strong>Fundamentos de física</strong>: eletromagnetismo. Tradução de Ronaldo Sérgio de Biasi. 10. ed. Rio de Janeiro: LTC, 2016. v. 3. Módulos 24-3 a 24-5.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[03] - Cálculo do Campo a Partir do Potencial.html">4.3 Cálculo do Campo a Partir do Potencial</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Potencial Elétrico e Superfícies Equipotenciais.html" class="page-nav__btn page-nav__btn--prev" title="4.1 Potencial Elétrico e Superfícies Equipotenciais">
@@ -256,6 +470,15 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#potencial-de-cargas">Potencial de Cargas Pontuais, Dipolos e Distribuições Contínuas</a></li>
+                    <li><a href="#potencial-de-uma-particula">Potencial de uma partícula</a></li>
+                    <li><a href="#grupo-de-particulas">Potencial de um grupo de partículas</a></li>
+                    <li><a href="#potencial-do-dipolo">Potencial de um dipolo elétrico</a></li>
+                    <li><a href="#distribuicoes-continuas">Distribuições contínuas de carga</a>
+                        <ul>
+                            <li><a href="#barra">Barra uniformemente carregada</a></li>
+                            <li><a href="#disco">Disco uniformemente carregado</a></li>
+                        </ul>
+                    </li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
