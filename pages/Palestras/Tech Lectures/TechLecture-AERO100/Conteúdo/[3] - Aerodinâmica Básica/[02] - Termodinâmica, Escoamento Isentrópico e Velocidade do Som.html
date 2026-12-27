@@ -252,15 +252,278 @@
             <div class="prose">
 
                 <h1 id="isentropico-e-som">4.2 Termodinâmica, Escoamento Isentrópico e Velocidade do Som</h1>
-                <p class="lead">O que muda quando o ar se comprime: primeira lei, escoamento isentrópico, equação da energia e o número de Mach.</p>
+                <p class="lead">Como variam a temperatura, a pressão e a densidade quando o ar se comprime? Por que comparamos a velocidade do avião à do som?</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Encha um pneu de bicicleta com uma bomba manual e toque na base da bomba. Ela está quente. O
+                    atrito do êmbolo explica apenas parte desse aquecimento. Comprimir o ar depressa, sem dar
+                    tempo para que ele perca calor, aumenta sua temperatura. O mesmo ocorre quando o
+                    ar desacelera à frente de um avião em alta velocidade. Num Challenger a Mach 0,80, com temperatura externa de $-56{,}5$ °C, o ar
+                    levado ao repouso no nariz do avião se aquece quase 28 °C. Num Concorde a Mach 2, nas mesmas condições atmosféricas, a temperatura
+                    chegaria a cerca de 117 °C.</p>
+                <p>Em <a href="[01] - Continuidade, Euler e Bernoulli.html">4.1</a>, tratamos a densidade como
+                    constante e não precisamos considerar a temperatura. Perto de Mach 0,3, cerca de 100 m/s ao nível do mar, essa aproximação
+                    começa a perder precisão. Com quatro incógnitas, $p$, $\rho$, $T$ e $V$, as equações da continuidade e
+                    de Euler não bastam. Precisamos também da equação da energia.</p>
+                <p>Com base na primeira lei da termodinâmica, deduzimos como $p$, $\rho$ e $T$
+                    variam em conjunto quando não há troca de calor nem atrito. Em seguida, formulamos a equação da energia e calculamos a
+                    velocidade do som. Usamos o gás perfeito de
+                    <a href="../[1] - Ideias Fundamentais/[02] - Gás Perfeito, Unidades e Análise Dimensional.html#res-2-2-2">2.2</a>
+                    e a atmosfera padrão de
+                    <a href="../[2] - A Atmosfera/[02] - Atmosfera Padrão e Altitudes Pressão e Densidade.html">3.2</a>.</p>
+
+                <h2 id="primeira-lei">Primeira lei, entalpia e entropia</h2>
+                <p>Pense em um quilograma de ar. Suas moléculas se agitam, e a energia dessa agitação é a
+                    <strong>energia interna</strong>, $e$, em J/kg. No gás perfeito, ela depende só da temperatura. A energia interna pode variar
+                    por troca de calor ou por trabalho realizado pelo gás ou sobre ele.</p>
+                <p>Considere o trabalho de expansão de um gás num cilindro com êmbolo. Seja $v = 1/\rho$ o
+                    <strong>volume específico</strong>, o volume ocupado por um quilograma de gás. Quando o volume específico aumenta em
+                    $dv$ numa expansão contra a pressão $p$, o gás realiza um trabalho $p\,dv$ sobre a vizinhança e perde essa energia.
+                    Essa expressão vale quando não há atrito e a pressão do gás se mantém praticamente igual à pressão externa durante
+                    o movimento. Se o gás também recebe uma quantidade de calor $\delta q$ por quilograma, o balanço de energia expressa a
+                    <strong>primeira lei da termodinâmica</strong>:</p>
+                <p>$$ de = \delta q - p\,dv. \tag{4.2.1} $$</p>
+                <p>Usamos $\delta q$ em vez de $dq$ porque o calor é energia em
+                    trânsito. A quantidade de calor transferida depende do caminho percorrido entre os estados inicial e final.</p>
+                <p>Num escoamento, convém somar à energia interna o produto $pv$, que representa o trabalho por unidade de massa
+                    realizado pelas forças de pressão para que o gás atravesse uma seção.</p>
+                <div class="definition-box" id="def-4-2-1" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 4.2.1 (Entalpia e calores específicos).</strong> A entalpia
+                        (<em>enthalpy</em>) por quilograma é $h = e + pv$. Para um gás perfeito, na faixa de temperaturas em que os
+                        calores específicos podem ser tomados como constantes,</p>
+                    <p>$$ e = c_v T, \qquad h = c_p T, \qquad c_p - c_v = R, \tag{4.2.2} $$</p>
+                    <p>em que $c_v$ e $c_p$ são os calores específicos (<em>specific heats</em>) a volume e a pressão
+                        constantes, respectivamente. Cada um indica a quantidade de calor necessária para elevar em um kelvin a temperatura de um quilograma de gás nas respectivas
+                        condições. Adotamos $T = 0$ como referência para as duas energias, pois só as variações importam. A
+                        razão entre os calores específicos é $\gamma = c_p/c_v$.</p>
+                </div>
+                <p>Das duas primeiras igualdades obtemos a terceira, pois $h - e = pv = RT$. Para o ar, usamos os valores
+                    arredondados $c_v = 718$ J/(kg·K), $c_p = 1005$ J/(kg·K) e $\gamma = 1{,}4$. Aquecer o ar a
+                    pressão constante exige mais energia do que aquecê-lo a volume constante, pois o gás realiza trabalho ao se
+                    expandir. Em seções anteriores, $h$ indicava a altitude. Aqui, representa a
+                    entalpia.</p>
+                <p>Diferenciando $h = e + pv$, obtemos $dh = de + p\,dv + v\,dp$. Substituindo (4.2.1), escrevemos a primeira lei de
+                    forma equivalente:</p>
+                <p>$$ \delta q = dh - v\,dp. \tag{4.2.3} $$</p>
+                <p>Resta dar nome aos processos que nos interessam.</p>
+                <div class="definition-box" id="def-4-2-2" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 4.2.2 (Processo isentrópico).</strong> Um processo é
+                        <strong>adiabático</strong> se não há troca de calor e <strong>reversível</strong> se for possível
+                        restabelecer as condições iniciais do gás e da vizinhança sem deixar alterações. O atrito e as ondas de
+                        choque tornam um processo irreversível. Um processo adiabático e reversível é
+                        <strong>isentrópico</strong> (<em>isentropic</em>): nele, a entropia do gás não muda.</p>
+                </div>
+                <p>A <strong>entropia</strong>, $s$, é uma propriedade de estado do gás, assim como a temperatura. É
+                    medida em J/(kg·K). Num processo reversível, sua variação é $ds = \delta q/T$, que é zero se não
+                    há troca de calor. Num processo adiabático com atrito ou ondas de choque,
+                    a entropia aumenta.</p>
+                <p>Em grande parte do escoamento em torno de um avião, a entropia é quase constante ao longo de cada linha de
+                    corrente. O ar passa pela asa em centésimos de segundo e quase não troca calor com o ar ao redor. O
+                    efeito do atrito se concentra na camada limite e na esteira. Fora dessas regiões e na ausência de ondas de choque, o
+                    escoamento pode ser tratado como isentrópico.</p>
+
+                <h2 id="relacoes-isentropicas">Relações isentrópicas</h2>
+                <p>Num processo isentrópico, pressão, densidade e temperatura estão relacionadas. Conhecida a variação de uma delas,
+                    podemos calcular as variações das outras duas.</p>
+                <div class="definition-box" id="res-4-2-3">
+                    <p><strong>Resultado 4.2.3 (Relações isentrópicas).</strong> Entre dois estados de um gás
+                        perfeito, com calores específicos constantes, ligados por um processo isentrópico,</p>
+                    <p>$$ \frac{p_2}{p_1} = \left(\frac{\rho_2}{\rho_1}\right)^{\gamma} = \left(\frac{T_2}{T_1}\right)^{\gamma/(\gamma - 1)}. \tag{4.2.4} $$</p>
+                </div>
+                <p><em>De onde vem.</em> Fazemos $\delta q = 0$ nas duas formas da primeira lei. De (4.2.1),
+                    $c_v\,dT = -p\,dv$; de (4.2.3), $c_p\,dT = v\,dp$. Multiplicando a primeira por $\gamma = c_p/c_v$
+                    e comparando com a segunda,</p>
+                <p>$$ v\,dp = -\gamma\,p\,dv \quad\Longrightarrow\quad \frac{dp}{p} = -\gamma\,\frac{dv}{v}. $$</p>
+                <p>Integrando do estado 1 ao estado 2, obtemos $\ln(p_2/p_1) = -\gamma \ln(v_2/v_1) = \gamma \ln(\rho_2/\rho_1)$,
+                    pois $v = 1/\rho$. Aplicando a exponencial aos dois lados, obtemos a primeira igualdade. Para a segunda, usamos a equação de estado na forma
+                    $\rho_2/\rho_1 = (p_2/p_1)(T_1/T_2)$. Substituindo essa razão na primeira igualdade, obtemos</p>
+                <p>$$ \frac{p_2}{p_1} = \left(\frac{p_2}{p_1}\right)^{\gamma} \left(\frac{T_1}{T_2}\right)^{\gamma} \quad\Longrightarrow\quad \left(\frac{p_2}{p_1}\right)^{\gamma - 1} = \left(\frac{T_2}{T_1}\right)^{\gamma}, $$</p>
+                <p>e basta elevar os dois lados a $1/(\gamma - 1)$. $\blacksquare$</p>
+                <p>Para o ar, os expoentes são $\gamma = 1{,}4$ e $\gamma/(\gamma - 1) = 3{,}5$. Uma compressão isentrópica que
+                    dobra a pressão aumenta a temperatura absoluta em 22 %, porque $2^{1/3{,}5} = 1{,}22$. Esse é um modelo
+                    aproximado da compressão na bomba de bicicleta, em que há atrito e alguma perda de calor.</p>
+                <p>A relação $c_p\,dT = v\,dp = dp/\rho$, obtida nessa dedução, foi usada em
+                    <a href="../[2] - A Atmosfera/[03] - Meteorologia para o Voo.html#res-3-3-3">3.3</a> para calcular
+                    o resfriamento do ar que sobe.</p>
+
+                <h2 id="equacao-energia">Equação da energia</h2>
+                <p>A conservação da energia relaciona a velocidade às grandezas que aparecem nas relações isentrópicas.
+                    Quando o ar desacelera, a energia cinética diminui, a entalpia aumenta e o ar se aquece.</p>
+                <div class="definition-box" id="res-4-2-4">
+                    <p><strong>Resultado 4.2.4 (Equação da energia).</strong> Num escoamento permanente e adiabático,
+                        sem máquinas e com variação de altura desprezível, temos, ao longo de uma linha de corrente fora da camada limite,</p>
+                    <p>$$ \begin{aligned} h + \tfrac{1}{2}V^2 &= \text{constante}, \quad\text{ou seja,} \\ c_p T + \tfrac{1}{2}V^2 &= c_p T_0, \end{aligned} \tag{4.2.5} $$</p>
+                    <p>em que $T_0$ é a <strong>temperatura de estagnação</strong> (<em>stagnation temperature</em>),
+                        a que o ar teria se fosse levado ao repouso sem trocar calor.</p>
+                </div>
+                <p><em>Por que funciona.</em> Na ausência de atrito, a primeira lei com
+                    $\delta q = 0$ dá $dh = v\,dp = dp/\rho$. A equação de Euler, (4.1.4), dá $dp/\rho = -V\,dV$.
+                    Logo, $dh + V\,dV = 0$, e a soma $h + V^2/2$ não varia. O resultado também vale em certos processos irreversíveis.
+                    Numa onda de choque, por exemplo, parte da energia cinética se converte em energia interna de forma
+                    irreversível. Como nenhuma energia sai do ar, a soma é a mesma antes e depois da onda. A equação (4.2.5) continua válida,
+                    enquanto a equação de Bernoulli e as relações isentrópicas deixam de valer. Na camada limite, é preciso cuidado,
+                    porque o atrito transfere energia de uma linha de corrente para outra.</p>
+                <p>O aumento de temperatura do ar ao atingir o repouso é $T_0 - T = V^2/(2c_p)$. Para um 172R a
+                    60,2 m/s, o aumento é de $1{,}8$ °C. Para um jato a 236 m/s, é de $27{,}7$ °C. O aquecimento cresce com o quadrado
+                    da velocidade e é um dos fatores que limitam a escolha dos materiais dos aviões supersônicos.</p>
+
+                <h2 id="resumo">Resumo das equações</h2>
+                <p>Antes de iniciar os cálculos, identifique o regime de escoamento adequado ao
+                    problema.</p>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead><tr><th></th><th>Incompressível</th><th>Compressível isentrópico</th></tr></thead>
+                        <tbody>
+                            <tr><td>Quando usar</td><td>em geral, abaixo de Mach 0,3</td><td>acima disso, fora da camada limite e da esteira, sem ondas de choque</td></tr>
+                            <tr><td>Incógnitas</td><td>$p$ e $V$</td><td>$p$, $\rho$, $T$ e $V$</td></tr>
+                            <tr><td>Massa</td><td>$A_1 V_1 = A_2 V_2$</td><td>$\rho_1 A_1 V_1 = \rho_2 A_2 V_2$</td></tr>
+                            <tr><td>Quantidade de movimento</td><td>$p + \tfrac{1}{2}\rho V^2 = $ constante</td><td>$dp = -\rho V\,dV$</td></tr>
+                            <tr><td>Energia</td><td>dispensável</td><td>$c_p T + \tfrac{1}{2}V^2 = $ constante</td></tr>
+                            <tr><td>Processo</td><td>$\rho$ constante</td><td>relações isentrópicas (4.2.4)</td></tr>
+                            <tr><td>Estado</td><td>apenas para determinar $\rho$</td><td>$p = \rho R T$ em cada ponto</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>As equações de conservação da massa, da quantidade de movimento e da energia relacionam grandezas em pontos <em>diferentes</em> do escoamento. A
+                    equação de estado relaciona $p$, $\rho$ e $T$ num <em>mesmo</em> ponto. No escoamento isentrópico, a equação da
+                    energia e as relações (4.2.4) já implicam a equação de Euler, como vimos na dedução de (4.2.5). Assim,
+                    não é preciso aplicar a equação de Euler separadamente.</p>
+
+                <h2 id="velocidade-som">Velocidade do som e número de Mach</h2>
+                <p>O som é uma pequena perturbação de pressão que se propaga pelo ar. Em voo subsônico, as perturbações geradas pelo avião atingem o ar à
+                    frente da aeronave e fazem com que ele comece a se desviar. Se o avião voa mais rápido
+                    que o som, essas perturbações não o ultrapassam. Por isso, a velocidade do som serve de referência na
+                    aerodinâmica.</p>
+                <div class="definition-box" id="res-4-2-5">
+                    <p><strong>Resultado 4.2.5 (Velocidade do som).</strong> A velocidade do som num gás perfeito
+                        depende apenas da temperatura:</p>
+                    <p>$$ a = \sqrt{\gamma R T}. \tag{4.2.6} $$</p>
+                </div>
+                <p><em>De onde vem.</em> Uma onda sonora fraca se propaga com velocidade $a$ no ar em repouso, à pressão $p$
+                    e com densidade $\rho$. No referencial que acompanha a onda, ela está em repouso. O ar chega com
+                    velocidade $V = a$ e sai com velocidade um pouco diferente, $V + dV$, pressão $p + dp$ e densidade
+                    $\rho + d\rho$. A área da seção transversal do tubo de corrente é a mesma dos dois lados da onda. Pela equação da continuidade,</p>
+                <p>$$ \rho\, V = (\rho + d\rho)(V + dV). $$</p>
+                <p>Desprezando o produto $d\rho\,dV$, muito menor que os outros termos, obtemos $\rho\,dV = -V\,d\rho$.
+                    A equação de Euler dá $dp = -\rho V\,dV$. Substituindo $\rho\,dV$ e usando $V = a$, obtemos
+                    $dp = a^2\,d\rho$, isto é,</p>
+                <p>$$ a^2 = \frac{dp}{d\rho}. $$</p>
+                <p>Como a perturbação é pequena e rápida, não há tempo para troca de calor e o atrito é desprezível. A
+                    relação isentrópica entre $p$ e $\rho$ é, portanto, $p = C\rho^\gamma$, com $C$ constante.
+                    Derivando, $dp/d\rho = \gamma C \rho^{\gamma - 1} = \gamma p/\rho$. Como $p/\rho = RT$, resulta
+                    $a^2 = \gamma R T$. $\blacksquare$</p>
+                <p>Na atmosfera padrão, ao nível do mar, $a = \sqrt{1{,}4 \times 287{,}05 \times 288{,}15} = 340{,}3$ m/s. Entre 11
+                    km e 20 km, à temperatura de 216,65 K, $a = 295{,}1$ m/s. Nessas altitudes, a velocidade do som é menor
+                    porque o ar é mais frio. A pressão não aparece na expressão da velocidade do som. As moléculas do ar
+                    transmitem a perturbação por meio de colisões. A rapidez média com que se movem em todas as
+                    direções depende só da temperatura. A 288 K, essa rapidez é de 459 m/s, da mesma ordem de grandeza da velocidade do
+                    som.</p>
+                <p>O <strong>número de Mach</strong> foi definido em
+                    <a href="../[1] - Ideias Fundamentais/[02] - Gás Perfeito, Unidades e Análise Dimensional.html#def-2-2-3">2.2</a>.
+                    Num ponto qualquer do escoamento, usamos a velocidade e a temperatura <em>locais</em>: $M = V/a$.
+                    O escoamento é subsônico onde $M \lt 1$, sônico onde $M = 1$ e supersônico onde $M \gt 1$. Quando
+                    há regiões subsônicas e supersônicas em torno do mesmo avião, o regime é transônico. Isso
+                    costuma ocorrer para números de Mach de voo entre aproximadamente 0,8 e 1,2, dependendo da forma do avião. Acima de 5,
+                    o regime é hipersônico.</p>
+                <p>Podemos expressar a razão entre a temperatura de estagnação e a temperatura local em função do número de Mach.</p>
+                <div class="definition-box" id="res-4-2-6">
+                    <p><strong>Resultado 4.2.6 (Condições de estagnação).</strong> Num ponto do escoamento com número
+                        de Mach $M$,</p>
+                    <p>$$ \begin{aligned} \frac{T_0}{T} &= 1 + \frac{\gamma - 1}{2}\,M^2, \\ \frac{p_0}{p} &= \left(1 + \frac{\gamma - 1}{2}\,M^2\right)^{\gamma/(\gamma - 1)}, \end{aligned} \tag{4.2.7} $$</p>
+                    <p>em que $p_0$ é a pressão de estagnação, ou seja, a pressão que o ar teria se fosse levado ao repouso de forma
+                        isentrópica.</p>
+                </div>
+                <p><em>De onde vem.</em> Dividimos (4.2.5) por $c_p T$: $T_0/T = 1 + V^2/(2 c_p T)$. De
+                    $c_p - c_v = R$ e $c_v = c_p/\gamma$, obtemos $c_p = \gamma R/(\gamma - 1)$. Logo,</p>
+                <p>$$ \frac{V^2}{2 c_p T} = \frac{\gamma - 1}{2}\,\frac{V^2}{\gamma R T} = \frac{\gamma - 1}{2}\,M^2. $$</p>
+                <p>A segunda equação é a relação isentrópica (4.2.4) entre o ar em movimento e o ar parado.
+                    $\blacksquare$</p>
+                <p>Podemos agora justificar o uso de Mach 0,3 como limite aproximado para desprezar a compressibilidade. Por (4.2.4), a densidade de estagnação satisfaz
+                    $\rho_0/\rho = (1 + 0{,}2\,M^2)^{2{,}5}$ no ar. Com $M = 0{,}3$, a razão é $1{,}046$: mesmo que o
+                    ar pare completamente, a densidade aumenta menos de 5 %. Com $M = 0{,}8$, o aumento é de 35 %, e considerar a densidade
+                    constante leva a um erro considerável.</p>
 
                 <h2 id="na-pratica">Na prática</h2>
+                <p id="ex-4-2-7"><strong>Exemplo 4.2.7 (Um Challenger 605 a 41 000 ft).</strong> O jato voa a Mach
+                    0,80 na atmosfera padrão, a 41 000 ft, seu teto. Calcule a velocidade do jato e determine a temperatura e a pressão
+                    de estagnação no nariz. Qual seria o erro no cálculo da diferença de pressão pela equação de Bernoulli? O número de Mach é um dos
+                    valores de cruzeiro das tabelas do avião reproduzidas pela FAA. O teto foi obtido em material de
+                    divulgação.</p>
+                <p>Considerando a altitude como geopotencial, obtemos $41\,000 \times 0{,}3048 = 12\,497$ m. O avião está na camada
+                    isotérmica. A temperatura é $216{,}65$ K, e a pressão, pelo
+                    <a href="../[2] - A Atmosfera/[02] - Atmosfera Padrão e Altitudes Pressão e Densidade.html#res-3-2-2">Resultado
+                    3.2.2</a>, $17\,870$ Pa. Então</p>
+                <p>$$ a = \sqrt{1{,}4 \times 287{,}05 \times 216{,}65} = 295{,}1\ \text{m/s}, \qquad V = 0{,}80\,a = 236\ \text{m/s}. $$</p>
+                <p>Essa velocidade corresponde a 459 kt, ou 850 km/h. Como a temperatura é constante entre 11 km e 20 km, um dado número de Mach corresponde à mesma
+                    velocidade em toda essa faixa.</p>
+                <p>Por (4.2.7), a temperatura de estagnação no nariz é</p>
+                <p>$$ T_0 = 216{,}65\,(1 + 0{,}2 \times 0{,}80^2) = 216{,}65 \times 1{,}128 = 244{,}4\ \text{K}. $$</p>
+                <p>Essa temperatura equivale a $-28{,}8$ °C, enquanto a do ar externo é de $-56{,}5$ °C. A sonda de temperatura do avião desacelera o ar
+                    que entra nela e mede uma temperatura próxima à de estagnação. O computador de bordo usa o número de Mach para
+                    calcular a temperatura do ar externo. A pressão de estagnação é</p>
+                <p>$$ p_0 = 17\,870 \times 1{,}128^{3{,}5} = 17\,870 \times 1{,}5243 = 27\,240\ \text{Pa}, $$</p>
+                <p>$9370$ Pa acima da pressão estática do ar. Pela equação de Bernoulli, essa diferença seria $\tfrac{1}{2}\rho V^2$. Como $V = Ma$ e
+                    $a^2 = \gamma p/\rho$, essa pressão dinâmica é
+                    $\tfrac{1}{2}\gamma p M^2 = 0{,}7 \times 17\,870 \times 0{,}80^2 = 8010$ Pa, 15 % a menos. O
+                    velocímetro do avião compara a pressão de estagnação, captada pelo tubo de Pitot, com a pressão
+                    estática do ar. Se desconsiderasse a compressibilidade, o velocímetro interpretaria os 9370 Pa como
+                    $\tfrac{1}{2}\rho V^2$ e indicaria uma velocidade maior que a real. Veremos a correção em
+                    <a href="[03] - Pitot, Velocidades do Ar e Túneis de Vento.html">4.3</a>.</p>
 
                 <h2 id="exercicios">Exercícios Resolvidos</h2>
+                <p id="exr-4-2-1"><strong>Exercício 4.2.1.</strong> Um jato voa a 230 m/s, a 10 km de altitude, na atmosfera padrão,
+                    onde $p_\infty = 26\,436$ Pa e $T_\infty = 223{,}15$ K. Num ponto do extradorso, fora da camada
+                    limite, a pressão é 70 % de $p_\infty$. Supondo escoamento isentrópico, calcule nesse ponto (a) a
+                    temperatura e a densidade, (b) a velocidade e (c) o número de Mach. Compare o número de Mach local com o do avião.</p>
+                <p><em>Solução.</em> (a) Por (4.2.4),</p>
+                <p>$$ \begin{aligned} T &= 223{,}15 \times 0{,}70^{1/3{,}5} = 201{,}5\ \text{K}, \\ \rho &= \rho_\infty \times 0{,}70^{1/1{,}4} = 0{,}320\ \text{kg/m}^3, \end{aligned} $$</p>
+                <p>com $\rho_\infty = 26\,436/(287{,}05 \times 223{,}15) = 0{,}413$ kg/m³. O ar esfriou 22 °C ao se
+                    expandir.</p>
+                <p>(b) Aplicando a equação da energia entre a corrente livre e o ponto do extradorso, obtemos</p>
+                <p>$$ V = \sqrt{V_\infty^2 + 2c_p(T_\infty - T)} = \sqrt{230^2 + 2 \times 1005 \times 21{,}6} = 310\ \text{m/s}. $$</p>
+                <p>(c) A velocidade do som local é $\sqrt{1{,}4 \times 287{,}05 \times 201{,}5} = 284{,}6$ m/s, e
+                    $M = 310/284{,}6 = 1{,}09$. O avião voa a $M_\infty = 230/299{,}5 = 0{,}77$, mas há uma região
+                    supersônica sobre a asa. Esse fenômeno ajuda a entender o conceito de Mach crítico, apresentado em
+                    <a href="../[4] - Aerofólios e Asas/[03] - Compressibilidade, Mach Crítico e Arrasto de Onda.html">5.3</a>.</p>
+
+                <p id="exr-4-2-2"><strong>Exercício 4.2.2.</strong> (a) Um avião mantém uma velocidade de 236 m/s em relação ao ar. Qual
+                    é seu número de Mach ao nível do mar, a 8 km e a 12 km, na atmosfera padrão? (b) Num dia em que a temperatura a 12
+                    km é 10 °C mais alta que a padrão, qual seria a velocidade a Mach 0,80? O que o piloto ganha ou
+                    perde?</p>
+                <p><em>Solução.</em> (a) As temperaturas são 288,15 K, 236,15 K e 216,65 K, e as velocidades do som,
+                    $340{,}3$, $308{,}1$ e $295{,}1$ m/s. Os números de Mach são $0{,}69$, $0{,}77$ e $0{,}80$. À
+                    mesma velocidade de voo, quanto mais frio o ar, maior o número de Mach.</p>
+                <p>(b) Com $T = 226{,}65$ K, $a = 301{,}8$ m/s e $V = 0{,}80 \times 301{,}8 = 241$ m/s, 5 m/s a mais
+                    que na atmosfera padrão. A velocidade aumenta 2 %. À mesma pressão, porém, o ar mais quente é menos denso,
+                    o que tende a reduzir o empuxo disponível. Por isso, o avião pode não conseguir manter esse número de Mach.</p>
+
+                <p id="exr-4-2-3"><strong>Exercício 4.2.3.</strong> Um jato voa a 41 000 ft. A pressão na cabine é mantida igual à
+                    pressão da atmosfera padrão a 8000 ft, de 75 260 Pa. O ar externo, a 17 870 Pa e 216,65 K,
+                    é comprimido. (a) Se a compressão fosse isentrópica, qual seria a temperatura do ar ao atingir a pressão
+                    da cabine? (b) Em regime permanente, quanto trabalho por quilograma de ar o compressor precisa
+                    fornecer? Despreze as velocidades. (c) O ar precisa ser aquecido ou resfriado antes de entrar na
+                    cabine?</p>
+                <p><em>Solução.</em> (a) A razão de pressões é $75\,260/17\,870 = 4{,}21$, e
+                    $T = 216{,}65 \times 4{,}21^{1/3{,}5} = 326{,}7$ K, ou 53,6 °C. (b) O trabalho $w$ que o compressor
+                    fornece ao ar deve ser incluído no balanço de energia de (4.2.5). Assim, $h_1 + \tfrac{1}{2}V_1^2 + w = h_2 + \tfrac{1}{2}V_2^2$.
+                    Se desprezarmos as velocidades, todo o trabalho fornecido aumenta a entalpia do ar: $w = c_p\,\Delta T = 1005 \times (326{,}7 - 216{,}65) \approx 111$ kJ/kg. (c) O ar precisa ser resfriado. A temperatura externa
+                    é de $-56{,}5$ °C, mas a compressão isentrópica já aquece o ar a mais de 50 °C. Num compressor real, a
+                    temperatura é ainda maior por causa do atrito. Os sistemas da aeronave são apresentados em
+                    <a href="../[12] - Sistemas e Instrumentos/[01] - Sistemas da Aeronave.html">13.1</a>.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>ANDERSON JR., J. D. <em>Fundamentos de engenharia aeronáutica</em>: introdução ao voo. 7. ed.
+                        Porto Alegre: AMGH, 2015. Seções 4.5 a 4.9 (termodinâmica, escoamento isentrópico, equação da
+                        energia, resumo e velocidade do som).</li>
+                    <li>FEDERAL AVIATION ADMINISTRATION. <em>Pilot's Handbook of Aeronautical Knowledge</em>:
+                        FAA-H-8083-25B. Oklahoma City: FAA, 2016. Apêndice A (cruzeiro do Cessna 172R e do Challenger
+                        605).</li>
+                    <li>JETCRAFT. <em>Bombardier Challenger 605 overview (2006–2016)</em>. 2018. Disponível em:
+                        <a href="https://www.jetcraft.com/jetstream/2018/03/bombardier-challenger-605-overview-2006-2016/">jetcraft.com</a>.
+                        Acesso em: 27 dez. 2026. Teto de 41 000 ft (exemplo ilustrativo).</li>
+                </ol>
+                <p>Próximo tópico: <a href="[03] - Pitot, Velocidades do Ar e Túneis de Vento.html">4.3 Pitot,
+                    Velocidades do Ar e Túneis de Vento</a>.</p>
 
             </div>
         </main>
@@ -270,6 +533,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#isentropico-e-som">Termodinâmica, Escoamento Isentrópico e Velocidade do Som</a></li>
+                    <li><a href="#primeira-lei">Primeira lei, entalpia e entropia</a></li>
+                    <li><a href="#relacoes-isentropicas">Relações isentrópicas</a></li>
+                    <li><a href="#equacao-energia">Equação da energia</a></li>
+                    <li><a href="#resumo">Resumo das equações</a></li>
+                    <li><a href="#velocidade-som">Velocidade do som e número de Mach</a></li>
                     <li><a href="#na-pratica">Na prática</a></li>
                     <li><a href="#exercicios">Exercícios Resolvidos</a></li>
                     <li><a href="#referencias">Referências</a></li>
