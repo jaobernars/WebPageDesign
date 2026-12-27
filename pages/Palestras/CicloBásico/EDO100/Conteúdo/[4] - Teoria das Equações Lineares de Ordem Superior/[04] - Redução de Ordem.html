@@ -231,8 +231,8 @@
                 <h1 id="reducao-de-ordem">5.4 Redução de Ordem</h1>
                 <p class="lead">Como achar uma segunda solução de uma equação linear de segunda ordem a partir de uma solução conhecida.</p>
 
-                <p>Como vimos em <a href="[03] - Soluções de Equações Lineares.html#conjunto-fundamental">5.3</a>, duas soluções linearmente independentes de uma equação linear homogênea de segunda ordem determinam a solução geral. Às vezes é fácil achar uma delas por tentativa ou por inspeção, mas é difícil encontrar a outra. Neste tópico, usamos a primeira solução para calcular a segunda.</p>
-                <p>A ideia é procurar uma solução da forma $y = u(x)\,y_1(x)$, em que $y_1$ é conhecida e $u$ é uma nova incógnita. Se $u$ for constante, a função obtida será só um múltiplo de $y_1$. Precisamos, portanto, de uma função $u$ não constante. Veremos que ela satisfaz uma equação em que só aparecem $u'$ e $u''$. O método se chama redução de ordem porque a substituição $w = u'$ transforma essa equação em uma de primeira ordem, como em <a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[03] - Substituições.html#segunda-ordem">3.3</a>.</p>
+                <p>Como vimos em <a href="[03] - Soluções de Equações Lineares.html#conjunto-fundamental">5.3</a>, duas soluções linearmente independentes de uma equação linear homogênea de segunda ordem determinam a solução geral. Às vezes é fácil achar uma delas por tentativa ou por inspeção, mas é difícil encontrar a outra. A redução de ordem permite calcular a segunda solução a partir da primeira.</p>
+                <p>A ideia é procurar uma solução da forma $y = u(x)\,y_1(x)$, em que $y_1$ é conhecida e $u$ é uma nova incógnita. Se $u$ for constante, a função obtida será só um múltiplo de $y_1$. Precisamos, portanto, de uma função $u$ não constante. Essa função satisfaz uma equação em que só aparecem as derivadas $u'$ e $u''$. O método se chama redução de ordem porque a substituição $w = u'$ transforma essa equação em uma de primeira ordem, como em <a href="../[2] - Equações Lineares de Primeira Ordem e Substituições/[03] - Substituições.html#segunda-ordem">3.3</a>.</p>
 
                 <h2 id="a-ideia">A ideia num exemplo</h2>
                 <div class="definition-box exemplo" id="ex-5-4-1">
@@ -241,17 +241,17 @@
                     <p>$$ \begin{aligned} y' &= (u' + 3u)\,e^{3x}, \\ y'' &= (u'' + 6u' + 9u)\,e^{3x}. \end{aligned} $$</p>
                     <p>Substituindo na equação e colocando $e^{3x}$ em evidência, obtemos</p>
                     <p>$$ \begin{aligned} & \bigl[(u'' + 6u' + 9u) - 6(u' + 3u) + 9u\bigr]\,e^{3x} \\ &\quad = u''e^{3x} = 0. \end{aligned} $$</p>
-                    <p>Os termos com $u$ e com $u'$ se cancelam, e resta $u'' = 0$. Logo $u = c_1 + c_2x$ e</p>
+                    <p>Os termos com $u$ e $u'$ se cancelam, e resta $u'' = 0$. Integrando duas vezes, obtemos $u = c_1 + c_2x$ e</p>
                     <p>$$ y = c_1e^{3x} + c_2x\,e^{3x}. $$</p>
                     <p>Com $c_1 = 0$ e $c_2 = 1$, encontramos a segunda solução, $y_2 = x\,e^{3x}$. Como o quociente $\dfrac{y_2}{y_1} = x$ não é constante, as duas soluções são linearmente independentes.</p>
                 </div>
-                <p>O cancelamento dos termos com $u$ não é coincidência. Se $u$ fosse constante, $u\,y_1$ já seria solução. Por isso, a equação para $u$ não pode ter um termo em $u$ sem derivada. Já os termos com $u'$ nem sempre se cancelam.</p>
+                <p>Como $u\,y_1$ é solução para qualquer constante $u$, o coeficiente de $u$ na equação resultante deve ser zero. Já os termos com $u'$ nem sempre se cancelam.</p>
 
                 <h2 id="formula">A fórmula para a segunda solução</h2>
                 <p>Vamos repetir o cálculo para a equação linear homogênea de segunda ordem na forma padrão</p>
                 <p>$$ y'' + P(x)\,y' + Q(x)\,y = 0. \tag{5.4.1} $$</p>
                 <div class="definition-box teorema" id="teo-5-4-2">
-                    <p><strong>Teorema 5.4.2 (Redução de ordem).</strong> Sejam $P$ e $Q$ contínuas num intervalo $I$ e $y_1$ uma solução de (5.4.1) com $y_1(x) \ne 0$ para todo $x \in I$. Então</p>
+                    <p><strong>Teorema 5.4.2 (Redução de ordem).</strong> Sejam $P$ e $Q$ funções contínuas num intervalo $I$. Seja $y_1$ uma solução de (5.4.1) tal que $y_1(x) \ne 0$ para todo $x \in I$. Então</p>
                     <p>$$ y_2(x) = y_1(x)\int \frac{e^{-\int P(x)\,dx}}{y_1(x)^2}\,dx \tag{5.4.2} $$</p>
                     <p>também é solução em $I$, e $\{y_1, y_2\}$ é um conjunto fundamental de soluções. Cada integral indica uma primitiva fixa.</p>
                 </div>
@@ -266,11 +266,11 @@
                 <p>Portanto, $y_1^2\,e^{\int P\,dx}\,w = c$ para alguma constante $c$, e</p>
                 <p>$$ u' = w = c\,\frac{e^{-\int P\,dx}}{y_1^2}. \tag{5.4.3} $$</p>
                 <p>Para obter uma função $u$ não constante, tomamos $c = 1$ em (5.4.3) e escolhemos uma primitiva do lado direito. Assim, $y_2 = u\,y_1$ é a função dada por (5.4.2).</p>
-                <p>Falta verificar a independência. Como $y_2 = u\,y_1$,</p>
+                <p>Para verificar a independência linear, calculamos o wronskiano. Como $y_2 = u\,y_1$, temos</p>
                 <p>$$ \begin{aligned} W(y_1, y_2) &= y_1\,(u'y_1 + u\,y_1') - y_1'\,(u\,y_1) \\ &= u'y_1^2 = e^{-\int P\,dx}. \end{aligned} $$</p>
                 <p>A exponencial nunca se anula. Pelo <a href="[02] - Dependência Linear e o Wronskiano.html#teo-5-2-5">Teorema 5.2.5</a>, $y_1$ e $y_2$ são LI. $\blacksquare$</p>
                 <p>Se escolhermos outro valor não nulo de $c$ em (5.4.3), multiplicamos $y_2$ por uma constante não nula. Se somarmos uma constante a $u$, acrescentamos a $y_2$ um múltiplo de $y_1$. Nos dois casos, a solução geral $y = c_1y_1 + c_2y_2$ é a mesma.</p>
-                <p>A fórmula exige a forma padrão. Antes de identificar $P$, devemos dividir a equação pelo coeficiente de $y''$.</p>
+                <p>Antes de identificar $P$, escrevemos a equação na forma padrão, dividindo-a pelo coeficiente de $y''$.</p>
                 <div class="definition-box exemplo" id="ex-5-4-3">
                     <p><strong>Exemplo 5.4.3 (Um logaritmo na segunda solução).</strong> Verifique que $y_1 = x^{-2}$ é solução de $x^2y'' + 5xy' + 4y = 0$ em $(0, \infty)$ e ache a solução geral.</p>
                     <p><em>Solução.</em> Como $y_1' = -2x^{-3}$ e $y_1'' = 6x^{-4}$, temos</p>
@@ -282,21 +282,21 @@
                     <p>A solução geral em $(0, \infty)$ é</p>
                     <p>$$ y = \frac{c_1 + c_2\ln x}{x^2}. $$</p>
                 </div>
-                <p>Nos Exemplos 5.4.1 e 5.4.3, a segunda solução é a primeira multiplicada por $x$ ou por $\ln x$. O primeiro caso reaparece nas equações com coeficientes constantes (<a href="../[5] - Equações Lineares com Coeficientes Constantes/[01] - Equações Homogêneas com Coeficientes Constantes.html">6.1</a>), e o segundo, nas equações de Cauchy-Euler (<a href="../[7] - Equação de Cauchy-Euler e Séries de Potências/[01] - A Equação de Cauchy-Euler.html">8.1</a>).</p>
+                <p>Nos Exemplos 5.4.1 e 5.4.3, obtemos a segunda solução multiplicando a primeira por $x$ e por $\ln x$, respectivamente. O primeiro caso reaparece nas equações com coeficientes constantes (<a href="../[5] - Equações Lineares com Coeficientes Constantes/[01] - Equações Homogêneas com Coeficientes Constantes.html">6.1</a>), e o segundo, nas equações de Cauchy-Euler (<a href="../[7] - Equação de Cauchy-Euler e Séries de Potências/[01] - A Equação de Cauchy-Euler.html">8.1</a>).</p>
                 <div class="definition-box exemplo" id="ex-5-4-4">
                     <p><strong>Exemplo 5.4.4 (A equação de Legendre com $n = 1$).</strong> A função $y_1 = x$ é solução de $(1 - x^2)\,y'' - 2xy' + 2y = 0$. Ache uma segunda solução em $(0, 1)$.</p>
                     <p><em>Solução.</em> No intervalo $(0, 1)$, tanto $1 - x^2$ quanto $y_1$ são diferentes de zero. Na forma padrão, $P(x) = -\dfrac{2x}{1 - x^2}$. Então $\displaystyle\int P\,dx = \ln(1 - x^2)$ e</p>
                     <p>$$ e^{-\int P\,dx} = \frac{1}{1 - x^2}. $$</p>
-                    <p>Usamos frações parciais para calcular a integral de (5.4.2):</p>
+                    <p>Para calcular a integral de (5.4.2), decompomos o integrando em frações parciais:</p>
                     <p>$$ \frac{1}{x^2(1 - x^2)} = \frac{1}{x^2} + \frac12\left(\frac{1}{1 + x} + \frac{1}{1 - x}\right). $$</p>
                     <p>Integrando e multiplicando por $x$, obtemos</p>
                     <p>$$ y_2 = x\left(-\frac1x + \frac12\ln\frac{1 + x}{1 - x}\right) = \frac{x}{2}\ln\frac{1 + x}{1 - x} - 1. $$</p>
                     <p>Como o teorema exige $y_1 \ne 0$, excluímos $x = 0$ ao aplicar a fórmula. A expressão final, porém, está definida em $(-1, 1)$. A substituição direta mostra que ela satisfaz a equação em todo esse intervalo, inclusive em $x = 0$.</p>
                 </div>
-                <p>A solução $y_1 = x$ é um polinômio, enquanto $y_2$ tende a $+\infty$ quando $x$ se aproxima de $1$ ou de $-1$. Essa diferença será importante no estudo da equação de Legendre em <a href="../[8] - Pontos Singulares e Funções Especiais/[04] - A Equação de Legendre.html">9.4</a>. Em <a href="../[8] - Pontos Singulares e Funções Especiais/[02] - Os Casos do Método de Frobenius.html">9.2</a>, a redução de ordem também explicará por que aparecem logaritmos em certas soluções por séries.</p>
+                <p>A solução $y_1 = x$ é um polinômio, enquanto $y_2$ tende a $+\infty$ quando $x$ se aproxima de $1$ ou de $-1$. Essa diferença será importante no estudo da equação de Legendre em <a href="../[8] - Pontos Singulares e Funções Especiais/[04] - A Equação de Legendre.html">9.4</a>. Em <a href="../[8] - Pontos Singulares e Funções Especiais/[02] - Os Casos do Método de Frobenius.html">9.2</a>, a redução de ordem também explicará por que aparecem logaritmos em certas soluções em série.</p>
 
                 <h2 id="equacao-nao-homogenea">Equações não homogêneas</h2>
-                <p>A mesma substituição se aplica à equação $y'' + Py' + Qy = f(x)$ num intervalo em que $P$, $Q$ e $f$ são contínuas e a solução $y_1$ da homogênea associada não se anula. Os termos com $u$ sem derivada se cancelam, e obtemos a equação linear de primeira ordem em $w = u'$</p>
+                <p>A mesma substituição se aplica à equação $y'' + Py' + Qy = f(x)$ num intervalo em que $P$, $Q$ e $f$ são contínuas e a solução $y_1$ da equação homogênea associada não se anula. Os termos com $u$ sem derivada se cancelam. Fazendo $w = u'$, obtemos a equação linear de primeira ordem</p>
                 <p>$$ y_1w' + (2y_1' + Py_1)\,w = f(x). \tag{5.4.4} $$</p>
                 <p>Depois de resolver essa equação, integramos $w$ para encontrar $u$. Em $y = u\,y_1$, identificamos a função complementar e uma solução particular.</p>
                 <div class="definition-box exemplo" id="ex-5-4-5">
