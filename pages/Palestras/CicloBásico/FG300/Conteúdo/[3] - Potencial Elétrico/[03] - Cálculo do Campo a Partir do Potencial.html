@@ -236,9 +236,246 @@
                 <h1 id="campo-a-partir-do-potencial">4.3 Cálculo do Campo a Partir do Potencial</h1>
                 <p class="lead">O campo elétrico como menos o gradiente do potencial: das equipotenciais de volta ao campo.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No <a href="[01] - Potencial Elétrico e Superfícies Equipotenciais.html#potencial-a-partir-do-campo">tópico 4.1</a>, calculamos a diferença de potencial entre dois pontos integrando o campo ao longo de um caminho. Agora fazemos a conta inversa: se conhecemos o potencial numa região, obtemos o campo por derivação. Isso é útil porque o potencial de um conjunto de cargas é uma soma de escalares, como vimos no <a href="[02] - Potencial de Cargas Pontuais, Dipolos e Distribuições Contínuas.html">tópico 4.2</a>. Em muitos casos, é mais simples somar os potenciais e derivar o resultado do que somar os campos como vetores.</p>
+                <p>Em todo o tópico, o campo é eletrostático, isto é, criado por cargas em repouso. Vamos usar derivadas parciais, derivadas direcionais e o gradiente, assuntos de <a href="../../../CALC200/Conteúdo/[10] - Gradiente e Derivada Direcional/[03] - Derivada Direcional.html">Cálculo II</a>.</p>
+
+                <h2 id="componente-do-campo">A componente do campo numa direção</h2>
+                <p>Seja $\hat s$ um versor com uma direção qualquer. Por um ponto $P$, traçamos a reta paralela a $\hat s$. Nessa reta, usamos uma coordenada $s$, com $s = 0$ em $P$ e valores crescentes no sentido de $\hat s$. Se $\theta$ é o ângulo entre $\vec E$ e $\hat s$, a componente do campo nessa direção é $E_s = \vec E \cdot \hat s = E\cos\theta$.</p>
+
+                <div class="definition-box teorema" id="teo-4-3-1">
+                    <p><strong>Teorema 4.3.1 (Componente do campo a partir do potencial).</strong> Se um campo eletrostático é contínuo numa vizinhança do ponto $P$, a sua componente em $P$ na direção de $\hat s$ é igual à derivada do potencial em relação à coordenada $s$, com o sinal trocado:</p>
+                    <p>$$ E_s = -\frac{\partial V}{\partial s}. \tag{4.3.1} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Consideramos um ponto da reta próximo de $P$, de coordenada $s$. Em <a href="[01] - Potencial Elétrico e Superfícies Equipotenciais.html#teo-4-1-9">(4.1.7)</a>, usamos como caminho o segmento de $P$ até esse ponto. Nele, $d\vec s = \hat s\,ds'$ e $\vec E \cdot d\vec s = E_s(s')\,ds'$. Então</p>
+                <p>$$ V(s) - V(0) = -\int_0^s E_s(s')\,ds'. $$</p>
+                <p>Como $E_s$ é contínua, o teorema fundamental do cálculo garante que a integral tem derivada em $s = 0$, igual a $E_s(0)$. Portanto, a derivada de $V$ em $P$ é $-E_s(0)$. Escrevemos essa derivada com o símbolo $\partial$ porque o potencial depende das três coordenadas do ponto, e aqui só variamos a posição ao longo da reta. $\blacksquare$</p>
+
+                <p>O sinal negativo indica que o potencial diminui no sentido em que a componente do campo é positiva. A derivada do potencial em relação à distância tem a unidade do campo elétrico, o volt por metro.</p>
+                <p>Dois casos particulares recuperam o que já sabemos sobre as equipotenciais. Se $\hat s$ é tangente a uma superfície equipotencial, a taxa de variação de $V$ é zero, e o campo não tem componente nessa direção. Se $\hat s$ tem a direção e o sentido de $\vec E$, então $\theta = 0$ e $E_s$ atinge o seu maior valor, $E$. É nesse sentido que o potencial diminui mais depressa.</p>
+                <p>A hipótese de continuidade exclui as posições das cargas pontuais, em que o campo não está definido, e os pontos de uma superfície com densidade de carga $\sigma \ne 0$. Quando atravessamos essa superfície, a componente normal do campo sofre uma variação igual a $\sigma/\varepsilon_0$, com o sentido da travessia tomado como positivo. Nesses pontos, a derivada de $V$ na direção normal tem valores diferentes dos dois lados.</p>
+
+                <h2 id="gradiente">O campo como menos o gradiente do potencial</h2>
+                <p>Se conhecemos o potencial em função das coordenadas, $V(x, y, z)$, basta aplicar o Teorema 4.3.1 às direções dos três eixos.</p>
+
+                <div class="definition-box teorema" id="cor-4-3-2">
+                    <p><strong>Corolário 4.3.2 (Campo e gradiente do potencial).</strong> Nas condições do Teorema 4.3.1, as componentes do campo são</p>
+                    <p>$$ E_x = -\frac{\partial V}{\partial x}, \qquad E_y = -\frac{\partial V}{\partial y}, \qquad E_z = -\frac{\partial V}{\partial z}. \tag{4.3.2} $$</p>
+                    <p>Em notação vetorial,</p>
+                    <p>$$ \vec E = -\left(\frac{\partial V}{\partial x}\,\hat\imath + \frac{\partial V}{\partial y}\,\hat\jmath + \frac{\partial V}{\partial z}\,\hat k\right) = -\nabla V. \tag{4.3.3} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Fazemos $\hat s = \hat\imath$ em (4.3.1). A variação de $s$ é igual à de $x$, com $y$ e $z$ constantes, e obtemos $E_x = -\partial V/\partial x$. Com $\hat s = \hat\jmath$ e $\hat s = \hat k$, obtemos as outras duas componentes. $\blacksquare$</p>
+
+                <p>Em cada ponto em que não é nulo, o gradiente $\nabla V$ aponta para onde o potencial aumenta mais depressa e é <a href="../../../CALC200/Conteúdo/[10] - Gradiente e Derivada Direcional/[02] - Gradiente e Superfícies de Nível.html">perpendicular à superfície de nível</a> que passa pelo ponto. As superfícies de nível de $V$ são as equipotenciais. O campo tem a mesma direção do gradiente e o sentido oposto ao dele, de acordo com o <a href="[01] - Potencial Elétrico e Superfícies Equipotenciais.html#teo-4-1-8">Teorema 4.1.8</a>. O módulo do campo é a maior taxa de variação do potencial com a distância naquele ponto.</p>
+                <p>O campo depende de como $V$ varia nas proximidades do ponto, e não do valor de $V$ ali. Se somarmos uma constante ao potencial, o que equivale a mudar a referência do potencial, o campo não se altera. Por isso, um ponto pode ter $V = 0$ e campo diferente de zero, ou campo nulo e $V \ne 0$.</p>
+
+                <div class="definition-box exemplo" id="ex-4-3-3">
+                    <p><strong>Exemplo 4.3.3 (Campo de um potencial dado).</strong> Numa região sem cargas pontuais, o potencial é $V(x, y, z) = 3{,}0\,x^2 y - 2{,}0\,y z^3$, com $V$ em volts e as coordenadas em metros. (a) Determine o campo no ponto $P = (1{,}0;\ 2{,}0;\ {-1{,}0})\ \text{m}$. (b) Em $P$, em que direção e sentido o potencial aumenta mais depressa, e a que taxa?</p>
+                    <p><em>Solução.</em> (a) Ao derivar em relação a uma coordenada, mantemos as outras duas constantes:</p>
+                    <p>$$ \begin{aligned} E_x &= -\frac{\partial V}{\partial x} = -6{,}0\,xy, \\[4pt] E_y &= -\frac{\partial V}{\partial y} = -3{,}0\,x^2 + 2{,}0\,z^3, \\[4pt] E_z &= -\frac{\partial V}{\partial z} = 6{,}0\,yz^2, \end{aligned} $$</p>
+                    <p>com as componentes em V/m. Em $P$, $xy = 2{,}0$, $x^2 = 1{,}0$, $z^3 = -1{,}0$ e $yz^2 = 2{,}0$. Logo,</p>
+                    <p>$$ \begin{aligned} E_x &= -6{,}0\,(2{,}0)\ \text{V/m} = -12\ \text{V/m}, \\ E_y &= \left[-3{,}0\,(1{,}0) + 2{,}0\,(-1{,}0)\right]\ \text{V/m} = -5{,}0\ \text{V/m}, \\ E_z &= 6{,}0\,(2{,}0)\ \text{V/m} = +12\ \text{V/m}. \end{aligned} $$</p>
+                    <p>O campo é $\vec E = (-12\,\hat\imath - 5{,}0\,\hat\jmath + 12\,\hat k)\ \text{V/m}$.</p>
+                    <p>(b) O potencial aumenta mais depressa no sentido oposto ao do campo, e a taxa é o módulo do campo:</p>
+                    <p>$$ E = \sqrt{(-12)^2 + (-5{,}0)^2 + (12)^2}\ \text{V/m} = 18\ \text{V/m}. $$</p>
+                    <p>O versor nesse sentido é $-\vec E/E = 0{,}68\,\hat\imath + 0{,}28\,\hat\jmath - 0{,}68\,\hat k$.</p>
+                    <p>O potencial em $P$ é $V = (6{,}0 + 4{,}0)\ \text{V} = 10\ \text{V}$, mas não precisamos desse valor para calcular o campo.</p>
+                </div>
+
+                <h2 id="campo-uniforme">Campo uniforme e gráficos do potencial</h2>
+                <p>Se o campo é uniforme, $E_s$ é constante ao longo de qualquer reta, e a derivada em (4.3.1) é igual à razão entre variações finitas:</p>
+                <p>$$ E_s = -\frac{\Delta V}{\Delta s}. \tag{4.3.4} $$</p>
+                <p>Se o campo não é nulo, as equipotenciais são planos perpendiculares a ele. Se $\Delta s$ é a distância entre dois desses planos, medida perpendicularmente a eles, o módulo do campo é $E = |\Delta V|/\Delta s$.</p>
+
+                <div class="definition-box exemplo" id="ex-4-3-4">
+                    <p><strong>Exemplo 4.3.4 (Equipotenciais igualmente espaçadas).</strong> Numa região de campo uniforme, as equipotenciais são planos perpendiculares ao eixo $x$. Eles são traçados de $10$ em $10$ volts, e a distância entre dois planos consecutivos é de $2{,}0\ \text{cm}$. O potencial aumenta no sentido de $+x$. (a) Determine o módulo, a direção e o sentido do campo. (b) Calcule a componente do campo numa direção $\hat s$ que faz $60°$ com $+x$. Quanto varia o potencial num deslocamento de $4{,}0\ \text{cm}$ no sentido de $\hat s$?</p>
+                    <p><em>Solução.</em> (a) O campo é perpendicular às equipotenciais e, portanto, paralelo ao eixo $x$. Para um deslocamento $\Delta x = 2{,}0\ \text{cm}$, temos $\Delta V = +10\ \text{V}$. Então</p>
+                    <p>$$ E_x = -\frac{\Delta V}{\Delta x} = -\frac{10\ \text{V}}{0{,}020\ \text{m}} = -5{,}0 \times 10^2\ \text{V/m}. $$</p>
+                    <p>O módulo do campo é $5{,}0 \times 10^2\ \text{V/m}$, e o sentido é o de $-x$, em que o potencial diminui.</p>
+                    <p>(b) A componente do campo na direção de $\hat s$ é</p>
+                    <p>$$ E_s = E_x\cos 60° = (-5{,}0 \times 10^2\ \text{V/m})(0{,}50) = -2{,}5 \times 10^2\ \text{V/m}. $$</p>
+                    <p>Por (4.3.4), a variação do potencial é</p>
+                    <p>$$ \Delta V = -E_s\,\Delta s = (2{,}5 \times 10^2\ \text{V/m})(0{,}040\ \text{m}) = +10\ \text{V}. $$</p>
+                    <p>Podemos conferir esse valor sem usar o campo. Um deslocamento de $4{,}0\ \text{cm}$ a $60°$ do eixo $x$ corresponde a um avanço de $(4{,}0\ \text{cm})\cos 60° = 2{,}0\ \text{cm}$ no sentido de $+x$. Essa é a distância entre dois planos consecutivos, e o potencial aumenta $10\ \text{V}$.</p>
+                </div>
+
+                <p>Quando o potencial depende apenas de $x$, as componentes $E_y$ e $E_z$ são nulas e $E_x = -dV/dx$. No gráfico de $V$ em função de $x$, a componente $E_x$ em cada ponto é a inclinação da curva com o sinal trocado.</p>
+
+                <div class="definition-box exemplo" id="ex-4-3-5">
+                    <p><strong>Exemplo 4.3.5 (Do gráfico de $V$ ao gráfico de $E_x$).</strong> Numa região, o potencial só depende de $x$. Ele aumenta linearmente de $20\ \text{V}$, em $x = 0$, a $60\ \text{V}$, em $x = 2{,}0\ \text{m}$. Permanece constante até $x = 3{,}0\ \text{m}$ e diminui linearmente até $-20\ \text{V}$, em $x = 5{,}0\ \text{m}$. (a) Determine $E_x$ em cada trecho. (b) Um elétron é solto em $x = 1{,}0\ \text{m}$. Qual é a força elétrica sobre ele?</p>
+                    <p><em>Solução.</em> (a) Em cada trecho, a inclinação é constante. Usamos os valores nas extremidades:</p>
+                    <p>$$ \begin{aligned} 0 \lt x \lt 2{,}0\ \text{m}: \quad E_x &= -\frac{(60 - 20)\ \text{V}}{2{,}0\ \text{m}} = -20\ \text{V/m}; \\ 2{,}0\ \text{m} \lt x \lt 3{,}0\ \text{m}: \quad E_x &= 0; \\ 3{,}0\ \text{m} \lt x \lt 5{,}0\ \text{m}: \quad E_x &= -\frac{(-20 - 60)\ \text{V}}{2{,}0\ \text{m}} = +40\ \text{V/m}. \end{aligned} $$</p>
+                    <p>A Figura 4.3.1 mostra os dois gráficos. No trecho central, o potencial é de $60\ \text{V}$ e o campo é nulo. Em $x = 4{,}5\ \text{m}$, o potencial é zero e o campo vale $40\ \text{V/m}$.</p>
+                    <p>Para conferir, integramos o campo em toda a região. Cada trecho contribui com o produto de $E_x$ pelo comprimento:</p>
+                    <p>$$ \begin{aligned} V(5{,}0\ \text{m}) - V(0) &= -\left[(-20)(2{,}0) + 0 + (40)(2{,}0)\right]\ \text{V} \\ &= -40\ \text{V}, \end{aligned} $$</p>
+                    <p>igual a $(-20\ \text{V}) - (20\ \text{V})$.</p>
+                    <p>(b) Em $x = 1{,}0\ \text{m}$, $E_x = -20\ \text{V/m}$, e a componente da força sobre o elétron é</p>
+                    <p>$$ \begin{aligned} F_x &= -eE_x = -(1{,}602 \times 10^{-19}\ \text{C})(-20\ \text{V/m}) \\ &= +3{,}2 \times 10^{-18}\ \text{N}. \end{aligned} $$</p>
+                    <p>O elétron é acelerado no sentido de $+x$, em que o potencial aumenta.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-4-3-1">
+                    <svg viewBox="0 0 640 430" role="img" aria-label="Dois gráficos com o mesmo eixo x, de 0 a 5 metros. No de cima, o potencial sobe em linha reta de 20 a 60 volts até 2 metros, é constante até 3 metros e desce em linha reta até menos 20 volts em 5 metros. No de baixo, o campo vale menos 20 volts por metro no primeiro trecho, zero no segundo e mais 40 volts por metro no terceiro">
+<defs><marker id="seta-4-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="280" y1="44.5" x2="280" y2="401.2" class="fig-guide"/>
+<line x1="375" y1="44.5" x2="375" y2="401.2" class="fig-guide"/>
+<line x1="565" y1="44.5" x2="565" y2="401.2" class="fig-guide"/>
+<line x1="90" y1="160" x2="610" y2="160" class="fig-axis" marker-end="url(#seta-4-3-1)"/>
+<line x1="90" y1="212.5" x2="90" y2="20" class="fig-axis" marker-end="url(#seta-4-3-1)"/>
+<line x1="90" y1="350" x2="610" y2="350" class="fig-axis" marker-end="url(#seta-4-3-1)"/>
+<line x1="90" y1="404.4" x2="90" y2="260.4" class="fig-axis" marker-end="url(#seta-4-3-1)"/>
+<line x1="85" y1="195" x2="90" y2="195" class="fig-axis"/>
+<text x="80" y="199" text-anchor="end" class="fig-label fig-small">−20</text>
+<line x1="85" y1="125" x2="90" y2="125" class="fig-axis"/>
+<text x="80" y="129" text-anchor="end" class="fig-label fig-small">20</text>
+<line x1="85" y1="90" x2="90" y2="90" class="fig-axis"/>
+<text x="80" y="94" text-anchor="end" class="fig-label fig-small">40</text>
+<line x1="85" y1="55" x2="90" y2="55" class="fig-axis"/>
+<text x="80" y="59" text-anchor="end" class="fig-label fig-small">60</text>
+<line x1="85" y1="382" x2="90" y2="382" class="fig-axis"/>
+<text x="80" y="386" text-anchor="end" class="fig-label fig-small">−20</text>
+<line x1="85" y1="318" x2="90" y2="318" class="fig-axis"/>
+<text x="80" y="322" text-anchor="end" class="fig-label fig-small">20</text>
+<line x1="85" y1="286" x2="90" y2="286" class="fig-axis"/>
+<text x="80" y="290" text-anchor="end" class="fig-label fig-small">40</text>
+<text x="80" y="164" text-anchor="end" class="fig-label fig-small">0</text>
+<line x1="185" y1="160" x2="185" y2="165" class="fig-axis"/>
+<text x="179" y="178" text-anchor="end" class="fig-label fig-small">1</text>
+<line x1="280" y1="160" x2="280" y2="165" class="fig-axis"/>
+<text x="274" y="178" text-anchor="end" class="fig-label fig-small">2</text>
+<line x1="375" y1="160" x2="375" y2="165" class="fig-axis"/>
+<text x="369" y="178" text-anchor="end" class="fig-label fig-small">3</text>
+<line x1="470" y1="160" x2="470" y2="165" class="fig-axis"/>
+<text x="464" y="178" text-anchor="end" class="fig-label fig-small">4</text>
+<line x1="565" y1="160" x2="565" y2="165" class="fig-axis"/>
+<text x="559" y="178" text-anchor="end" class="fig-label fig-small">5</text>
+<text x="612" y="180" text-anchor="middle" class="fig-label fig-it">x (m)</text>
+<text x="80" y="354" text-anchor="end" class="fig-label fig-small">0</text>
+<line x1="185" y1="350" x2="185" y2="355" class="fig-axis"/>
+<text x="179" y="368" text-anchor="end" class="fig-label fig-small">1</text>
+<line x1="280" y1="350" x2="280" y2="355" class="fig-axis"/>
+<text x="274" y="368" text-anchor="end" class="fig-label fig-small">2</text>
+<line x1="375" y1="350" x2="375" y2="355" class="fig-axis"/>
+<text x="369" y="368" text-anchor="end" class="fig-label fig-small">3</text>
+<line x1="470" y1="350" x2="470" y2="355" class="fig-axis"/>
+<text x="464" y="368" text-anchor="end" class="fig-label fig-small">4</text>
+<line x1="565" y1="350" x2="565" y2="355" class="fig-axis"/>
+<text x="559" y="368" text-anchor="end" class="fig-label fig-small">5</text>
+<text x="612" y="370" text-anchor="middle" class="fig-label fig-it">x (m)</text>
+<text x="102" y="27" class="fig-label fig-it">V (V)</text>
+<text x="102" y="266.8" class="fig-label fig-it">Eₓ (V/m)</text>
+<path d="M90,125 L280,55 L375,55 L565,195" class="fig-curve"/>
+<line x1="90" y1="382" x2="280" y2="382" class="fig-curve"/>
+<circle cx="280" cy="382" r="3.5" class="fig-shape"/>
+<line x1="280" y1="350" x2="375" y2="350" class="fig-curve"/>
+<circle cx="280" cy="350" r="3.5" class="fig-shape"/>
+<circle cx="375" cy="350" r="3.5" class="fig-shape"/>
+<line x1="375" y1="286" x2="565" y2="286" class="fig-curve"/>
+<circle cx="375" cy="286" r="3.5" class="fig-shape"/>
+</svg>
+                    <figcaption>Figura 4.3.1. Os gráficos de $V$ e de $E_x$ do Exemplo 4.3.5, com a mesma escala horizontal. A componente $E_x$ é negativa onde $V$ aumenta, nula onde $V$ é constante e positiva onde $V$ diminui. Em módulo, a inclinação do gráfico de $V$ no terceiro trecho é o dobro da inclinação no primeiro. O mesmo vale para o módulo do campo.</figcaption>
+                </figure>
+
+                <p>Nos pontos $x = 2{,}0\ \text{m}$ e $x = 3{,}0\ \text{m}$, a inclinação do gráfico de $V$ muda bruscamente, e a derivada não existe. O potencial é contínuo, mas o campo dá um salto. É o que ocorre quando atravessamos um plano carregado, como nas <a href="../[2] - Lei de Gauss/[03] - Simetria Planar e Simetria Esférica.html#ex-3-3-3">placas do Exemplo 3.3.3</a>.</p>
+
+                <h2 id="anel-disco-e-dipolo">Os campos do anel, do disco e do dipolo</h2>
+                <p>No capítulo 2, calculamos os campos do anel e do disco com integrais vetoriais. Vamos obtê-los agora a partir do potencial. Com o mesmo método, encontraremos o campo distante de um dipolo em qualquer direção.</p>
+
+                <h3 id="anel">O anel</h3>
+                <div class="definition-box exemplo" id="ex-4-3-6">
+                    <p><strong>Exemplo 4.3.6 (Campo no eixo de um anel).</strong> Um anel fino de raio $R$ tem carga $q$ distribuída uniformemente. O eixo $z$ coincide com o eixo do anel e tem origem no centro dele. Adotamos $V = 0$ no infinito. (a) Determine o potencial num ponto do eixo e, a partir dele, a componente $E_z$ do campo. (b) Calcule $V$ e $E_z$ no centro e em $z = 12\ \text{cm}$ para $R = 5{,}0\ \text{cm}$ e $q = -6{,}5\ \text{nC}$.</p>
+                    <p><em>Solução.</em> (a) Todos os elementos do anel estão à mesma distância $r = \sqrt{z^2 + R^2}$ do ponto do eixo. Por <a href="[02] - Potencial de Cargas Pontuais, Dipolos e Distribuições Contínuas.html#distribuicoes-continuas">(4.2.4)</a>,</p>
+                    <p>$$ V(z) = k\int\frac{dq}{r} = \frac{k}{\sqrt{z^2 + R^2}}\int dq = \frac{kq}{\sqrt{z^2 + R^2}}. $$</p>
+                    <p>Derivamos pela regra da cadeia:</p>
+                    <p>$$ \begin{aligned} E_z &= -\frac{dV}{dz} = -kq\left(-\frac12\right)(z^2 + R^2)^{-3/2}\,(2z) \\ &= \frac{kqz}{(z^2 + R^2)^{3/2}}. \end{aligned} $$</p>
+                    <p>É a componente do campo que obtivemos no <a href="../[1] - Campos Elétricos/[02] - O Campo de uma Linha de Carga e de um Disco.html#teo-2-2-2">Teorema 2.2.2</a>. Nesta conta, não precisamos decompor vetores.</p>
+                    <p>(b) O produto $kq$ vale $(8{,}99 \times 10^9\ \text{N·m}^2/\text{C}^2)(-6{,}5 \times 10^{-9}\ \text{C}) = -58{,}4\ \text{V·m}$. No centro, $z = 0$, e</p>
+                    <p>$$ V(0) = \frac{kq}{R} = \frac{-58{,}4\ \text{V·m}}{0{,}050\ \text{m}} = -1{,}2 \times 10^3\ \text{V}, \qquad E_z(0) = 0. $$</p>
+                    <p>O potencial tem ali um mínimo ao longo do eixo, e a sua derivada é zero. Em $z = 12\ \text{cm}$, $\sqrt{z^2 + R^2} = 13\ \text{cm}$, e</p>
+                    <p>$$ \begin{aligned} V &= \frac{-58{,}4\ \text{V·m}}{0{,}13\ \text{m}} = -4{,}5 \times 10^2\ \text{V}, \\ E_z &= \frac{(-58{,}4\ \text{V·m})(0{,}12\ \text{m})}{(0{,}13\ \text{m})^3} = -3{,}2 \times 10^3\ \text{V/m}. \end{aligned} $$</p>
+                    <p>O campo aponta para o anel, como se espera de uma carga negativa.</p>
+                </div>
+
+                <div class="definition-box observacao" id="obs-4-3-7">
+                    <p><strong>Observação 4.3.7.</strong> No exemplo, só conhecemos $V$ nos pontos do eixo $z$. Esses valores bastam para calcular $\partial V/\partial z$, mas não dizem como o potencial varia nas direções $x$ e $y$. Para concluir que $E_x$ e $E_y$ são nulas, não basta observar que a expressão de $V(z)$ não contém $x$ nem $y$. O que garante $E_x = E_y = 0$ no eixo é a simetria do anel. Em geral, os valores de $V$ ao longo de uma reta só determinam a componente do campo na direção dela. Para obter as três componentes num ponto, precisamos saber como $V$ varia nas três direções a partir dele.</p>
+                </div>
+
+                <h3 id="disco">O disco</h3>
+                <div class="definition-box teorema" id="teo-4-3-8">
+                    <p><strong>Teorema 4.3.8 (Campo no eixo de um disco, a partir do potencial).</strong> Num ponto do eixo de um disco fino de raio $R$, com densidade superficial de carga uniforme $\sigma$ de qualquer sinal, o campo é paralelo ao eixo. Se $z \ne 0$ é a coordenada do ponto medida a partir do centro,</p>
+                    <p>$$ E_z = \frac{\sigma}{2\varepsilon_0}\left(\frac{z}{|z|} - \frac{z}{\sqrt{z^2 + R^2}}\right). \tag{4.3.5} $$</p>
+                </div>
+
+                <p><em>Dedução.</em> A distribuição de carga não muda quando giramos o disco em torno do eixo. Num ponto do eixo, uma componente do campo perpendicular a ele mudaria de direção com a rotação. Logo, essa componente é nula, e basta calcular $E_z$. O potencial no eixo é dado pelo <a href="[02] - Potencial de Cargas Pontuais, Dipolos e Distribuições Contínuas.html#teo-4-2-10">Teorema 4.2.10</a>:</p>
+                <p>$$ V(z) = \frac{\sigma}{2\varepsilon_0}\left(\sqrt{z^2 + R^2} - |z|\right). $$</p>
+                <p>A derivada de $\sqrt{z^2 + R^2}$ é $z/\sqrt{z^2 + R^2}$. A derivada de $|z|$ é $+1$ para $z \gt 0$ e $-1$ para $z \lt 0$, ou seja, $z/|z|$. Então</p>
+                <p>$$ \begin{aligned} E_z &= -\frac{dV}{dz} = -\frac{\sigma}{2\varepsilon_0}\left(\frac{z}{\sqrt{z^2 + R^2}} - \frac{z}{|z|}\right) \\ &= \frac{\sigma}{2\varepsilon_0}\left(\frac{z}{|z|} - \frac{z}{\sqrt{z^2 + R^2}}\right). \;\;\blacksquare \end{aligned} $$</p>
+
+                <p>Para $z \gt 0$ e $\sigma \gt 0$, $z/|z| = 1$, e (4.3.5) coincide com o módulo do campo calculado no <a href="../[1] - Campos Elétricos/[02] - O Campo de uma Linha de Carga e de um Disco.html#teo-2-2-6">Teorema 2.2.6</a>. Do outro lado do disco, a expressão entre parênteses muda de sinal, e o campo aponta no sentido oposto.</p>
+                <p>No centro do disco, o potencial é contínuo, mas a sua derivada não existe. Quando $z$ tende a zero, $E_z$ tende a $+\sigma/2\varepsilon_0$ do lado de $z \gt 0$ e a $-\sigma/2\varepsilon_0$ do lado de $z \lt 0$. A diferença entre os dois valores é $\sigma/\varepsilon_0$, o salto que ocorre em qualquer superfície carregada.</p>
+
+                <h3 id="dipolo">O dipolo</h3>
+                <p>No capítulo 2, calculamos o campo de um dipolo no eixo e na mediatriz. O potencial (4.2.3), por sua vez, vale em todas as direções, desde que o ponto esteja longe do dipolo. Descrevemos a posição do ponto $P$ pela distância $r$ ao centro do dipolo e pelo ângulo $\theta$ entre o momento dipolar $\vec p$ e o vetor que vai do centro a $P$. Se $P$ está fora do eixo do dipolo, usamos dois versores perpendiculares entre si, no plano que contém $P$ e o eixo. O versor $\hat r$ aponta para longe do dipolo, e $\hat\theta$ aponta no sentido em que $\theta$ aumenta (Figura 4.3.2).</p>
+
+                <figure class="lecture-figure" id="fig-4-3-2">
+                    <svg viewBox="0 0 640 400" role="img" aria-label="Dipolo na origem do eixo z, com o momento dipolar no sentido positivo. O ponto P está à distância r, na direção que faz 50 graus com o eixo. Em P, o vetor campo é a soma de uma componente radial, que se afasta do dipolo, e de uma componente perpendicular a ela, no sentido em que o ângulo aumenta">
+<defs><marker id="seta-4-3-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="20" y1="330" x2="620" y2="330" class="fig-axis" marker-end="url(#seta-4-3-2)"/>
+<text x="616" y="350" text-anchor="middle" class="fig-label fig-it">z</text>
+<line x1="150" y1="330" x2="297.8" y2="153.8" class="fig-axis fig-dashed"/>
+<text x="245.3" y="245.1" class="fig-label fig-it">r</text>
+<circle cx="112" cy="330" r="11" class="fig-shape"/>
+<line x1="107" y1="330" x2="117" y2="330" class="fig-axis"/>
+<text x="112" y="360" text-anchor="middle" class="fig-label">−q</text>
+<circle cx="188" cy="330" r="11" class="fig-shape"/>
+<line x1="183" y1="330" x2="193" y2="330" class="fig-axis"/>
+<text x="188" y="360" text-anchor="middle" class="fig-label">+q</text>
+<line x1="188" y1="325" x2="188" y2="335" class="fig-axis"/>
+<line x1="118" y1="374" x2="182" y2="374" class="fig-curve" marker-end="url(#seta-4-3-2)"/>
+<text x="150" y="392" text-anchor="middle" class="fig-label fig-it">p</text>
+<circle cx="150" cy="330" r="3" class="fig-arrowhead"/>
+<path d="M230,330 A80,80 0 0 0 201.4,268.7" class="fig-axis"/>
+<text x="230.5" y="298.2" class="fig-label fig-it">θ</text>
+<line x1="359.8" y1="79.9" x2="315.8" y2="43" class="fig-guide"/>
+<line x1="253.8" y1="116.9" x2="315.8" y2="43" class="fig-guide"/>
+<line x1="297.8" y1="153.8" x2="359.8" y2="79.9" class="fig-axis" marker-end="url(#seta-4-3-2)"/>
+<line x1="297.8" y1="153.8" x2="253.8" y2="116.9" class="fig-axis" marker-end="url(#seta-4-3-2)"/>
+<line x1="297.8" y1="153.8" x2="315.8" y2="43" class="fig-curve" marker-end="url(#seta-4-3-2)"/>
+<circle cx="297.8" cy="153.8" r="4.5" class="fig-arrowhead"/>
+<text x="311.8" y="161.8" class="fig-label fig-it">P</text>
+<text x="369.8" y="85.9" class="fig-label fig-it">Eᵣ</text>
+<text x="239.8" y="120.9" text-anchor="end" class="fig-label fig-it">E<tspan dy="5" font-size="75%">θ</tspan></text>
+<text x="317.8" y="35" text-anchor="middle" class="fig-label fig-it">E</text>
+</svg>
+                    <figcaption>Figura 4.3.2. O campo de um dipolo num ponto distante $P$, com $\theta = 50°$, e as suas componentes $E_r$ e $E_\theta$. A separação das cargas está muito exagerada em relação à distância $r$. Os comprimentos das setas do campo e das componentes estão na mesma escala.</figcaption>
+                </figure>
+
+                <div class="definition-box teorema" id="teo-4-3-9">
+                    <p><strong>Teorema 4.3.9 (Campo distante de um dipolo).</strong> Num ponto à distância $r$ do centro de um dipolo de momento $p = qd$, com $r$ muito maior que a separação $d$ das cargas, as componentes do campo são</p>
+                    <p>$$ E_r \approx \frac{1}{4\pi\varepsilon_0}\,\frac{2p\cos\theta}{r^3}, \qquad E_\theta \approx \frac{1}{4\pi\varepsilon_0}\,\frac{p\,\text{sen}\,\theta}{r^3}. \tag{4.3.6} $$</p>
+                    <p>O campo não tem componente perpendicular ao plano que contém $P$ e o eixo do dipolo.</p>
+                </div>
+
+                <p><em>Dedução.</em> Partimos do <a href="[02] - Potencial de Cargas Pontuais, Dipolos e Distribuições Contínuas.html#teo-4-2-4">potencial do dipolo</a>, $V \approx kp\cos\theta/r^2$. Num deslocamento na direção de $\hat r$, a distância percorrida é $ds = dr$, com $\theta$ constante:</p>
+                <p>$$ E_r = -\frac{\partial V}{\partial r} \approx -kp\cos\theta\left(-\frac{2}{r^3}\right) = \frac{2kp\cos\theta}{r^3}. $$</p>
+                <p>Quando $\theta$ aumenta $d\theta$ com $r$ constante, o ponto percorre um arco de comprimento $ds = r\,d\theta$, no sentido de $\hat\theta$. A componente nessa direção é, portanto,</p>
+                <p>$$ E_\theta = -\frac1r\,\frac{\partial V}{\partial\theta} \approx -\frac1r\,\frac{kp\,(-\text{sen}\,\theta)}{r^2} = \frac{kp\,\text{sen}\,\theta}{r^3}. $$</p>
+                <p>Se giramos $P$ em torno do eixo do dipolo, as distâncias às duas cargas não mudam, e o potencial também não. A derivada nessa direção, perpendicular ao plano da figura, é zero. Num ponto do eixo, a direção de $\hat\theta$ não está definida, mas, pela simetria, o campo é paralelo ao eixo, de acordo com $E_\theta = 0$ em (4.3.6).</p>
+                <p>Derivamos uma expressão aproximada, e isso precisa ser justificado. Para $r \gt d/2$, o potencial exato pode ser desenvolvido em potências de $d/r$. Ele é a soma de $kp\cos\theta/r^2$ com termos proporcionais a $kpd^2/r^4$, $kpd^4/r^6$ e assim por diante, multiplicados por funções de $\theta$. Essa série pode ser derivada termo a termo. Nas duas componentes, a maior contribuição dos termos omitidos é proporcional a $kpd^2/r^5$, isto é, da ordem de $(d/r)^2$ vezes $kp/r^3$. Por isso, podemos desprezá-la quando $r \gg d$. $\blacksquare$</p>
+
+                <p>Os casos do capítulo 2 estão contidos em (4.3.6). No eixo, do lado da carga positiva, $\theta = 0$, $E_\theta = 0$ e $E_r \approx 2kp/r^3$. É o resultado <a href="../[1] - Campos Elétricos/[01] - O Campo Elétrico de Cargas Pontuais e do Dipolo.html#teo-2-1-10">(2.1.7)</a>, com $2k = 1/2\pi\varepsilon_0$. Na mediatriz, $\theta = 90°$, $E_r = 0$ e $E_\theta \approx kp/r^3$. Ali, $\hat\theta$ aponta no sentido oposto ao de $\vec p$, de acordo com a <a href="../[1] - Campos Elétricos/[01] - O Campo Elétrico de Cargas Pontuais e do Dipolo.html#obs-2-1-12">Observação 2.1.12</a>. Nesse plano, o potencial é zero em todos os pontos, mas o campo não é nulo, porque $V$ varia quando saímos do plano.</p>
+                <p>Como $\hat r$ e $\hat\theta$ são perpendiculares, o módulo do campo é</p>
+                <p>$$ E = \sqrt{E_r^2 + E_\theta^2} \approx \frac{kp}{r^3}\sqrt{4\cos^2\theta + \text{sen}^2\theta} = \frac{kp}{r^3}\sqrt{1 + 3\cos^2\theta}. $$</p>
+                <p>Vamos aplicar esses resultados ao dipolo do <a href="[02] - Potencial de Cargas Pontuais, Dipolos e Distribuições Contínuas.html#ex-4-2-5">Exemplo 4.2.5</a>, em que $p = 2{,}0 \times 10^{-11}\ \text{C·m}$. Num ponto a $1{,}0\ \text{m}$ do centro (50 vezes a separação das cargas) e com $\theta = 60°$, temos $kp/r^3 = 0{,}180\ \text{V/m}$. As componentes são $E_r = 2\,(0{,}180\ \text{V/m})\cos 60° = 0{,}18\ \text{V/m}$ e $E_\theta = (0{,}180\ \text{V/m})\,\text{sen}\,60° = 0{,}16\ \text{V/m}$. O módulo do campo é $0{,}24\ \text{V/m}$.</p>
+
+                <p>Neste tópico, obtivemos o campo a partir do potencial. No <a href="[04] - Energia de um Sistema de Cargas e Potencial de um Condutor.html">próximo tópico</a>, calcularemos a energia necessária para reunir um sistema de cargas e veremos o que acontece com o potencial de um condutor carregado.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>HALLIDAY, D.; RESNICK, R.; WALKER, J. <strong>Fundamentos de física</strong>: eletromagnetismo. Tradução de Ronaldo Sérgio de Biasi. 10. ed. Rio de Janeiro: LTC, 2016. v. 3. Módulo 24-6.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[04] - Energia de um Sistema de Cargas e Potencial de um Condutor.html">4.4 Energia de um Sistema de Cargas e Potencial de um Condutor</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Potencial de Cargas Pontuais, Dipolos e Distribuições Contínuas.html" class="page-nav__btn page-nav__btn--prev" title="4.2 Potencial de Cargas Pontuais, Dipolos e Distribuições Contínuas">
@@ -256,6 +493,16 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#campo-a-partir-do-potencial">Cálculo do Campo a Partir do Potencial</a></li>
+                    <li><a href="#componente-do-campo">A componente do campo numa direção</a></li>
+                    <li><a href="#gradiente">O campo como menos o gradiente do potencial</a></li>
+                    <li><a href="#campo-uniforme">Campo uniforme e gráficos do potencial</a></li>
+                    <li><a href="#anel-disco-e-dipolo">Os campos do anel, do disco e do dipolo</a>
+                        <ul>
+                            <li><a href="#anel">O anel</a></li>
+                            <li><a href="#disco">O disco</a></li>
+                            <li><a href="#dipolo">O dipolo</a></li>
+                        </ul>
+                    </li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
