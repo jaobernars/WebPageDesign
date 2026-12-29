@@ -245,11 +245,221 @@
             <div class="prose">
 
                 <h1 id="funcao-dada-por-integral">2.2 Função Dada por uma Integral e o Valor Médio</h1>
-                <p class="lead">A função F(x) = ∫ₐˣ f(t) dt, a sua continuidade e o teorema do valor médio para integrais.</p>
+                <p class="lead">A integral como função do extremo superior, a continuidade dessa função e o teorema do valor médio para integrais.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Se uma torneira despeja água num tanque com vazão $f(t)$, o volume despejado entre o instante $a$ e um instante posterior $x$ é $\int_a^x f(t)\,dt$. Quando $x$ varia, a integral define uma função de $x$. Neste tópico estudamos essa função e provamos que ela é
+                    contínua, mesmo que a vazão $f$ tenha um salto.</p>
+                <p>Na segunda parte definimos o valor médio de uma função num intervalo e provamos que uma função contínua assume o seu valor médio em algum ponto. No tópico <a href="[03] - Teorema Fundamental e Existência de Primitivas.html">2.3</a>, esse resultado será usado na
+                    demonstração do teorema fundamental do cálculo.</p>
+
+                <h2 id="integral-como-funcao">A integral como função do extremo superior</h2>
+
+                <div class="definition-box" id="def-2-2-1">
+                    <p><strong>Definição 2.2.1 (Função dada por uma integral).</strong> Seja $f$ uma função definida num intervalo $I$ e integrável em todo intervalo $[c, d]$ contido em $I$. Fixado $a$ em $I$, definimos $F : I \to \mathbb{R}$ por</p>
+                    <p>$$ F(x) = \int_a^x f(t)\,dt. \tag{2.2.1} $$</p>
+                </div>
+
+                <p>Usamos $t$ na integral porque $x$ já indica o extremo superior. Se $x \lt a$, vale a convenção do Cálculo I, $\int_a^x f(t)\,dt = -\int_x^a f(t)\,dt$. Além disso, $F(a) = \int_a^a f(t)\,dt = 0$. Para $f(t) = t$ e $a = 1$, por exemplo, $F(x) = \frac{x^2 - 1}{2}$ e
+                    $F(0) = -\frac12$.</p>
+                <p>Com essa convenção, a igualdade $\int_\alpha^\beta f(t)\,dt = \int_\alpha^\gamma f(t)\,dt + \int_\gamma^\beta f(t)\,dt$ vale para quaisquer $\alpha$, $\beta$ e $\gamma$ em $I$. Basta escrevê-la com os três pontos em ordem crescente e passar os termos de um membro para o
+                    outro, mudando o sinal sempre que invertemos os extremos. Tomando $\alpha = a$, $\beta = y$ e $\gamma = x$, obtemos</p>
+                <p>$$ F(y) - F(x) = \int_x^y f(t)\,dt \tag{2.2.2} $$</p>
+                <p>para todos $x$ e $y$ em $I$. A variação de $F$ entre dois pontos é a integral de $f$ entre eles.</p>
+
+                <div class="definition-box exemplo" id="ex-2-2-2">
+                    <p><strong>Exemplo 2.2.2 (Integral de uma função escada).</strong> Determine $F(x) = \int_0^x f(t)\,dt$, com $0 \le x \le 4$, e esboce o gráfico de $F$, sendo</p>
+                    <p>$$ f(t) = \begin{cases} 2, & \text{se } 0 \le t \lt 1, \\ -1, & \text{se } 1 \le t \lt 3, \\ 1, & \text{se } 3 \le t \le 4. \end{cases} $$</p>
+                    <p><em>Solução.</em> A conta depende do intervalo em que $x$ está. Se $0 \le x \le 1$, temos $F(x) = \int_0^x 2\,dt = 2x$, e $F(1) = 2$. Se $1 \lt x \le 3$, separamos a integral em $t = 1$, pelo
+                        <a href="[01] - Integral de Função com Descontinuidades.html#teo-2-1-3">Teorema 2.1.3</a>:</p>
+                    <p>$$ F(x) = F(1) + \int_1^x (-1)\,dt = 2 - (x - 1) = 3 - x. $$</p>
+                    <p>Logo $F(3) = 0$. Se $3 \lt x \le 4$, então $F(x) = F(3) + \int_3^x 1\,dt = x - 3$. Reunindo os três casos, obtemos</p>
+                    <p>$$ F(x) = \begin{cases} 2x, & \text{se } 0 \le x \le 1, \\ 3 - x, & \text{se } 1 \lt x \le 3, \\ x - 3, & \text{se } 3 \lt x \le 4. \end{cases} $$</p>
+                    <p>O gráfico de $f$ tem saltos em $1$ e $3$. O de $F$ não tem saltos, mas tem bicos nesses pontos (<a href="#fig-2-2-1">Figura 2.2.1</a>). Em $x = 1$, as derivadas laterais de $F$ são $2$, à esquerda, e $-1$, à direita, os valores de $f$ dos dois lados do salto. Nos intervalos abertos em que $f$
+                        é constante, $F' = f$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-2-2-1">
+                    <svg viewBox="0 0 640 262" role="img" aria-label="Figura 2.2.1: à esquerda, a função escada com valores 2, −1 e 1 em [0, 4]; à direita, a sua integral F, uma linha poligonal sem saltos por (0, 0), (1, 2), (3, 0) e (4, 1)">
+<defs><marker id="seta-2-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M45,165 L101,165 L101,55 L45,55 Z" class="fig-band"/>
+<path d="M101,165 L213,165 L213,220 L101,220 Z" class="fig-band"/>
+<path d="M213,165 L269,165 L269,110 L213,110 Z" class="fig-band"/>
+<line x1="31" y1="165" x2="302.6" y2="165" class="fig-axis" marker-end="url(#seta-2-2-1)"/>
+<line x1="45" y1="247.5" x2="45" y2="24.8" class="fig-axis" marker-end="url(#seta-2-2-1)"/>
+<text x="296.6" y="183" class="fig-label fig-it">t</text>
+<text x="54" y="32.8" class="fig-label fig-it">f(t)</text>
+<line x1="351" y1="165" x2="622.6" y2="165" class="fig-axis" marker-end="url(#seta-2-2-1)"/>
+<line x1="365" y1="247.5" x2="365" y2="24.8" class="fig-axis" marker-end="url(#seta-2-2-1)"/>
+<text x="616.6" y="183" class="fig-label fig-it">x</text>
+<text x="374" y="32.8" class="fig-label fig-it">F(x)</text>
+<line x1="101" y1="220" x2="101" y2="55" class="fig-guide"/>
+<line x1="213" y1="220" x2="213" y2="110" class="fig-guide"/>
+<path d="M45,55 L97.5,55" class="fig-curve"/>
+<circle cx="45" cy="55" r="3.5" class="fig-arrowhead"/>
+<circle cx="101" cy="55" r="3.5" class="fig-shape"/>
+<path d="M101,220 L209.5,220" class="fig-curve"/>
+<circle cx="101" cy="220" r="3.5" class="fig-arrowhead"/>
+<circle cx="213" cy="220" r="3.5" class="fig-shape"/>
+<path d="M213,110 L269,110" class="fig-curve"/>
+<circle cx="213" cy="110" r="3.5" class="fig-arrowhead"/>
+<circle cx="269" cy="110" r="3.5" class="fig-arrowhead"/>
+<line x1="421" y1="165" x2="421" y2="55" class="fig-guide"/>
+<line x1="589" y1="165" x2="589" y2="110" class="fig-guide"/>
+<path d="M365,165 L421,55 L533,165 L589,110" class="fig-curve"/>
+<circle cx="365" cy="165" r="3.5" class="fig-arrowhead"/>
+<circle cx="421" cy="55" r="3.5" class="fig-arrowhead"/>
+<circle cx="533" cy="165" r="3.5" class="fig-arrowhead"/>
+<circle cx="589" cy="110" r="3.5" class="fig-arrowhead"/>
+<line x1="41" y1="55" x2="49" y2="55" class="fig-axis"/>
+<line x1="41" y1="110" x2="49" y2="110" class="fig-axis"/>
+<line x1="41" y1="220" x2="49" y2="220" class="fig-axis"/>
+<text x="36" y="60" text-anchor="end" class="fig-label">2</text>
+<text x="36" y="115" text-anchor="end" class="fig-label">1</text>
+<text x="36" y="225" text-anchor="end" class="fig-label">−1</text>
+<text x="36" y="182" text-anchor="end" class="fig-label">0</text>
+<line x1="361" y1="55" x2="369" y2="55" class="fig-axis"/>
+<line x1="361" y1="110" x2="369" y2="110" class="fig-axis"/>
+<line x1="361" y1="220" x2="369" y2="220" class="fig-axis"/>
+<text x="356" y="60" text-anchor="end" class="fig-label">2</text>
+<text x="356" y="115" text-anchor="end" class="fig-label">1</text>
+<text x="356" y="225" text-anchor="end" class="fig-label">−1</text>
+<text x="356" y="182" text-anchor="end" class="fig-label">0</text>
+<text x="110" y="158" text-anchor="middle" class="fig-label">1</text>
+<text x="204" y="158" text-anchor="middle" class="fig-label">3</text>
+<text x="269" y="184" text-anchor="middle" class="fig-label">4</text>
+<text x="421" y="184" text-anchor="middle" class="fig-label">1</text>
+<text x="533" y="184" text-anchor="middle" class="fig-label">3</text>
+<text x="589" y="184" text-anchor="middle" class="fig-label">4</text>
+</svg>
+                    <figcaption><strong>Figura 2.2.1.</strong> A função escada $f$ do Exemplo 2.2.2 e a função $F(x) = \int_0^x f(t)\,dt$. Onde $f$ é positiva, $F$ cresce. Onde $f$ é negativa, $F$ decresce. Nos saltos de $f$, o gráfico de $F$ tem bicos.</figcaption>
+                </figure>
+
+                <h2 id="continuidade">Continuidade da integral</h2>
+                <p>Se $x$ e $y$ estão próximos e $f$ é limitada, a integral (2.2.2) tem módulo pequeno, pois é calculada num intervalo curto. Por isso $F$ não pode ter saltos.</p>
+
+                <div class="definition-box teorema" id="teo-2-2-3">
+                    <p><strong>Teorema 2.2.3.</strong> Sejam $f$, $I$ e $F$ como na Definição 2.2.1.</p>
+                    <p>(a) Se $x$ e $y$ pertencem a $I$ e $|f(t)| \le M$ para todo $t$ entre $x$ e $y$, extremos incluídos, então</p>
+                    <p>$$ |F(y) - F(x)| \le M\,|y - x|. \tag{2.2.3} $$</p>
+                    <p>(b) A função $F$ é contínua em $I$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> (a) Se $x = y$, os dois membros são zero. Como (2.2.3) não se altera quando trocamos $x$ e $y$ de lugar, podemos supor $x \lt y$. Em $[x, y]$ temos $-M \le f(t) \le M$. Integrando os três membros, obtemos</p>
+                <p>$$ -M(y - x) \le \int_x^y f(t)\,dt \le M(y - x). $$</p>
+                <p>Por (2.2.2), a integral é $F(y) - F(x)$, e as duas desigualdades juntas equivalem a (2.2.3).</p>
+                <p>(b) Seja $p$ um ponto de $I$. Existem $r \gt 0$ e um intervalo fechado e limitado $J$, contido em $I$, que contém todos os pontos de $I$ a uma distância de $p$ menor que $r$. Se $p$ é interior a $I$, podemos tomar $J = [p - r, p + r]$ com $r$ pequeno. Se $p$ é
+                    extremidade de $I$, tomamos $[p, p + r]$ ou $[p - r, p]$. Por hipótese, $f$ é integrável em $J$. Pelo <a href="../[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#teo-1-1-5">Teorema 1.1.5</a>, existe $M$ tal que $|f(t)| \le M$ para todo $t$ em
+                    $J$. Se $x$ está em $I$ e $|x - p| \lt r$, o item (a) dá</p>
+                <p>$$ |F(x) - F(p)| \le M\,|x - p|. $$</p>
+                <p>Quando $x$ tende a $p$, o segundo membro tende a zero, e $F(x)$ tende a $F(p)$. $\blacksquare$</p>
+
+                <p>Se $|f| \le M$ em todo o intervalo $I$, a desigualdade (2.2.3) vale com o mesmo $M$ para todos $x$ e $y$ em $I$. Uma função com essa propriedade é chamada <em>lipschitziana</em>. No Exemplo 2.2.2 podemos tomar $M = 2$, e nenhum segmento do gráfico de $F$ tem inclinação
+                    maior que $2$ em módulo.</p>
+
+                <h2 id="valor-medio">Valor médio de uma função</h2>
+                <p>Para estimar a média de $f$ em $[a, b]$, dividimos o intervalo em $n$ partes iguais, de comprimento $\Delta x = \frac{b - a}{n}$, tomamos um ponto $c_i$ em cada parte e calculamos a média dos $n$ valores:</p>
+                <p>$$ \frac{f(c_1) + f(c_2) + \cdots + f(c_n)}{n} = \frac{1}{b - a} \sum_{i=1}^{n} f(c_i)\,\Delta x. $$</p>
+                <p>A igualdade vale porque $\frac1n = \frac{\Delta x}{b - a}$. No segundo membro há uma soma de Riemann. Se $f$ é integrável, a média dos valores tende a um limite quando $n$ cresce.</p>
+
+                <div class="definition-box" id="def-2-2-4">
+                    <p><strong>Definição 2.2.4 (Valor médio).</strong> Seja $f$ integrável em $[a, b]$, com $a \lt b$. O <em>valor médio</em> de $f$ em $[a, b]$ é o número</p>
+                    <p>$$ \bar f = \frac{1}{b - a} \int_a^b f(x)\,dx. \tag{2.2.4} $$</p>
+                </div>
+
+                <p>Uma função pode não assumir o seu valor médio. No Exemplo 2.2.2, $\bar f = \frac{F(4)}{4} = \frac14$ em $[0, 4]$, mas $f$ só assume os valores $2$, $-1$ e $1$. Uma função contínua sempre assume o seu valor médio.</p>
+
+                <div class="definition-box teorema" id="teo-2-2-5">
+                    <p><strong>Teorema 2.2.5 (Valor médio para integrais).</strong> Se $a \lt b$ e $f$ é contínua em $[a, b]$, então existe pelo menos um ponto $c$ em $[a, b]$ tal que</p>
+                    <p>$$ \int_a^b f(x)\,dx = f(c)\,(b - a). \tag{2.2.5} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Pelo teorema de Weierstrass, $f$ assume em $[a, b]$ um valor mínimo $m = f(x_1)$ e um valor máximo $M = f(x_2)$. Como $m \le f(x) \le M$ em todo o intervalo, as integrais satisfazem</p>
+                <p>$$ m(b - a) \le \int_a^b f(x)\,dx \le M(b - a). \tag{2.2.6} $$</p>
+                <p>Dividindo por $b - a \gt 0$, vemos que o valor médio $\bar f$ satisfaz $m \le \bar f \le M$. Se $\bar f = m$ ou $\bar f = M$, basta tomar $c = x_1$ ou $c = x_2$, respectivamente. Se $m \lt \bar f \lt M$, usamos o teorema do valor intermediário no intervalo de extremidades $x_1$ e $x_2$, em que $f$ é contínua. Existe, portanto, $c$ nesse intervalo tal que
+                    $f(c) = \bar f$. Multiplicando por $b - a$, obtemos (2.2.5). $\blacksquare$</p>
+
+                <p>Se $f \ge 0$, o primeiro membro de (2.2.5) é a área sob o gráfico, e o segundo é a área de um retângulo de base $b - a$ e altura $f(c)$. O teorema garante que podemos escolher $c$ de modo que as duas áreas sejam iguais (<a href="#fig-2-2-2">Figura 2.2.2</a>).</p>
+
+                <figure class="lecture-figure" id="fig-2-2-2">
+                    <svg viewBox="0 0 640 255" role="img" aria-label="Figura 2.2.2: à esquerda, a região sob o gráfico de f entre a e b; à direita, o retângulo de base b − a e altura f(c) com a mesma área">
+<defs><marker id="seta-2-2-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M80.8,225 L80.8,44.1 L83.5,44.7 L86.2,45.4 L89,46.2 L91.7,47 L94.4,47.9 L97.1,48.9 L99.8,49.9 L102.6,51 L105.3,52.1 L108,53.3 L110.7,54.5 L113.4,55.9 L116.2,57.3 L118.9,58.7 L121.6,60.2 L124.3,61.8 L127,63.4 L129.8,65.1 L132.5,66.8 L135.2,68.6 L137.9,70.5 L140.6,72.5 L143.4,74.5 L146.1,76.5 L148.8,78.6 L151.5,80.8 L154.2,83.1 L157,85.4 L159.7,87.7 L162.4,90.2 L165.1,92.6 L167.8,95.2 L170.6,97.8 L173.3,100.5 L176,103.2 L178.7,106 L181.4,108.9 L184.2,111.8 L186.9,114.8 L189.6,117.8 L192.3,120.9 L195,124.1 L197.8,127.3 L200.5,130.6 L203.2,133.9 L205.9,137.3 L208.6,140.8 L211.4,144.3 L214.1,147.9 L216.8,151.6 L219.5,155.3 L222.2,159.1 L225,162.9 L227.7,166.8 L230.4,170.8 L233.1,174.8 L235.8,178.9 L238.6,183 L241.3,187.3 L244,191.5 L244,225 Z" class="fig-band"/>
+<path d="M400.8,225 L400.8,99.4 L564,99.4 L564,225 Z" class="fig-band"/>
+<line x1="26" y1="225" x2="288.2" y2="225" class="fig-axis" marker-end="url(#seta-2-2-2)"/>
+<line x1="40" y1="234.6" x2="40" y2="17" class="fig-axis" marker-end="url(#seta-2-2-2)"/>
+<text x="282.2" y="243" class="fig-label fig-it">x</text>
+<text x="49" y="25" class="fig-label fig-it">y</text>
+<path d="M80.8,44.1 L83.5,44.7 L86.2,45.4 L89,46.2 L91.7,47 L94.4,47.9 L97.1,48.9 L99.8,49.9 L102.6,51 L105.3,52.1 L108,53.3 L110.7,54.5 L113.4,55.9 L116.2,57.3 L118.9,58.7 L121.6,60.2 L124.3,61.8 L127,63.4 L129.8,65.1 L132.5,66.8 L135.2,68.6 L137.9,70.5 L140.6,72.5 L143.4,74.5 L146.1,76.5 L148.8,78.6 L151.5,80.8 L154.2,83.1 L157,85.4 L159.7,87.7 L162.4,90.2 L165.1,92.6 L167.8,95.2 L170.6,97.8 L173.3,100.5 L176,103.2 L178.7,106 L181.4,108.9 L184.2,111.8 L186.9,114.8 L189.6,117.8 L192.3,120.9 L195,124.1 L197.8,127.3 L200.5,130.6 L203.2,133.9 L205.9,137.3 L208.6,140.8 L211.4,144.3 L214.1,147.9 L216.8,151.6 L219.5,155.3 L222.2,159.1 L225,162.9 L227.7,166.8 L230.4,170.8 L233.1,174.8 L235.8,178.9 L238.6,183 L241.3,187.3 L244,191.5" class="fig-curve"/>
+<line x1="80.8" y1="225" x2="80.8" y2="44.1" class="fig-guide"/>
+<line x1="244" y1="225" x2="244" y2="191.5" class="fig-guide"/>
+<text x="80.8" y="243" text-anchor="middle" class="fig-label fig-it">a</text>
+<text x="244" y="243" text-anchor="middle" class="fig-label fig-it">b</text>
+<line x1="346" y1="225" x2="608.2" y2="225" class="fig-axis" marker-end="url(#seta-2-2-2)"/>
+<line x1="360" y1="234.6" x2="360" y2="17" class="fig-axis" marker-end="url(#seta-2-2-2)"/>
+<text x="602.2" y="243" class="fig-label fig-it">x</text>
+<text x="369" y="25" class="fig-label fig-it">y</text>
+<path d="M400.8,44.1 L403.5,44.7 L406.2,45.4 L409,46.2 L411.7,47 L414.4,47.9 L417.1,48.9 L419.8,49.9 L422.6,51 L425.3,52.1 L428,53.3 L430.7,54.5 L433.4,55.9 L436.2,57.3 L438.9,58.7 L441.6,60.2 L444.3,61.8 L447,63.4 L449.8,65.1 L452.5,66.8 L455.2,68.6 L457.9,70.5 L460.6,72.5 L463.4,74.5 L466.1,76.5 L468.8,78.6 L471.5,80.8 L474.2,83.1 L477,85.4 L479.7,87.7 L482.4,90.2 L485.1,92.6 L487.8,95.2 L490.6,97.8 L493.3,100.5 L496,103.2 L498.7,106 L501.4,108.9 L504.2,111.8 L506.9,114.8 L509.6,117.8 L512.3,120.9 L515,124.1 L517.8,127.3 L520.5,130.6 L523.2,133.9 L525.9,137.3 L528.6,140.8 L531.4,144.3 L534.1,147.9 L536.8,151.6 L539.5,155.3 L542.2,159.1 L545,162.9 L547.7,166.8 L550.4,170.8 L553.1,174.8 L555.8,178.9 L558.6,183 L561.3,187.3 L564,191.5" class="fig-curve"/>
+<line x1="400.8" y1="225" x2="400.8" y2="44.1" class="fig-guide"/>
+<line x1="564" y1="225" x2="564" y2="191.5" class="fig-guide"/>
+<text x="400.8" y="243" text-anchor="middle" class="fig-label fig-it">a</text>
+<text x="564" y="243" text-anchor="middle" class="fig-label fig-it">b</text>
+<line x1="400.8" y1="99.4" x2="564" y2="99.4" class="fig-shape"/>
+<line x1="564" y1="191.5" x2="564" y2="99.4" class="fig-guide"/>
+<line x1="492.2" y1="225" x2="492.2" y2="99.4" class="fig-guide"/>
+<line x1="360" y1="99.4" x2="400.8" y2="99.4" class="fig-guide"/>
+<text x="353" y="104.4" text-anchor="end" class="fig-label fig-it">f(c)</text>
+<circle cx="492.2" cy="99.4" r="3.5" class="fig-arrowhead"/>
+<text x="492.2" y="243" text-anchor="middle" class="fig-label fig-it">c</text>
+<text x="199.8" y="117.8" class="fig-label fig-it">y = f(x)</text>
+</svg>
+                    <figcaption><strong>Figura 2.2.2.</strong> À esquerda, a região sob o gráfico de $f$ em $[a, b]$. À direita, o retângulo de altura $f(c)$, que tem a mesma área. A parte da região que fica acima do retângulo tem a mesma área da parte do retângulo que fica acima do
+                        gráfico.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-2-2-6">
+                    <p><strong>Exemplo 2.2.6 (Valor médio de $x^2$ e de $\operatorname{sen} x$).</strong> Calcule o valor médio de cada função e determine os pontos $c$ do Teorema 2.2.5: (a) $f(x) = x^2$ em $[0, 3]$; (b) $g(x) = \operatorname{sen} x$ em $[0, \pi]$.</p>
+                    <p><em>Solução.</em> (a) Temos $\bar f = \frac13 \int_0^3 x^2\,dx = \frac13 \cdot 9 = 3$. Em $[0, 3]$, a única solução da equação $c^2 = 3$ é $c = \sqrt3 \approx 1{,}73$. Neste exemplo, o valor médio é diferente do valor no ponto médio do intervalo,
+                        $f\left(\frac32\right) = \frac94$, e da média dos valores nas extremidades, $\frac92$.</p>
+                    <p>(b) O valor médio é</p>
+                    <p>$$ \bar g = \frac1\pi \int_0^\pi \operatorname{sen} x\,dx = \frac1\pi \big[ -\cos x \big]_0^\pi = \frac2\pi \approx 0{,}637. $$</p>
+                    <p>Em $[0, \pi]$, a equação $\operatorname{sen} c = \frac2\pi$ tem as soluções $c_1 = \operatorname{arcsen}\frac2\pi \approx 0{,}690$ e $c_2 = \pi - c_1 \approx 2{,}451$. O ponto $c$ do teorema pode, portanto, não ser único.</p>
+                </div>
+
+                <p>A desigualdade (2.2.6) também serve para estimar uma integral que não sabemos calcular com primitivas elementares.</p>
+
+                <div class="definition-box exemplo" id="ex-2-2-7">
+                    <p><strong>Exemplo 2.2.7 (Estimativa de uma integral).</strong> Estime $\int_0^1 e^{-t^2}\,dt$ com o menor e o maior valor do integrando. Depois melhore a estimativa dividindo o intervalo ao meio.</p>
+                    <p><em>Solução.</em> A função $e^{-t^2}$ é decrescente em $[0, 1]$. O maior valor é $e^0 = 1$ e o menor é $e^{-1}$. Como o intervalo tem comprimento $1$, (2.2.6) dá</p>
+                    <p>$$ 0{,}367 \lt e^{-1} \le \int_0^1 e^{-t^2}\,dt \le 1. $$</p>
+                    <p>Em $\left[ 0, \frac12 \right]$, o integrando está entre $e^{-1/4}$ e $1$. Em $\left[ \frac12, 1 \right]$, está entre $e^{-1}$ e $e^{-1/4}$. Aplicando (2.2.6) a cada metade, de comprimento $\frac12$, e somando, obtemos</p>
+                    <p>$$ \frac12 \left( e^{-1/4} + e^{-1} \right) \le \int_0^1 e^{-t^2}\,dt \le \frac12 \left( 1 + e^{-1/4} \right). $$</p>
+                    <p>Com $e^{-1/4} \approx 0{,}7788$ e $e^{-1} \approx 0{,}3679$, a integral está entre $0{,}573$ e $0{,}890$. Os dois extremos da desigualdade anterior são as somas inferior e superior da
+                        <a href="../[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#def-1-1-6">Definição 1.1.6</a> para a partição $0 \lt \frac12 \lt 1$. Se dividimos o intervalo em quatro partes iguais, a estimativa melhora. O valor da integral, com quatro casas decimais, é
+                        $0{,}7468$.</p>
+                </div>
+
+                <h2 id="temperatura-media">Média de uma grandeza ao longo do tempo</h2>
+                <p>Se uma grandeza é uma função integrável do tempo, o seu valor médio entre dois instantes é dado por (2.2.4). É o limite das médias que obteríamos com medidas feitas em intervalos de tempo iguais e cada vez menores.</p>
+
+                <div class="definition-box aplicacao" id="apl-2-2-8">
+                    <p><strong>Aplicação 2.2.8 (Temperatura média).</strong> Num modelo simples, com dados ilustrativos, a temperatura ao longo de um dia é</p>
+                    <p>$$ T(t) = 22 + 6\operatorname{sen}\frac{\pi(t - 9)}{12}, \qquad 0 \le t \le 24, $$</p>
+                    <p>com $t$ em horas e $T$ em graus Celsius. A mínima, $16\ ^\circ\text{C}$, ocorre às 3 h, e a máxima, $28\ ^\circ\text{C}$, às 15 h. O seno completa um período em 24 horas, e a sua integral num período é zero. Logo a temperatura média do dia é
+                        $22\ ^\circ\text{C}$.</p>
+                    <p>Entre 9 h e 15 h, a temperatura média é maior que a do dia. Com a mudança de variável $u = t - 9$, obtemos</p>
+                    <p>$$ \begin{aligned} \bar T &= \frac16 \int_9^{15} T(t)\,dt = 22 + \int_0^6 \operatorname{sen}\frac{\pi u}{12}\,du \\
+                        &= 22 + \left[ -\frac{12}{\pi} \cos\frac{\pi u}{12} \right]_0^6 = 22 + \frac{12}{\pi} \approx 25{,}8\ ^\circ\text{C}. \end{aligned} $$</p>
+                    <p>A média entre as temperaturas das 9 h e das 15 h é $\frac{22 + 28}{2} = 25\ ^\circ\text{C}$. Ela é menor que $\bar T$ porque a temperatura sobe mais depressa no começo e fica acima de $25\ ^\circ\text{C}$ durante a maior parte do período.</p>
+                    <p>Como $T$ é contínua, o Teorema 2.2.5 garante que a temperatura média é atingida em algum instante $c$ entre 9 h e 15 h. Nesse instante, $\operatorname{sen}\frac{\pi(c - 9)}{12} = \frac2\pi$. Resolvendo a equação, obtemos</p>
+                    <p>$$ c = 9 + \frac{12}{\pi} \operatorname{arcsen}\frac2\pi \approx 11{,}64, $$</p>
+                    <p>isto é, por volta das 11 h 38 min.</p>
+                </div>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 6. ed. Rio de Janeiro: LTC, 2019. v. 2. Seções 2.2 e 2.3.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[03] - Teorema Fundamental e Existência de Primitivas.html">2.3 Teorema Fundamental e Existência de Primitivas</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Integral de Função com Descontinuidades.html" class="page-nav__btn page-nav__btn--prev" title="2.1 Integral de Função com Descontinuidades">
@@ -267,6 +477,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#funcao-dada-por-integral">Função Dada por uma Integral e o Valor Médio</a></li>
+                    <li><a href="#integral-como-funcao">A integral como função do extremo superior</a></li>
+                    <li><a href="#continuidade">Continuidade da integral</a></li>
+                    <li><a href="#valor-medio">Valor médio de uma função</a></li>
+                    <li><a href="#temperatura-media">Média de uma grandeza ao longo do tempo</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

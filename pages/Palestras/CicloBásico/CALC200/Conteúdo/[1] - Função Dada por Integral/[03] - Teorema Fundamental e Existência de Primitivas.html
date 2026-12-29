@@ -245,11 +245,173 @@
             <div class="prose">
 
                 <h1 id="teorema-fundamental">2.3 Teorema Fundamental e Existência de Primitivas</h1>
-                <p class="lead">Toda função contínua tem primitiva: F′(x) = f(x), e a derivabilidade de funções dadas por integral.</p>
+                <p class="lead">A derivada da integral em relação ao extremo superior, a existência de primitivas e a derivada de integrais com extremos variáveis.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No tópico <a href="[02] - Função Dada por uma Integral e o Valor Médio.html">2.2</a> vimos que $F(x) = \int_a^x f(t)\,dt$ é contínua sempre que $f$ é integrável. No <a href="[02] - Função Dada por uma Integral e o Valor Médio.html#ex-2-2-2">Exemplo 2.2.2</a>, em que $f$ é uma função escada, tivemos $F' = f$ nos intervalos abertos em que $f$ é constante. Neste tópico provamos que essa igualdade vale em todo ponto em que $f$ é contínua.</p>
+                <p>Esse resultado é o teorema fundamental do cálculo. Dele concluímos que toda função contínua num intervalo tem primitiva, mesmo quando não conseguimos expressá-la com funções elementares. Com a regra da cadeia, ele também permite derivar integrais em que os dois extremos variam.</p>
+
+                <h2 id="derivada-da-integral">A derivada da integral</h2>
+                <p>Quando $x$ passa a $x + h$, com $h \gt 0$, a variação de $F$ é $\int_x^{x+h} f(t)\,dt$. Se $f$ é contínua e positiva, essa é a área de uma faixa estreita, de base $h$, e a altura da faixa é próxima de $f(x)$ quando $h$ é pequeno (<a href="#fig-2-3-1">Figura 2.3.1</a>). A área é, portanto, aproximadamente $f(x)\,h$. Ao dividi-la por $h$, obtemos um valor próximo de $f(x)$. O teorema do valor médio para integrais transforma essa ideia em demonstração.</p>
+
+                <figure class="lecture-figure" id="fig-2-3-1">
+                    <svg viewBox="0 0 640 258" role="img" aria-label="Figura 2.3.1: região sob o gráfico de f entre a e x, com área F(x), e uma faixa estreita entre x e x + h, comparada com um retângulo de base h e altura f(x)">
+<defs><marker id="seta-2-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M127.5,225 L127.5,109.2 L129.5,108.4 L131.5,107.6 L133.5,106.8 L135.6,106.1 L137.6,105.3 L139.6,104.5 L141.6,103.7 L143.6,103 L145.6,102.2 L147.6,101.5 L149.6,100.7 L151.6,100 L153.7,99.2 L155.7,98.5 L157.7,97.7 L159.7,97 L161.7,96.3 L163.7,95.6 L165.7,94.8 L167.8,94.1 L169.8,93.4 L171.8,92.8 L173.8,92.1 L175.8,91.4 L177.8,90.7 L179.8,90.1 L181.8,89.4 L183.8,88.8 L185.9,88.2 L187.9,87.5 L189.9,86.9 L191.9,86.3 L193.9,85.7 L195.9,85.2 L197.9,84.6 L200,84 L202,83.5 L204,83 L206,82.4 L208,81.9 L210,81.4 L212,81 L214,80.5 L216.1,80 L218.1,79.6 L220.1,79.1 L222.1,78.7 L224.1,78.3 L226.1,77.9 L228.1,77.5 L230.1,77.2 L232.2,76.8 L234.2,76.5 L236.2,76.2 L238.2,75.8 L240.2,75.5 L242.2,75.3 L244.2,75 L246.2,74.7 L248.2,74.5 L250.3,74.3 L252.3,74.1 L254.3,73.9 L256.3,73.7 L258.3,73.5 L260.3,73.4 L262.3,73.3 L264.4,73.1 L266.4,73 L268.4,72.9 L270.4,72.9 L272.4,72.8 L274.4,72.8 L276.4,72.7 L278.4,72.7 L280.4,72.7 L282.5,72.7 L284.5,72.8 L286.5,72.8 L288.5,72.9 L290.5,72.9 L292.5,73 L294.5,73.1 L296.5,73.2 L298.6,73.3 L300.6,73.5 L302.6,73.6 L304.6,73.8 L306.6,74 L308.6,74.2 L310.6,74.4 L312.7,74.6 L314.7,74.8 L316.7,75.1 L318.7,75.3 L320.7,75.6 L322.7,75.9 L324.7,76.2 L326.7,76.5 L328.8,76.8 L330.8,77.1 L332.8,77.4 L334.8,77.8 L336.8,78.1 L338.8,78.5 L340.8,78.9 L342.8,79.3 L344.9,79.6 L346.9,80 L348.9,80.5 L350.9,80.9 L352.9,81.3 L354.9,81.7 L356.9,82.2 L358.9,82.6 L361,83.1 L363,83.5 L365,84 L367,84.5 L369,85 L369,225 Z" class="fig-band"/>
+<path d="M369,225 L369,85 L371.2,85.5 L373.3,86 L375.5,86.5 L377.6,87.1 L379.8,87.6 L381.9,88.1 L384.1,88.7 L386.2,89.2 L388.4,89.8 L390.6,90.4 L392.7,90.9 L394.9,91.5 L397,92 L399.2,92.6 L401.3,93.2 L403.5,93.7 L405.7,94.3 L407.8,94.8 L410,95.4 L412.1,95.9 L414.3,96.5 L416.4,97.1 L418.6,97.6 L420.8,98.1 L422.9,98.7 L425.1,99.2 L427.2,99.8 L429.4,100.3 L431.5,100.8 L433.7,101.3 L435.8,101.8 L438,102.3 L440.2,102.8 L442.3,103.3 L444.5,103.8 L446.6,104.3 L448.8,104.8 L450.9,105.2 L453.1,105.7 L455.2,106.1 L455.2,225 Z" class="fig-band"/>
+<line x1="47" y1="225" x2="587.5" y2="225" class="fig-axis" marker-end="url(#seta-2-3-1)"/>
+<line x1="70" y1="241.4" x2="70" y2="20" class="fig-axis" marker-end="url(#seta-2-3-1)"/>
+<text x="581.5" y="243" class="fig-label fig-it">t</text>
+<text x="79" y="28" class="fig-label fig-it">y</text>
+<path d="M87.2,124.5 L91.1,123.1 L94.9,121.7 L98.8,120.2 L102.6,118.8 L106.4,117.3 L110.2,115.9 L114.1,114.4 L117.9,112.9 L121.8,111.4 L125.6,109.9 L129.4,108.4 L133.2,106.9 L137.1,105.5 L140.9,104 L144.8,102.5 L148.6,101.1 L152.4,99.7 L156.2,98.3 L160.1,96.9 L163.9,95.5 L167.8,94.1 L171.6,92.8 L175.4,91.5 L179.2,90.3 L183.1,89 L186.9,87.8 L190.8,86.7 L194.6,85.6 L198.4,84.5 L202.2,83.4 L206.1,82.4 L209.9,81.5 L213.8,80.5 L217.6,79.7 L221.4,78.9 L225.2,78.1 L229.1,77.4 L232.9,76.7 L236.8,76.1 L240.6,75.5 L244.4,75 L248.2,74.5 L252.1,74.1 L255.9,73.7 L259.8,73.4 L263.6,73.2 L267.4,73 L271.2,72.8 L275.1,72.8 L278.9,72.7 L282.8,72.7 L286.6,72.8 L290.4,72.9 L294.2,73.1 L298.1,73.3 L301.9,73.6 L305.8,73.9 L309.6,74.3 L313.4,74.7 L317.2,75.1 L321.1,75.6 L324.9,76.2 L328.8,76.8 L332.6,77.4 L336.4,78.1 L340.2,78.8 L344.1,79.5 L347.9,80.3 L351.7,81.1 L355.6,81.9 L359.4,82.7 L363.2,83.6 L367.1,84.5 L370.9,85.4 L374.8,86.4 L378.6,87.3 L382.4,88.3 L386.2,89.2 L390.1,90.2 L393.9,91.2 L397.8,92.2 L401.6,93.2 L405.4,94.2 L409.2,95.2 L413.1,96.2 L416.9,97.2 L420.8,98.1 L424.6,99.1 L428.4,100.1 L432.2,101 L436.1,101.9 L439.9,102.8 L443.8,103.7 L447.6,104.5 L451.4,105.3 L455.2,106.1 L459.1,106.9 L462.9,107.6 L466.7,108.3 L470.6,108.9 L474.4,109.5 L478.2,110.1 L482.1,110.6 L485.9,111.1 L489.8,111.6 L493.6,112 L497.4,112.3 L501.2,112.6 L505.1,112.9 L508.9,113.1 L512.8,113.2 L516.6,113.3 L520.4,113.4 L524.2,113.4 L528.1,113.3 L531.9,113.2 L535.8,113.1 L539.6,112.9 L543.4,112.6 L547.2,112.3" class="fig-curve"/>
+<line x1="127.5" y1="225" x2="127.5" y2="109.2" class="fig-guide"/>
+<line x1="369" y1="225" x2="369" y2="85" class="fig-guide"/>
+<line x1="455.2" y1="225" x2="455.2" y2="106.1" class="fig-guide"/>
+<line x1="70" y1="85" x2="369" y2="85" class="fig-guide"/>
+<path d="M369,225 L369,85 L455.2,85 L455.2,225" class="fig-shape"/>
+<circle cx="369" cy="85" r="3.5" class="fig-arrowhead"/>
+<text x="62" y="90" text-anchor="end" class="fig-label fig-it">f(x)</text>
+<text x="248.2" y="171.7" text-anchor="middle" class="fig-label fig-it">F(x)</text>
+<text x="141.3" y="65.1" class="fig-label fig-it">y = f(t)</text>
+<text x="127.5" y="243" text-anchor="middle" class="fig-label fig-it">a</text>
+<text x="369" y="243" text-anchor="middle" class="fig-label fig-it">x</text>
+<text x="455.2" y="243" text-anchor="middle" class="fig-label fig-it">x + h</text>
+</svg>
+                    <figcaption><strong>Figura 2.3.1.</strong> A área sob o gráfico entre $a$ e $x$ é $F(x)$. A faixa entre $x$ e $x + h$ tem área $F(x + h) - F(x)$, próxima da área $f(x)\,h$ do retângulo desenhado sobre a mesma base.</figcaption>
+                </figure>
+
+                <div class="definition-box teorema" id="teo-2-3-1">
+                    <p><strong>Teorema 2.3.1 (Teorema fundamental do cálculo).</strong> Sejam $f$ uma função contínua num intervalo $I$ e $a$ um ponto de $I$. Então a função</p>
+                    <p>$$ F(x) = \int_a^x f(t)\,dt, \qquad x \in I, $$</p>
+                    <p>é derivável em $I$ e</p>
+                    <p>$$ F'(x) = f(x) \quad \text{para todo } x \in I. \tag{2.3.1} $$</p>
+                    <p>Se $x$ é uma extremidade de $I$ que pertence a $I$, $F'(x)$ indica a derivada lateral.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Sejam $x$ um ponto de $I$ e $h \ne 0$ tal que $x + h$ também pertence a $I$. Por <a href="[02] - Função Dada por uma Integral e o Valor Médio.html#integral-como-funcao">(2.2.2)</a>,</p>
+                <p>$$ F(x + h) - F(x) = \int_x^{x+h} f(t)\,dt. $$</p>
+                <p>Suponhamos primeiro $h \gt 0$. Pelo <a href="[02] - Função Dada por uma Integral e o Valor Médio.html#teo-2-2-5">Teorema 2.2.5</a>, aplicado em $[x, x + h]$, existe $c_h$ nesse intervalo tal que a integral é igual a $f(c_h)\,h$. Se $h \lt 0$, aplicamos o mesmo teorema em $[x + h, x]$, cujo comprimento é $-h$. Existe $c_h$ nesse intervalo tal que</p>
+                <p>$$ \int_x^{x+h} f(t)\,dt = -\int_{x+h}^{x} f(t)\,dt = -f(c_h)\,(-h) = f(c_h)\,h. $$</p>
+                <p>Nos dois casos, dividindo por $h$, obtemos</p>
+                <p>$$ \frac{F(x + h) - F(x)}{h} = f(c_h), \tag{2.3.2} $$</p>
+                <p>em que $c_h$ está entre $x$ e $x + h$, extremos incluídos. Logo $|c_h - x| \le |h|$, e $c_h$ tende a $x$ quando $h$ tende a zero. Como $f$ é contínua em $x$, $f(c_h)$ tende a $f(x)$. Portanto $F'(x) = f(x)$. Quando $x$ é extremidade de $I$, só um dos sinais de $h$ é possível, e o limite é lateral. $\blacksquare$</p>
+
+                <p>A derivada não depende do ponto $a$. Se trocamos $a$ por outro ponto $b$ de $I$, apenas somamos a $F$ a constante $\int_b^a f(t)\,dt$.</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-2">
+                    <p><strong>Exemplo 2.3.2 (Uma raiz quadrada).</strong> Seja $F(x) = \int_1^x \sqrt{1 + t^3}\,dt$. Determine $F'(x)$ e a reta tangente ao gráfico de $F$ no ponto de abscissa $1$.</p>
+                    <p><em>Solução.</em> O integrando está definido e é contínuo em $I = [-1, +\infty[$, que contém o extremo fixo $1$. Pelo Teorema 2.3.1,</p>
+                    <p>$$ F'(x) = \sqrt{1 + x^3}, \qquad x \ge -1. $$</p>
+                    <p>Em $x = -1$, essa é a derivada à direita, que vale zero. No ponto de abscissa $1$, temos $F(1) = 0$ e $F'(1) = \sqrt2$. A reta tangente é $y = \sqrt2\,(x - 1)$.</p>
+                    <p>Não precisamos de uma fórmula explícita para $F$. Embora $\sqrt{1 + t^3}$ não tenha primitiva elementar, $F$ está bem definida pela integral, e sabemos derivá-la.</p>
+                </div>
+
+                <p>Pelo sinal de $F'$, podemos determinar onde $F$ cresce ou decresce sem calcular a integral.</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-3">
+                    <p><strong>Exemplo 2.3.3 (Extremantes de uma integral).</strong> Determine os pontos de máximo e de mínimo locais de $F(x) = \int_0^x (t^2 - 1)\,e^{-t}\,dt$.</p>
+                    <p><em>Solução.</em> O integrando é contínuo em $\mathbb{R}$, e portanto $F'(x) = (x^2 - 1)\,e^{-x}$ para todo $x$. Como $e^{-x} \gt 0$, o sinal de $F'$ é o de $x^2 - 1$. A função $F$ é crescente em $]{-\infty}, -1]$, decrescente em $[-1, 1]$ e crescente em $[1, +\infty[$. Logo $-1$ é ponto de máximo local, e $1$ é ponto de mínimo local. Não há outros extremantes, pois $F'$ só se anula nesses dois pontos.</p>
+                    <p>Para calcular os valores de $F$, observamos que $-(t + 1)^2 e^{-t}$ é uma primitiva do integrando. De fato, a derivada dessa função é</p>
+                    <p>$$ \begin{aligned} -2(t + 1)\,e^{-t} + (t + 1)^2 e^{-t} &= (t + 1)(t - 1)\,e^{-t} \\
+                        &= (t^2 - 1)\,e^{-t}. \end{aligned} $$</p>
+                    <p>Portanto</p>
+                    <p>$$ F(x) = \left[ -(t + 1)^2 e^{-t} \right]_0^x = 1 - (x + 1)^2 e^{-x}, $$</p>
+                    <p>com $F(-1) = 1$ e $F(1) = 1 - \frac4e \approx -0{,}472$. A fórmula mostra ainda que $F(x) \le 1$ para todo $x$, com igualdade só em $x = -1$. O máximo local é, portanto, também o maior valor de $F$. Já $F(1)$ não é o menor valor, porque $F(x)$ tende a $-\infty$ quando $x$ tende a $-\infty$ (<a href="#fig-2-3-2">Figura 2.3.2</a>).</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-2-3-2">
+                    <svg viewBox="0 0 640 265" role="img" aria-label="Figura 2.3.2: gráfico de F, que sobe até o ponto (−1, 1), desce até o ponto de abscissa 1, com ordenada 1 − 4/e, e volta a subir, aproximando-se da reta y = 1 por baixo">
+<defs><marker id="seta-2-3-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="28.5" y1="50" x2="594" y2="50" class="fig-guide"/>
+<line x1="28.5" y1="155" x2="611.4" y2="155" class="fig-axis" marker-end="url(#seta-2-3-2)"/>
+<line x1="130" y1="254.8" x2="130" y2="8" class="fig-axis" marker-end="url(#seta-2-3-2)"/>
+<text x="605.4" y="173" class="fig-label fig-it">x</text>
+<text x="139" y="16" class="fig-label fig-it">y</text>
+<line x1="72" y1="155" x2="72" y2="50" class="fig-guide"/>
+<line x1="188" y1="155" x2="188" y2="204.5" class="fig-guide"/>
+<path d="M36,254 L38.8,215.8 L41.6,182.9 L44.3,154.7 L47.1,130.9 L49.8,111 L52.6,94.6 L55.4,81.3 L58.1,70.7 L60.9,62.7 L63.6,56.8 L66.4,52.9 L69.2,50.7 L71.9,50 L74.7,50.6 L77.5,52.3 L80.2,55 L83,58.5 L85.7,62.6 L88.5,67.4 L91.3,72.6 L94,78.1 L96.8,84 L99.5,90 L102.3,96.2 L105.1,102.4 L107.8,108.7 L110.6,114.9 L113.3,121.1 L116.1,127.1 L118.9,133.1 L121.6,138.8 L124.4,144.4 L127.1,149.7 L129.9,154.8 L132.7,159.7 L135.4,164.4 L138.2,168.7 L141,172.9 L143.7,176.7 L146.5,180.3 L149.2,183.6 L152,186.7 L154.8,189.5 L157.5,192 L160.3,194.3 L163,196.4 L165.8,198.1 L168.6,199.7 L171.3,201 L174.1,202.1 L176.8,203 L179.6,203.7 L182.4,204.1 L185.1,204.4 L187.9,204.5 L190.6,204.4 L193.4,204.2 L196.2,203.8 L198.9,203.2 L201.7,202.5 L204.4,201.7 L207.2,200.7 L210,199.7 L212.7,198.5 L215.5,197.2 L218.3,195.8 L221,194.3 L223.8,192.7 L226.5,191.1 L229.3,189.4 L232.1,187.6 L234.8,185.8 L237.6,183.9 L240.3,182 L243.1,180 L245.9,178 L248.6,176 L251.4,173.9 L254.1,171.8 L256.9,169.7 L259.7,167.5 L262.4,165.4 L265.2,163.2 L267.9,161.1 L270.7,158.9 L273.5,156.8 L276.2,154.6 L279,152.5 L281.8,150.3 L284.5,148.2 L287.3,146.1 L290,144 L292.8,141.9 L295.6,139.8 L298.3,137.8 L301.1,135.8 L303.8,133.8 L306.6,131.8 L309.4,129.8 L312.1,127.9 L314.9,126 L317.6,124.1 L320.4,122.3 L323.2,120.4 L325.9,118.7 L328.7,116.9 L331.4,115.2 L334.2,113.5 L337,111.8 L339.7,110.2 L342.5,108.6 L345.2,107 L348,105.4 L350.8,103.9 L353.5,102.4 L356.3,101 L359.1,99.6 L361.8,98.2 L364.6,96.8 L367.3,95.5 L370.1,94.2 L372.9,92.9 L375.6,91.7 L378.4,90.5 L381.1,89.3 L383.9,88.1 L386.7,87 L389.4,85.9 L392.2,84.8 L394.9,83.8 L397.7,82.8 L400.5,81.8 L403.2,80.8 L406,79.9 L408.7,79 L411.5,78.1 L414.3,77.2 L417,76.4 L419.8,75.5 L422.6,74.7 L425.3,74 L428.1,73.2 L430.8,72.5 L433.6,71.8 L436.4,71.1 L439.1,70.4 L441.9,69.7 L444.6,69.1 L447.4,68.5 L450.2,67.9 L452.9,67.3 L455.7,66.7 L458.4,66.2 L461.2,65.7 L464,65.1 L466.7,64.6 L469.5,64.2 L472.2,63.7 L475,63.2 L477.8,62.8 L480.5,62.4 L483.3,61.9 L486.1,61.5 L488.8,61.2 L491.6,60.8 L494.3,60.4 L497.1,60.1 L499.9,59.7 L502.6,59.4 L505.4,59.1 L508.1,58.8 L510.9,58.5 L513.7,58.2 L516.4,57.9 L519.2,57.6 L521.9,57.3 L524.7,57.1 L527.5,56.8 L530.2,56.6 L533,56.4 L535.7,56.1 L538.5,55.9 L541.3,55.7 L544,55.5 L546.8,55.3 L549.5,55.1 L552.3,55 L555.1,54.8 L557.8,54.6 L560.6,54.4 L563.4,54.3 L566.1,54.1 L568.9,54 L571.6,53.8 L574.4,53.7 L577.2,53.6 L579.9,53.4 L582.7,53.3 L585.4,53.2 L588.2,53.1" class="fig-curve"/>
+<circle cx="72" cy="50" r="3.5" class="fig-arrowhead"/>
+<circle cx="188" cy="204.5" r="3.5" class="fig-arrowhead"/>
+<line x1="72" y1="151" x2="72" y2="159" class="fig-axis"/>
+<text x="72" y="173" text-anchor="middle" class="fig-label">−1</text>
+<line x1="188" y1="151" x2="188" y2="159" class="fig-axis"/>
+<text x="188" y="145" text-anchor="middle" class="fig-label">1</text>
+<text x="139" y="43" class="fig-label">1</text>
+<text x="197" y="221.5" class="fig-label">F(1) = 1 − 4/e</text>
+<text x="396.8" y="107.8" class="fig-label fig-it">y = F(x)</text>
+</svg>
+                    <figcaption><strong>Figura 2.3.2.</strong> Gráfico da função $F$ do Exemplo 2.3.3. Quando $x$ tende a $+\infty$, $F(x)$ tende a $1$ por valores menores que $1$. As escalas dos dois eixos são diferentes.</figcaption>
+                </figure>
+
+                <h2 id="existencia-de-primitivas">Toda função contínua num intervalo tem primitiva</h2>
+                <p>Uma primitiva de $f$ em $I$ é uma função $G$ tal que $G'(x) = f(x)$ para todo $x$ em $I$. O Teorema 2.3.1 fornece uma primitiva para cada função contínua. Dele também obtemos a regra com que calculamos integrais desde o Cálculo I.</p>
+
+                <div class="definition-box teorema" id="cor-2-3-4">
+                    <p><strong>Corolário 2.3.4.</strong> Seja $f$ uma função contínua num intervalo $I$.</p>
+                    <p>(a) A função $f$ tem primitiva em $I$.</p>
+                    <p>(b) Se $G$ é uma primitiva qualquer de $f$ em $I$, então, para todos $a$ e $b$ em $I$,</p>
+                    <p>$$ \int_a^b f(t)\,dt = G(b) - G(a). \tag{2.3.3} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> (a) Fixado $a$ em $I$, a função $F(x) = \int_a^x f(t)\,dt$ é uma primitiva de $f$, pelo Teorema 2.3.1.</p>
+                <p>(b) As funções $G$ e $F$ têm a mesma derivada no intervalo $I$. A diferença $G - F$ tem derivada nula em $I$ e, pelo teorema do valor médio, é igual a uma constante $k$. Assim, $G(x) = F(x) + k$ para todo $x$ em $I$. Como $F(a) = 0$, temos $k = G(a)$. Fazendo $x = b$, obtemos $G(b) = \int_a^b f(t)\,dt + G(a)$, que é (2.3.3). $\blacksquare$</p>
+
+                <p>O item (a) garante, por exemplo, que $e^{-x^2}$ tem primitiva em $\mathbb{R}$. Uma delas é $\int_0^x e^{-t^2}\,dt$. Não podemos expressá-la com um número finito de operações entre funções elementares, mas podemos calcular os seus valores com a precisão que quisermos, como fizemos para $x = 1$ no <a href="[02] - Função Dada por uma Integral e o Valor Médio.html#ex-2-2-7">Exemplo 2.2.7</a>.</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-5">
+                    <p><strong>Exemplo 2.3.5 (O logaritmo como integral).</strong> Para $x \gt 0$, seja $L(x) = \int_1^x \frac{dt}{t}$. Usando só essa fórmula, mostre que $L(ab) = L(a) + L(b)$ para todos $a, b \gt 0$. Depois, compare $L$ com o logaritmo natural.</p>
+                    <p><em>Solução.</em> A função $\frac1t$ é contínua em $]0, +\infty[$, e portanto $L'(x) = \frac1x$ para todo $x \gt 0$. Fixado $a \gt 0$, consideremos a função $h(x) = L(ax)$. Pela regra da cadeia,</p>
+                    <p>$$ h'(x) = L'(ax) \cdot a = \frac{1}{ax} \cdot a = \frac1x = L'(x). $$</p>
+                    <p>As funções $h$ e $L$ têm a mesma derivada em $]0, +\infty[$ e diferem, portanto, por uma constante $k$, ou seja, $L(ax) = L(x) + k$. Fazendo $x = 1$ e lembrando que $L(1) = 0$, obtemos $k = L(a)$. Logo $L(ax) = L(x) + L(a)$, e basta tomar $x = b$.</p>
+                    <p>A função $\ln x$ também tem derivada $\frac1x$ em $]0, +\infty[$ e se anula em $x = 1$. Portanto $L(x) = \ln x$ para todo $x \gt 0$. Em alguns livros, o logaritmo natural é definido por essa integral, e a exponencial é apresentada depois, como a função inversa.</p>
+                </div>
+
+                <h2 id="extremos-variaveis">Extremos variáveis</h2>
+                <p>Se o extremo inferior é fixo e o superior é dado por $v(x)$, a integral é a composta $F(v(x))$, e podemos derivá-la com a regra da cadeia. Se o extremo inferior também varia, escrevemos a integral como diferença de duas compostas.</p>
+
+                <div class="definition-box teorema" id="teo-2-3-6">
+                    <p><strong>Teorema 2.3.6 (Integral com extremos variáveis).</strong> Seja $f$ uma função contínua num intervalo $I$. Sejam $u$ e $v$ funções deriváveis num intervalo $J$, com valores em $I$. Então a função $H(x) = \int_{u(x)}^{v(x)} f(t)\,dt$ é derivável em $J$ e</p>
+                    <p>$$ H'(x) = f(v(x))\,v'(x) - f(u(x))\,u'(x). \tag{2.3.4} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Fixemos $a$ em $I$ e definamos $F(x) = \int_a^x f(t)\,dt$. Como $u(x)$ e $v(x)$ pertencem a $I$, a igualdade (2.2.2) dá</p>
+                <p>$$ H(x) = F(v(x)) - F(u(x)). $$</p>
+                <p>Pelo Teorema 2.3.1, $F$ é derivável em $I$ e $F' = f$. Como $u$ e $v$ só assumem valores em $I$, a regra da cadeia vale mesmo quando $u(x)$ ou $v(x)$ é uma extremidade de $I$, em que a derivada de $F$ é lateral. Logo $H$ é derivável em $J$ e $H'(x) = F'(v(x))\,v'(x) - F'(u(x))\,u'(x)$. Substituindo $F'$ por $f$, obtemos (2.3.4). $\blacksquare$</p>
+
+                <p>A fórmula (2.3.4) é um caso particular da regra de Leibniz. Ela supõe que $x$ só aparece nos extremos da integral. Se $x$ também é fator do integrando, como em $\int_0^x x\,f(t)\,dt$, passamos esse fator para fora da integral antes de derivar, pois ele não depende de $t$. Nesse caso, a função é $x \int_0^x f(t)\,dt$, e usamos a regra do produto.</p>
+
+                <div class="definition-box exemplo" id="ex-2-3-7">
+                    <p><strong>Exemplo 2.3.7 (Dois extremos variáveis).</strong> Calcule $G'(x)$, sendo $G(x) = \int_x^{x^2} e^{-t^2}\,dt$. Determine o sinal de $G(x)$ para $x \gt 0$ e calcule $G'(1)$.</p>
+                    <p><em>Solução.</em> A função $f(t) = e^{-t^2}$ é contínua em $\mathbb{R}$. Com $u(x) = x$ e $v(x) = x^2$, a fórmula (2.3.4) dá</p>
+                    <p>$$ G'(x) = e^{-(x^2)^2} \cdot 2x - e^{-x^2} \cdot 1 = 2x\,e^{-x^4} - e^{-x^2}. $$</p>
+                    <p>O integrando é positivo, e o sinal de $G(x)$ depende da ordem dos extremos. Se $0 \lt x \lt 1$, temos $x^2 \lt x$ e $G(x) \lt 0$. Se $x \gt 1$, temos $x^2 \gt x$ e $G(x) \gt 0$. Em $x = 1$, os extremos coincidem e $G(1) = 0$. Nesse ponto, $G'(1) = 2e^{-1} - e^{-1} = \frac1e \gt 0$, de acordo com a mudança de sinal de negativo para positivo.</p>
+                </div>
+
+                <h2 id="descontinuidades">Pontos de descontinuidade</h2>
+                <p>O teorema do valor médio para integrais, usado na demonstração do Teorema 2.3.1, exige que $f$ seja contínua em todo o intervalo de integração. A derivada de $F$ num ponto $p$, porém, só depende do comportamento de $f$ perto de $p$. Se $f$ é integrável, a continuidade em $p$ é suficiente.</p>
+
+                <div class="definition-box teorema" id="teo-2-3-8">
+                    <p><strong>Teorema 2.3.8.</strong> Sejam $f$, $I$ e $F$ como na <a href="[02] - Função Dada por uma Integral e o Valor Médio.html#def-2-2-1">Definição 2.2.1</a>. Se $f$ é contínua num ponto $p$ de $I$, então $F$ é derivável em $p$ e $F'(p) = f(p)$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Se $x$ pertence a $I$, então $f(p)(x - p) = \int_p^x f(p)\,dt$, pois $f(p)$ é constante. Subtraindo essa igualdade de $F(x) - F(p) = \int_p^x f(t)\,dt$, obtemos</p>
+                <p>$$ F(x) - F(p) - f(p)(x - p) = \int_p^x \big( f(t) - f(p) \big)\,dt. $$</p>
+                <p>Seja $\varepsilon \gt 0$. Como $f$ é contínua em $p$, existe $\delta \gt 0$ tal que $|f(t) - f(p)| \le \varepsilon$ para todo $t$ em $I$ com $|t - p| \lt \delta$. Se $0 \lt |x - p| \lt \delta$, essa desigualdade vale para todo $t$ entre $p$ e $x$. Pelo <a href="[02] - Função Dada por uma Integral e o Valor Médio.html#teo-2-2-3">Teorema 2.2.3</a>, aplicado à função $f(t) - f(p)$ com $M = \varepsilon$, o módulo da integral é no máximo $\varepsilon\,|x - p|$. Dividindo por $|x - p|$, obtemos</p>
+                <p>$$ \left| \frac{F(x) - F(p)}{x - p} - f(p) \right| \le \varepsilon. $$</p>
+                <p>Como $\varepsilon$ é arbitrário, $F'(p) = f(p)$. $\blacksquare$</p>
+
+                <div class="definition-box observacao" id="obs-2-3-9">
+                    <p><strong>Observação 2.3.9 (Descontinuidades de $f$).</strong> Seja $p$ um ponto interior a $I$ em que $f$ tem limites laterais finitos, $\alpha$ à esquerda e $\beta$ à direita. Repetindo a demonstração anterior de cada lado de $p$, com $\alpha$ à esquerda e $\beta$ à direita no lugar de $f(p)$, vemos que as derivadas laterais de $F$ em $p$ são $\alpha$ e $\beta$. O valor $f(p)$ não influi, porque mudar $f$ num ponto não altera as integrais (<a href="[01] - Integral de Função com Descontinuidades.html#teo-2-1-1">Teorema 2.1.1</a>).</p>
+                    <p>(a) Se $\alpha \ne \beta$, $f$ tem um salto em $p$ e $F$ não é derivável nesse ponto. No <a href="[02] - Função Dada por uma Integral e o Valor Médio.html#ex-2-2-2">Exemplo 2.2.2</a>, $f$ salta de $2$ para $-1$ em $x = 1$, e o gráfico de $F$ tem um bico, com derivadas laterais $2$ e $-1$.</p>
+                    <p>(b) Se $\alpha = \beta \ne f(p)$, $F$ é derivável em $p$, mas $F'(p) = \alpha \ne f(p)$. Se $f(t) = t^2$ para $t \ne 1$ e $f(1) = 10$, por exemplo, então $F(x) = \int_0^x f(t)\,dt = \frac{x^3}{3}$ para todo $x$, e $F'(1) = 1$.</p>
+                </div>
+
+                <p>No próximo capítulo, estudaremos integrais em que um dos extremos tende a $+\infty$ ou a um ponto perto do qual $f$ é ilimitada. Usaremos o Teorema 2.3.8 para derivar funções dadas por integrais desse tipo.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 6. ed. Rio de Janeiro: LTC, 2019. v. 2. Seções 2.4 e 2.5.</li>
+                </ol>
+                <p>Próximo tópico: <a href="../../Listas de Exercícios/[02] - 2ª Lista de Exercícios.html">2ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Função Dada por uma Integral e o Valor Médio.html" class="page-nav__btn page-nav__btn--prev" title="2.2 Função Dada por uma Integral e o Valor Médio">
@@ -267,6 +429,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#teorema-fundamental">Teorema Fundamental e Existência de Primitivas</a></li>
+                    <li><a href="#derivada-da-integral">A derivada da integral</a></li>
+                    <li><a href="#existencia-de-primitivas">Toda função contínua num intervalo tem primitiva</a></li>
+                    <li><a href="#extremos-variaveis">Extremos variáveis</a></li>
+                    <li><a href="#descontinuidades">Pontos de descontinuidade</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

@@ -245,11 +245,186 @@
             <div class="prose">
 
                 <h1 id="integral-com-descontinuidades">2.1 Integral de Função com Descontinuidades</h1>
-                <p class="lead">Como integrar uma função limitada com um número finito de descontinuidades, dividindo o intervalo.</p>
+                <p class="lead">Como calcular a integral de uma função limitada que é descontínua em um número finito de pontos, dividindo o intervalo de integração.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Pelo <a href="../[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#teo-1-1-10">Teorema 1.1.10</a>, uma função limitada em $[a, b]$ com um número finito de descontinuidades é integrável. Esse resultado garante que a integral existe, mas não diz como
+                    calculá-la. Neste tópico mostramos que, em muitos casos, a conta se reduz a integrais de funções contínuas.</p>
+                <p>A ideia é dividir $[a, b]$ nos pontos de descontinuidade e integrar em cada pedaço. A dificuldade está nas extremidades dos pedaços. Se $f(x) = x$ para $0 \le x \lt 1$ e $f(1) = 2$, por exemplo, $f$ não coincide com $x$ no ponto $1$, e a
+                    primitiva $\frac{x^2}{2}$ não pode ser usada de imediato. Precisamos saber se o valor em $x = 1$ influi na integral.</p>
+
+                <h2 id="mudar-valores">Mudar a função em um número finito de pontos</h2>
+                <p>Numa soma de Riemann, o valor de $f$ num ponto isolado só aparece se esse ponto for escolhido. Nesse caso, ele é multiplicado pelo comprimento de um subintervalo, que tende a zero com $\Delta$.</p>
+
+                <div class="definition-box teorema" id="teo-2-1-1">
+                    <p><strong>Teorema 2.1.1.</strong> Sejam $f$ uma função integrável em $[a, b]$ e $g : [a, b] \to \mathbb{R}$ uma função tal que $g(x) = f(x)$, exceto em um número finito de pontos. Então $g$ é integrável em $[a, b]$ e</p>
+                    <p>$$ \int_a^b g(x)\,dx = \int_a^b f(x)\,dx. \tag{2.1.1} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Seja $h = g - f$. Provaremos que $h$ é integrável e tem integral zero. Essa função é nula, exceto em certos pontos $z_1, z_2, \ldots, z_p$ de $[a, b]$. Se não há nenhum ponto desse tipo, $g = f$ e nada resta a provar. Caso
+                    contrário, seja $K \gt 0$ o maior dos números $|h(z_1)|, \ldots, |h(z_p)|$.</p>
+                <p>Numa partição de $[a, b]$, cada $z_j$ pertence a um subintervalo ou, se for ponto de divisão, a no máximo dois. Logo uma soma de Riemann de $h$ tem no máximo $2p$ parcelas não nulas, e o módulo de cada uma é menor ou igual a $K\Delta$:</p>
+                <p>$$ \left| \sum_{i=1}^{n} h(c_i)\,\Delta x_i \right| \le 2pK\Delta. $$</p>
+                <p>Dado $\varepsilon \gt 0$, tomamos $\delta = \frac{\varepsilon}{2pK}$. Se $\Delta \lt \delta$, o módulo da soma é menor que $\varepsilon$, qualquer que seja a escolha dos $c_i$. Pela
+                    <a href="../[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#def-1-1-1">Definição 1.1.1</a>, $h$ é integrável e $\int_a^b h(x)\,dx = 0$. Como a soma de duas funções integráveis é integrável, $g = f + h$ também é, e</p>
+                <p>$$ \int_a^b g(x)\,dx = \int_a^b f(x)\,dx + \int_a^b h(x)\,dx = \int_a^b f(x)\,dx. \qquad \blacksquare $$</p>
+
+                <div class="definition-box exemplo" id="ex-2-1-2">
+                    <p><strong>Exemplo 2.1.2 (Um ponto fora da parábola).</strong> Calcule $\int_0^2 f(x)\,dx$, em que $f(x) = x^2$, se $x \ne 1$, e $f(1) = 10$.</p>
+                    <p><em>Solução.</em> A função $f$ difere de $x^2$ em um único ponto. Como $x^2$ é contínua, o Teorema 2.1.1 mostra que $f$ é integrável em $[0, 2]$ e</p>
+                    <p>$$ \int_0^2 f(x)\,dx = \int_0^2 x^2\,dx = \left[ \frac{x^3}{3} \right]_0^2 = \frac83. $$</p>
+                    <p>O resultado seria o mesmo com qualquer outro número no lugar de $10$.</p>
+                </div>
+
+                <p>No teorema, o número de pontos em que mudamos a função tem de ser finito. A <a href="../[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#teo-1-1-3">função de Dirichlet</a> difere da função nula apenas nos racionais de $[0, 1]$, que são
+                    infinitos, e não é integrável.</p>
+
+                <h2 id="dividir-o-intervalo">Dividir o intervalo nas descontinuidades</h2>
+                <p>Do Cálculo I sabemos que, se $f$ é integrável em $[a, c]$ e em $[c, b]$, com $a \lt c \lt b$, então é integrável em $[a, b]$ e a integral é a soma das integrais nos dois pedaços. Combinando essa propriedade com o Teorema 2.1.1, obtemos a regra de cálculo.</p>
+
+                <div class="definition-box teorema" id="teo-2-1-3">
+                    <p><strong>Teorema 2.1.3 (Integral por pedaços).</strong> Sejam $f : [a, b] \to \mathbb{R}$ e $a = z_0 \lt z_1 \lt \cdots \lt z_p = b$. Suponhamos que, para cada $k = 1, \ldots, p$, exista uma função $g_k$, contínua em $[z_{k-1}, z_k]$, tal que $f(x) = g_k(x)$
+                        para todo $x$ em $]z_{k-1}, z_k[$. Então $f$ é integrável em $[a, b]$ e</p>
+                    <p>$$ \int_a^b f(x)\,dx = \sum_{k=1}^{p} \int_{z_{k-1}}^{z_k} g_k(x)\,dx. \tag{2.1.2} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Em $[z_{k-1}, z_k]$, as funções $f$ e $g_k$ só podem diferir nas duas extremidades. Como $g_k$ é contínua, é integrável nesse intervalo. Pelo Teorema 2.1.1, $f$ também é, e as duas integrais são iguais. Resta juntar os pedaços. Aplicando a
+                    propriedade lembrada acima nos pontos $z_1, z_2, \ldots, z_{p-1}$, um de cada vez, concluímos que $f$ é integrável em $[a, b]$ e que a integral é a soma (2.1.2). $\blacksquare$</p>
+
+                <p>Uma função que satisfaz a hipótese do teorema é chamada <em>contínua por partes</em>. A hipótese equivale a dizer que $f$ é contínua nos intervalos abertos $]z_{k-1}, z_k[$ e tem limites laterais finitos nas extremidades. Na prática, usamos em cada pedaço a fórmula que vale no interior, pois os
+                    valores nos pontos de divisão não influem na integral.</p>
+
+                <div class="definition-box exemplo" id="ex-2-1-4">
+                    <p><strong>Exemplo 2.1.4 (Três fórmulas).</strong> Calcule $\int_0^3 f(x)\,dx$, em que</p>
+                    <p>$$ f(x) = \begin{cases} x, & \text{se } 0 \le x \lt 1, \\ 2, & \text{se } 1 \le x \lt 2, \\ 3 - x, & \text{se } 2 \le x \le 3. \end{cases} $$</p>
+                    <p><em>Solução.</em> Dividimos o intervalo nos pontos $1$ e $2$ (<a href="#fig-2-1-1">Figura 2.1.1</a>). No interior dos três pedaços, $f$ coincide, nessa ordem, com as funções contínuas $x$, $2$ e $3 - x$. Pelo Teorema 2.1.3,</p>
+                    <p>$$ \begin{aligned} \int_0^3 f(x)\,dx &= \int_0^1 x\,dx + \int_1^2 2\,dx + \int_2^3 (3 - x)\,dx \\
+                        &= \left[ \frac{x^2}{2} \right]_0^1 + 2 + \left[ 3x - \frac{x^2}{2} \right]_2^3 \\
+                        &= \frac12 + 2 + \left( \frac92 - 4 \right) = 3. \end{aligned} $$</p>
+                    <p>Na figura, a região é formada por dois triângulos de área $\frac12$ e um retângulo de área $2$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-2-1-1">
+                    <svg viewBox="0 0 640 262" role="img" aria-label="Figura 2.1.1: gráfico de f formado por um segmento crescente em [0, 1[, um horizontal em [1, 2[ e um decrescente em [2, 3], com as três áreas 1/2, 2 e 1/2 sombreadas">
+<defs><marker id="seta-2-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M110,225 L245,225 L245,137 Z" class="fig-band"/>
+<path d="M245,225 L380,225 L380,49 L245,49 Z" class="fig-band"/>
+<path d="M380,225 L515,225 L380,137 Z" class="fig-band"/>
+<line x1="90" y1="225" x2="575" y2="225" class="fig-axis" marker-end="url(#seta-2-1-1)"/>
+<line x1="110" y1="243" x2="110" y2="20" class="fig-axis" marker-end="url(#seta-2-1-1)"/>
+<text x="568" y="243" class="fig-label fig-it">x</text>
+<text x="92" y="28" class="fig-label fig-it">y</text>
+<line x1="245" y1="225" x2="245" y2="49" class="fig-guide"/>
+<line x1="380" y1="225" x2="380" y2="49" class="fig-guide"/>
+<line x1="106" y1="137" x2="114" y2="137" class="fig-axis"/>
+<text x="98" y="142" text-anchor="end" class="fig-label">1</text>
+<line x1="106" y1="49" x2="114" y2="49" class="fig-axis"/>
+<text x="98" y="54" text-anchor="end" class="fig-label">2</text>
+<path d="M110,225 L242.1,138.9" class="fig-curve"/>
+<circle cx="110" cy="225" r="3.5" class="fig-arrowhead"/>
+<circle cx="245" cy="137" r="3.5" class="fig-shape"/>
+<path d="M245,49 L376.5,49" class="fig-curve"/>
+<circle cx="245" cy="49" r="3.5" class="fig-arrowhead"/>
+<circle cx="380" cy="49" r="3.5" class="fig-shape"/>
+<path d="M380,137 L515,225" class="fig-curve"/>
+<circle cx="380" cy="137" r="3.5" class="fig-arrowhead"/>
+<circle cx="515" cy="225" r="3.5" class="fig-arrowhead"/>
+<text x="245" y="246" text-anchor="middle" class="fig-label">1</text>
+<text x="380" y="246" text-anchor="middle" class="fig-label">2</text>
+<text x="515" y="246" text-anchor="middle" class="fig-label">3</text>
+<text x="98" y="246" text-anchor="end" class="fig-label">0</text>
+<text x="201.8" y="205.6" text-anchor="middle" class="fig-label">1/2</text>
+<text x="312.5" y="141.4" text-anchor="middle" class="fig-label">2</text>
+<text x="423.2" y="205.6" text-anchor="middle" class="fig-label">1/2</text>
+</svg>
+                    <figcaption><strong>Figura 2.1.1.</strong> Gráfico da função do Exemplo 2.1.4. As bolas vazias indicam pontos que não pertencem ao gráfico. A integral é a soma das três áreas, e os valores em $x = 1$ e $x = 2$ não a alteram.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-2-1-5">
+                    <p><strong>Exemplo 2.1.5 (Parte inteira).</strong> Seja $\lfloor x \rfloor$ o maior inteiro menor ou igual a $x$. Calcule $\int_{-1}^{3} \lfloor x \rfloor\,dx$.</p>
+                    <p><em>Solução.</em> A função é constante entre dois inteiros consecutivos e tem um salto em cada inteiro. Dividimos $[-1, 3]$ nos pontos $0$, $1$ e $2$. No interior dos quatro pedaços, ela vale $-1$, $0$, $1$ e $2$, nessa ordem. Como cada pedaço tem
+                        comprimento $1$,</p>
+                    <p>$$ \int_{-1}^{3} \lfloor x \rfloor\,dx = -1 + 0 + 1 + 2 = 2. $$</p>
+                    <p>A parcela negativa vem do intervalo $[-1, 0[$, em que o gráfico está abaixo do eixo (<a href="#fig-2-1-2">Figura 2.1.2</a>). Se $n$ é um inteiro positivo, a mesma divisão dá
+                        $\int_0^n \lfloor x \rfloor\,dx = 0 + 1 + \cdots + (n - 1) = \frac{n(n - 1)}{2}$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-2-1-2">
+                    <svg viewBox="0 0 640 262" role="img" aria-label="Figura 2.1.2: gráfico em degraus da parte inteira em [−1, 3[, com um retângulo de área 1 abaixo do eixo e retângulos de áreas 1 e 2 acima">
+<defs><marker id="seta-2-1-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M95,165 L205,165 L205,227 L95,227 Z" class="fig-band"/>
+<path d="M315,165 L425,165 L425,103 L315,103 Z" class="fig-band"/>
+<path d="M425,165 L535,165 L535,41 L425,41 Z" class="fig-band"/>
+<line x1="60" y1="165" x2="590" y2="165" class="fig-axis" marker-end="url(#seta-2-1-2)"/>
+<line x1="205" y1="250" x2="205" y2="18" class="fig-axis" marker-end="url(#seta-2-1-2)"/>
+<text x="583" y="183" class="fig-label fig-it">x</text>
+<text x="187" y="26" class="fig-label fig-it">y</text>
+<line x1="95" y1="165" x2="95" y2="227" class="fig-guide"/>
+<line x1="315" y1="165" x2="315" y2="103" class="fig-guide"/>
+<line x1="425" y1="165" x2="425" y2="41" class="fig-guide"/>
+<line x1="535" y1="165" x2="535" y2="41" class="fig-guide"/>
+<line x1="201" y1="103" x2="209" y2="103" class="fig-axis"/>
+<text x="195" y="108" text-anchor="end" class="fig-label">1</text>
+<line x1="201" y1="41" x2="209" y2="41" class="fig-axis"/>
+<text x="195" y="46" text-anchor="end" class="fig-label">2</text>
+<line x1="201" y1="227" x2="209" y2="227" class="fig-axis"/>
+<text x="217" y="232" class="fig-label">−1</text>
+<path d="M95,227 L201.5,227" class="fig-curve"/>
+<circle cx="95" cy="227" r="3.5" class="fig-arrowhead"/>
+<circle cx="205" cy="227" r="3.5" class="fig-shape"/>
+<path d="M205,165 L311.5,165" class="fig-curve"/>
+<circle cx="205" cy="165" r="3.5" class="fig-arrowhead"/>
+<circle cx="315" cy="165" r="3.5" class="fig-shape"/>
+<path d="M315,103 L421.5,103" class="fig-curve"/>
+<circle cx="315" cy="103" r="3.5" class="fig-arrowhead"/>
+<circle cx="425" cy="103" r="3.5" class="fig-shape"/>
+<path d="M425,41 L531.5,41" class="fig-curve"/>
+<circle cx="425" cy="41" r="3.5" class="fig-arrowhead"/>
+<circle cx="535" cy="41" r="3.5" class="fig-shape"/>
+<text x="95" y="155" text-anchor="middle" class="fig-label">−1</text>
+<text x="195" y="183" text-anchor="end" class="fig-label">0</text>
+<text x="315" y="185" text-anchor="middle" class="fig-label">1</text>
+<text x="425" y="185" text-anchor="middle" class="fig-label">2</text>
+<text x="535" y="185" text-anchor="middle" class="fig-label">3</text>
+<text x="150" y="201" text-anchor="middle" class="fig-label">−1</text>
+<text x="370" y="139" text-anchor="middle" class="fig-label">+1</text>
+<text x="480" y="108" text-anchor="middle" class="fig-label">+2</text>
+</svg>
+                    <figcaption><strong>Figura 2.1.2.</strong> A parte inteira em $[-1, 3[$. O retângulo abaixo do eixo contribui com $-1$ para a integral. Os que estão acima contribuem com $1$ e $2$. O valor em $x = 3$, que é $3$, não aparece na figura e não influi na integral.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-2-1-6">
+                    <p><strong>Exemplo 2.1.6 (Seno e cosseno).</strong> Calcule $\int_0^\pi f(x)\,dx$, em que $f(x) = \operatorname{sen} x$ para $0 \le x \lt \frac\pi2$ e $f(x) = \cos x$ para $\frac\pi2 \le x \le \pi$.</p>
+                    <p><em>Solução.</em> Em $x = \frac\pi2$, o limite pela esquerda é $1$, mas $f\left(\frac\pi2\right) = 0$. Dividimos o intervalo nesse ponto, o único de descontinuidade, e obtemos</p>
+                    <p>$$ \begin{aligned} \int_0^\pi f(x)\,dx &= \int_0^{\pi/2} \operatorname{sen} x\,dx + \int_{\pi/2}^{\pi} \cos x\,dx \\
+                        &= \big[ -\cos x \big]_0^{\pi/2} + \big[ \operatorname{sen} x \big]_{\pi/2}^{\pi} = 1 + (-1) = 0. \end{aligned} $$</p>
+                    <p>O cosseno é negativo em $\left] \frac\pi2, \pi \right]$, e as duas parcelas se cancelam porque têm o mesmo módulo e sinais opostos. A área da região entre o gráfico e o eixo $x$ é a integral de $|f|$, que vale $1 + 1 = 2$.</p>
+                </div>
+
+                <h2 id="pontos-fora-do-dominio">Função não definida em alguns pontos</h2>
+                <p>A definição de integral exige que $f$ esteja definida em todo o intervalo $[a, b]$. Se falta apenas um número finito de pontos, podemos atribuir valores a $f$ neles. Pelo Teorema 2.1.1, a integral, quando existe, não depende da escolha desses valores.</p>
+
+                <div class="definition-box" id="def-2-1-7">
+                    <p><strong>Definição 2.1.7.</strong> Seja $f$ uma função definida em $[a, b]$, exceto em um número finito de pontos, e seja $g : [a, b] \to \mathbb{R}$ uma função que coincide com $f$ em todos os pontos em que $f$ está definida. Se $g$ é integrável, dizemos que $f$ é
+                        integrável em $[a, b]$ e definimos</p>
+                    <p>$$ \int_a^b f(x)\,dx = \int_a^b g(x)\,dx. $$</p>
+                </div>
+
+                <p>Se $g_1$ e $g_2$ são duas dessas funções, elas só podem diferir no conjunto finito de pontos em que $f$ não está definida. Pelo Teorema 2.1.1, uma é integrável se, e somente se, a outra é, e as integrais são iguais. A definição não depende, portanto, da
+                    escolha de $g$.</p>
+                <p>A função $f(x) = \frac{|x - 1|}{x - 1}$, por exemplo, não está definida em $x = 1$. Ela vale $-1$ para $x \lt 1$ e $1$ para $x \gt 1$. Logo</p>
+                <p>$$ \int_0^3 \frac{|x - 1|}{x - 1}\,dx = \int_0^1 (-1)\,dx + \int_1^3 1\,dx = -1 + 2 = 1. $$</p>
+
+                <div class="definition-box observacao" id="obs-2-1-8">
+                    <p><strong>Observação 2.1.8 (Funções ilimitadas).</strong> A Definição 2.1.7 não se aplica a $f(x) = \frac1x$ em $[0, 1]$. Podemos atribuir qualquer valor a $f$ em $x = 0$, mas a função obtida continua ilimitada perto desse ponto. Pelo
+                        <a href="../[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#teo-1-1-5">Teorema 1.1.5</a>, ela não é integrável em $[0, 1]$.</p>
+                </div>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 6. ed. Rio de Janeiro: LTC, 2019. v. 2. Seção 2.1.</li>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 1. Seção 11.4.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Função Dada por uma Integral e o Valor Médio.html">2.2 Função Dada por uma Integral e o Valor Médio</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="1ª Lista de Exercícios">
@@ -267,6 +442,9 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#integral-com-descontinuidades">Integral de Função com Descontinuidades</a></li>
+                    <li><a href="#mudar-valores">Mudar a função em um número finito de pontos</a></li>
+                    <li><a href="#dividir-o-intervalo">Dividir o intervalo nas descontinuidades</a></li>
+                    <li><a href="#pontos-fora-do-dominio">Função não definida em alguns pontos</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
