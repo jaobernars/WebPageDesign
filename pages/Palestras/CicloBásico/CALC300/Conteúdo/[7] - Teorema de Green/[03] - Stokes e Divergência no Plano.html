@@ -229,12 +229,171 @@
         <main class="content-area">
             <div class="prose">
 
-                <h1 id="stokes-e-divergencia-no-plano">8.3 Stokes e Divergência no Plano</h1>
-                <p class="lead">As duas leituras vetoriais do teorema de Green: circulação e rotacional, fluxo e divergente.</p>
+                <h1 id="stokes-e-divergencia">8.3 Stokes e Divergência no Plano</h1>
+                <p class="lead">O teorema de Green em duas formas vetoriais: a circulação do campo é a integral da componente do rotacional perpendicular ao plano, e o fluxo pela fronteira é a integral do divergente.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>O teorema de Green relaciona uma integral na fronteira de uma região com uma integral dupla na região. Neste tópico, vamos escrevê-lo de duas maneiras. Na primeira, a integral de linha mede quanto o campo acompanha a fronteira, e na integral dupla aparece o rotacional. Na segunda, a integral de linha mede quanto o campo atravessa a fronteira, e na integral dupla aparece o divergente.</p>
+                <p>As duas fórmulas têm versões no espaço, os teoremas de Stokes (tópico <a href="../[10] - Teorema de Stokes/[01] - Teorema de Stokes no Espaço.html">11.1</a>) e de Gauss (tópico <a href="../[9] - Fluxo e Teorema de Gauss/[02] - Teorema da Divergência.html">10.2</a>). No plano, ambas resultam do que provamos no tópico <a href="[02] - Green com Fronteira C¹ por Partes.html">8.2</a>.</p>
+
+                <h2 id="circulacao">Circulação e rotacional</h2>
+                <p>A integral de linha de $\vec F$ sobre uma curva fechada $\gamma$ é chamada <strong>circulação</strong> de $\vec F$ em $\gamma$. Se $\gamma$ é simples, de classe $C^1$ e tem derivada não nula, a circulação é igual a $\oint_\gamma \vec F \cdot \vec T\,ds$, em que $\vec T$ é o vetor tangente unitário. Para ver isso, dividimos a curva em dois arcos e aplicamos a cada um o <a href="../[5] - Integrais de Linha/[03] - Integral em Relação ao Comprimento de Arco.html#teo-6-3-9">Teorema 6.3.9</a>. Assim, a circulação é a integral, ao longo da curva, da componente do campo no sentido do percurso.</p>
+
+                <div class="definition-box teorema" id="teo-8-3-1">
+                    <p><strong>Teorema 8.3.1 (Stokes no plano).</strong> Sejam $K$ e $\gamma$ como no <a href="[02] - Green com Fronteira C¹ por Partes.html#teo-8-2-2">Teorema 8.2.2</a>: $K$ é fechado e limitado, tem interior não vazio, e sua fronteira é a imagem da curva $\gamma$, fechada, simples, de classe $C^1$ por partes e percorrida no sentido anti-horário. Se $\vec F = (P, Q)$ é de classe $C^1$ num aberto que contém $K$, então</p>
+                    <p>$$ \oint_\gamma \vec F \cdot d\vec r = \iint_K \operatorname{rot}\vec F \cdot \vec k\,dx\,dy. \tag{8.3.1} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> No plano, $\operatorname{rot}\vec F = \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) \vec k$, como vimos no tópico <a href="../[0] - Campos Vetoriais/[03] - Rotacional.html">1.3</a>. Logo $\operatorname{rot}\vec F \cdot \vec k = \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$. Como $\oint_\gamma \vec F \cdot d\vec r = \oint_\gamma P\,dx + Q\,dy$, a igualdade (8.3.1) é a fórmula de Green. $\blacksquare$</p>
+
+                <p>Essa forma do teorema permite interpretar o rotacional. Seja $K_r$ o disco fechado de centro $(x_0, y_0)$ e raio $r$, contido no domínio de $\vec F$, e seja $\gamma_r$ a sua fronteira, percorrida no sentido anti-horário. Pelo teorema do valor médio (<a href="../[1] - Integrais Duplas/[03] - Propriedades da Integral Dupla.html#teo-2-3-9">Teorema 2.3.9</a>), a integral dupla em $K_r$ é o produto da área $\pi r^2$ pelo valor de $\operatorname{rot}\vec F \cdot \vec k$ em algum ponto do disco. Quando $r$ tende a zero, esse ponto tende ao centro. Como as derivadas parciais são contínuas,</p>
+                <p>$$ \operatorname{rot}\vec F(x_0, y_0) \cdot \vec k = \lim_{r \to 0} \frac{1}{\pi r^2} \oint_{\gamma_r} \vec F \cdot d\vec r. \tag{8.3.2} $$</p>
+                <p>A componente do rotacional na direção de $\vec k$ é, portanto, o limite da circulação por unidade de área em torno do ponto. Se ela é positiva, a circulação também é positiva nas circunferências centradas no ponto e de raio suficientemente pequeno, e a roda de pás da <a href="../[0] - Campos Vetoriais/[03] - Rotacional.html#apl-1-3-4">Aplicação 1.3.4</a> gira no sentido anti-horário.</p>
+
+                <div class="definition-box exemplo" id="ex-8-3-2">
+                    <p><strong>Exemplo 8.3.2 (Circulação de um campo de rotação).</strong> Seja $\vec F(x, y) = (-y, x)$. Calcule a circulação de $\vec F$ na circunferência de centro $(x_0, y_0)$ e raio $r \gt 0$, percorrida uma vez no sentido anti-horário.</p>
+                    <p><em>Solução.</em> Temos $\operatorname{rot}\vec F \cdot \vec k = 1 - (-1) = 2$ em todos os pontos. Por (8.3.1), a circulação é</p>
+                    <p>$$ \oint_\gamma \vec F \cdot d\vec r = \iint_K 2\,dx\,dy = 2\pi r^2. $$</p>
+                    <p>O resultado não depende do centro. Se o centro é a origem, podemos conferi-lo sem integrar: em cada ponto da circunferência, $\vec F$ tem a direção e o sentido de $\vec T$ e módulo $r$. A circulação é, então, o produto de $r$ pelo comprimento $2\pi r$.</p>
+                </div>
+
+                <p>Nas hipóteses do Teorema 8.3.1, se a circulação não é zero, o rotacional é diferente de zero em pelo menos um ponto de $K$. Às vezes percebemos isso antes de calcular qualquer derivada.</p>
+
+                <div class="definition-box exemplo" id="ex-8-3-3">
+                    <p><strong>Exemplo 8.3.3 (Trabalho em lados opostos).</strong> Considere o campo de forças $\vec F(x, y) = (0, x^2)$. Calcule o trabalho de $\vec F$ em cada lado do retângulo $1 \le x \le 2$, $0 \le y \le 3$, percorrido no sentido anti-horário, e conclua que o campo não é irrotacional.</p>
+                    <p><em>Solução.</em> A força é vertical e não realiza trabalho nos lados horizontais. No lado direito, ela é constante, tem módulo $4$ e aponta no sentido do percurso. O trabalho é $4 \cdot 3 = 12$. No lado esquerdo, o módulo é $1$, e o percurso é de cima para baixo, contra a força. O trabalho é $-1 \cdot 3 = -3$.</p>
+                    <p>O trabalho total é $12 - 3 = 9$. Se $\vec F$ fosse irrotacional, a integral dupla em (8.3.1) seria nula e o trabalho total também. Logo $\vec F$ não é irrotacional. O cálculo direto confirma a conclusão: $\operatorname{rot}\vec F \cdot \vec k = 2x$, e a integral de $2x$ no retângulo é $3 \cdot (4 - 1) = 9$.</p>
+                </div>
+
+                <h2 id="fluxo">Normal exterior e fluxo</h2>
+                <p>Consideremos agora a componente do campo na direção normal à curva. Seja $\gamma(t) = (x(t), y(t))$, com $a \le t \le b$, uma curva de classe $C^1$, injetora em $]a, b[$ e tal que $\gamma'(t) \ne \vec 0$ para todo $t$ em $]a, b[$. O vetor $\big( y'(t), -x'(t) \big)$ é ortogonal a $\gamma'(t) = \big( x'(t), y'(t) \big)$ e tem o mesmo módulo. Dividindo-o por $\|\gamma'(t)\|$, obtemos um dos dois vetores unitários normais à curva em $\gamma(t)$, para $a \lt t \lt b$:</p>
+                <p>$$ \vec n = \frac{1}{\|\gamma'(t)\|} \big( y'(t), -x'(t) \big). \tag{8.3.3} $$</p>
+                <p>O outro é $-\vec n$. Para obter o vetor (8.3.3), giramos $\vec T$ de $90^\circ$ no sentido horário. Ele aponta para a direita de quem percorre a curva. Se $\gamma$ é a fronteira de $K$ percorrida no sentido anti-horário, $K$ fica à esquerda. Nesse caso, (8.3.3) aponta para fora de $K$ e é chamado <strong>normal unitária exterior</strong> a $K$ (<a href="#fig-8-3-1">Figura 8.3.1</a>).</p>
+
+                <figure class="lecture-figure" id="fig-8-3-1">
+                    <svg viewBox="0 0 640 335" role="img" aria-label="Figura 8.3.1: região K com a fronteira γ no sentido anti-horário e, em três pontos, a tangente unitária T e a normal unitária exterior n">
+<defs><marker id="seta-8-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M507.0,147.1 L506.7,141.3 L505.6,135.7 L503.9,130.1 L501.5,124.8 L498.4,119.6 L494.7,114.6 L490.4,109.9 L485.5,105.3 L479.9,101.1 L473.9,97.0 L467.3,93.3 L460.3,89.8 L452.8,86.7 L444.9,83.8 L436.7,81.2 L428.1,78.9 L419.3,77.0 L410.2,75.3 L400.9,73.9 L391.5,72.7 L382.0,71.9 L372.4,71.3 L362.8,71.0 L353.2,70.9 L343.7,71.1 L334.2,71.4 L324.9,72.0 L315.7,72.8 L306.8,73.8 L298.0,74.9 L289.5,76.2 L281.2,77.6 L273.3,79.2 L265.6,80.8 L258.2,82.6 L251.2,84.5 L244.5,86.5 L238.2,88.5 L232.2,90.6 L226.5,92.7 L221.2,95.0 L216.2,97.2 L211.6,99.6 L207.3,101.9 L203.3,104.3 L199.7,106.8 L196.3,109.3 L193.3,111.8 L190.6,114.4 L188.1,117.1 L185.9,119.8 L184.0,122.5 L182.3,125.3 L180.9,128.2 L179.7,131.2 L178.7,134.2 L178.0,137.3 L177.4,140.5 L177.1,143.7 L177.0,147.1 L177.1,150.5 L177.4,154.1 L178.0,157.7 L178.7,161.4 L179.7,165.2 L180.9,169.0 L182.3,172.9 L184.0,176.9 L185.9,181.0 L188.1,185.0 L190.6,189.2 L193.3,193.3 L196.3,197.4 L199.7,201.6 L203.3,205.7 L207.3,209.7 L211.6,213.7 L216.2,217.6 L221.2,221.5 L226.5,225.2 L232.2,228.7 L238.2,232.1 L244.5,235.3 L251.2,238.3 L258.2,241.1 L265.6,243.6 L273.3,245.9 L281.2,247.8 L289.5,249.5 L298.0,250.9 L306.8,251.9 L315.7,252.7 L324.9,253.0 L334.2,253.0 L343.7,252.6 L353.2,251.9 L362.8,250.8 L372.4,249.3 L382.0,247.4 L391.5,245.2 L400.9,242.6 L410.2,239.6 L419.3,236.3 L428.1,232.7 L436.7,228.8 L444.9,224.5 L452.8,220.0 L460.3,215.3 L467.3,210.3 L473.9,205.1 L479.9,199.7 L485.5,194.1 L490.4,188.4 L494.7,182.6 L498.4,176.7 L501.5,170.8 L503.9,164.8 L505.6,158.9 L506.7,153.0 Z" class="fig-band"/>
+<path d="M507,147.1 L506.7,141.3 L505.6,135.7 L503.9,130.1 L501.5,124.8 L498.4,119.6 L494.7,114.6 L490.4,109.9 L485.5,105.3 L479.9,101.1 L473.9,97 L467.3,93.3 L460.3,89.8 L452.8,86.7 L444.9,83.8 L436.7,81.2 L428.1,78.9 L419.3,77 L410.2,75.3 L400.9,73.9 L391.5,72.7 L382,71.9 L372.4,71.3 L362.8,71 L353.2,70.9 L343.7,71.1 L334.2,71.4 L324.9,72 L315.7,72.8 L306.8,73.8 L298,74.9 L289.5,76.2 L281.2,77.6 L273.3,79.2 L265.6,80.8 L258.2,82.6 L251.2,84.5 L244.5,86.5 L238.2,88.5 L232.2,90.6 L226.5,92.7 L221.2,95 L216.2,97.2 L211.6,99.6 L207.3,101.9 L203.3,104.3 L199.7,106.8 L196.3,109.3 L193.3,111.8 L190.6,114.4 L188.1,117.1 L185.9,119.8 L184,122.5 L182.3,125.3 L180.9,128.2 L179.7,131.2 L178.7,134.2 L178,137.3 L177.4,140.5 L177.1,143.7 L177,147.1 L177.1,150.5 L177.4,154.1 L178,157.7 L178.7,161.4 L179.7,165.2 L180.9,169 L182.3,172.9 L184,176.9 L185.9,181 L188.1,185 L190.6,189.2 L193.3,193.3 L196.3,197.4 L199.7,201.6 L203.3,205.7 L207.3,209.7 L211.6,213.7 L216.2,217.6 L221.2,221.5 L226.5,225.2 L232.2,228.7 L238.2,232.1 L244.5,235.3 L251.2,238.3 L258.2,241.1 L265.6,243.6 L273.3,245.9 L281.2,247.8 L289.5,249.5 L298,250.9 L306.8,251.9 L315.7,252.7 L324.9,253 L334.2,253 L343.7,252.6 L353.2,251.9 L362.8,250.8 L372.4,249.3 L382,247.4 L391.5,245.2 L400.9,242.6 L410.2,239.6 L419.3,236.3 L428.1,232.7 L436.7,228.8 L444.9,224.5 L452.8,220 L460.3,215.3 L467.3,210.3 L473.9,205.1 L479.9,199.7 L485.5,194.1 L490.4,188.4 L494.7,182.6 L498.4,176.7 L501.5,170.8 L503.9,164.8 L505.6,158.9 L506.7,153 Z" class="fig-curve"/>
+<line x1="408.9" y1="75" x2="351.6" y2="65.7" class="fig-curve" marker-end="url(#seta-8-3-1)"/>
+<line x1="408.9" y1="75" x2="418.2" y2="17.8" class="fig-curve" marker-end="url(#seta-8-3-1)"/>
+<circle cx="408.9" cy="75" r="3.5" class="fig-arrowhead"/>
+<path d="M399,73.4 L400.6,63.6 L410.5,65.2" class="fig-axis"/>
+<text x="340.8" y="68.9" text-anchor="middle" class="fig-label fig-it">T</text>
+<text x="420" y="11.9" text-anchor="middle" class="fig-label fig-it">n</text>
+<line x1="183.1" y1="124" x2="153.5" y2="173.9" class="fig-curve" marker-end="url(#seta-8-3-1)"/>
+<line x1="183.1" y1="124" x2="133.2" y2="94.4" class="fig-curve" marker-end="url(#seta-8-3-1)"/>
+<circle cx="183.1" cy="124" r="3.5" class="fig-arrowhead"/>
+<path d="M178,132.6 L169.4,127.5 L174.5,118.9" class="fig-axis"/>
+<text x="147.9" y="188.3" text-anchor="middle" class="fig-label fig-it">T</text>
+<text x="123.7" y="93.8" text-anchor="middle" class="fig-label fig-it">n</text>
+<line x1="330.3" y1="253" x2="388.3" y2="252.8" class="fig-curve" marker-end="url(#seta-8-3-1)"/>
+<line x1="330.3" y1="253" x2="330.6" y2="311" class="fig-curve" marker-end="url(#seta-8-3-1)"/>
+<circle cx="330.3" cy="253" r="3.5" class="fig-arrowhead"/>
+<path d="M340.3,253 L340.3,263 L330.3,263" class="fig-axis"/>
+<text x="399.3" y="257.7" text-anchor="middle" class="fig-label fig-it">T</text>
+<text x="330.6" y="327" text-anchor="middle" class="fig-label fig-it">n</text>
+<text x="300" y="170" class="fig-label fig-it">K</text>
+<text x="515.7" y="144.2" class="fig-label fig-it">γ</text>
+<line x1="500.2" y1="173.5" x2="502.8" y2="167.8" class="fig-curve" marker-end="url(#seta-8-3-1)"/>
+<line x1="201.4" y1="203.6" x2="205" y2="207.5" class="fig-curve" marker-end="url(#seta-8-3-1)"/>
+</svg>
+                    <figcaption><strong>Figura 8.3.1.</strong> A tangente unitária $\vec T$ e a normal unitária exterior $\vec n$ em três pontos da fronteira de $K$, percorrida no sentido anti-horário.</figcaption>
+                </figure>
+
+                <div class="definition-box" id="def-8-3-4">
+                    <p><strong>Definição 8.3.4 (Fluxo através de uma curva).</strong> Seja $\gamma$ uma curva como acima e seja $\vec F$ um campo contínuo num aberto que contém a imagem de $\gamma$. Escolhida uma das duas normais unitárias $\vec n$, o <strong>fluxo</strong> de $\vec F$ através de $\gamma$ na direção de $\vec n$ é</p>
+                    <p>$$ \int_\gamma \vec F \cdot \vec n\,ds = \int_a^b \vec F(\gamma(t)) \cdot \vec n(\gamma(t))\,\|\gamma'(t)\|\,dt. \tag{8.3.4} $$</p>
+                </div>
+
+                <p>Se $\gamma'$ se anula num extremo do intervalo, a normal não está definida nele. Nesse caso, atribuímos ao integrando, no extremo, o valor zero, que é o seu limite.</p>
+                <p>Trocando $\vec n$ por $-\vec n$, trocamos o sinal do fluxo. Se $\gamma$ é formada por um número finito de curvas desse tipo, o fluxo é a soma dos fluxos através de cada uma. É o que ocorre na fronteira de um polígono.</p>
+                <p>Quando $\vec n$ é a normal (8.3.3), o fator $\|\gamma'(t)\|$ se cancela, e o fluxo de $\vec F = (P, Q)$ é</p>
+                <p>$$ \begin{aligned} \int_\gamma \vec F \cdot \vec n\,ds &= \int_a^b \big[ P(\gamma(t))\,y'(t) - Q(\gamma(t))\,x'(t) \big]\,dt \\ &= \int_\gamma P\,dy - Q\,dx. \end{aligned} \tag{8.3.5} $$</p>
+                <p>Para interpretar o fluxo, suponhamos que $\vec F$ seja a velocidade de um fluido que se move no plano. Num curto intervalo de tempo $\Delta t$, o fluido que atravessa um pequeno arco de comprimento $\Delta s$ ocupa aproximadamente um paralelogramo de lados $\Delta s$ e $\|\vec F\|\,\Delta t$ (<a href="#fig-8-3-2">Figura 8.3.2</a>). Se $\vec F \cdot \vec n \gt 0$, como na figura, a altura do paralelogramo em relação ao arco é $(\vec F \cdot \vec n)\,\Delta t$, e a sua área é $(\vec F \cdot \vec n)\,\Delta s\,\Delta t$. O fluxo é, portanto, a área de fluido que atravessa a curva por unidade de tempo. Contamos essa área como positiva quando o fluido passa no sentido de $\vec n$ e como negativa quando passa no sentido contrário.</p>
+
+                <figure class="lecture-figure" id="fig-8-3-2">
+                    <svg viewBox="0 0 640 215" role="img" aria-label="Figura 8.3.2: arco de comprimento Δs, paralelogramo de lados Δs e F Δt e a sua altura (F · n) Δt">
+<defs><marker id="seta-8-3-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M235.0,166.5 L240.0,166.7 L245.0,166.9 L250.0,167.1 L255.0,167.3 L260.0,167.4 L265.0,167.6 L270.0,167.7 L275.0,167.8 L280.0,167.9 L285.0,167.9 L290.0,168.0 L295.0,168.0 L300.0,168.0 L305.0,168.0 L310.0,168.0 L315.0,167.9 L320.0,167.9 L325.0,167.8 L330.0,167.7 L335.0,167.6 L340.0,167.4 L345.0,167.3 L350.0,167.1 L355.0,166.9 L360.0,166.7 L365.0,166.5 L370.0,166.3 L375.0,166.0 L380.0,165.8 L385.0,165.5 L480.0,73.5 L475.0,73.8 L470.0,74.0 L465.0,74.3 L460.0,74.5 L455.0,74.7 L450.0,74.9 L445.0,75.1 L440.0,75.3 L435.0,75.4 L430.0,75.6 L425.0,75.7 L420.0,75.8 L415.0,75.9 L410.0,75.9 L405.0,76.0 L400.0,76.0 L395.0,76.0 L390.0,76.0 L385.0,76.0 L380.0,75.9 L375.0,75.9 L370.0,75.8 L365.0,75.7 L360.0,75.6 L355.0,75.4 L350.0,75.3 L345.0,75.1 L340.0,74.9 L335.0,74.7 L330.0,74.5 Z" class="fig-band"/>
+<path d="M70,149.5 L80,151.1 L90,152.6 L100,154 L110,155.4 L120,156.7 L130,157.9 L140,159 L150,160.1 L160,161.1 L170,162.1 L180,163 L190,163.8 L200,164.5 L210,165.2 L220,165.8 L230,166.3 L240,166.7 L250,167.1 L260,167.4 L270,167.7 L280,167.9 L290,168 L300,168 L310,168 L320,167.9 L330,167.7 L340,167.4 L350,167.1 L360,166.7 L370,166.3 L380,165.8 L390,165.2 L400,164.5 L410,163.8 L420,163 L430,162.1 L440,161.1 L450,160.1 L460,159 L470,157.9 L480,156.7 L490,155.4 L500,154 L510,152.6 L520,151.1 L530,149.5 L540,147.8 L550,146.1 L560,144.3 L570,142.5" class="fig-guide"/>
+<path d="M235,166.5 L240,166.7 L245,166.9 L250,167.1 L255,167.3 L260,167.4 L265,167.6 L270,167.7 L275,167.8 L280,167.9 L285,167.9 L290,168 L295,168 L300,168 L305,168 L310,168 L315,167.9 L320,167.9 L325,167.8 L330,167.7 L335,167.6 L340,167.4 L345,167.3 L350,167.1 L355,166.9 L360,166.7 L365,166.5 L370,166.3 L375,166 L380,165.8 L385,165.5" class="fig-curve"/>
+<path d="M330,74.5 L335,74.7 L340,74.9 L345,75.1 L350,75.3 L355,75.4 L360,75.6 L365,75.7 L370,75.8 L375,75.9 L380,75.9 L385,76 L390,76 L395,76 L400,76 L405,76 L410,75.9 L415,75.9 L420,75.8 L425,75.7 L430,75.6 L435,75.4 L440,75.3 L445,75.1 L450,74.9 L455,74.7 L460,74.5 L465,74.3 L470,74 L475,73.8 L480,73.5" class="fig-guide"/>
+<line x1="385" y1="165.5" x2="480" y2="73.5" class="fig-guide"/>
+<line x1="235" y1="166.5" x2="330" y2="74.5" class="fig-curve" marker-end="url(#seta-8-3-2)"/>
+<line x1="310" y1="168" x2="310" y2="110" class="fig-curve" marker-end="url(#seta-8-3-2)"/>
+<text x="319" y="124" class="fig-label fig-it">n</text>
+<circle cx="235" cy="166.5" r="3.5" class="fig-arrowhead"/>
+<circle cx="385" cy="165.5" r="3.5" class="fig-arrowhead"/>
+<text x="263" y="114.5" text-anchor="end" class="fig-label fig-it">F Δt</text>
+<text x="310" y="192" text-anchor="middle" class="fig-label">Δs</text>
+<text x="78" y="172.8" class="fig-label fig-it">γ</text>
+<line x1="486" y1="73.5" x2="536" y2="73.5" class="fig-guide"/>
+<line x1="391" y1="165.5" x2="536" y2="165.5" class="fig-guide"/>
+<line x1="528" y1="164.5" x2="528" y2="74.5" class="fig-axis" marker-start="url(#seta-8-3-2)" marker-end="url(#seta-8-3-2)"/>
+<text x="537" y="124.5" class="fig-label">(F · n) Δt</text>
+</svg>
+                    <figcaption><strong>Figura 8.3.2.</strong> O fluido que atravessa um arco de comprimento $\Delta s$ no intervalo de tempo $\Delta t$ ocupa aproximadamente um paralelogramo. No desenho, $\vec F \cdot \vec n \gt 0$, e a altura é $(\vec F \cdot \vec n)\,\Delta t$.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-8-3-5">
+                    <p><strong>Exemplo 8.3.5 (Os dois lados de uma circunferência).</strong> Calcule o fluxo de $\vec F(x, y) = (x, y)$ através da circunferência de centro na origem e raio $R \gt 0$, primeiro com a normal que aponta para fora do círculo e depois com a que aponta para dentro.</p>
+                    <p><em>Solução.</em> Num ponto $(x, y)$ da circunferência, a normal exterior é $\vec n = \left( \frac{x}{R}, \frac{y}{R} \right)$. Logo</p>
+                    <p>$$ \vec F \cdot \vec n = \frac{x^2 + y^2}{R} = R. $$</p>
+                    <p>Como essa componente é constante, o fluxo é o produto de $R$ pelo comprimento da circunferência, isto é, $2\pi R^2$. Com a normal que aponta para dentro, o fluxo é $-2\pi R^2$.</p>
+                </div>
+
+                <h2 id="teorema-da-divergencia">O teorema da divergência no plano</h2>
+                <p>A última integral em (8.3.5) é a integral de linha do campo $(-Q, P)$. Quando a curva é a fronteira de uma região, podemos aplicar o teorema de Green a essa integral.</p>
+
+                <div class="definition-box teorema" id="teo-8-3-6">
+                    <p><strong>Teorema 8.3.6 (Divergência no plano).</strong> Sejam $K$ e $\gamma$ como no Teorema 8.3.1. Suponhamos que $\gamma$ possa ser dividida em um número finito de pedaços de classe $C^1$, cada um com derivada não nula, exceto possivelmente nos extremos. Seja $\vec n$ a normal unitária exterior a $K$. Se $\vec F = (P, Q)$ é de classe $C^1$ num aberto que contém $K$, então</p>
+                    <p>$$ \oint_\gamma \vec F \cdot \vec n\,ds = \iint_K \operatorname{div}\vec F\,dx\,dy. \tag{8.3.6} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Como $\gamma$ é percorrida no sentido anti-horário, a normal exterior é (8.3.3). Aplicando (8.3.5) a cada pedaço e somando, obtemos $\oint_\gamma \vec F \cdot \vec n\,ds = \oint_\gamma -Q\,dx + P\,dy$. O teorema de Green, com $-Q$ no lugar de $P$ e $P$ no lugar de $Q$, dá</p>
+                <p>$$ \begin{aligned} \oint_\gamma -Q\,dx + P\,dy &= \iint_K \left( \frac{\partial P}{\partial x} - \frac{\partial (-Q)}{\partial y} \right) dx\,dy \\ &= \iint_K \left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} \right) dx\,dy. \end{aligned} $$</p>
+                <p>O último integrando é $\operatorname{div}\vec F$. $\blacksquare$</p>
+
+                <p>No Exemplo 8.3.5, $\operatorname{div}\vec F = 2$. A integral dupla é $2 \cdot \pi R^2$, igual ao fluxo com a normal exterior.</p>
+                <p>O argumento que levou a (8.3.2) também se aplica ao divergente: $\operatorname{div}\vec F(x_0, y_0)$ é o limite, quando $r$ tende a zero, do quociente entre o fluxo para fora do disco $K_r$ e a sua área. No tópico <a href="../[0] - Campos Vetoriais/[04] - Divergente.html">1.4</a>, chegamos a essa interpretação com um retângulo pequeno. Agora sabemos que a integral do divergente numa região é o que sai dela pela fronteira, descontado o que entra.</p>
+
+                <div class="definition-box exemplo" id="ex-8-3-7">
+                    <p><strong>Exemplo 8.3.7 (Fluxo para fora de um triângulo).</strong> Calcule o fluxo de $\vec F(x, y) = (x^2 + y, xy)$ para fora do triângulo $K$ de vértices $(0, 0)$, $(2, 0)$ e $(0, 2)$, primeiro pelo teorema da divergência e depois somando os fluxos pelos três lados.</p>
+                    <p><em>Solução.</em> Temos $\operatorname{div}\vec F = 2x + x = 3x$. O triângulo é a região $0 \le x \le 2$, $0 \le y \le 2 - x$, e</p>
+                    <p>$$ \iint_K 3x\,dx\,dy = \int_0^2 3x(2 - x)\,dx = \left[ 3x^2 - x^3 \right]_0^2 = 12 - 8 = 4. $$</p>
+                    <p>Calculemos agora o fluxo em cada lado. No lado inferior, $y = 0$ e $\vec n = (0, -1)$. Logo $\vec F \cdot \vec n = -xy = 0$. No lado esquerdo, $x = 0$ e $\vec n = (-1, 0)$. Nele $\vec F \cdot \vec n = -y$, e o fluxo é $-\int_0^2 y\,dy = -2$.</p>
+                    <p>No terceiro lado, usamos $\gamma(t) = (2 - t, t)$, com $0 \le t \le 2$. Então $x'(t) = -1$ e $y'(t) = 1$. Por (8.3.5), o fluxo é</p>
+                    <p>$$ \int_0^2 \big[ (2 - t)^2 + t + (2 - t)\,t \big]\,dt = \int_0^2 (4 - t)\,dt = 8 - 2 = 6. $$</p>
+                    <p>A soma é $0 - 2 + 6 = 4$, como na integral dupla.</p>
+                </div>
+
+                <h2 id="divergente-nulo">Campos de divergente nulo</h2>
+                <p>Se $\operatorname{div}\vec F = 0$ em $K$, o fluxo através da fronteira de $K$ é zero: o que entra por uma parte da fronteira sai por outra. Se o campo não está definido em algum ponto da região limitada pela curva, não podemos aplicar o Teorema 8.3.6 a essa região. Nesse caso, podemos usar uma região com buraco. A fórmula (8.3.6) vale nas condições do <a href="[02] - Green com Fronteira C¹ por Partes.html#teo-8-2-7">Teorema 8.2.7</a>, com a mesma demonstração e a mesma divisão em pedaços, desde que $\vec n$ aponte para fora de $K$. Na curva interna, isso significa apontar para dentro do buraco.</p>
+
+                <div class="definition-box exemplo" id="ex-8-3-8">
+                    <p><strong>Exemplo 8.3.8 (Uma fonte na origem).</strong> Seja $\vec F(x, y) = \left( \frac{x}{x^2 + y^2}, \frac{y}{x^2 + y^2} \right)$. Seja $\gamma$ uma curva como a do Teorema 8.3.6, que não passa pela origem. Calcule o fluxo de $\vec F$ para fora da região limitada por $\gamma$.</p>
+                    <p><em>Solução.</em> Para $(x, y) \ne (0, 0)$,</p>
+                    <p>$$ \frac{\partial P}{\partial x} = \frac{y^2 - x^2}{(x^2 + y^2)^2}, \qquad \frac{\partial Q}{\partial y} = \frac{x^2 - y^2}{(x^2 + y^2)^2}, $$</p>
+                    <p>e a soma é zero. Se a origem está fora da região limitada por $\gamma$, o fluxo é zero, pelo Teorema 8.3.6.</p>
+                    <p>Se a origem está no interior da região, tomamos uma circunferência $C_\varepsilon$ de centro na origem e raio $\varepsilon$, tão pequeno que o disco correspondente fique no interior da região. Entre $C_\varepsilon$ e $\gamma$, o divergente é nulo. Logo o fluxo para fora por $\gamma$ e o fluxo em direção à origem por $C_\varepsilon$ somam zero. O fluxo que sai por $\gamma$ é, portanto, igual ao que sai do disco por $C_\varepsilon$. Nessa circunferência, a componente normal é $\frac{x^2 + y^2}{\varepsilon^3} = \frac1\varepsilon$, e o fluxo é $\frac1\varepsilon \cdot 2\pi\varepsilon = 2\pi$.</p>
+                </div>
+
+                <p>O campo do exemplo é um múltiplo da velocidade da fonte pontual da <a href="../[0] - Campos Vetoriais/[04] - Divergente.html#apl-1-4-4">Aplicação 1.4.4</a>. Todo o fluido sai da origem, e o fluxo para fora é o mesmo em todas as curvas que a envolvem e satisfazem as condições do exemplo.</p>
+
+                <div class="definition-box aplicacao" id="apl-8-3-9">
+                    <p><strong>Aplicação 8.3.9 (Um escoamento com rotação e expansão).</strong> Numa camada de água de espessura constante $d = 1{,}0\ \text{cm}$, a velocidade horizontal não varia com a profundidade e vale</p>
+                    <p>$$ \vec v(x, y) = (\alpha x - \omega y,\ \omega x + \alpha y), $$</p>
+                    <p>com $\alpha = 0{,}50\ \text{s}^{-1}$ e $\omega = 2{,}0\ \text{s}^{-1}$ (valores ilustrativos). Considere a circunferência de raio $r = 0{,}30\ \text{m}$ e centro na origem. Calcule a circulação de $\vec v$ no sentido anti-horário, o fluxo para fora e a vazão de água através dela.</p>
+                    <p>Temos $\operatorname{rot}\vec v \cdot \vec k = \omega - (-\omega) = 2\omega$ e $\operatorname{div}\vec v = 2\alpha$, ambos constantes. A área do círculo é $\pi r^2 \approx 0{,}283\ \text{m}^2$. Por (8.3.1) e (8.3.6), a circulação e o fluxo para fora são</p>
+                    <p>$$ \begin{aligned} \oint_\gamma \vec v \cdot d\vec r &= 2\omega\,\pi r^2 \approx 1{,}13\ \text{m}^2/\text{s}, \\ \oint_\gamma \vec v \cdot \vec n\,ds &= 2\alpha\,\pi r^2 \approx 0{,}283\ \text{m}^2/\text{s}. \end{aligned} $$</p>
+                    <p>A circulação só depende de $\omega$, e o fluxo só depende de $\alpha$. A vazão é o produto do fluxo pela espessura da camada: $0{,}283 \cdot 0{,}010 \approx 2{,}8 \cdot 10^{-3}\ \text{m}^3/\text{s}$, ou $2{,}8$ litros por segundo. Como a água é praticamente incompressível e a espessura não muda, essa quantidade tem de ser reposta dentro do círculo, por exemplo, através de um fundo poroso.</p>
+                </div>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seções 8.3 e 8.4.</li>
+                </ol>
+                <p>A seguir: <a href="../../Listas de Exercícios/[08] - 8ª Lista de Exercícios.html">8ª Lista de Exercícios</a>. Próximo tópico: <a href="../[8] - Área e Integral de Superfície/[01] - Superfícies Parametrizadas e Plano Tangente.html">9.1 Superfícies Parametrizadas e Plano Tangente</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Green com Fronteira C¹ por Partes.html" class="page-nav__btn page-nav__btn--prev" title="8.2 Green com Fronteira C¹ por Partes">
@@ -251,7 +410,11 @@
             <div class="toc-container">
                 <h4>Nesta página</h4>
                 <ul>
-                    <li><a href="#stokes-e-divergencia-no-plano">Stokes e Divergência no Plano</a></li>
+                    <li><a href="#stokes-e-divergencia">Stokes e Divergência no Plano</a></li>
+                    <li><a href="#circulacao">Circulação e rotacional</a></li>
+                    <li><a href="#fluxo">Normal exterior e fluxo</a></li>
+                    <li><a href="#teorema-da-divergencia">O teorema da divergência no plano</a></li>
+                    <li><a href="#divergente-nulo">Campos de divergente nulo</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

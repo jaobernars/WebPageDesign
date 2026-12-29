@@ -230,11 +230,150 @@
             <div class="prose">
 
                 <h1 id="green-para-retangulos">8.1 Green para Retângulos</h1>
-                <p class="lead">A primeira ponte entre uma integral sobre a região e uma integral sobre sua fronteira, demonstrada no retângulo.</p>
+                <p class="lead">A integral de linha na fronteira de um retângulo é igual a uma integral dupla no retângulo. A demonstração usa o teorema de Fubini e o teorema fundamental do cálculo.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>O teorema fundamental do cálculo relaciona a integral de $f'$ num intervalo com os valores de $f$ nos extremos. O teorema de Green faz algo parecido no plano: relaciona a integral dupla de $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$ numa região com a integral de linha de $P\,dx + Q\,dy$ na fronteira. Começamos pelo retângulo, em que a demonstração se reduz ao cálculo de uma <a href="../[2] - Teorema de Fubini/[01] - Fubini em Retângulos.html#cor-3-1-3">integral iterada</a>. No tópico <a href="[02] - Green com Fronteira C¹ por Partes.html">8.2</a>, passaremos a regiões mais gerais.</p>
+
+                <h2 id="fronteira">A integral na fronteira do retângulo</h2>
+                <p>Seja $K$ o retângulo $a \le x \le b$, $c \le y \le d$. Percorremos a fronteira no sentido anti-horário, de modo que $K$ fique sempre à esquerda. Os lados são, nessa ordem, $\gamma_1$ (inferior), $\gamma_2$ (direito), $\gamma_3$ (superior) e $\gamma_4$ (esquerdo), como mostra a <a href="#fig-8-1-1">Figura 8.1.1</a>.</p>
+
+                <figure class="lecture-figure" id="fig-8-1-1">
+                    <svg viewBox="0 0 640 290" role="img" aria-label="Figura 8.1.1: retângulo K de vértices (a, c), (b, c), (b, d) e (a, d), com os lados γ₁, γ₂, γ₃ e γ₄ percorridos no sentido anti-horário">
+<defs><marker id="seta-8-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M230.0,190.0 L490.0,190.0 L490.0,60.0 L230.0,60.0 Z" class="fig-band"/>
+<line x1="140" y1="240" x2="560" y2="240" class="fig-axis" marker-end="url(#seta-8-1-1)"/>
+<line x1="160" y1="262" x2="160" y2="15" class="fig-axis" marker-end="url(#seta-8-1-1)"/>
+<text x="552" y="258" class="fig-label fig-it">x</text>
+<text x="144" y="23" class="fig-label fig-it">y</text>
+<line x1="160" y1="190" x2="230" y2="190" class="fig-guide"/>
+<line x1="160" y1="60" x2="230" y2="60" class="fig-guide"/>
+<line x1="230" y1="240" x2="230" y2="190" class="fig-guide"/>
+<line x1="490" y1="240" x2="490" y2="190" class="fig-guide"/>
+<path d="M230,190 L490,190 L490,60 L230,60 Z" class="fig-curve"/>
+<line x1="365" y1="190" x2="373" y2="190" class="fig-curve" marker-end="url(#seta-8-1-1)"/>
+<line x1="490" y1="126.5" x2="490" y2="118.5" class="fig-curve" marker-end="url(#seta-8-1-1)"/>
+<line x1="355" y1="60" x2="347" y2="60" class="fig-curve" marker-end="url(#seta-8-1-1)"/>
+<line x1="230" y1="123.5" x2="230" y2="131.5" class="fig-curve" marker-end="url(#seta-8-1-1)"/>
+<text x="230" y="258" text-anchor="middle" class="fig-label fig-it">a</text>
+<text x="490" y="258" text-anchor="middle" class="fig-label fig-it">b</text>
+<text x="152" y="195" text-anchor="end" class="fig-label fig-it">c</text>
+<text x="152" y="65" text-anchor="end" class="fig-label fig-it">d</text>
+<text x="360" y="212" text-anchor="middle" class="fig-label fig-it">γ₁</text>
+<text x="502" y="130" class="fig-label fig-it">γ₂</text>
+<text x="360" y="48" text-anchor="middle" class="fig-label fig-it">γ₃</text>
+<text x="218" y="130" text-anchor="end" class="fig-label fig-it">γ₄</text>
+<text x="360" y="130" text-anchor="middle" class="fig-label fig-it">K</text>
+</svg>
+                    <figcaption><strong>Figura 8.1.1.</strong> A fronteira do retângulo $K$ percorrida no sentido anti-horário. O retângulo fica à esquerda de quem percorre a curva.</figcaption>
+                </figure>
+
+                <p>Nos lados horizontais, $y$ é constante e só $P\,dx$ contribui. Em $\gamma_1$, $x$ vai de $a$ a $b$. Em $\gamma_3$, vai de $b$ a $a$. Nos lados verticais, $x$ é constante e só $Q\,dy$ contribui. Em $\gamma_2$, $y$ vai de $c$ a $d$. Em $\gamma_4$, vai de $d$ a $c$. Somando as quatro integrais, obtemos</p>
+                <p>$$ \begin{aligned} \oint_\gamma P\,dx + Q\,dy = {} & \int_a^b \big[ P(x, c) - P(x, d) \big]\,dx \\ & + \int_c^d \big[ Q(b, y) - Q(a, y) \big]\,dy. \end{aligned} \tag{8.1.1} $$</p>
+                <p>Cada expressão entre colchetes é a diferença entre os valores de uma função em lados opostos do retângulo. O teorema fundamental do cálculo permite escrever essas diferenças como integrais de derivadas parciais.</p>
+
+                <h2 id="teorema">O teorema</h2>
+
+                <div class="definition-box teorema" id="teo-8-1-1">
+                    <p><strong>Teorema 8.1.1 (Green no retângulo).</strong> Seja $K$ o retângulo $a \le x \le b$, $c \le y \le d$, e seja $\gamma$ a sua fronteira, percorrida uma vez no sentido anti-horário. Se $P$ e $Q$ são de classe $C^1$ num aberto que contém $K$, então</p>
+                    <p>$$ \oint_\gamma P\,dx + Q\,dy = \iint_K \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dx\,dy. \tag{8.1.2} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> As derivadas parciais de $P$ e $Q$ são contínuas em $K$. Pelo <a href="../[2] - Teorema de Fubini/[01] - Fubini em Retângulos.html#cor-3-1-3">Corolário 3.1.3</a>, podemos calcular as integrais duplas na ordem que quisermos.</p>
+                <p>Integramos $\frac{\partial P}{\partial y}$ primeiro em $y$:</p>
+                <p>$$ \iint_K \frac{\partial P}{\partial y}\,dx\,dy = \int_a^b \left[ \int_c^d \frac{\partial P}{\partial y}(x, y)\,dy \right] dx = \int_a^b \big[ P(x, d) - P(x, c) \big]\,dx. $$</p>
+                <p>Integramos $\frac{\partial Q}{\partial x}$ primeiro em $x$:</p>
+                <p>$$ \iint_K \frac{\partial Q}{\partial x}\,dx\,dy = \int_c^d \left[ \int_a^b \frac{\partial Q}{\partial x}(x, y)\,dx \right] dy = \int_c^d \big[ Q(b, y) - Q(a, y) \big]\,dy. $$</p>
+                <p>Subtraindo a primeira igualdade da segunda, encontramos o segundo membro de (8.1.1), que é a integral de linha. $\blacksquare$</p>
+
+                <p>O integrando da integral dupla é a terceira componente do <a href="../[0] - Campos Vetoriais/[03] - Rotacional.html">rotacional</a> do campo $(P, Q)$, visto como campo do espaço que não depende de $z$. Quando o rotacional é nulo em $K$, a integral na fronteira é zero, como já sabíamos para os <a href="../[6] - Campos Conservativos/[02] - Independência do Caminho e Função Potencial.html#cor-7-2-2">campos conservativos</a>.</p>
+                <p>O teorema supõe a orientação anti-horária. Se a fronteira é percorrida no sentido horário, a integral de linha muda de sinal.</p>
+
+                <div class="definition-box exemplo" id="ex-8-1-2">
+                    <p><strong>Exemplo 8.1.2 (Os dois lados da igualdade).</strong> Seja $\gamma$ a fronteira do retângulo $0 \le x \le 3$, $0 \le y \le 2$, percorrida no sentido anti-horário. Calcule $\oint_\gamma (x^2 - y)\,dx + xy\,dy$ diretamente e pelo teorema de Green.</p>
+                    <p><em>Solução.</em> Primeiro, calculamos a integral em cada lado do retângulo.</p>
+                    <p>No lado inferior, $y = 0$ e a integral é $\int_0^3 x^2\,dx = 9$.</p>
+                    <p>No lado direito, $x = 3$ e a integral é $\int_0^2 3y\,dy = 6$.</p>
+                    <p>No lado superior, $y = 2$ e $x$ vai de $3$ a $0$. A integral é $\int_3^0 (x^2 - 2)\,dx = -(9 - 6) = -3$.</p>
+                    <p>No lado esquerdo, $x = 0$ e $dx = 0$. A integral é zero.</p>
+                    <p>A soma é $9 + 6 - 3 + 0 = 12$.</p>
+                    <p>Com $P = x^2 - y$ e $Q = xy$, temos $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = y + 1$. Pelo teorema de Green,</p>
+                    <p>$$ \oint_\gamma (x^2 - y)\,dx + xy\,dy = \int_0^3 \left[ \int_0^2 (y + 1)\,dy \right] dx = 3 \cdot 4 = 12. $$</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-8-1-3">
+                    <p><strong>Exemplo 8.1.3 (Parcelas que se cancelam).</strong> Calcule $\oint_\gamma (e^{x^2} + y^2)\,dx + (2xy + 3x + \operatorname{sen} y^3)\,dy$, em que $\gamma$ é a fronteira do retângulo $-1 \le x \le 1$, $0 \le y \le 4$, percorrida no sentido anti-horário.</p>
+                    <p><em>Solução.</em> As funções $e^{x^2}$ e $\operatorname{sen} y^3$ não têm primitivas elementares, o que dificulta o cálculo da integral em cada lado, como no exemplo anterior. Nas derivadas parciais da fórmula de Green, essas parcelas desaparecem, porque a primeira não depende de $y$ e a segunda não depende de $x$:</p>
+                    <p>$$ \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = (2y + 3) - 2y = 3. $$</p>
+                    <p>A integral de linha é, portanto, o triplo da área do retângulo, isto é, $3 \cdot 8 = 24$.</p>
+                </div>
+
+                <h2 id="area">A área como integral de linha</h2>
+                <p>Se escolhemos $P$ e $Q$ de modo que $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$ seja constante, a integral dupla é um múltiplo da área.</p>
+
+                <div class="definition-box teorema" id="cor-8-1-4">
+                    <p><strong>Corolário 8.1.4 (Área do retângulo).</strong> Nas condições do Teorema 8.1.1,</p>
+                    <p>$$ \begin{aligned} \text{área de } K &= \oint_\gamma x\,dy = -\oint_\gamma y\,dx \\ &= \frac12 \oint_\gamma x\,dy - y\,dx. \end{aligned} \tag{8.1.3} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Com $P = 0$ e $Q = x$, a diferença $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$ é $1$, e (8.1.2) dá a primeira igualdade. Com $P = -y$ e $Q = 0$, a diferença também é $1$, o que dá a segunda. A terceira expressão é a média das duas primeiras. $\blacksquare$</p>
+
+                <p>No <a href="../[5] - Integrais de Linha/[02] - Mudança de Parâmetro e Curvas C¹ por Partes.html#ex-6-2-7">Exemplo 6.2.7</a>, calculamos $\oint_\gamma -y\,dx + x\,dy$ na fronteira de um quadrado de lado $L$ e encontramos $2L^2$, o dobro da área. A última expressão de (8.1.3) explica esse resultado.</p>
+
+                <h2 id="uniao-de-retangulos">Uniões de retângulos</h2>
+                <p>Suponhamos que a interseção de dois retângulos seja um segmento. Quando percorremos a fronteira de cada um no sentido anti-horário, passamos duas vezes pelo segmento comum, em sentidos opostos. Sejam $P$ e $Q$ de classe $C^1$ num aberto que contém os dois retângulos. Quando somamos as integrais nas duas fronteiras, as contribuições desse segmento se cancelam, e resta a integral na fronteira da união. As integrais duplas também se somam, porque o segmento tem área nula. Por isso, a fórmula de Green vale para a união dos dois retângulos.</p>
+
+                <div class="definition-box exemplo" id="ex-8-1-5">
+                    <p><strong>Exemplo 8.1.5 (Uma região em L).</strong> (Adaptado do Exemplo da seção 8.1 do G3.) Seja $K$ a união dos retângulos $K_1$, dado por $0 \le x \le 2$, $0 \le y \le 1$, e $K_2$, dado por $0 \le x \le 1$, $1 \le y \le 3$. Mostre que a fórmula de Green vale em $K$ e calcule $\oint_\gamma -x^2 y\,dx + xy^2\,dy$, em que $\gamma$ é a fronteira de $K$ percorrida no sentido anti-horário.</p>
+                    <p><em>Solução.</em> Sejam $P$ e $Q$ de classe $C^1$ num aberto que contém $K$. Aplicamos o Teorema 8.1.1 a $K_1$ e a $K_2$ e somamos as igualdades. O segmento $0 \le x \le 1$, $y = 1$ é percorrido da direita para a esquerda na fronteira de $K_1$ e da esquerda para a direita na de $K_2$ (<a href="#fig-8-1-2">Figura 8.1.2</a>). As duas integrais nesse segmento se cancelam. Os trechos restantes formam $\gamma$, e a soma das integrais duplas é a integral em $K$. Logo a fórmula vale em $K$.</p>
+                    <p>Com $P = -x^2 y$ e $Q = xy^2$, temos $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = y^2 + x^2$. As integrais duplas são</p>
+                    <p>$$ \begin{aligned} \iint_{K_1} (x^2 + y^2)\,dx\,dy &= \int_0^2 \left( x^2 + \frac13 \right) dx = \frac83 + \frac23 = \frac{10}3, \\ \iint_{K_2} (x^2 + y^2)\,dx\,dy &= \int_0^1 \left( 2x^2 + \frac{26}3 \right) dx = \frac23 + \frac{26}3 = \frac{28}3. \end{aligned} $$</p>
+                    <p>A integral de linha é $\frac{10}3 + \frac{28}3 = \frac{38}3$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-8-1-2">
+                    <svg viewBox="0 0 640 320" role="img" aria-label="Figura 8.1.2: região em L formada pelos retângulos K₁ e K₂, com o segmento comum percorrido em sentidos opostos">
+<defs><marker id="seta-8-1-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M225.0,290.0 L393.0,290.0 L393.0,206.0 L309.0,206.0 L309.0,38.0 L225.0,38.0 Z" class="fig-band"/>
+<line x1="204" y1="290" x2="443.4" y2="290" class="fig-axis" marker-end="url(#seta-8-1-2)"/>
+<line x1="225" y1="306.8" x2="225" y2="6.1" class="fig-axis" marker-end="url(#seta-8-1-2)"/>
+<text x="435.4" y="308" class="fig-label fig-it">x</text>
+<text x="209" y="14.1" class="fig-label fig-it">y</text>
+<path d="M230,285 L388,285 L388,211 L230,211 Z" class="fig-curve"/>
+<line x1="316.8" y1="285" x2="324.8" y2="285" class="fig-curve" marker-end="url(#seta-8-1-2)"/>
+<line x1="388" y1="252.3" x2="388" y2="244.3" class="fig-curve" marker-end="url(#seta-8-1-2)"/>
+<line x1="301.2" y1="211" x2="293.2" y2="211" class="fig-curve" marker-end="url(#seta-8-1-2)"/>
+<line x1="230" y1="243.7" x2="230" y2="251.7" class="fig-curve" marker-end="url(#seta-8-1-2)"/>
+<path d="M230,201 L304,201 L304,43 L230,43 Z" class="fig-curve"/>
+<line x1="266.4" y1="201" x2="274.4" y2="201" class="fig-curve" marker-end="url(#seta-8-1-2)"/>
+<line x1="304" y1="122.1" x2="304" y2="114.1" class="fig-curve" marker-end="url(#seta-8-1-2)"/>
+<line x1="267.6" y1="43" x2="259.6" y2="43" class="fig-curve" marker-end="url(#seta-8-1-2)"/>
+<line x1="230" y1="121.9" x2="230" y2="129.9" class="fig-curve" marker-end="url(#seta-8-1-2)"/>
+<text x="338.4" y="252.2" class="fig-label fig-it">K₁</text>
+<text x="267" y="122" text-anchor="middle" class="fig-label fig-it">K₂</text>
+<text x="309" y="308" text-anchor="middle" class="fig-label">1</text>
+<text x="393" y="308" text-anchor="middle" class="fig-label">2</text>
+<text x="217" y="211" text-anchor="end" class="fig-label">1</text>
+<text x="217" y="43" text-anchor="end" class="fig-label">3</text>
+</svg>
+                    <figcaption><strong>Figura 8.1.2.</strong> A região em L do Exemplo 8.1.5, com as fronteiras dos dois retângulos um pouco afastadas. O segmento comum é percorrido em sentidos opostos, e as integrais nele se cancelam.</figcaption>
+                </figure>
+
+                <h2 id="disco">O teorema no disco</h2>
+                <p>A mesma igualdade vale quando trocamos o retângulo por um disco.</p>
+
+                <div class="definition-box teorema" id="teo-8-1-6">
+                    <p><strong>Teorema 8.1.6 (Green no disco).</strong> Seja $K$ o disco fechado de centro $(x_0, y_0)$ e raio $r \gt 0$ e seja $\gamma(t) = (x_0 + r\cos t,\ y_0 + r\operatorname{sen} t)$, com $0 \le t \le 2\pi$. Se $P$ e $Q$ são de classe $C^1$ num aberto que contém $K$, então</p>
+                    <p>$$ \oint_\gamma P\,dx + Q\,dy = \iint_K \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dx\,dy. $$</p>
+                </div>
+
+                <p><em>Ideia.</em> O disco é a região entre duas semicircunferências, a inferior e a superior, que são gráficos de funções de $x$. Integrando $\frac{\partial P}{\partial y}$ primeiro em $y$, obtemos a diferença entre os valores de $P$ nas duas semicircunferências, e daí a integral de $P\,dx$ em $\gamma$ com o sinal trocado. Integrando $\frac{\partial Q}{\partial x}$ primeiro em $x$, chegamos à integral de $Q\,dy$, agora com as semicircunferências da esquerda e da direita. A demonstração está no tópico <a href="[02] - Green com Fronteira C¹ por Partes.html">8.2</a>, para uma classe de regiões que inclui o disco. O G3 propõe esse teorema como exercício (seção 8.1, exercício 8).</p>
+                <p>Com $P = -y$ e $Q = x$, a integral dupla é o dobro da área do disco, $2\pi r^2$. É o valor que encontramos no <a href="../[5] - Integrais de Linha/[01] - Integral de Linha de um Campo Vetorial.html#ex-6-1-3">Exemplo 6.1.3</a>, por integração direta, para a circunferência de centro na origem.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seção 8.1.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Green com Fronteira C¹ por Partes.html">8.2 Green com Fronteira C¹ por Partes</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[07] - 7ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="7ª Lista de Exercícios">
@@ -252,6 +391,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#green-para-retangulos">Green para Retângulos</a></li>
+                    <li><a href="#fronteira">A integral na fronteira do retângulo</a></li>
+                    <li><a href="#teorema">O teorema</a></li>
+                    <li><a href="#area">A área como integral de linha</a></li>
+                    <li><a href="#uniao-de-retangulos">Uniões de retângulos</a></li>
+                    <li><a href="#disco">O teorema no disco</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
