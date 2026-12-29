@@ -230,11 +230,111 @@
             <div class="prose">
 
                 <h1 id="area-de-superficie">9.2 Área de Superfície</h1>
-                <p class="lead">Como o produto vetorial das derivadas parciais mede a área de uma superfície parametrizada.</p>
+                <p class="lead">A área de uma superfície parametrizada é a integral do módulo do produto vetorial das derivadas parciais.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No tópico <a href="../[3] - Mudança de Variáveis na Integral Dupla/[01] - Transformações do Plano e o Jacobiano.html">4.1</a>, estimamos a área da imagem de um retângulo pequeno por uma transformação do plano. A imagem é quase um paralelogramo, cujos lados calculamos com as derivadas parciais. Neste tópico, usamos o mesmo argumento para as superfícies do espaço e obtemos uma integral dupla para a área. Depois calculamos a área da esfera e de outras superfícies.</p>
+
+                <h2 id="deducao">A área como integral dupla</h2>
+                <p>Seja $\sigma : K \to \mathbb{R}^3$ uma superfície de classe $C^1$, em que $K$ é um conjunto fechado e limitado do plano, com interior não vazio e fronteira de conteúdo nulo. Suponhamos que, no interior de $K$, $\sigma$ seja regular e injetora. Assim, nenhuma parte da superfície é percorrida duas vezes, a não ser, talvez, a imagem da fronteira.</p>
+                <p>Tomemos no interior de $K$ um retângulo pequeno, com um vértice em $(u, v)$ e lados $\Delta u$ e $\Delta v$. A sua imagem é um pedaço da superfície limitado por quatro arcos de curvas coordenadas. Quando $\Delta u$ e $\Delta v$ são pequenos,</p>
+                <p>$$ \begin{aligned} \sigma(u + \Delta u, v) - \sigma(u, v) &\approx \frac{\partial\sigma}{\partial u}(u, v)\,\Delta u, \\ \sigma(u, v + \Delta v) - \sigma(u, v) &\approx \frac{\partial\sigma}{\partial v}(u, v)\,\Delta v. \end{aligned} $$</p>
+                <p>O pedaço da superfície é, portanto, quase igual ao paralelogramo que tem esses dois vetores como lados e está no plano tangente (<a href="#fig-9-2-1">Figura 9.2.1</a>). Como a área do paralelogramo é a norma do produto vetorial dos lados, obtemos</p>
+                <p>$$ \Delta S \approx \left\| \frac{\partial\sigma}{\partial u}(u, v) \wedge \frac{\partial\sigma}{\partial v}(u, v) \right\| \Delta u\,\Delta v. \tag{9.2.1} $$</p>
+
+                <figure class="lecture-figure" id="fig-9-2-1">
+                    <svg viewBox="0 0 640 325" role="img" aria-label="Figura 9.2.1: retângulo de lados Δu e Δv no plano dos parâmetros, a sua imagem na superfície e o paralelogramo tangente de lados (∂σ/∂u) Δu e (∂σ/∂v) Δv">
+<defs><marker id="seta-9-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="38" y1="240" x2="232" y2="240" class="fig-axis" marker-end="url(#seta-9-2-1)"/>
+<line x1="52" y1="254" x2="52" y2="62" class="fig-axis" marker-end="url(#seta-9-2-1)"/>
+<text x="224" y="258" class="fig-label fig-it">u</text>
+<text x="34" y="72" class="fig-label fig-it">v</text>
+<path d="M52,240 L208,240 L208,84 L52,84 Z" class="fig-axis"/>
+<path d="M104.0,201.0 L156.0,201.0 L156.0,136.0 L104.0,136.0 Z" class="fig-band"/>
+<path d="M104,201 L156,201 L156,136 L104,136 Z" class="fig-curve"/>
+<circle cx="104" cy="201" r="4" class="fig-arrowhead"/>
+<text x="130" y="219" text-anchor="middle" class="fig-label">Δu</text>
+<text x="163" y="173.5" class="fig-label">Δv</text>
+<text x="98" y="217" text-anchor="end" class="fig-label">(u, v)</text>
+<line x1="228" y1="100" x2="288" y2="88" class="fig-axis" marker-end="url(#seta-9-2-1)"/>
+<text x="257" y="84" text-anchor="middle" class="fig-label fig-it">σ</text>
+<path d="M400,185.1 L395.6,182.7 L391.3,181.1 L386.9,180 L382.6,179.7 L378.2,179.9 L373.9,180.8 L369.5,182.4 L365.2,184.5 L360.8,187.4 L356.5,190.9 L352.1,195 L347.8,199.7 L343.4,205.2 L339.1,211.2 L334.7,217.9 L330.3,225.3 L326,233.2 L321.6,241.9 L317.3,251.2 L312.9,261.1 L308.6,271.6 L304.2,282.8 L299.9,294.7 L295.5,307.2 L295.5,307.2 L303.7,301.5 L311.8,296.4 L320,291.8 L328.2,287.8 L336.3,284.3 L344.5,281.4 L352.7,279 L360.8,277.2 L369,276 L377.1,275.3 L385.3,275.2 L393.5,275.7 L401.6,276.7 L409.8,278.2 L417.9,280.3 L426.1,283 L434.3,286.2 L442.4,290 L450.6,294.4 L458.8,299.3 L466.9,304.8 L475.1,310.8 L483.2,317.4 L491.4,324.5 L491.4,324.5 L495.8,312 L500.1,300.2 L504.5,289 L508.8,278.4 L513.2,268.5 L517.5,259.2 L521.9,250.6 L526.2,242.6 L530.6,235.2 L534.9,228.5 L539.3,222.5 L543.6,217.1 L548,212.3 L552.3,208.2 L556.7,204.7 L561.1,201.9 L565.4,199.7 L569.8,198.1 L574.1,197.2 L578.5,197 L582.8,197.3 L587.2,198.4 L591.5,200.1 L595.9,202.4 L595.9,202.4 L587.7,195.2 L579.6,188.7 L571.4,182.6 L563.2,177.2 L555.1,172.2 L546.9,167.9 L538.7,164.1 L530.6,160.9 L522.4,158.2 L514.3,156.1 L506.1,154.5 L497.9,153.5 L489.8,153.1 L481.6,153.2 L473.5,153.9 L465.3,155.1 L457.1,156.9 L449,159.2 L440.8,162.1 L432.6,165.6 L424.5,169.6 L416.3,174.2 L408.2,179.4 L400,185.1 Z" class="fig-axis"/>
+<path d="M414.1,158.7 L412.7,159.6 L411.2,160.5 L409.8,161.6 L408.3,162.6 L406.9,163.8 L405.4,165.0 L404.0,166.3 L402.5,167.7 L401.1,169.2 L399.6,170.7 L398.2,172.3 L396.7,173.9 L395.3,175.7 L393.8,177.5 L392.4,179.3 L390.9,181.3 L389.5,183.3 L388.0,185.4 L386.6,187.6 L385.1,189.8 L383.7,192.1 L382.2,194.5 L380.8,196.9 L379.3,199.4 L379.3,199.4 L382.7,198.4 L386.1,197.4 L389.5,196.6 L392.9,195.8 L396.3,195.2 L399.7,194.6 L403.1,194.1 L406.5,193.8 L409.9,193.5 L413.3,193.3 L416.7,193.2 L420.1,193.3 L423.5,193.4 L426.9,193.6 L430.3,193.9 L433.7,194.3 L437.1,194.8 L440.5,195.4 L443.9,196.1 L447.3,196.9 L450.7,197.8 L454.1,198.8 L457.5,199.9 L460.9,201.1 L460.9,201.1 L462.4,198.5 L463.8,196.1 L465.3,193.7 L466.7,191.4 L468.2,189.2 L469.6,187.0 L471.1,184.9 L472.5,182.9 L474.0,181.0 L475.4,179.1 L476.9,177.3 L478.3,175.6 L479.8,173.9 L481.2,172.3 L482.7,170.8 L484.2,169.3 L485.6,168.0 L487.1,166.7 L488.5,165.4 L490.0,164.3 L491.4,163.2 L492.9,162.2 L494.3,161.2 L495.8,160.4 L495.8,160.4 L492.4,159.2 L489.0,158.1 L485.6,157.1 L482.2,156.2 L478.8,155.4 L475.4,154.7 L472.0,154.1 L468.6,153.6 L465.2,153.2 L461.8,152.9 L458.4,152.7 L455.0,152.6 L451.6,152.5 L448.1,152.6 L444.7,152.8 L441.3,153.1 L437.9,153.4 L434.5,153.9 L431.1,154.5 L427.7,155.1 L424.3,155.9 L420.9,156.7 L417.5,157.7 L414.1,158.7 Z" class="fig-band"/>
+<path d="M414.1,158.7 L412.7,159.6 L411.2,160.5 L409.8,161.6 L408.3,162.6 L406.9,163.8 L405.4,165 L404,166.3 L402.5,167.7 L401.1,169.2 L399.6,170.7 L398.2,172.3 L396.7,173.9 L395.3,175.7 L393.8,177.5 L392.4,179.3 L390.9,181.3 L389.5,183.3 L388,185.4 L386.6,187.6 L385.1,189.8 L383.7,192.1 L382.2,194.5 L380.8,196.9 L379.3,199.4 L379.3,199.4 L382.7,198.4 L386.1,197.4 L389.5,196.6 L392.9,195.8 L396.3,195.2 L399.7,194.6 L403.1,194.1 L406.5,193.8 L409.9,193.5 L413.3,193.3 L416.7,193.2 L420.1,193.3 L423.5,193.4 L426.9,193.6 L430.3,193.9 L433.7,194.3 L437.1,194.8 L440.5,195.4 L443.9,196.1 L447.3,196.9 L450.7,197.8 L454.1,198.8 L457.5,199.9 L460.9,201.1 L460.9,201.1 L462.4,198.5 L463.8,196.1 L465.3,193.7 L466.7,191.4 L468.2,189.2 L469.6,187 L471.1,184.9 L472.5,182.9 L474,181 L475.4,179.1 L476.9,177.3 L478.3,175.6 L479.8,173.9 L481.2,172.3 L482.7,170.8 L484.2,169.3 L485.6,168 L487.1,166.7 L488.5,165.4 L490,164.3 L491.4,163.2 L492.9,162.2 L494.3,161.2 L495.8,160.4 L495.8,160.4 L492.4,159.2 L489,158.1 L485.6,157.1 L482.2,156.2 L478.8,155.4 L475.4,154.7 L472,154.1 L468.6,153.6 L465.2,153.2 L461.8,152.9 L458.4,152.7 L455,152.6 L451.6,152.5 L448.1,152.6 L444.7,152.8 L441.3,153.1 L437.9,153.4 L434.5,153.9 L431.1,154.5 L427.7,155.1 L424.3,155.9 L420.9,156.7 L417.5,157.7 L414.1,158.7 Z" class="fig-curve"/>
+<path d="M414.1,158.7 L379.3,178.8 L460.9,152.5 L495.8,132.4 Z" class="fig-guide"/>
+<line x1="414.1" y1="158.7" x2="379.3" y2="178.8" class="fig-curve" marker-end="url(#seta-9-2-1)"/>
+<line x1="414.1" y1="158.7" x2="495.8" y2="132.4" class="fig-curve" marker-end="url(#seta-9-2-1)"/>
+<circle cx="414.1" cy="158.7" r="4" class="fig-arrowhead"/>
+<text x="357.3" y="156.8" text-anchor="end" class="fig-label">(∂σ/∂u) Δu</text>
+<text x="501.8" y="126.4" class="fig-label">(∂σ/∂v) Δv</text>
+</svg>
+                    <figcaption><strong>Figura 9.2.1.</strong> À esquerda, um retângulo de lados $\Delta u$ e $\Delta v$ no plano dos parâmetros. À direita, a sua imagem na superfície, limitada por arcos, e o paralelogramo do plano tangente, em tracejado.</figcaption>
+                </figure>
+
+                <p>Dividimos um retângulo que contém $K$ em retângulos pequenos e somamos as estimativas (9.2.1) nos que estão contidos no interior de $K$. A função $\left\| \frac{\partial\sigma}{\partial u} \wedge \frac{\partial\sigma}{\partial v} \right\|$ é contínua em $K$, porque $\sigma$ é de classe $C^1$. Como a fronteira de $K$ tem conteúdo nulo, essa função é integrável. Quando os lados dos retângulos tendem a zero, a área total dos que encontram a fronteira também tende a zero, e as somas tendem à integral dupla da função em $K$. Tomamos esse limite como definição de área.</p>
+
+                <div class="definition-box" id="def-9-2-1">
+                    <p><strong>Definição 9.2.1 (Área de uma superfície).</strong> Seja $K$ um conjunto fechado e limitado do $\mathbb{R}^2$, com interior não vazio e fronteira de conteúdo nulo. Seja $\sigma : K \to \mathbb{R}^3$ de classe $C^1$ em $K$, regular e injetora no interior de $K$. A <strong>área</strong> de $\sigma$ é</p>
+                    <p>$$ \text{área de } \sigma = \iint_K \left\| \frac{\partial\sigma}{\partial u} \wedge \frac{\partial\sigma}{\partial v} \right\| du\,dv. \tag{9.2.2} $$</p>
+                </div>
+
+                <p>Se a superfície está contida no plano $xy$, temos $\sigma(u, v) = (x(u, v), y(u, v), 0)$. O produto vetorial é então $\left( 0, 0, \frac{\partial(x, y)}{\partial(u, v)} \right)$, e (9.2.2) se torna a integral do módulo do jacobiano. Pelo <a href="../[3] - Mudança de Variáveis na Integral Dupla/[02] - O Teorema da Mudança de Variáveis.html#teo-4-2-1">teorema da mudança de variáveis</a>, ela é igual à área usual da região.</p>
+
+                <div class="definition-box exemplo" id="ex-9-2-2">
+                    <p><strong>Exemplo 9.2.2 (Área da esfera).</strong> Calcule a área da superfície esférica de raio $R \gt 0$.</p>
+                    <p><em>Solução.</em> Usamos a parametrização $\sigma(\varphi, \theta)$ dada por (9.1.2), com $0 \le \varphi \le \pi$ e $0 \le \theta \le 2\pi$. No interior desse retângulo, ela é injetora e regular. Por <a href="[01] - Superfícies Parametrizadas e Plano Tangente.html#ex-9-1-7">(9.1.5)</a>, o produto vetorial das derivadas parciais é $R\operatorname{sen}\varphi\;\sigma(\varphi, \theta)$. Como $\|\sigma(\varphi, \theta)\| = R$ e $\operatorname{sen}\varphi \ge 0$, a norma do produto vetorial é $R^2\operatorname{sen}\varphi$. Logo</p>
+                    <p>$$ \text{área} = \int_0^{2\pi} d\theta \int_0^\pi R^2\operatorname{sen}\varphi\,d\varphi = 2\pi R^2 \big[ -\cos\varphi \big]_0^\pi = 4\pi R^2. $$</p>
+                    <p>A área da esfera é quatro vezes a de um círculo de raio $R$.</p>
+                </div>
+
+                <h2 id="grafico">A área de um gráfico</h2>
+                <p>Quando a superfície é o gráfico de uma função, os parâmetros são as próprias coordenadas $x$ e $y$, e a fórmula da área fica mais simples.</p>
+
+                <div class="definition-box teorema" id="cor-9-2-3">
+                    <p><strong>Corolário 9.2.3 (Área de um gráfico).</strong> Seja $K$ como na Definição 9.2.1 e seja $f$ uma função real de classe $C^1$ em $K$. A área da superfície $z = f(x, y)$, com $(x, y) \in K$, é</p>
+                    <p>$$ \iint_K \sqrt{1 + \left( \frac{\partial f}{\partial x} \right)^2 + \left( \frac{\partial f}{\partial y} \right)^2}\,dx\,dy. \tag{9.2.3} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Aplicamos (9.2.2) à parametrização $\sigma(x, y) = (x, y, f(x, y))$, que é injetora e regular. Por <a href="[01] - Superfícies Parametrizadas e Plano Tangente.html#ex-9-1-9">(9.1.6)</a>, o produto vetorial é $\left( -\frac{\partial f}{\partial x}, -\frac{\partial f}{\partial y}, 1 \right)$, cuja norma é a raiz em (9.2.3). $\blacksquare$</p>
+                <p>O integrando é sempre maior ou igual a $1$. A área do gráfico é, por isso, maior ou igual à área de $K$, que é a projeção da superfície no plano $xy$.</p>
+
+                <div class="definition-box exemplo" id="ex-9-2-4">
+                    <p><strong>Exemplo 9.2.4 (Parte de um plano).</strong> Calcule a área da parte do plano $z = 5 - 2x + 2y$ que está dentro do cilindro $x^2 + y^2 = 4$.</p>
+                    <p><em>Solução.</em> A projeção da superfície é o disco $K$ dado por $x^2 + y^2 \le 4$, de área $4\pi$. Com $f(x, y) = 5 - 2x + 2y$, o integrando em (9.2.3) é $\sqrt{1 + 4 + 4} = 3$. A área é $3 \cdot 4\pi = 12\pi$.</p>
+                </div>
+
+                <p>Num plano não vertical, o integrando é uma constante, que depende só da inclinação do plano. A área de uma região desse plano é o produto da área da projeção por essa constante. Seja $\beta$ o ângulo entre a normal $\left( -\frac{\partial f}{\partial x}, -\frac{\partial f}{\partial y}, 1 \right)$ e o semieixo positivo dos $z$. Como a componente $z$ da normal é $1$, a constante é $\frac{1}{\cos\beta}$.</p>
+
+                <div class="definition-box exemplo" id="ex-9-2-5">
+                    <p><strong>Exemplo 9.2.5 (Parte de um paraboloide).</strong> Calcule a área da parte do paraboloide $z = x^2 + y^2$ em que $z \le 1$.</p>
+                    <p><em>Solução.</em> A superfície é o gráfico de $f(x, y) = x^2 + y^2$ no disco $K$ dado por $x^2 + y^2 \le 1$. As derivadas parciais são $2x$ e $2y$. Em coordenadas polares, em que $x^2 + y^2 = \rho^2$ e o módulo do jacobiano é $\rho$,</p>
+                    <p>$$ \begin{aligned} \text{área} &= \iint_K \sqrt{1 + 4x^2 + 4y^2}\,dx\,dy = \int_0^{2\pi} d\theta \int_0^1 \sqrt{1 + 4\rho^2}\;\rho\,d\rho \\ &= 2\pi \left[ \frac{(1 + 4\rho^2)^{3/2}}{12} \right]_0^1 = \frac{\pi}{6} \left( 5\sqrt5 - 1 \right) \approx 5{,}33. \end{aligned} $$</p>
+                    <p>A projeção tem área $\pi \approx 3{,}14$.</p>
+                </div>
+
+                <h2 id="helicoide">Uma superfície que não é gráfico de $z = f(x, y)$</h2>
+
+                <div class="definition-box exemplo" id="ex-9-2-6">
+                    <p><strong>Exemplo 9.2.6 (Um pedaço de helicoide).</strong> Calcule a área da superfície $\sigma(u, v) = (u\cos v, u\operatorname{sen} v, v)$, com $0 \le u \le 1$ e $0 \le v \le 2\pi$.</p>
+                    <p><em>Solução.</em> Com $v$ fixo, o ponto $\sigma(u, v)$ percorre um segmento horizontal de comprimento $1$, que sai do eixo $z$ na altura $v$. Quando $v$ cresce, o segmento gira e sobe, como os degraus de uma escada em caracol. As derivadas parciais são</p>
+                    <p>$$ \frac{\partial\sigma}{\partial u} = (\cos v, \operatorname{sen} v, 0), \qquad \frac{\partial\sigma}{\partial v} = (-u\operatorname{sen} v, u\cos v, 1). $$</p>
+                    <p>O produto vetorial é $(\operatorname{sen} v, -\cos v, u)$, com norma $\sqrt{1 + u^2}$. A função $\sigma$ é injetora, porque a altura determina $v$ e a distância ao eixo determina $u$. Logo</p>
+                    <p>$$ \begin{aligned} \text{área} &= \int_0^{2\pi} dv \int_0^1 \sqrt{1 + u^2}\,du \\ &= 2\pi \left[ \frac{u\sqrt{1 + u^2} + \ln\left( u + \sqrt{1 + u^2} \right)}{2} \right]_0^1. \end{aligned} $$</p>
+                    <p>O resultado é $\pi \left( \sqrt2 + \ln(1 + \sqrt2) \right) \approx 7{,}21$.</p>
+                </div>
+
+                <div class="definition-box observacao" id="obs-9-2-7">
+                    <p><strong>Observação 9.2.7 (Mudança de parâmetros).</strong> Uma mudança de variáveis na parametrização não altera a área. Seja $K_1$ um conjunto como o da Definição 9.2.1 e seja $(u, v) = H(s, t)$ uma transformação que satisfaz em $K_1$ as hipóteses do Teorema 4.2.1, com $H(K_1) = K$. Definimos $\sigma_1(s, t) = \sigma(H(s, t))$. Pela regra da cadeia,</p>
+                    <p>$$ \frac{\partial\sigma_1}{\partial s} \wedge \frac{\partial\sigma_1}{\partial t} = \frac{\partial(u, v)}{\partial(s, t)} \left( \frac{\partial\sigma}{\partial u} \wedge \frac{\partial\sigma}{\partial v} \right), $$</p>
+                    <p>com as derivadas de $\sigma$ calculadas em $H(s, t)$. Como o jacobiano de $H$ não se anula no interior de $K_1$, o teorema da função inversa mostra que a imagem desse interior por $H$ está contida no interior de $K$. Logo $\sigma_1$ também é regular e injetora no interior de $K_1$. Tomando as normas e aplicando o teorema da mudança de variáveis, vemos que as duas parametrizações dão a mesma área. O G3 propõe essa verificação nos exercícios 19 e 20 da seção 9.3.</p>
+                </div>
+
+                <p>No tópico <a href="[03] - Integral de Superfície.html">9.3</a>, usaremos o elemento de área $\left\| \frac{\partial\sigma}{\partial u} \wedge \frac{\partial\sigma}{\partial v} \right\| du\,dv$ para integrar funções sobre superfícies.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seção 9.3.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[03] - Integral de Superfície.html">9.3 Integral de Superfície</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Superfícies Parametrizadas e Plano Tangente.html" class="page-nav__btn page-nav__btn--prev" title="9.1 Superfícies Parametrizadas e Plano Tangente">
@@ -252,6 +352,9 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#area-de-superficie">Área de Superfície</a></li>
+                    <li><a href="#deducao">A área como integral dupla</a></li>
+                    <li><a href="#grafico">A área de um gráfico</a></li>
+                    <li><a href="#helicoide">Uma superfície que não é gráfico de $z = f(x, y)$</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

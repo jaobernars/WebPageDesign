@@ -230,11 +230,104 @@
             <div class="prose">
 
                 <h1 id="integral-de-superficie">9.3 Integral de Superfície</h1>
-                <p class="lead">Integrar uma função sobre uma superfície: massa de uma casca, valor médio e centro de massa.</p>
+                <p class="lead">Integrar uma função sobre uma superfície: massa de uma casca, valor médio, centro de massa e momento de inércia.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No tópico <a href="../[5] - Integrais de Linha/[03] - Integral em Relação ao Comprimento de Arco.html">6.3</a>, integramos funções ao longo de uma curva em relação ao comprimento de arco e calculamos a massa de fios. Agora fazemos o mesmo sobre uma superfície, com a área no lugar do comprimento. Assim obtemos a massa, o centro de massa e o momento de inércia de chapas curvas e finas, que chamaremos de cascas.</p>
+
+                <h2 id="definicao">Definição</h2>
+                <p>Seja $\sigma : K \to \mathbb{R}^3$ uma superfície como na <a href="[02] - Área de Superfície.html#def-9-2-1">Definição 9.2.1</a>. Como na dedução da fórmula da área, consideramos retângulos pequenos no interior de $K$. Em cada um, tomamos um ponto $(u_i, v_i)$ e multiplicamos o valor de $f$ em $\sigma(u_i, v_i)$ pela área $\Delta S_i$ do pedaço correspondente da superfície. Pela estimativa (9.2.1),</p>
+                <p>$$ \begin{aligned} &\sum_i f(\sigma(u_i, v_i))\,\Delta S_i \\ &\quad \approx \sum_i f(\sigma(u_i, v_i)) \left\| \frac{\partial\sigma}{\partial u}(u_i, v_i) \wedge \frac{\partial\sigma}{\partial v}(u_i, v_i) \right\| \Delta u_i\,\Delta v_i. \end{aligned} $$</p>
+                <p>O segundo membro é uma soma de Riemann, e o seu limite é a integral dupla da definição a seguir.</p>
+
+                <div class="definition-box" id="def-9-3-1">
+                    <p><strong>Definição 9.3.1 (Integral de superfície).</strong> Seja $K$ um conjunto fechado e limitado do $\mathbb{R}^2$, com interior não vazio e fronteira de conteúdo nulo. Seja $\sigma : K \to \mathbb{R}^3$ de classe $C^1$ em $K$, regular e injetora no interior de $K$. Se $f$ é uma função real contínua na imagem de $\sigma$, a <strong>integral de superfície</strong> de $f$ sobre $\sigma$ é</p>
+                    <p>$$ \iint_\sigma f\,dS = \iint_K f(\sigma(u, v)) \left\| \frac{\partial\sigma}{\partial u} \wedge \frac{\partial\sigma}{\partial v} \right\| du\,dv. \tag{9.3.1} $$</p>
+                </div>
+
+                <p>A expressão $dS = \left\| \frac{\partial\sigma}{\partial u} \wedge \frac{\partial\sigma}{\partial v} \right\| du\,dv$ é o <strong>elemento de área</strong> da superfície. Se $f$ é a função constante $1$, a integral (9.3.1) é a área de $\sigma$. Se a superfície é o gráfico de uma função $g(x, y)$ de classe $C^1$ em $K$, temos, como no <a href="[02] - Área de Superfície.html#cor-9-2-3">Corolário 9.2.3</a>,</p>
+                <p>$$ \begin{aligned} &\iint_\sigma f\,dS \\ &\quad = \iint_K f(x, y, g(x, y)) \sqrt{1 + \left( \frac{\partial g}{\partial x} \right)^2 + \left( \frac{\partial g}{\partial y} \right)^2}\,dx\,dy. \end{aligned} \tag{9.3.2} $$</p>
+                <p>Pelo argumento da <a href="[02] - Área de Superfície.html#obs-9-2-7">Observação 9.2.7</a>, uma mudança de parâmetros não altera a integral. Se a superfície é formada por um número finito de pedaços que satisfazem as condições da definição e só se encontram nas bordas, a integral sobre ela é a soma das integrais sobre os pedaços. É assim que integramos, por exemplo, sobre as seis faces de um cubo.</p>
+
+                <div class="definition-box exemplo" id="ex-9-3-2">
+                    <p><strong>Exemplo 9.3.2 (A função $z$ num hemisfério).</strong> Seja $\sigma$ o hemisfério $x^2 + y^2 + z^2 = R^2$, $z \ge 0$, com $R \gt 0$. Calcule $\iint_\sigma z\,dS$.</p>
+                    <p><em>Solução.</em> Usamos a parametrização <a href="[01] - Superfícies Parametrizadas e Plano Tangente.html#ex-9-1-3">(9.1.2)</a> da esfera, com $0 \le \varphi \le \frac\pi2$ e $0 \le \theta \le 2\pi$. O elemento de área é $dS = R^2\operatorname{sen}\varphi\,d\varphi\,d\theta$, como vimos no <a href="[02] - Área de Superfície.html#ex-9-2-2">Exemplo 9.2.2</a>, e $z = R\cos\varphi$. Logo</p>
+                    <p>$$ \begin{aligned} \iint_\sigma z\,dS &= \int_0^{2\pi} d\theta \int_0^{\pi/2} R\cos\varphi \cdot R^2\operatorname{sen}\varphi\,d\varphi \\ &= 2\pi R^3 \left[ \frac{\operatorname{sen}^2\varphi}{2} \right]_0^{\pi/2} = \pi R^3. \end{aligned} $$</p>
+                </div>
+
+                <p>O <strong>valor médio</strong> de $f$ em $\sigma$ é o quociente entre a integral de $f$ e a área de $\sigma$. Como a área do hemisfério é $2\pi R^2$, o valor médio de $z$ é $\frac{\pi R^3}{2\pi R^2} = \frac R2$.</p>
+
+                <h2 id="cascas">Massa, centro de massa e momento de inércia</h2>
+                <p>Uma casca é um corpo cuja espessura é tão pequena que podemos representá-lo por uma superfície. A sua densidade superficial $\delta(x, y, z)$ é a massa por unidade de área. Um pedaço de área $\Delta S$ em torno de $(x, y, z)$ tem massa aproximada $\delta(x, y, z)\,\Delta S$. Somando as contribuições dos pedaços, como fizemos com placas, sólidos e fios, chegamos às definições seguintes.</p>
+
+                <div class="definition-box" id="def-9-3-3">
+                    <p><strong>Definição 9.3.3.</strong> Seja $\delta$ a densidade superficial, contínua e não negativa, de uma casca representada pela superfície $\sigma$. A <strong>massa</strong> da casca é</p>
+                    <p>$$ M = \iint_\sigma \delta(x, y, z)\,dS. \tag{9.3.3} $$</p>
+                    <p>Se $M \gt 0$, o <strong>centro de massa</strong> é o ponto $(x_c, y_c, z_c)$ dado por</p>
+                    <p>$$ \begin{gathered} x_c = \frac1M \iint_\sigma x\,\delta\,dS, \qquad y_c = \frac1M \iint_\sigma y\,\delta\,dS, \\ z_c = \frac1M \iint_\sigma z\,\delta\,dS. \end{gathered} \tag{9.3.4} $$</p>
+                    <p>Se $r(x, y, z)$ é a distância do ponto $(x, y, z)$ a um eixo fixo, o <strong>momento de inércia</strong> da casca em relação a esse eixo é</p>
+                    <p>$$ I = \iint_\sigma r(x, y, z)^2\,\delta(x, y, z)\,dS. \tag{9.3.5} $$</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-9-3-4">
+                    <p><strong>Exemplo 9.3.4 (Uma placa triangular inclinada).</strong> Uma placa ocupa a parte do plano $x + y + z = 1$ em que $x \ge 0$, $y \ge 0$ e $z \ge 0$. A sua densidade superficial é $\delta(x, y, z) = kx$, em que $k$ é uma constante positiva. Calcule a massa da placa e a abscissa do centro de massa.</p>
+                    <p><em>Solução.</em> A placa é o gráfico de $g(x, y) = 1 - x - y$ no triângulo $K$ dado por $0 \le x \le 1$ e $0 \le y \le 1 - x$. Como as duas derivadas parciais de $g$ são $-1$, temos $dS = \sqrt3\,dx\,dy$. Por (9.3.2),</p>
+                    <p>$$ M = \sqrt3\,k \int_0^1 \left[ \int_0^{1 - x} x\,dy \right] dx = \sqrt3\,k \int_0^1 (x - x^2)\,dx = \frac{\sqrt3\,k}{6}. $$</p>
+                    <p>Do mesmo modo,</p>
+                    <p>$$ \iint_\sigma x\,\delta\,dS = \sqrt3\,k \int_0^1 x^2(1 - x)\,dx = \sqrt3\,k \left( \frac13 - \frac14 \right) = \frac{\sqrt3\,k}{12}. $$</p>
+                    <p>Dividindo pela massa, obtemos $x_c = \frac12$. Se a placa fosse homogênea, o centro de massa seria o baricentro do triângulo, com $x_c = \frac13$. A densidade cresce com $x$ e desloca o centro de massa em direção ao vértice $(1, 0, 0)$.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-9-3-5">
+                    <p><strong>Exemplo 9.3.5 (Um hemisfério oco).</strong> Determine o centro de massa de uma casca homogênea com a forma do hemisfério $x^2 + y^2 + z^2 = R^2$, $z \ge 0$, com $R \gt 0$.</p>
+                    <p><em>Solução.</em> Seja $k \gt 0$ a densidade. Na integral de $x\,k$, as contribuições de pontos simétricos em relação ao plano $yz$ se cancelam. Na integral de $y\,k$, o mesmo ocorre com os pontos simétricos em relação ao plano $xz$. Logo $x_c = y_c = 0$. A massa é $M = 2\pi k R^2$. Pelo Exemplo 9.3.2,</p>
+                    <p>$$ z_c = \frac1M \iint_\sigma z\,k\,dS = \frac{\pi k R^3}{2\pi k R^2} = \frac R2. $$</p>
+                    <p>No hemisfério maciço, encontramos $z_c = \frac{3R}{8}$ (<a href="../[4] - Integrais Triplas/[05] - Centro de Massa e Momento de Inércia.html#ex-5-5-3">Exemplo 5.5.3</a>). A massa do corpo maciço se concentra mais perto da base, e por isso o centro de massa da casca é mais alto (<a href="#fig-9-3-1">Figura 9.3.1</a>).</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-9-3-1">
+                    <svg viewBox="0 0 640 290" role="img" aria-label="Figura 9.3.1: casca hemisférica de raio R com o centro de massa na altura R/2 e, para comparação, o do hemisfério maciço, na altura 3R/8">
+<defs><marker id="seta-9-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M467.5,215.0 L467.3,206.8 L466.6,198.5 L465.6,190.4 L464.1,182.3 L462.1,174.2 L459.8,166.3 L457.0,158.6 L453.9,150.9 L450.3,143.5 L446.4,136.2 L442.1,129.2 L437.4,122.4 L432.4,115.9 L427.0,109.6 L421.4,103.6 L415.4,98.0 L409.1,92.6 L402.6,87.6 L395.8,82.9 L388.8,78.6 L381.5,74.7 L374.1,71.1 L366.4,68.0 L358.7,65.2 L350.8,62.9 L342.7,60.9 L334.6,59.4 L326.5,58.4 L318.2,57.7 L310.0,57.5 L301.8,57.7 L293.5,58.4 L285.4,59.4 L277.3,60.9 L269.2,62.9 L261.3,65.2 L253.6,68.0 L245.9,71.1 L238.5,74.7 L231.3,78.6 L224.2,82.9 L217.4,87.6 L210.9,92.6 L204.6,98.0 L198.6,103.6 L193.0,109.6 L187.6,115.9 L182.6,122.4 L177.9,129.2 L173.6,136.2 L169.7,143.5 L166.1,150.9 L163.0,158.6 L160.2,166.3 L157.9,174.2 L155.9,182.3 L154.4,190.4 L153.4,198.5 L152.7,206.8 L152.5,215.0 L152.5,215.0 L152.7,218.1 L153.4,221.1 L154.4,224.1 L155.9,227.1 L157.9,230.1 L160.2,233.1 L163.0,235.9 L166.1,238.8 L169.7,241.5 L173.6,244.2 L177.9,246.8 L182.6,249.3 L187.6,251.8 L193.0,254.1 L198.6,256.3 L204.6,258.4 L210.9,260.4 L217.4,262.3 L224.2,264.0 L231.2,265.6 L238.5,267.1 L245.9,268.4 L253.6,269.5 L261.3,270.6 L269.2,271.4 L277.3,272.1 L285.4,272.7 L293.5,273.1 L301.8,273.3 L310.0,273.4 L318.2,273.3 L326.5,273.1 L334.6,272.7 L342.7,272.1 L350.8,271.4 L358.7,270.6 L366.4,269.5 L374.1,268.4 L381.5,267.1 L388.8,265.6 L395.8,264.0 L402.6,262.3 L409.1,260.4 L415.4,258.4 L421.4,256.3 L427.0,254.1 L432.4,251.8 L437.4,249.3 L442.1,246.8 L446.4,244.2 L450.3,241.5 L453.9,238.8 L457.0,235.9 L459.8,233.1 L462.1,230.1 L464.1,227.1 L465.6,224.1 L466.6,221.1 L467.3,218.1 L467.5,215.0 Z" class="fig-band" style="opacity: 0.6"/>
+<path d="M467.5,215 L467.3,206.8 L466.6,198.5 L465.6,190.4 L464.1,182.3 L462.1,174.2 L459.8,166.3 L457,158.6 L453.9,150.9 L450.3,143.5 L446.4,136.2 L442.1,129.2 L437.4,122.4 L432.4,115.9 L427,109.6 L421.4,103.6 L415.4,98 L409.1,92.6 L402.6,87.6 L395.8,82.9 L388.8,78.6 L381.5,74.7 L374.1,71.1 L366.4,68 L358.7,65.2 L350.8,62.9 L342.7,60.9 L334.6,59.4 L326.5,58.4 L318.2,57.7 L310,57.5 L301.8,57.7 L293.5,58.4 L285.4,59.4 L277.3,60.9 L269.2,62.9 L261.3,65.2 L253.6,68 L245.9,71.1 L238.5,74.7 L231.3,78.6 L224.2,82.9 L217.4,87.6 L210.9,92.6 L204.6,98 L198.6,103.6 L193,109.6 L187.6,115.9 L182.6,122.4 L177.9,129.2 L173.6,136.2 L169.7,143.5 L166.1,150.9 L163,158.6 L160.2,166.3 L157.9,174.2 L155.9,182.3 L154.4,190.4 L153.4,198.5 L152.7,206.8 L152.5,215" class="fig-curve"/>
+<path d="M152.5,215 L152.7,218.1 L153.4,221.1 L154.4,224.1 L155.9,227.1 L157.9,230.1 L160.2,233.1 L163,235.9 L166.1,238.8 L169.7,241.5 L173.6,244.2 L177.9,246.8 L182.6,249.3 L187.6,251.8 L193,254.1 L198.6,256.3 L204.6,258.4 L210.9,260.4 L217.4,262.3 L224.2,264 L231.2,265.6 L238.5,267.1 L245.9,268.4 L253.6,269.5 L261.3,270.6 L269.2,271.4 L277.3,272.1 L285.4,272.7 L293.5,273.1 L301.8,273.3 L310,273.4 L318.2,273.3 L326.5,273.1 L334.6,272.7 L342.7,272.1 L350.8,271.4 L358.7,270.6 L366.4,269.5 L374.1,268.4 L381.5,267.1 L388.8,265.6 L395.8,264 L402.6,262.3 L409.1,260.4 L415.4,258.4 L421.4,256.3 L427,254.1 L432.4,251.8 L437.4,249.3 L442.1,246.8 L446.4,244.2 L450.3,241.5 L453.9,238.8 L457,235.9 L459.8,233.1 L462.1,230.1 L464.1,227.1 L465.6,224.1 L466.6,221.1 L467.3,218.1 L467.5,215" class="fig-curve"/>
+<path d="M467.5,215 L467.3,211.9 L466.6,208.9 L465.6,205.9 L464.1,202.9 L462.1,199.9 L459.8,196.9 L457,194.1 L453.9,191.2 L450.3,188.5 L446.4,185.8 L442.1,183.2 L437.4,180.7 L432.4,178.2 L427,175.9 L421.4,173.7 L415.4,171.6 L409.1,169.6 L402.6,167.7 L395.8,166 L388.8,164.4 L381.5,162.9 L374.1,161.6 L366.4,160.5 L358.7,159.4 L350.8,158.6 L342.7,157.9 L334.6,157.3 L326.5,156.9 L318.2,156.7 L310,156.6 L301.8,156.7 L293.5,156.9 L285.4,157.3 L277.3,157.9 L269.2,158.6 L261.3,159.4 L253.6,160.5 L245.9,161.6 L238.5,162.9 L231.3,164.4 L224.2,166 L217.4,167.7 L210.9,169.6 L204.6,171.6 L198.6,173.7 L193,175.9 L187.6,178.2 L182.6,180.7 L177.9,183.2 L173.6,185.8 L169.7,188.5 L166.1,191.2 L163,194.1 L160.2,196.9 L157.9,199.9 L155.9,202.9 L154.4,205.9 L153.4,208.9 L152.7,211.9 L152.5,215" class="fig-guide"/>
+<path d="M310,68.7 L305.2,70.3 L300.3,72 L295.5,74 L290.7,76.2 L285.9,78.6 L281.2,81.3 L276.5,84.1 L271.9,87.1 L267.3,90.3 L262.8,93.8 L258.3,97.4 L254,101.2 L249.7,105.1 L245.5,109.3 L241.5,113.6 L237.5,118 L233.6,122.6 L229.9,127.4 L226.3,132.2 L222.8,137.3 L219.4,142.4 L216.2,147.6 L213.1,153 L210.2,158.4 L207.4,163.9 L204.8,169.5 L202.4,175.2 L200.1,181 L198,186.7 L196,192.6 L194.3,198.4 L192.7,204.3 L191.3,210.2 L190,216.2 L189,222.1 L188.1,228 L187.5,233.9 L187,239.7 L186.7,245.5 L186.6,251.3" class="fig-guide"/>
+<path d="M310,68.7 L309.4,71.1 L308.8,73.7 L308.2,76.6 L307.5,79.6 L306.9,82.9 L306.3,86.3 L305.7,90 L305.1,93.9 L304.6,97.9 L304,102.1 L303.4,106.5 L302.9,111.1 L302.3,115.8 L301.8,120.7 L301.3,125.7 L300.8,130.8 L300.3,136.1 L299.8,141.5 L299.3,147.1 L298.9,152.7 L298.5,158.4 L298,164.2 L297.7,170.1 L297.3,176.1 L296.9,182.1 L296.6,188.1 L296.3,194.2 L296,200.4 L295.7,206.6 L295.5,212.7 L295.2,218.9 L295,225.1 L294.9,231.2 L294.7,237.4 L294.6,243.5 L294.5,249.5 L294.4,255.5 L294.3,261.5 L294.3,267.3 L294.3,273.1" class="fig-guide"/>
+<path d="M310,68.7 L314,70.6 L318,72.7 L321.9,75 L325.9,77.5 L329.8,80.3 L333.7,83.2 L337.5,86.4 L341.4,89.7 L345.1,93.2 L348.8,97 L352.5,100.9 L356.1,105 L359.6,109.2 L363,113.6 L366.4,118.2 L369.6,122.9 L372.8,127.8 L375.9,132.8 L378.9,137.9 L381.7,143.2 L384.5,148.5 L387.2,154 L389.7,159.5 L392.1,165.2 L394.4,170.9 L396.5,176.7 L398.5,182.5 L400.4,188.4 L402.1,194.3 L403.7,200.3 L405.2,206.3 L406.5,212.3 L407.7,218.3 L408.7,224.3 L409.5,230.3 L410.2,236.3 L410.8,242.2 L411.2,248.1 L411.4,253.9 L411.5,259.7" class="fig-guide"/>
+<line x1="310" y1="215" x2="310" y2="68.7" class="fig-guide"/>
+<line x1="310" y1="68.7" x2="310" y2="27.8" class="fig-axis" marker-end="url(#seta-9-3-1)"/>
+<text x="319" y="35.8" class="fig-label fig-it">z</text>
+<line x1="310" y1="215" x2="467.5" y2="215" class="fig-guide"/>
+<text x="400.8" y="208" text-anchor="middle" class="fig-label fig-it">R</text>
+<circle cx="310" cy="215" r="2.5" class="fig-arrowhead"/>
+<circle cx="310" cy="160.2" r="4.5" class="fig-shape"/>
+<circle cx="310" cy="141.9" r="4.5" class="fig-arrowhead"/>
+<line x1="318" y1="141.9" x2="505" y2="127.9" class="fig-guide"/>
+<text x="511" y="132.9" class="fig-label">R/2 (oco)</text>
+<line x1="318" y1="160.2" x2="505" y2="174.2" class="fig-guide"/>
+<text x="511" y="179.2" class="fig-label">3R/8 (maciço)</text>
+</svg>
+                    <figcaption><strong>Figura 9.3.1.</strong> A casca hemisférica de raio $R$. O ponto cheio, na altura $\frac R2$, é o centro de massa da casca. O ponto vazio, na altura $\frac{3R}{8}$, é o do hemisfério maciço.</figcaption>
+                </figure>
+
+                <div class="definition-box aplicacao" id="apl-9-3-6">
+                    <p><strong>Aplicação 9.3.6 (Uma bola oca numa rampa).</strong> (O cálculo do momento de inércia é o exercício 4 da seção 9.4 do G3.) Calcule o momento de inércia de uma casca esférica homogênea, de raio $R$ e massa $M$, em relação a um eixo que passa pelo centro. Suponha que ela parta do repouso e role sem deslizar numa rampa, sem perdas de energia. Determine a sua velocidade depois que o centro de massa desce $H = 0{,}50\ \text{m}$. Use $g = 9{,}8\ \text{m/s}^2$.</p>
+                    <p>Tomamos a origem no centro da casca e o eixo $z$ sobre o eixo dado. Pela simetria da esfera, os momentos de inércia em relação aos três eixos coordenados têm o mesmo valor $I$. Seja $k$ a densidade da casca. Somando os integrandos $k(y^2 + z^2)$, $k(x^2 + z^2)$ e $k(x^2 + y^2)$, obtemos</p>
+                    <p>$$ 3I = 2k \iint_\sigma (x^2 + y^2 + z^2)\,dS = 2k R^2 \cdot 4\pi R^2 = 2MR^2, $$</p>
+                    <p>porque $x^2 + y^2 + z^2 = R^2$ em toda a casca e $M = 4\pi k R^2$. Logo</p>
+                    <p>$$ I = \frac23 MR^2. \tag{9.3.6} $$</p>
+                    <p>Na <a href="../[4] - Integrais Triplas/[05] - Centro de Massa e Momento de Inércia.html#apl-5-5-9">Aplicação 5.5.9</a>, vimos que um corpo de momento de inércia $\beta MR^2$, nas mesmas condições, tem velocidade $v = \sqrt{\frac{2gH}{1 + \beta}}$. Com $\beta = \frac23$,</p>
+                    <p>$$ v = \sqrt{\frac{2 \cdot 9{,}8 \cdot 0{,}50}{5/3}}\ \text{m/s} = \sqrt{5{,}88}\ \text{m/s} \approx 2{,}42\ \text{m/s}. $$</p>
+                    <p>A bola maciça chega a esse ponto com $2{,}65\ \text{m/s}$, e o cilindro maciço, com $2{,}56\ \text{m/s}$. A casca é a mais lenta dos três, porque toda a sua massa está à distância $R$ do centro e uma fração maior da energia cinética está na rotação.</p>
+                </div>
+
+                <p>No tópico <a href="../[9] - Fluxo e Teorema de Gauss/[01] - Fluxo de um Campo Vetorial.html">10.1</a>, a função integrada será a componente de um campo vetorial na direção da normal, e a integral de superfície dará o fluxo do campo.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seção 9.4.</li>
+                </ol>
+                <p>A seguir: <a href="../../Listas de Exercícios/[09] - 9ª Lista de Exercícios.html">9ª Lista de Exercícios</a>. Próximo tópico: <a href="../[9] - Fluxo e Teorema de Gauss/[01] - Fluxo de um Campo Vetorial.html">10.1 Fluxo de um Campo Vetorial</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Área de Superfície.html" class="page-nav__btn page-nav__btn--prev" title="9.2 Área de Superfície">
@@ -252,6 +345,8 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#integral-de-superficie">Integral de Superfície</a></li>
+                    <li><a href="#definicao">Definição</a></li>
+                    <li><a href="#cascas">Massa, centro de massa e momento de inércia</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
