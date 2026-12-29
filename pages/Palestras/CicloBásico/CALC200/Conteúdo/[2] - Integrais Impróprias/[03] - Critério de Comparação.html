@@ -245,11 +245,152 @@
             <div class="prose">
 
                 <h1 id="criterio-de-comparacao">3.3 Critério de Comparação</h1>
-                <p class="lead">Decidir se uma integral imprópria converge comparando o integrando com uma função conhecida.</p>
+                <p class="lead">Como decidir se uma integral imprópria converge sem calcular o seu valor: comparação, convergência absoluta e limite do quociente.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Para calcular uma integral imprópria pela definição, em geral usamos uma primitiva do integrando. Funções como $e^{-x^2}$ e $\frac{1}{\ln x}$ não têm primitiva elementar, mas podemos estudar a convergência das suas integrais comparando cada integrando com uma função cuja integral já conhecemos.</p>
+                <p>Demonstramos o critério de comparação para funções não negativas e o aplicamos tomando como referência as integrais de $\frac{1}{x^p}$, estudadas no <a href="[01] - Integrais Impróprias.html#teo-3-1-5">Teorema 3.1.5</a>, e as de exponenciais. Depois tratamos das funções que mudam de sinal, por meio da convergência absoluta, e de uma versão do critério que usa o limite do quociente entre as duas funções.</p>
+
+                <h2 id="so-importa-o-final">O começo do intervalo não altera a convergência</h2>
+                <p>Seja $f$ uma função integrável em $[a, b]$ para todo $b \gt a$, e seja $c \gt a$. Para $b \gt c$, temos</p>
+                <p>$$ \int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx. $$</p>
+                <p>A primeira parcela do segundo membro não depende de $b$. Quando $b \to +\infty$, portanto, $\int_a^{+\infty} f(x)\,dx$ converge se, e somente se, $\int_c^{+\infty} f(x)\,dx$ converge. Os valores das duas integrais podem ser diferentes, mas a convergência só depende do comportamento de $f$ para $x$ grande. Por isso, para decidir se uma integral converge, basta que a desigualdade usada na comparação valha a partir de um certo ponto. Já a comparação entre os valores das integrais, em (3.3.2), supõe a desigualdade em todo o intervalo.</p>
+
+                <h2 id="criterio">O critério de comparação</h2>
+                <p>Se $f \ge 0$, a integral $F(b) = \int_a^b f(x)\,dx$ não diminui quando $b$ aumenta. Nesse caso, ela não pode oscilar como a do <a href="[01] - Integrais Impróprias.html#ex-3-1-4">Exemplo 3.1.4</a>. Há só duas possibilidades, descritas no teorema seguinte. Nele, dizer que $F$ é crescente significa que $F(x) \le F(y)$ sempre que $x \lt y$.</p>
+
+                <div class="definition-box teorema" id="teo-3-3-1">
+                    <p><strong>Teorema 3.3.1 (Limite de uma função crescente).</strong> Seja $F$ uma função crescente em $[a, +\infty[$. Se existe $K$ tal que $F(x) \le K$ para todo $x \ge a$, então $F(x)$ tem limite finito quando $x \to +\infty$, e esse limite é menor ou igual a $K$. Se não existe tal $K$, então $\lim_{x \to +\infty} F(x) = +\infty$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> No primeiro caso, o conjunto dos valores de $F$ não é vazio e é limitado superiormente por $K$. Ele tem, portanto, um supremo $S \le K$. Dado $\varepsilon \gt 0$, o número $S - \varepsilon$ não é cota superior desse conjunto, e existe $x_0 \ge a$ tal que $F(x_0) \gt S - \varepsilon$. Se $x \gt x_0$, então $F(x) \ge F(x_0)$, porque $F$ é crescente, e $F(x) \le S$. Logo</p>
+                <p>$$ S - \varepsilon \lt F(x) \le S \quad \text{para todo } x \gt x_0, $$</p>
+                <p>e $F(x)$ tende a $S$. No segundo caso, para cada número $K$ existe $x_0 \ge a$ tal que $F(x_0) \gt K$. Como $F$ é crescente, $F(x) \gt K$ para todo $x \gt x_0$. Portanto $F(x)$ tende a $+\infty$. $\blacksquare$</p>
+
+                <div class="definition-box teorema" id="teo-3-3-2">
+                    <p><strong>Teorema 3.3.2 (Critério de comparação).</strong> Sejam $f$ e $g$ funções integráveis em $[a, b]$ para todo $b \gt a$, com</p>
+                    <p>$$ 0 \le f(x) \le g(x) \quad \text{para todo } x \ge a. \tag{3.3.1} $$</p>
+                    <p>(a) Se $\int_a^{+\infty} g(x)\,dx$ converge, então $\int_a^{+\infty} f(x)\,dx$ converge e</p>
+                    <p>$$ 0 \le \int_a^{+\infty} f(x)\,dx \le \int_a^{+\infty} g(x)\,dx. \tag{3.3.2} $$</p>
+                    <p>(b) Se $\int_a^{+\infty} f(x)\,dx$ diverge, então $\int_a^{+\infty} g(x)\,dx$ diverge.</p>
+                </div>
+
+                <p><em>Demonstração.</em> (a) Para $b \ge a$, sejam $F(b) = \int_a^b f(x)\,dx$ e $H(b) = \int_a^b g(x)\,dx$. Se $a \le b_1 \lt b_2$, então $F(b_2) - F(b_1) = \int_{b_1}^{b_2} f(x)\,dx \ge 0$, porque $f \ge 0$. Logo $F$ é crescente e, pela mesma razão, $H$ também é. Seja $K = \int_a^{+\infty} g(x)\,dx$. Como $H$ é crescente e tende a $K$, temos $H(b) \le K$ para todo $b \ge a$. Integrando (3.3.1) em $[a, b]$, obtemos</p>
+                <p>$$ 0 \le F(b) \le H(b) \le K. $$</p>
+                <p>Pelo Teorema 3.3.1, $F(b)$ tem limite finito quando $b \to +\infty$, e esse limite está entre $0$ e $K$. Isso prova a convergência e a desigualdade (3.3.2).</p>
+                <p>(b) Se a integral de $g$ convergisse, a de $f$ também convergiria, pelo item (a), e isso contraria a hipótese. $\blacksquare$</p>
+
+                <p>O critério nada diz quando a integral da função maior diverge ou quando a da menor converge. Também é preciso verificar que $f \ge 0$. A função constante $-1$, por exemplo, é menor que $\frac{1}{x^2}$ em $[1, +\infty[$, e a sua integral diverge, embora a de $\frac{1}{x^2}$ convirja.</p>
+
+                <div class="definition-box exemplo" id="ex-3-3-3">
+                    <p><strong>Exemplo 3.3.3 (Comparação com $\frac{1}{x^2}$).</strong> Mostre que convergem as integrais (a) $\int_1^{+\infty} \frac{dx}{x^2 + x + 1}$; (b) $\int_1^{+\infty} \frac{\operatorname{sen}^2 x}{x^2}\,dx$.</p>
+                    <p><em>Solução.</em> Os dois integrandos são contínuos em $[1, +\infty[$. Vamos compará-los com $\frac{1}{x^2}$, cuja integral converge e vale $1$, pelo <a href="[01] - Integrais Impróprias.html#teo-3-1-5">Teorema 3.1.5</a>.</p>
+                    <p>(a) Para $x \ge 1$, $x^2 + x + 1 \gt x^2 \gt 0$. Tomando os inversos, obtemos</p>
+                    <p>$$ 0 \lt \frac{1}{x^2 + x + 1} \lt \frac{1}{x^2}. $$</p>
+                    <p>Pelo critério de comparação, a integral converge e o seu valor é no máximo $1$ (<a href="#fig-3-3-1">Figura 3.3.1</a>).</p>
+                    <p>(b) Como $0 \le \operatorname{sen}^2 x \le 1$, temos $0 \le \frac{\operatorname{sen}^2 x}{x^2} \le \frac{1}{x^2}$. A integral converge e está entre $0$ e $1$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-3-3-1">
+                    <svg viewBox="0 0 640 292" role="img" aria-label="Figura 3.3.1: em [1, +∞[, o gráfico de 1/(x² + x + 1) fica abaixo do gráfico de 1/x², e a região sob o primeiro está sombreada">
+<defs><marker id="seta-3-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M168,262 L168,195.3 L171.6,197.5 L175.2,199.6 L178.8,201.6 L182.4,203.5 L186,205.3 L189.6,207.1 L193.2,208.7 L196.8,210.3 L200.4,211.9 L204,213.4 L207.6,214.8 L211.2,216.1 L214.8,217.4 L218.4,218.7 L222,219.9 L225.6,221.1 L229.2,222.2 L232.8,223.2 L236.4,224.3 L240,225.3 L243.6,226.2 L247.2,227.1 L250.8,228 L254.4,228.9 L258,229.7 L261.6,230.5 L265.2,231.3 L268.8,232 L272.4,232.7 L276,233.4 L279.6,234.1 L283.2,234.7 L286.8,235.4 L290.4,236 L294,236.6 L297.6,237.1 L301.2,237.7 L304.8,238.2 L308.4,238.7 L312,239.2 L315.6,239.7 L319.2,240.2 L322.8,240.6 L326.4,241.1 L330,241.5 L333.6,241.9 L337.2,242.3 L340.8,242.7 L344.4,243.1 L348,243.4 L351.6,243.8 L355.2,244.1 L358.8,244.5 L362.4,244.8 L366,245.1 L369.6,245.4 L373.2,245.8 L376.8,246 L380.4,246.3 L384,246.6 L387.6,246.9 L391.2,247.2 L394.8,247.4 L398.4,247.7 L402,247.9 L405.6,248.1 L409.2,248.4 L412.8,248.6 L416.4,248.8 L420,249.1 L423.6,249.3 L427.2,249.5 L430.8,249.7 L434.4,249.9 L438,250.1 L441.6,250.2 L445.2,250.4 L448.8,250.6 L452.4,250.8 L456,251 L459.6,251.1 L463.2,251.3 L466.8,251.4 L470.4,251.6 L474,251.8 L477.6,251.9 L481.2,252.1 L484.8,252.2 L488.4,252.3 L492,252.5 L495.6,252.6 L499.2,252.7 L502.8,252.9 L506.4,253 L510,253.1 L513.6,253.2 L517.2,253.4 L520.8,253.5 L524.4,253.6 L528,253.7 L531.6,253.8 L535.2,253.9 L538.8,254 L542.4,254.1 L546,254.2 L549.6,254.3 L553.2,254.4 L556.8,254.5 L560.4,254.6 L564,254.7 L567.6,254.8 L571.2,254.9 L574.8,255 L578.4,255.1 L582,255.1 L585.6,255.2 L589.2,255.3 L592.8,255.4 L596.4,255.5 L600,255.5 L600,262 Z" class="fig-band"/>
+<line x1="38.4" y1="262" x2="627" y2="262" class="fig-axis" marker-end="url(#seta-3-3-1)"/>
+<line x1="60" y1="282" x2="60" y2="12" class="fig-axis" marker-end="url(#seta-3-3-1)"/>
+<text x="621" y="280" class="fig-label fig-it">x</text>
+<text x="69" y="20" class="fig-label fig-it">y</text>
+<line x1="168" y1="262" x2="168" y2="62" class="fig-guide"/>
+<line x1="60" y1="62" x2="168" y2="62" class="fig-guide"/>
+<line x1="60" y1="195.3" x2="168" y2="195.3" class="fig-guide"/>
+<path d="M168,62 L171.6,74.7 L175.2,86.2 L178.8,96.7 L182.4,106.3 L186,115.1 L189.6,123.1 L193.2,130.5 L196.8,137.3 L200.4,143.7 L204,149.5 L207.6,154.9 L211.2,160 L214.8,164.7 L218.4,169 L222,173.1 L225.6,176.9 L229.2,180.5 L232.8,183.9 L236.4,187 L240,190 L243.6,192.8 L247.2,195.4 L250.8,197.9 L254.4,200.3 L258,202.5 L261.6,204.6 L265.2,206.6 L268.8,208.5 L272.4,210.3 L276,212 L279.6,213.6 L283.2,215.2 L286.8,216.6 L290.4,218.1 L294,219.4 L297.6,220.7 L301.2,221.9 L304.8,223.1 L308.4,224.2 L312,225.3 L315.6,226.3 L319.2,227.3 L322.8,228.2 L326.4,229.1 L330,230 L333.6,230.8 L337.2,231.6 L340.8,232.4 L344.4,233.2 L348,233.9 L351.6,234.6 L355.2,235.2 L358.8,235.9 L362.4,236.5 L366,237.1 L369.6,237.7 L373.2,238.2 L376.8,238.8 L380.4,239.3 L384,239.8 L387.6,240.3 L391.2,240.7 L394.8,241.2 L398.4,241.6 L402,242.1 L405.6,242.5 L409.2,242.9 L412.8,243.3 L416.4,243.6 L420,244 L423.6,244.4 L427.2,244.7 L430.8,245 L434.4,245.4 L438,245.7 L441.6,246 L445.2,246.3 L448.8,246.6 L452.4,246.8 L456,247.1 L459.6,247.4 L463.2,247.7 L466.8,247.9 L470.4,248.1 L474,248.4 L477.6,248.6 L481.2,248.9 L484.8,249.1 L488.4,249.3 L492,249.5 L495.6,249.7 L499.2,249.9 L502.8,250.1 L506.4,250.3 L510,250.5 L513.6,250.7 L517.2,250.8 L520.8,251 L524.4,251.2 L528,251.3 L531.6,251.5 L535.2,251.7 L538.8,251.8 L542.4,252 L546,252.1 L549.6,252.3 L553.2,252.4 L556.8,252.5 L560.4,252.7 L564,252.8 L567.6,252.9 L571.2,253.1 L574.8,253.2 L578.4,253.3 L582,253.4 L585.6,253.6 L589.2,253.7 L592.8,253.8 L596.4,253.9 L600,254" class="fig-curve"/>
+<path d="M168,195.3 L171.6,197.5 L175.2,199.6 L178.8,201.6 L182.4,203.5 L186,205.3 L189.6,207.1 L193.2,208.7 L196.8,210.3 L200.4,211.9 L204,213.4 L207.6,214.8 L211.2,216.1 L214.8,217.4 L218.4,218.7 L222,219.9 L225.6,221.1 L229.2,222.2 L232.8,223.2 L236.4,224.3 L240,225.3 L243.6,226.2 L247.2,227.1 L250.8,228 L254.4,228.9 L258,229.7 L261.6,230.5 L265.2,231.3 L268.8,232 L272.4,232.7 L276,233.4 L279.6,234.1 L283.2,234.7 L286.8,235.4 L290.4,236 L294,236.6 L297.6,237.1 L301.2,237.7 L304.8,238.2 L308.4,238.7 L312,239.2 L315.6,239.7 L319.2,240.2 L322.8,240.6 L326.4,241.1 L330,241.5 L333.6,241.9 L337.2,242.3 L340.8,242.7 L344.4,243.1 L348,243.4 L351.6,243.8 L355.2,244.1 L358.8,244.5 L362.4,244.8 L366,245.1 L369.6,245.4 L373.2,245.8 L376.8,246 L380.4,246.3 L384,246.6 L387.6,246.9 L391.2,247.2 L394.8,247.4 L398.4,247.7 L402,247.9 L405.6,248.1 L409.2,248.4 L412.8,248.6 L416.4,248.8 L420,249.1 L423.6,249.3 L427.2,249.5 L430.8,249.7 L434.4,249.9 L438,250.1 L441.6,250.2 L445.2,250.4 L448.8,250.6 L452.4,250.8 L456,251 L459.6,251.1 L463.2,251.3 L466.8,251.4 L470.4,251.6 L474,251.8 L477.6,251.9 L481.2,252.1 L484.8,252.2 L488.4,252.3 L492,252.5 L495.6,252.6 L499.2,252.7 L502.8,252.9 L506.4,253 L510,253.1 L513.6,253.2 L517.2,253.4 L520.8,253.5 L524.4,253.6 L528,253.7 L531.6,253.8 L535.2,253.9 L538.8,254 L542.4,254.1 L546,254.2 L549.6,254.3 L553.2,254.4 L556.8,254.5 L560.4,254.6 L564,254.7 L567.6,254.8 L571.2,254.9 L574.8,255 L578.4,255.1 L582,255.1 L585.6,255.2 L589.2,255.3 L592.8,255.4 L596.4,255.5 L600,255.5" class="fig-curve"/>
+<circle cx="168" cy="62" r="3.5" class="fig-arrowhead"/>
+<circle cx="168" cy="195.3" r="3.5" class="fig-arrowhead"/>
+<text x="50" y="67" text-anchor="end" class="fig-label">1</text>
+<text x="50" y="200.3" text-anchor="end" class="fig-label">1/3</text>
+<text x="168" y="280" text-anchor="middle" class="fig-label">1</text>
+<text x="276" y="280" text-anchor="middle" class="fig-label">2</text>
+<text x="384" y="280" text-anchor="middle" class="fig-label">3</text>
+<text x="492" y="280" text-anchor="middle" class="fig-label">4</text>
+<text x="50" y="280" text-anchor="end" class="fig-label">0</text>
+<line x1="276" y1="258" x2="276" y2="266" class="fig-axis"/>
+<line x1="384" y1="258" x2="384" y2="266" class="fig-axis"/>
+<line x1="492" y1="258" x2="492" y2="266" class="fig-axis"/>
+<text x="216.6" y="138" class="fig-label fig-it">y = 1/x²</text>
+<text x="173.4" y="254" class="fig-label fig-it">y = 1/(x² + x + 1)</text>
+</svg>
+                    <figcaption><strong>Figura 3.3.1.</strong> Em $[1, +\infty[$, o gráfico de $\frac{1}{x^2 + x + 1}$ fica abaixo do gráfico de $\frac{1}{x^2}$. A região sob o gráfico mais alto tem área $1$ e contém a região sombreada, que fica sob o mais baixo. As escalas dos dois eixos são diferentes.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-3-3-4">
+                    <p><strong>Exemplo 3.3.4 (Uma integral divergente).</strong> Mostre que $\int_2^{+\infty} \frac{dx}{\ln x}$ diverge.</p>
+                    <p><em>Solução.</em> Para $x \gt 0$ vale $\ln x \le x - 1$, pois o gráfico do logaritmo nunca passa acima da sua reta tangente em $x = 1$, que é $y = x - 1$. Para $x \ge 2$, portanto, $0 \lt \ln x \lt x$. Tomando os inversos, obtemos</p>
+                    <p>$$ \frac{1}{\ln x} \gt \frac1x \gt 0. $$</p>
+                    <p>A integral $\int_2^{+\infty} \frac{dx}{x}$ diverge, pelo <a href="[01] - Integrais Impróprias.html#teo-3-1-5">Teorema 3.1.5</a>, pois tomar $2$ em vez de $1$ como extremo inferior não altera a convergência. Pelo item (b) do critério, com $f(x) = \frac1x$ e $g(x) = \frac{1}{\ln x}$, a integral de $\frac{1}{\ln x}$ também diverge.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-3-3-5">
+                    <p><strong>Exemplo 3.3.5 (A integral de $e^{-x^2}$).</strong> Mostre que $\int_0^{+\infty} e^{-x^2}\,dx$ converge e estime o seu valor.</p>
+                    <p><em>Solução.</em> Para $x \ge 1$, temos $x^2 \ge x$ e, portanto, $0 \lt e^{-x^2} \le e^{-x}$. A desigualdade não vale para $0 \lt x \lt 1$, mas em $[0, 1]$ temos uma integral de Riemann. Para $b \gt 1$,</p>
+                    <p>$$ \int_1^b e^{-x}\,dx = e^{-1} - e^{-b}, $$</p>
+                    <p>que tende a $e^{-1}$ quando $b \to +\infty$. Pelo critério de comparação, $\int_1^{+\infty} e^{-x^2}\,dx$ converge e é no máximo $e^{-1}$. Logo $\int_0^{+\infty} e^{-x^2}\,dx$ converge. Em $[0, 1]$ o integrando é no máximo $1$. Somando as duas partes, vemos que a integral é no máximo $1 + e^{-1} \lt 1{,}37$.</p>
+                    <p>Como $e^{-x^2}$ é par, a integral de $-\infty$ a $0$ também converge e tem o mesmo valor. No Cálculo III, usamos uma integral dupla em coordenadas polares para mostrar que $\int_{-\infty}^{+\infty} e^{-x^2}\,dx = \sqrt\pi$ (<a href="../../../CALC300/Conteúdo/[3] - Mudança de Variáveis na Integral Dupla/[03] - Coordenadas Polares.html#ex-4-3-6">Exemplo 4.3.6 da CALC300</a>). A integral em $[0, +\infty[$ é, portanto, $\frac{\sqrt\pi}{2} \approx 0{,}886$.</p>
+                </div>
+
+                <div class="definition-box observacao" id="obs-3-3-6">
+                    <p><strong>Observação 3.3.6 (Funções ilimitadas).</strong> O critério também vale para a integral imprópria em $]a, b]$ de funções ilimitadas perto de $a$. Se $0 \le f(x) \le g(x)$ em $]a, b]$ e as duas funções são integráveis em $[c, b]$ para todo $c$ em $]a, b[$, a convergência da integral de $g$ garante a da integral de $f$. A demonstração é a mesma, com $c$ tendendo a $a$ pela direita. Nesse caso, a referência é o <a href="[01] - Integrais Impróprias.html#teo-3-1-7">Teorema 3.1.7</a>, em que a convergência ocorre para $p \lt 1$. Por exemplo, $0 \le \frac{\cos^2 x}{\sqrt x} \le \frac{1}{\sqrt x}$ em $]0, 1]$, e a integral de $\frac{\cos^2 x}{\sqrt x}$ nesse intervalo converge.</p>
+                </div>
+
+                <h2 id="convergencia-absoluta">Convergência absoluta</h2>
+                <p>O critério de comparação supõe funções não negativas. Quando $f$ muda de sinal, podemos aplicá-lo a $|f|$. Dizemos que $\int_a^{+\infty} f(x)\,dx$ <em>converge absolutamente</em> se $\int_a^{+\infty} |f(x)|\,dx$ converge.</p>
+
+                <div class="definition-box teorema" id="teo-3-3-7">
+                    <p><strong>Teorema 3.3.7.</strong> Seja $f$ uma função integrável em $[a, b]$ para todo $b \gt a$. Se $\int_a^{+\infty} |f(x)|\,dx$ converge, então $\int_a^{+\infty} f(x)\,dx$ converge.</p>
+                </div>
+
+                <p><em>Ideia.</em> Admitimos sem demonstração que, se $f$ é integrável em $[a, b]$, então $|f|$ também é. Se $f(x) \ge 0$, a soma $f(x) + |f(x)|$ é igual a $2|f(x)|$. Se $f(x) \lt 0$, ela é zero. Portanto</p>
+                <p>$$ 0 \le f(x) + |f(x)| \le 2\,|f(x)| \quad \text{para todo } x \ge a. \tag{3.3.3} $$</p>
+                <p>Como a integral de $2|f|$ converge, a de $f + |f|$ também converge, pelo Teorema 3.3.2. Para $b \gt a$,</p>
+                <p>$$ \int_a^b f(x)\,dx = \int_a^b \big( f(x) + |f(x)| \big)\,dx - \int_a^b |f(x)|\,dx. $$</p>
+                <p>As duas integrais do segundo membro têm limite finito quando $b \to +\infty$, e a do primeiro membro também tem. Esse argumento está na seção 3.4 do livro de Guidorizzi.</p>
+
+                <p>Consideremos, por exemplo, $\int_1^{+\infty} \frac{\operatorname{sen} x}{x^2}\,dx$. O integrando muda de sinal, mas o seu módulo é menor ou igual a $\frac{1}{x^2}$. A integral converge absolutamente e, pelo teorema, converge.</p>
+                <p>A recíproca do Teorema 3.3.7 é falsa. A integral $\int_1^{+\infty} \frac{\operatorname{sen} x}{x}\,dx$ converge, mas a integral de $\left| \frac{\operatorname{sen} x}{x} \right|$ diverge. As duas afirmações estão demonstradas na mesma seção do livro.</p>
+
+                <h2 id="criterio-do-quociente">O critério do quociente</h2>
+                <p>Às vezes sabemos como $f$ se comporta para $x$ grande, mas não conseguimos a desigualdade necessária para a comparação direta. Podemos então comparar as duas funções pelo limite do quociente.</p>
+
+                <div class="definition-box teorema" id="teo-3-3-8">
+                    <p><strong>Teorema 3.3.8 (Critério do quociente).</strong> Sejam $f$ e $g$ funções integráveis em $[a, b]$ para todo $b \gt a$, com $f(x) \ge 0$ e $g(x) \gt 0$ para todo $x \ge a$. Seja</p>
+                    <p>$$ L = \lim_{x \to +\infty} \frac{f(x)}{g(x)}, \tag{3.3.4} $$</p>
+                    <p>supondo que o limite exista e seja finito ou igual a $+\infty$.</p>
+                    <p>(a) Se $0 \lt L \lt +\infty$, as integrais de $f$ e de $g$ em $[a, +\infty[$ convergem ambas ou divergem ambas.</p>
+                    <p>(b) Se $L = 0$ e $\int_a^{+\infty} g(x)\,dx$ converge, então $\int_a^{+\infty} f(x)\,dx$ converge.</p>
+                    <p>(c) Se $L = +\infty$ e $\int_a^{+\infty} g(x)\,dx$ diverge, então $\int_a^{+\infty} f(x)\,dx$ diverge.</p>
+                </div>
+
+                <p><em>Ideia.</em> No item (a), para $x$ suficientemente grande o quociente está entre $\frac L2$ e $2L$, ou seja,</p>
+                <p>$$ \frac L2\,g(x) \le f(x) \le 2L\,g(x). $$</p>
+                <p>Multiplicar uma função por uma constante positiva não altera a convergência da sua integral. Se a integral de $g$ converge, a desigualdade da direita e o critério de comparação mostram que a de $f$ converge. Se a de $g$ diverge, usamos a desigualdade da esquerda. Para $x$ suficientemente grande, temos $f(x) \le g(x)$ no item (b) e $f(x) \ge g(x)$ no item (c). Nos dois casos, aplicamos o critério de comparação.</p>
+
+                <p>Quando $L = 0$ e a integral de $g$ diverge, não podemos concluir nada sobre a de $f$. Se $g(x) = \frac1x$, o limite é zero tanto para $f(x) = \frac{1}{x^2}$ como para $f(x) = \frac{1}{x \ln x}$. Em $[2, +\infty[$, a integral da primeira converge. A da segunda diverge, pois $\int_2^b \frac{dx}{x \ln x} = \ln(\ln b) - \ln(\ln 2)$ tende a $+\infty$. Do mesmo modo, se $L = +\infty$ e a integral de $g$ converge, nada se conclui. Com $g(x) = \frac{1}{x^2}$, o limite é $+\infty$ tanto para $f(x) = \frac{1}{x^{3/2}}$, cuja integral converge, como para $f(x) = \frac1x$, cuja integral diverge.</p>
+
+                <div class="definition-box exemplo" id="ex-3-3-9">
+                    <p><strong>Exemplo 3.3.9 (Uso do quociente).</strong> Verifique se cada integral converge: (a) $\int_1^{+\infty} \frac{\sqrt x}{x\sqrt x + 5}\,dx$; (b) $\int_1^{+\infty} \frac{3x + 1}{\sqrt{x^5 + x}}\,dx$; (c) $\int_1^{+\infty} x^2 e^{-x}\,dx$.</p>
+                    <p><em>Solução.</em> Os integrandos são contínuos e positivos em $[1, +\infty[$. Em cada item, escolhemos $g$ observando os termos que predominam quando $x$ é grande.</p>
+                    <p>(a) Para $x$ grande, a parcela $5$ é pequena em comparação com $x\sqrt x$, e o integrando se comporta como $\frac{\sqrt x}{x \sqrt x} = \frac1x$. Com $g(x) = \frac1x$,</p>
+                    <p>$$ \frac{f(x)}{g(x)} = \frac{x\sqrt x}{x\sqrt x + 5} \to 1. $$</p>
+                    <p>Como $\int_1^{+\infty} \frac{dx}{x}$ diverge, a integral dada diverge. A comparação direta com $\frac1x$ não serviria, pois $f(x) \lt \frac1x$ e a integral que diverge é a da função maior.</p>
+                    <p>(b) O numerador se comporta como $3x$ e o denominador como $x^{5/2}$. Tomamos $g(x) = \frac{x}{x^{5/2}} = \frac{1}{x^{3/2}}$. Dividindo o numerador e o denominador do quociente por $x^{5/2}$, obtemos</p>
+                    <p>$$ \frac{f(x)}{g(x)} = \frac{x^{3/2}(3x + 1)}{\sqrt{x^5 + x}} = \frac{3 + \frac1x}{\sqrt{1 + \frac{1}{x^4}}} \to 3. $$</p>
+                    <p>A integral de $g$ converge, pois $p = \frac32 \gt 1$. Logo a integral dada converge.</p>
+                    <p>(c) Com $g(x) = \frac{1}{x^2}$, o quociente é $x^4 e^{-x} = \frac{x^4}{e^x}$, que tende a zero, porque $e^x$ cresce mais depressa que qualquer potência de $x$. Como a integral de $\frac{1}{x^2}$ converge, o item (b) do teorema mostra que a integral dada converge.</p>
+                </div>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 6. ed. Rio de Janeiro: LTC, 2019. v. 2. Seção 3.4.</li>
+                </ol>
+                <p>Próximo tópico: <a href="../../Listas de Exercícios/[03] - 3ª Lista de Exercícios.html">3ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Função Dada por Integral Imprópria.html" class="page-nav__btn page-nav__btn--prev" title="3.2 Função Dada por Integral Imprópria">
@@ -267,6 +408,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#criterio-de-comparacao">Critério de Comparação</a></li>
+                    <li><a href="#so-importa-o-final">O começo do intervalo não altera a convergência</a></li>
+                    <li><a href="#criterio">O critério de comparação</a></li>
+                    <li><a href="#convergencia-absoluta">Convergência absoluta</a></li>
+                    <li><a href="#criterio-do-quociente">O critério do quociente</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
