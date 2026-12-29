@@ -247,9 +247,247 @@
                 <h1 id="funcoes-integraveis">1.1 Funções Integráveis e Não Integráveis</h1>
                 <p class="lead">Quando a integral de Riemann existe: exemplos de funções integráveis e não integráveis e o critério das somas superior e inferior.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No Cálculo I, a integral de uma função contínua é calculada com uma primitiva. Se $F' = f$ em $[a, b]$, então $\int_a^b f(x)\,dx = F(b) - F(a)$. Essa conta pressupõe que a integral exista, o que depende do
+                    comportamento da função no intervalo. Neste tópico voltamos à definição por somas de Riemann para distinguir as funções integráveis das não integráveis.</p>
+                <p>Começamos com uma função limitada que não é integrável. Depois estudamos as somas inferior e superior, que permitem decidir se uma função limitada é integrável sem conhecer de antemão o valor da integral.</p>
+
+                <h2 id="integral-de-riemann">A integral de Riemann</h2>
+                <p>Uma <em>partição</em> $P$ do intervalo $[a, b]$ é uma escolha de pontos $a = x_0 \lt x_1 \lt \cdots \lt x_n = b$. O subintervalo $[x_{i-1}, x_i]$ tem comprimento $\Delta x_i = x_i - x_{i-1}$, e $\Delta$ indica o maior desses
+                    comprimentos. Escolhendo um ponto $c_i$ em cada $[x_{i-1}, x_i]$, formamos a soma de Riemann $\sum_{i=1}^{n} f(c_i)\,\Delta x_i$.</p>
+
+                <div class="definition-box" id="def-1-1-1">
+                    <p><strong>Definição 1.1.1 (Integral de Riemann).</strong> Uma função $f : [a, b] \to \mathbb{R}$ é <em>integrável</em> em $[a, b]$ se existe um número $L$ com a seguinte propriedade: para todo $\varepsilon \gt 0$ existe
+                        $\delta \gt 0$ tal que</p>
+                    <p>$$ \left| \sum_{i=1}^{n} f(c_i)\,\Delta x_i - L \right| \lt \varepsilon \tag{1.1.1} $$</p>
+                    <p>para toda partição de $[a, b]$ com $\Delta \lt \delta$ e qualquer que seja a escolha dos pontos $c_i$. O número $L$, quando existe, é único. Ele é a <em>integral</em> de $f$ em $[a, b]$ e se indica por $\int_a^b f(x)\,dx$.</p>
+                </div>
+
+                <p>O número $\delta$ depende só de $\varepsilon$. A desigualdade (1.1.1) tem de valer para todas as escolhas de $c_i$, inclusive para as mais desfavoráveis. Logo, se $\Delta$ é pequeno e mantemos a partição, a soma de Riemann de uma função integrável
+                    varia pouco quando trocamos os pontos.</p>
+
+                <div class="definition-box teorema" id="teo-1-1-2">
+                    <p><strong>Teorema 1.1.2 (Duas escolhas de pontos).</strong> Se $f$ é integrável em $[a, b]$, então para todo $\varepsilon \gt 0$ existe $\delta \gt 0$ tal que</p>
+                    <p>$$ \left| \sum_{i=1}^{n} f(c_i)\,\Delta x_i - \sum_{i=1}^{n} f(d_i)\,\Delta x_i \right| \lt \varepsilon \tag{1.1.2} $$</p>
+                    <p>para toda partição com $\Delta \lt \delta$ e quaisquer que sejam os pontos $c_i$ e $d_i$ em $[x_{i-1}, x_i]$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Seja $L$ a integral de $f$ em $[a, b]$. Aplicamos a Definição 1.1.1 com $\frac{\varepsilon}{2}$ no lugar de $\varepsilon$ e obtemos $\delta \gt 0$. Se $\Delta \lt \delta$, cada uma das duas somas está a
+                    uma distância de $L$ menor que $\frac{\varepsilon}{2}$. A distância entre elas é, portanto, menor que $\frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon$. $\blacksquare$</p>
+
+                <p>O teorema dá um modo de provar que uma função não é integrável. Basta mostrar que, por mais fina que seja a partição, há duas somas de Riemann cuja distância é maior que uma constante positiva fixa.</p>
+
+                <div class="definition-box teorema" id="teo-1-1-3">
+                    <p><strong>Teorema 1.1.3 (Função de Dirichlet).</strong> A função $f : [0, 1] \to \mathbb{R}$ dada por</p>
+                    <p>$$ f(x) = \begin{cases} 1, & \text{se } x \text{ é racional}, \\ 0, & \text{se } x \text{ é irracional}, \end{cases} $$</p>
+                    <p>não é integrável em $[0, 1]$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Consideremos uma partição qualquer de $[0, 1]$. Todo subintervalo $[x_{i-1}, x_i]$ tem comprimento positivo e, por isso, contém números racionais e números irracionais. Escolhemos todos os $c_i$
+                    racionais e todos os $d_i$ irracionais e obtemos</p>
+                <p>$$ \sum_{i=1}^{n} f(c_i)\,\Delta x_i = \sum_{i=1}^{n} \Delta x_i = 1 \qquad \text{e} \qquad \sum_{i=1}^{n} f(d_i)\,\Delta x_i = 0. $$</p>
+                <p>A diferença entre as duas somas é $1$, qualquer que seja $\Delta$. Se $f$ fosse integrável, pelo Teorema 1.1.2 com $\varepsilon = \frac12$ essa diferença seria menor que $\frac12$ nas partições suficientemente finas. Logo $f$ não é integrável. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-4">
+                    <p><strong>Exemplo 1.1.4 (Outros dois valores).</strong> Seja $f$ a função que vale $2$ nos racionais e $-1$ nos irracionais. Mostre que $f$ não é integrável em $[0, 2]$.</p>
+                    <p><em>Solução.</em> Numa partição qualquer de $[0, 2]$, os comprimentos $\Delta x_i$ somam $2$. Se escolhemos só pontos $c_i$ racionais, a soma de Riemann é $2 \cdot 2 = 4$. Se escolhemos só irracionais, é $(-1) \cdot 2 = -2$. A
+                        diferença entre as duas é $6$ em toda partição, e (1.1.2) falha para $\varepsilon = 1$. Pelo Teorema 1.1.2, $f$ não é integrável.</p>
+                    <p>A mesma conta serve para dois valores quaisquer. Se $f$ vale $\alpha$ nos racionais e $\beta$ nos irracionais de $[a, b]$, a diferença entre as somas é $(\alpha - \beta)(b - a)$. Quando $\alpha = \beta$, a função é
+                        constante e a integral existe.</p>
+                </div>
+
+                <h2 id="funcoes-ilimitadas">Toda função integrável é limitada</h2>
+                <p>Se $|f|$ toma valores arbitrariamente grandes perto de um ponto, podemos escolher $c_i$ perto dele e mudar a soma de Riemann tanto quanto quisermos, sem mexer na partição. Por causa do Teorema 1.1.2, isso não pode acontecer com uma função integrável.
+                    Lembramos que $f$ é <em>limitada</em> em $[a, b]$ se existe um número $K$ tal que $|f(x)| \le K$ para todo $x$ em $[a, b]$.</p>
+
+                <div class="definition-box teorema" id="teo-1-1-5">
+                    <p><strong>Teorema 1.1.5.</strong> Se $f$ é integrável em $[a, b]$, então $f$ é limitada em $[a, b]$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Pelo Teorema 1.1.2 com $\varepsilon = 1$, existe uma partição de $[a, b]$ em que a distância entre duas somas de Riemann quaisquer é menor que $1$. Fixamos essa partição e um ponto $d_i$ em cada subintervalo.
+                    Seja $x$ um ponto de $[x_{j-1}, x_j]$. Comparamos a soma feita com os pontos $d_1, \ldots, d_n$ com a soma em que só $d_j$ é trocado por $x$. As outras parcelas se cancelam, e resta</p>
+                <p>$$ |f(x) - f(d_j)|\,\Delta x_j \lt 1 \qquad \text{e, portanto,} \qquad |f(x)| \lt |f(d_j)| + \frac{1}{\Delta x_j}. $$</p>
+                <p>O lado direito não depende de $x$. O maior dos $n$ números $|f(d_j)| + \frac{1}{\Delta x_j}$ limita $|f|$ em todo o intervalo $[a, b]$. $\blacksquare$</p>
+
+                <p>A recíproca é falsa, pois a função de Dirichlet é limitada e não é integrável. O teorema exclui funções como a que vale $0$ em $x = 0$ e $\frac{1}{\sqrt{x}}$ em $0 \lt x \le 1$. Ela não é limitada e, portanto, não é integrável em $[0, 1]$.
+                    A integral de $h$ a $1$, com $0 \lt h \lt 1$, existe e vale $2 - 2\sqrt{h}$, que tende a $2$ quando $h$ tende a zero. No capítulo 3, sobre integrais impróprias, limites como esse vão dar sentido à integral de algumas funções ilimitadas.</p>
+
+                <h2 id="somas-inferior-e-superior">Somas inferior e superior</h2>
+                <p>Para verificar a Definição 1.1.1 diretamente, precisamos conhecer o número $L$ e controlar todas as escolhas de $c_i$. Quando $f$ é limitada, há uma cota inferior e uma cota superior para todas as somas de Riemann de uma partição $P$. Em cada
+                    subintervalo $[x_{i-1}, x_i]$, sejam $m_i$ o ínfimo e $M_i$ o supremo dos valores de $f$. Se $f$ é contínua, o teorema de Weierstrass garante que $m_i$ e $M_i$ são o menor e o maior valor de $f$ no subintervalo.</p>
+
+                <div class="definition-box" id="def-1-1-6">
+                    <p><strong>Definição 1.1.6 (Somas inferior e superior).</strong> Seja $f$ limitada em $[a, b]$. A <em>soma inferior</em> e a <em>soma superior</em> de $f$ relativas à partição $P$ são</p>
+                    <p>$$ \begin{aligned} s(f, P) &= \sum_{i=1}^{n} m_i\,\Delta x_i, \\
+                        S(f, P) &= \sum_{i=1}^{n} M_i\,\Delta x_i. \end{aligned} \tag{1.1.3} $$</p>
+                </div>
+
+                <p>Como $m_i \le f(c_i) \le M_i$ para todo $c_i$ em $[x_{i-1}, x_i]$,</p>
+                <p>$$ s(f, P) \le \sum_{i=1}^{n} f(c_i)\,\Delta x_i \le S(f, P) \tag{1.1.4} $$</p>
+                <p>qualquer que seja a escolha dos pontos. Se $f \ge 0$, a soma inferior é a área total de retângulos sob o gráfico, e a superior, a de retângulos que o cobrem.</p>
+                <p>Quando acrescentamos pontos a uma partição, o ínfimo em cada subintervalo novo é maior ou igual ao do subintervalo original, e o supremo é menor ou igual ao do original. Assim, a soma inferior não diminui e a superior não aumenta. Dadas
+                    duas partições $P$ e $Q$, a partição $R$ formada pelos pontos das duas satisfaz</p>
+                <p>$$ s(f, P) \le s(f, R) \le S(f, R) \le S(f, Q). $$</p>
+                <p>Logo toda soma inferior é menor ou igual a toda soma superior, mesmo que as partições sejam diferentes. A função é integrável quando existem somas inferiores e superiores tão próximas quanto quisermos.</p>
+
+                <div class="definition-box teorema" id="teo-1-1-7">
+                    <p><strong>Teorema 1.1.7 (Critério de integrabilidade).</strong> Seja $f$ limitada em $[a, b]$.</p>
+                    <p>(a) A função $f$ é integrável em $[a, b]$ se, e somente se, para todo $\varepsilon \gt 0$ existe uma partição $P$ de $[a, b]$ tal que</p>
+                    <p>$$ S(f, P) - s(f, P) \lt \varepsilon. \tag{1.1.5} $$</p>
+                    <p>(b) Se $f$ é integrável em $[a, b]$, então, para toda partição $P$,</p>
+                    <p>$$ s(f, P) \le \int_a^b f(x)\,dx \le S(f, P). \tag{1.1.6} $$</p>
+                </div>
+
+                <p><em>Ideia.</em> Suponhamos que $f$ seja integrável. Numa partição com $\Delta$ pequeno, todas as somas de Riemann estão perto da integral. Em cada subintervalo, escolhemos um ponto em que $f$ está próxima de $m_i$ e outro em que está
+                    próxima de $M_i$. Obtemos assim somas de Riemann tão próximas quanto quisermos de $s(f, P)$ e de $S(f, P)$. Logo $s(f, P)$ e $S(f, P)$ também estão perto uma da outra.</p>
+                <p>Reciprocamente, seja $L$ o supremo de todas as somas inferiores. Como nenhuma delas supera uma soma superior, $s(f, P) \le L \le S(f, P)$ para toda $P$. Fixada uma partição $P$ que satisfaz (1.1.5), consideremos outra, $Q$, com
+                    $\Delta$ muito pequeno. Os subintervalos de $Q$ que contêm pontos de divisão de $P$ são no máximo dois para cada ponto e têm comprimento total pequeno. Cada um dos outros está dentro de um único subintervalo de $P$. Por isso $s(f, Q)$ é, no pior caso, um pouco menor que
+                    $s(f, P)$, e $S(f, Q)$, um pouco maior que $S(f, P)$. As somas de Riemann de $Q$ ficam então a uma distância de $L$ que é menor que $\varepsilon$ mais uma parcela que tende a zero com $\Delta$. O Apêndice 4 do vol. 1 do Guidorizzi traz esse argumento, com os detalhes, para as funções contínuas.</p>
+                <p>A desigualdade (1.1.6) também determina o valor da integral. Se um único número fica entre a soma inferior e a superior para todas as partições de uma família, esse número é a integral. Na função de Dirichlet, $m_i = 0$ e $M_i = 1$ em todo subintervalo, e
+                    $S(f, P) - s(f, P) = 1$ para toda partição. O critério confirma que ela não é integrável.</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-8">
+                    <p><strong>Exemplo 1.1.8 (As somas de $x^2$).</strong> Calcule as somas inferior e superior de $f(x) = x^2$ em $[0, 1]$, com $n$ subintervalos de mesmo comprimento. Conclua que $f$ é integrável e ache a integral.</p>
+                    <p><em>Solução.</em> Os pontos de divisão são $x_i = \frac{i}{n}$, e $\Delta x_i = \frac1n$. Como $f$ é crescente em $[0, 1]$, o menor valor em cada subintervalo ocorre na extremidade esquerda, e o maior, na direita:</p>
+                    <p>$$ m_i = \left( \frac{i - 1}{n} \right)^2, \qquad M_i = \left( \frac{i}{n} \right)^2. $$</p>
+                    <p>Usamos a fórmula $1^2 + 2^2 + \cdots + n^2 = \frac{n(n + 1)(2n + 1)}{6}$. A soma superior é</p>
+                    <p>$$ S_n = \frac{1}{n^3} \sum_{i=1}^{n} i^2 = \frac{(n + 1)(2n + 1)}{6n^2}. $$</p>
+                    <p>Na soma inferior, a parcela com $i = 1$ é zero, e sobram os quadrados de $1$ a $n - 1$:</p>
+                    <p>$$ s_n = \frac{1}{n^3} \sum_{i=1}^{n} (i - 1)^2 = \frac{(n - 1)(2n - 1)}{6n^2}. $$</p>
+                    <p>A diferença é $S_n - s_n = \frac1n$. Dado $\varepsilon \gt 0$, basta tomar $n \gt \frac{1}{\varepsilon}$ para que (1.1.5) seja satisfeita, e $f$ é integrável. Pela desigualdade (1.1.6), $s_n \le \int_0^1 x^2\,dx \le S_n$ para todo $n$. Quando $n$ cresce, $s_n$ e $S_n$
+                        tendem a $\frac{2}{6} = \frac13$. Logo</p>
+                    <p>$$ \int_0^1 x^2\,dx = \frac13. $$</p>
+                    <p>A diferença $\frac1n$ aparece na <a href="#fig-1-1-1">Figura 1.1.1</a>. Os retângulos que representam $M_i\,\Delta x_i - m_i\,\Delta x_i$ têm base $\frac1n$ e, empilhados, formam uma coluna de altura $f(1) - f(0) = 1$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-1-1-1">
+                    <svg viewBox="0 0 640 305" role="img" aria-label="Figura 1.1.1: retângulos inferiores e superiores sob y = x² com cinco subintervalos e, ao lado, a coluna de base 1/5 e altura 1 formada pelas diferenças">
+<defs><marker id="seta-1-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M70.0,265.8 h64.4 v9.2 h-64.4 Z" class="fig-band" style="opacity: 0.5"/>
+<rect x="70" y="265.8" width="64.4" height="9.2" class="fig-axis"/>
+<line x1="134.4" y1="275" x2="134.4" y2="280" class="fig-axis"/>
+<path d="M134.4,265.8 h64.4 v9.2 h-64.4 Z" class="fig-band" style="opacity: 0.18"/>
+<rect x="134.4" y="265.8" width="64.4" height="9.2" class="fig-axis"/>
+<path d="M134.4,238.2 h64.4 v27.6 h-64.4 Z" class="fig-band" style="opacity: 0.5"/>
+<rect x="134.4" y="238.2" width="64.4" height="27.6" class="fig-axis"/>
+<line x1="198.8" y1="275" x2="198.8" y2="280" class="fig-axis"/>
+<path d="M198.8,238.2 h64.4 v36.8 h-64.4 Z" class="fig-band" style="opacity: 0.18"/>
+<rect x="198.8" y="238.2" width="64.4" height="36.8" class="fig-axis"/>
+<path d="M198.8,192.2 h64.4 v46.0 h-64.4 Z" class="fig-band" style="opacity: 0.5"/>
+<rect x="198.8" y="192.2" width="64.4" height="46" class="fig-axis"/>
+<line x1="263.2" y1="275" x2="263.2" y2="280" class="fig-axis"/>
+<path d="M263.2,192.2 h64.4 v82.8 h-64.4 Z" class="fig-band" style="opacity: 0.18"/>
+<rect x="263.2" y="192.2" width="64.4" height="82.8" class="fig-axis"/>
+<path d="M263.2,127.8 h64.4 v64.4 h-64.4 Z" class="fig-band" style="opacity: 0.5"/>
+<rect x="263.2" y="127.8" width="64.4" height="64.4" class="fig-axis"/>
+<line x1="327.6" y1="275" x2="327.6" y2="280" class="fig-axis"/>
+<path d="M327.6,127.8 h64.4 v147.2 h-64.4 Z" class="fig-band" style="opacity: 0.18"/>
+<rect x="327.6" y="127.8" width="64.4" height="147.2" class="fig-axis"/>
+<path d="M327.6,45.0 h64.4 v82.8 h-64.4 Z" class="fig-band" style="opacity: 0.5"/>
+<rect x="327.6" y="45" width="64.4" height="82.8" class="fig-axis"/>
+<line x1="392" y1="275" x2="392" y2="280" class="fig-axis"/>
+<path d="M70,275 L74,275 L78,274.9 L82.1,274.7 L86.1,274.4 L90.1,274.1 L94.2,273.7 L98.2,273.2 L102.2,272.7 L106.2,272.1 L110.2,271.4 L114.3,270.7 L118.3,269.8 L122.3,268.9 L126.3,268 L130.4,266.9 L134.4,265.8 L138.4,264.6 L142.4,263.4 L146.5,262 L150.5,260.6 L154.5,259.2 L158.6,257.6 L162.6,256 L166.6,254.3 L170.6,252.5 L174.7,250.7 L178.7,248.8 L182.7,246.8 L186.7,244.8 L190.8,242.7 L194.8,240.5 L198.8,238.2 L202.8,235.9 L206.8,233.5 L210.9,231 L214.9,228.4 L218.9,225.8 L222.9,223.1 L227,220.3 L231,217.5 L235,214.6 L239.1,211.6 L243.1,208.6 L247.1,205.4 L251.1,202.2 L255.1,199 L259.2,195.6 L263.2,192.2 L267.2,188.7 L271.2,185.2 L275.3,181.5 L279.3,177.8 L283.3,174.1 L287.4,170.2 L291.4,166.3 L295.4,162.3 L299.4,158.2 L303.4,154.1 L307.5,149.9 L311.5,145.6 L315.5,141.3 L319.6,136.9 L323.6,132.4 L327.6,127.8 L331.6,123.2 L335.6,118.5 L339.7,113.7 L343.7,108.8 L347.7,103.9 L351.8,98.9 L355.8,93.8 L359.8,88.7 L363.8,83.5 L367.9,78.2 L371.9,72.9 L375.9,67.4 L379.9,61.9 L383.9,56.4 L388,50.7 L392,45" class="fig-curve"/>
+<line x1="55" y1="275" x2="425" y2="275" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<line x1="70" y1="290" x2="70" y2="22" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<text x="418" y="293" class="fig-label fig-it">x</text>
+<text x="53" y="32" class="fig-label fig-it">y</text>
+<text x="392" y="294" text-anchor="middle" class="fig-label">1</text>
+<text x="134.4" y="294" text-anchor="middle" class="fig-label">1/5</text>
+<text x="60" y="292" text-anchor="end" class="fig-label">0</text>
+<line x1="66" y1="45" x2="74" y2="45" class="fig-axis"/>
+<text x="60" y="50" text-anchor="end" class="fig-label">1</text>
+<text x="255.6" y="132.4" text-anchor="end" class="fig-label">y = x²</text>
+<path d="M500.0,265.8 h64.4 v9.2 h-64.4 Z" class="fig-band" style="opacity: 0.5"/>
+<rect x="500" y="265.8" width="64.4" height="9.2" class="fig-axis"/>
+<path d="M500.0,238.2 h64.4 v27.6 h-64.4 Z" class="fig-band" style="opacity: 0.5"/>
+<rect x="500" y="238.2" width="64.4" height="27.6" class="fig-axis"/>
+<path d="M500.0,192.2 h64.4 v46.0 h-64.4 Z" class="fig-band" style="opacity: 0.5"/>
+<rect x="500" y="192.2" width="64.4" height="46" class="fig-axis"/>
+<path d="M500.0,127.8 h64.4 v64.4 h-64.4 Z" class="fig-band" style="opacity: 0.5"/>
+<rect x="500" y="127.8" width="64.4" height="64.4" class="fig-axis"/>
+<path d="M500.0,45.0 h64.4 v82.8 h-64.4 Z" class="fig-band" style="opacity: 0.5"/>
+<rect x="500" y="45" width="64.4" height="82.8" class="fig-axis"/>
+<text x="532.2" y="294" text-anchor="middle" class="fig-label">1/5</text>
+<text x="576.4" y="165" class="fig-label">1</text>
+<text x="532.2" y="33" text-anchor="middle" class="fig-label">S₅ − s₅</text>
+</svg>
+                    <figcaption><strong>Figura 1.1.1.</strong> Somas de $f(x) = x^2$ em $[0, 1]$ com $n = 5$. A área dos retângulos sob a curva é a soma inferior, $s_5 = 0{,}24$. Os que a curva atravessa mostram o que falta para a soma superior, $S_5 = 0{,}44$. À direita, estes últimos
+                        foram empilhados numa coluna de base $\frac15$ e altura $1$, cuja área é $S_5 - s_5 = 0{,}20$.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-1-1-9">
+                    <p><strong>Exemplo 1.1.9 (Uma função com um salto).</strong> Seja</p>
+                    <p>$$ f(x) = \begin{cases} 2, & \text{se } 0 \le x \lt 1, \\ 5, & \text{se } 1 \le x \le 3. \end{cases} $$</p>
+                    <p>Mostre que $f$ é integrável em $[0, 3]$ e calcule a integral.</p>
+                    <p><em>Solução.</em> Isolamos o salto num intervalo curto. Para $0 \lt h \lt 1$, seja $P_h$ a partição $0 \lt 1 - h \lt 1 \lt 3$. Em $[0, 1 - h]$ a função vale sempre $2$, e em $[1, 3]$ vale sempre $5$. Em $[1 - h, 1]$ ela vale $2$,
+                        exceto em $x = 1$, onde vale $5$. O ínfimo ali é $2$ e o supremo é $5$. As somas são</p>
+                    <p>$$ \begin{aligned} s(f, P_h) &= 2(1 - h) + 2h + 5 \cdot 2 = 12, \\ S(f, P_h) &= 2(1 - h) + 5h + 5 \cdot 2 = 12 + 3h. \end{aligned} $$</p>
+                    <p>A diferença $3h$ é menor que $\varepsilon$ se $h \lt \frac{\varepsilon}{3}$, e o critério mostra que $f$ é integrável. Por (1.1.6), $12 \le \int_0^3 f(x)\,dx \le 12 + 3h$ para todo $h$ entre $0$ e $1$. Fazendo $h$ tender a zero, obtemos</p>
+                    <p>$$ \int_0^3 f(x)\,dx = 12, $$</p>
+                    <p>que é a soma das áreas de dois retângulos, um de base $1$ e altura $2$ e outro de base $2$ e altura $5$.</p>
+                </div>
+
+                <h2 id="condicoes-suficientes">Duas condições suficientes</h2>
+                <p>Encurtando o intervalo que contém o salto, como no Exemplo 1.1.9, tornamos a contribuição dele para $S - s$ tão pequena quanto quisermos. O teorema a seguir reúne os casos que aparecem no curso.</p>
+
+                <div class="definition-box teorema" id="teo-1-1-10">
+                    <p><strong>Teorema 1.1.10 (Condições suficientes de integrabilidade).</strong> Seja $f : [a, b] \to \mathbb{R}$.</p>
+                    <p>(a) Se $f$ é contínua em $[a, b]$, então $f$ é integrável em $[a, b]$.</p>
+                    <p>(b) Se $f$ é limitada em $[a, b]$ e descontínua em apenas um número finito de pontos, então $f$ é integrável em $[a, b]$.</p>
+                </div>
+
+                <p><em>Ideia.</em> (a) Uma função contínua num intervalo fechado e limitado é uniformemente contínua. Dado $\varepsilon \gt 0$, podemos então dividir $[a, b]$ em subintervalos tão curtos que $M_i - m_i \lt \frac{\varepsilon}{b - a}$ em todos
+                    eles. Nesse caso,</p>
+                <p>$$ S(f, P) - s(f, P) = \sum_{i=1}^{n} (M_i - m_i)\,\Delta x_i \lt \frac{\varepsilon}{b - a} \sum_{i=1}^{n} \Delta x_i = \varepsilon. $$</p>
+                <p>(b) Seja $K \gt 0$ tal que $|f| \le K$, e seja $p$ o número de pontos de descontinuidade. Com $\ell$ pequeno, colocamos cada um deles num intervalo de comprimento $\ell$, de modo que nenhum pertença aos intervalos restantes. Nos intervalos escolhidos $M_i - m_i \le 2K$, e juntos eles contribuem com no máximo
+                    $2Kp\,\ell$ para $S - s$, o que é pequeno se $\ell$ é pequeno. Nos restantes $f$ é contínua, e vale a parte (a). As demonstrações estão no Apêndice 4 do vol. 1 do Guidorizzi (Apêndice D na 6ª edição).</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-11">
+                    <p><strong>Exemplo 1.1.11 (Uma descontinuidade com oscilação).</strong> Seja $f(x) = \cos\frac1x$, se $x \ne 0$, e $f(0) = 0$. Mostre que $f$ é integrável em $[-1, 1]$.</p>
+                    <p><em>Solução.</em> Temos $|f(x)| \le 1$ para todo $x$, e $f$ é contínua em todo $x \ne 0$. Em $x = 0$ não há limite, pois $f$ vale $1$ nos pontos $\frac{1}{2k\pi}$ e $-1$ nos pontos $\frac{1}{(2k + 1)\pi}$, e as duas sequências tendem
+                        a zero. Como $f$ é limitada e só é descontínua em $x = 0$, o Teorema 1.1.10(b) garante que ela é integrável.</p>
+                    <p>Podemos também usar o critério (1.1.5) diretamente. Dado $\varepsilon \gt 0$, tomamos $h$ com $0 \lt h \lt 1$ e $4h \lt \frac{\varepsilon}{3}$. A função é contínua em $[-1, -h]$ e em $[h, 1]$. Cada um desses intervalos tem, portanto, uma partição
+                        em que a diferença entre as somas superior e inferior é menor que $\frac{\varepsilon}{3}$. Reunimos os pontos das duas e obtemos uma partição de $[-1, 1]$ que inclui o subintervalo $[-h, h]$ (<a href="#fig-1-1-2">Figura 1.1.2</a>). Nele o supremo é $1$, o ínfimo é $-1$ e a
+                        contribuição para $S - s$ é $2 \cdot 2h = 4h$. Somando as três contribuições, obtemos</p>
+                    <p>$$ S(f, P) - s(f, P) \lt \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon. $$</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-1-1-2">
+                    <svg viewBox="0 0 640 255" role="img" aria-label="Figura 1.1.2: gráfico de cos(1/x) entre −1 e 1, com oscilações cada vez mais juntas perto de zero, dentro da faixa vertical entre −h e h">
+<defs><marker id="seta-1-1-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M288.8,45.0 h62.4 v170.0 h-62.4 Z" class="fig-band" style="opacity: 0.3"/>
+<line x1="288.8" y1="34.8" x2="288.8" y2="225.2" class="fig-guide"/>
+<line x1="351.2" y1="34.8" x2="351.2" y2="225.2" class="fig-guide"/>
+<line x1="60" y1="45" x2="580" y2="45" class="fig-guide"/>
+<line x1="60" y1="215" x2="580" y2="215" class="fig-guide"/>
+<path d="M580,84.1 L570,87 L560.7,89.9 L552.1,93 L544.1,96.1 L536.7,99.2 L529.7,102.4 L523.1,105.6 L517,108.9 L511.2,112.2 L505.7,115.6 L500.6,118.9 L495.7,122.3 L491.1,125.7 L486.7,129.1 L482.5,132.5 L478.5,135.9 L474.8,139.3 L471.2,142.6 L467.7,146 L464.4,149.3 L461.3,152.6 L458.3,155.9 L455.4,159.1 L452.7,162.3 L450,165.4 L447.5,168.4 L445,171.4 L442.6,174.4 L440.4,177.2 L438.2,180 L436.1,182.7 L434,185.4 L432.1,187.9 L430.2,190.3 L428.3,192.7 L426.6,194.9 L424.8,197.1 L423.2,199.1 L421.6,201 L420,202.8 L418.5,204.5 L417,206.1 L415.6,207.6 L414.2,208.9 L412.9,210.1 L411.5,211.2 L410.3,212.1 L409,212.9 L407.8,213.6 L406.7,214.1 L405.5,214.6 L404.4,214.8 L403.3,215 L402.3,215 L401.2,214.9 L400.2,214.6 L399.3,214.2 L398.3,213.7 L397.4,213 L396.5,212.2 L395.6,211.2 L394.7,210.2 L393.9,209 L393,207.7 L392.2,206.2 L391.4,204.7 L390.7,203 L389.9,201.2 L389.1,199.3 L388.4,197.2 L387.7,195.1 L387,192.9 L386.3,190.5 L385.7,188.1 L385,185.6 L384.4,182.9 L383.7,180.2 L383.1,177.5 L382.5,174.6 L381.9,171.7 L381.3,168.7 L380.7,165.6 L380.2,162.5 L379.6,159.3 L379.1,156.1 L378.6,152.9 L378,149.6 L377.5,146.3 L377,142.9 L376.5,139.5 L376,136.1 L375.6,132.8 L375.1,129.4 L374.6,126 L374.2,122.6 L373.7,119.2 L373.3,115.8 L372.8,112.5 L372.4,109.2 L372,105.9 L371.6,102.6 L371.2,99.5 L370.8,96.3 L370.4,93.2 L370,90.2 L369.6,87.2 L369.2,84.3 L368.9,81.5 L368.5,78.7 L368.1,76.1 L367.8,73.5 L367.4,71 L367.1,68.6 L366.8,66.3 L366.4,64.1 L366.1,62 L365.8,60 L365.5,58.1 L365.1,56.4 L364.8,54.7 L364.5,53.2 L364.2,51.8 L363.9,50.5 L363.6,49.4 L363.3,48.4 L363,47.5 L362.8,46.7 L362.5,46.1 L362.2,45.6 L361.9,45.3 L361.7,45.1 L361.4,45 L361.1,45.1 L360.9,45.3 L360.6,45.6 L360.4,46 L360.1,46.6 L359.9,47.4 L359.6,48.2 L359.4,49.2 L359.2,50.4 L358.9,51.6 L358.7,53 L358.5,54.5 L358.2,56.1 L358,57.8 L357.8,59.7 L357.6,61.7 L357.4,63.7 L357.1,65.9 L356.9,68.2 L356.7,70.6 L356.5,73.1 L356.3,75.6 L356.1,78.3 L355.9,81 L355.7,83.8 L355.5,86.7 L355.3,89.7 L355.1,92.7 L354.9,95.8 L354.8,98.9 L354.6,102.1 L354.4,105.4 L354.2,108.6 L354,112 L353.9,115.3 L353.7,118.6 L353.5,122 L353.3,125.4 L353.2,128.8 L353,132.2 L352.8,135.6 L352.7,139 L352.5,142.4 L352,152.3 L351.6,162 L351.1,171.2 L350.7,179.8 L350.2,187.7 L349.8,194.7 L349.4,200.9 L349,206 L348.6,210 L348.3,212.9 L347.9,214.5 L347.5,215 L347.2,214.2 L346.9,212.2 L346.5,209.1 L346.2,204.8 L345.9,199.4 L345.6,193 L345.3,185.8 L345,177.7 L344.7,168.9 L344.4,159.6 L344.2,149.8 L343.9,139.8 L343.6,129.6 L343.4,119.5 L343.1,109.4 L342.9,99.7 L342.6,90.4 L342.4,81.7 L342.2,73.7 L342,66.5 L341.7,60.2 L341.5,54.9 L341.3,50.6 L341.1,47.6 L340.9,45.7 L340.7,45 L340.5,45.5 L340.3,47.3 L340.1,50.3 L339.9,54.4 L339.8,59.5 L339.6,65.7 L339.4,72.9 L339.2,80.8 L339.1,89.5 L338.9,98.7 L338.7,108.4 L338.6,118.4 L338.4,128.5 L338.3,138.7 L338.1,148.8 L338,158.6 L337.8,168 L337.7,176.8 L337.5,184.9 L337.4,192.3 L337.2,198.8 L337.1,204.3 L337,208.7 L336.8,212 L336.7,214.1 L336.6,215 L336.5,214.6 L336.3,213.1 L336.2,210.4 L336.1,206.5 L336,201.5 L335.9,195.4 L335.7,188.5 L335.6,180.7 L335.5,172.1 L335.4,163 L335.3,153.4 L335.2,143.4 L335.1,133.3 L335,123.1 L334.9,113 L334.8,103.2 L334.7,93.7 L334.6,84.8 L334.5,76.5 L334.4,69 L334.3,62.3 L334.2,56.6 L334.1,52 L334,48.5 L333.9,46.2 L333.8,45.1 L333.7,45.2 L333.7,46.5 L333.6,49.1 L333.5,52.8 L333.4,57.6 L333.3,63.4 L333.2,70.2 L333.2,77.9 L333.1,86.3 L333,95.3 L332.9,104.9 L332.8,114.8 L332.8,124.9 L332.7,135.1 L332.6,145.2 L332.5,155.1 L332.5,164.6 L332.4,173.7 L332.3,182.1 L332.3,189.8 L332.2,196.6 L332.1,202.4 L332.1,207.2 L332,210.9 L331.9,213.5 L331.9,214.8 L331.8,214.9 L331.7,213.8 L331.7,211.5 L331.6,208 L331.5,203.4 L331.5,197.7 L331.4,191.1 L331.4,183.6 L331.3,175.3 L331.2,166.4 L331.2,156.9 L331.1,147 L331.1,137 L331,126.8 L331,116.6 L330.9,106.7 L330.9,97.1 L330.8,87.9 L330.7,79.4 L330.7,71.6 L330.6,64.6 L330.6,58.6 L330.5,53.6 L330.5,49.7 L330.4,46.9 L330.4,45.4 L330.3,45 L330.3,45.9 L330.2,48 L330.2,51.3 L330.1,55.7 L330.1,61.2 L330,67.6 L330,75 L330,83.2 L329.9,92 L329.9,101.4 L329.8,111.2 L329.8,121.2 L329.7,131.4 L329.7,141.6 L329.6,151.6 L329.6,161.2 L329.6,170.5 L329.5,179.1 L329.5,187.1 L329.4,194.2 L329.4,200.4 L329.4,205.6 L329.3,209.7 L329.3,212.7 L329.2,214.4 L329.2,215 L329.2,214.3 L329.1,212.4 L329.1,209.4 L329,205.2 L329,199.9 L329,193.6 L328.9,186.4 L328.9,178.4 L328.9,169.6 L328.8,160.4 L328.8,150.6 L328.7,140.6 L328.7,130.4 L328.7,120.3 L328.6,110.2 L328.6,100.5 L328.6,91.1 L328.5,82.4 L328.5,74.3 L328.5,67 L328.4,60.6 L328.4,55.2 L328.4,50.9 L328.3,47.8 L328.3,45.8 L328.3,45 L328.2,45.5 L328.2,47.1 L328.2,50 L328.2,54 L328.1,59.1 L328.1,65.2 L328.1,72.3 L328,80.1 L328,88.7 L328,97.9 L327.9,107.6 L327.9,117.6 L327.9,127.7 L327.9,137.9 L327.8,148 L327.8,157.8 L327.8,167.2 L327.7,176.1 L327.7,184.3 L327.7,191.8 L327.7,198.3 L327.6,203.9 L327.6,208.4 L327.6,211.7 L327.6,213.9 L327.5,214.9 L327.5,214.7 L327.5,213.3 L327.5,210.6 L327.4,206.8 L327.4,201.9 L327.4,196 L327.4,189.1 L327.3,181.3 L327.3,172.8 L327.3,163.8 L327.3,154.2 L327.2,144.2 L327.2,134.1 L327.2,123.9 L327.2,113.8 L327.1,103.9 L327.1,94.4 L327.1,85.4 L327.1,77.1 L327,69.5 L327,62.8 L327,57.1 L327,52.4 L327,48.8 L326.9,46.4 L326.9,45.1 L326.9,45.2 L326.9,46.4 L326.8,48.8 L326.8,52.4 L326.8,57.1 L326.8,62.9 L326.8,69.6 L326.7,77.2 L326.7,85.6 L326.7,94.6 L326.7,104.1 L326.7,114 L326.6,124.1 L326.6,134.3 L326.6,144.4 L326.6,154.3 L326.6,163.9 L326.5,173 L326.5,181.4 L326.5,189.2 L326.5,196.1 L326.5,202 L326.4,206.9 L326.4,210.7 L326.4,213.3 L326.4,214.7 L326.4,214.9 L326.3,213.9 L326.3,211.7 L326.3,208.3 L326.3,203.8 L326.3,198.2 L326.2,191.7 L326.2,184.2 L326.2,176 L326.2,167.1 L326.2,157.7 L326.2,147.8 L326.1,137.8 L326.1,127.6 L326.1,117.4 L326.1,107.5 L326.1,97.8 L326.1,88.6 L326,80 L326,72.2 L326,65.1 L326,59 L326,53.9 L326,49.9 L325.9,47.1 L325.9,45.4 L325.9,45 L325.9,45.8 L325.9,47.8 L325.9,51 L325.8,55.3 L325.8,60.7 L325.8,67.1 L325.8,74.4 L325.8,82.5 L325.8,91.3 L325.8,100.6 L325.7,110.4 L325.7,120.4 L325.7,130.6 L325.7,140.8 L325.7,150.8 L325.7,160.5 L325.6,169.8 L325.6,178.5 L325.6,186.5 L325.6,193.7 L325.6,200 L325.6,205.2 L325.6,209.4 L325.5,212.5 L325.5,214.3 L325.5,215 L325.5,214.4 L325.5,212.6 L325.5,209.7 L325.5,205.5 L325.4,200.3 L325.4,194.1 L325.4,187 L325.4,179 L325.4,170.4 L325.4,161.1 L325.4,151.4 L325.4,141.4 L325.3,131.2 L325.3,121.1 L325.3,111 L325.3,101.2 L325.3,91.9 L325.3,83 L325.3,74.9 L325.3,67.5 L325.2,61.1 L325.2,55.6 L325.2,51.2 L325.2,48 L325.2,45.9 L325.2,45 L325.2,45.4 L325.2,46.9 L325.1,49.7 L325.1,53.6 L325.1,58.6 L325.1,64.7 L325.1,71.7 L325.1,79.5 L325.1,88 L325.1,97.2 L325,106.8 L325,116.8 L325,126.9 L325,137.1 L325,147.2 L325,157 L325,166.5 L325,175.4 L325,183.7 L324.9,191.2 L324.9,197.8 L324.9,203.5 L324.9,208.1 L324.9,211.5 L324.9,213.8 L324.9,214.9 L324.9,214.8 L324.9,213.4 L324.8,210.9 L324.8,207.2 L324.8,202.3 L324.8,196.5 L324.8,189.6 L324.8,182 L324.8,173.5 L324.8,164.5 L324.8,154.9 L324.7,145 L324.7,134.9 L324.7,124.7 L324.7,114.6 L324.7,104.7 L324.7,95.2 L324.7,86.1 L324.7,77.7 L324.7,70.1 L324.7,63.3 L324.6,57.5 L324.6,52.7 L324.6,49 L324.6,46.5 L324.6,45.2 L324.6,45.1 L324.6,46.2 L324.6,48.6 L324.6,52.1 L324.6,56.7 L324.5,62.4 L324.5,69.1 L324.5,76.6 L324.5,84.9 L324.5,93.8 L324.5,103.3 L324.5,113.2 L324.5,123.3 L324.5,133.4 L324.5,143.6 L324.5,153.5 L324.4,163.1 L324.4,172.3 L324.4,180.8 L324.4,188.6 L324.4,195.5 L324.4,201.5 L324.4,206.5 L324.4,210.4 L324.4,213.1 L324.4,214.7 L324.4,215 L324.3,214 L324.3,211.9 L324.3,208.6 L324.3,204.2 L324.3,198.7 L324.3,192.2 L324.3,184.8 L324.3,176.7 L324.3,167.8 L324.3,158.4 L324.3,148.6 L324.3,138.6 L324.2,128.4 L324.2,118.2 L324.2,108.2 L324.2,98.6 L324.2,89.3 L324.2,80.7 L324.2,72.8 L324.2,65.6 L324.2,59.5 L324.2,54.3 L324.2,50.2 L324.2,47.3 L324.1,45.5 L324.1,45 L324.1,45.7 L324.1,47.6 L324.1,50.7 L324.1,54.9 L324.1,60.2 L324.1,66.6 L324.1,73.8 L324.1,81.8 L324.1,90.5 L324.1,99.8 L324.1,109.6 L324,119.6 L324,129.8 L324,140 L324,150 L324,159.7 L324,169.1 L324,177.8 L324,185.9 L324,193.1 L324,199.5 L324,204.9 L324,209.1 L324,212.3 L323.9,214.2 L323.9,215 L323.9,214.5 L323.9,212.8 L323.9,209.9 L323.9,205.9 L323.9,200.8 L323.9,194.7 L323.9,187.6 L323.9,179.7 L323.9,171.1 L323.9,161.9 L323.9,152.2 L323.9,142.2 L323.9,132.1 L323.8,121.9 L323.8,111.8 L323.8,102 L323.8,92.6 L323.8,83.7 L323.8,75.5 L323.8,68.1 L323.8,61.6 L323.8,56 L323.8,51.5 L323.8,48.2 L323.8,46 L323.8,45.1 L323.8,45.3 L323.8,46.8 L323.7,49.4 L323.7,53.3 L323.7,58.2 L323.7,64.2 L323.7,71.1 L323.7,78.8 L323.7,87.3 L323.7,96.4 L323.7,106 L323.7,116 L323.7,126.1 L323.7,136.3 L323.7,146.4 L323.7,156.3 L323.7,165.8 L323.6,174.7 L323.6,183.1" class="fig-curve" style="stroke-width: 1.3"/>
+<path d="M60,84.1 L70,87 L79.3,89.9 L87.9,93 L95.9,96.1 L103.3,99.2 L110.3,102.4 L116.9,105.6 L123,108.9 L128.8,112.2 L134.3,115.6 L139.4,118.9 L144.3,122.3 L148.9,125.7 L153.3,129.1 L157.5,132.5 L161.5,135.9 L165.2,139.3 L168.8,142.6 L172.3,146 L175.6,149.3 L178.7,152.6 L181.7,155.9 L184.6,159.1 L187.3,162.3 L190,165.4 L192.5,168.4 L195,171.4 L197.4,174.4 L199.6,177.2 L201.8,180 L203.9,182.7 L206,185.4 L207.9,187.9 L209.8,190.3 L211.7,192.7 L213.4,194.9 L215.2,197.1 L216.8,199.1 L218.4,201 L220,202.8 L221.5,204.5 L223,206.1 L224.4,207.6 L225.8,208.9 L227.1,210.1 L228.5,211.2 L229.7,212.1 L231,212.9 L232.2,213.6 L233.3,214.1 L234.5,214.6 L235.6,214.8 L236.7,215 L237.7,215 L238.8,214.9 L239.8,214.6 L240.7,214.2 L241.7,213.7 L242.6,213 L243.5,212.2 L244.4,211.2 L245.3,210.2 L246.1,209 L247,207.7 L247.8,206.2 L248.6,204.7 L249.3,203 L250.1,201.2 L250.9,199.3 L251.6,197.2 L252.3,195.1 L253,192.9 L253.7,190.5 L254.3,188.1 L255,185.6 L255.6,182.9 L256.3,180.2 L256.9,177.5 L257.5,174.6 L258.1,171.7 L258.7,168.7 L259.3,165.6 L259.8,162.5 L260.4,159.3 L260.9,156.1 L261.4,152.9 L262,149.6 L262.5,146.3 L263,142.9 L263.5,139.5 L264,136.1 L264.4,132.8 L264.9,129.4 L265.4,126 L265.8,122.6 L266.3,119.2 L266.7,115.8 L267.2,112.5 L267.6,109.2 L268,105.9 L268.4,102.6 L268.8,99.5 L269.2,96.3 L269.6,93.2 L270,90.2 L270.4,87.2 L270.8,84.3 L271.1,81.5 L271.5,78.7 L271.9,76.1 L272.2,73.5 L272.6,71 L272.9,68.6 L273.2,66.3 L273.6,64.1 L273.9,62 L274.2,60 L274.5,58.1 L274.9,56.4 L275.2,54.7 L275.5,53.2 L275.8,51.8 L276.1,50.5 L276.4,49.4 L276.7,48.4 L277,47.5 L277.2,46.7 L277.5,46.1 L277.8,45.6 L278.1,45.3 L278.3,45.1 L278.6,45 L278.9,45.1 L279.1,45.3 L279.4,45.6 L279.6,46 L279.9,46.6 L280.1,47.4 L280.4,48.2 L280.6,49.2 L280.8,50.4 L281.1,51.6 L281.3,53 L281.5,54.5 L281.8,56.1 L282,57.8 L282.2,59.7 L282.4,61.7 L282.6,63.7 L282.9,65.9 L283.1,68.2 L283.3,70.6 L283.5,73.1 L283.7,75.6 L283.9,78.3 L284.1,81 L284.3,83.8 L284.5,86.7 L284.7,89.7 L284.9,92.7 L285.1,95.8 L285.2,98.9 L285.4,102.1 L285.6,105.4 L285.8,108.6 L286,112 L286.1,115.3 L286.3,118.6 L286.5,122 L286.7,125.4 L286.8,128.8 L287,132.2 L287.2,135.6 L287.3,139 L287.5,142.4 L288,152.3 L288.4,162 L288.9,171.2 L289.3,179.8 L289.8,187.7 L290.2,194.7 L290.6,200.9 L291,206 L291.4,210 L291.7,212.9 L292.1,214.5 L292.5,215 L292.8,214.2 L293.1,212.2 L293.5,209.1 L293.8,204.8 L294.1,199.4 L294.4,193 L294.7,185.8 L295,177.7 L295.3,168.9 L295.6,159.6 L295.8,149.8 L296.1,139.8 L296.4,129.6 L296.6,119.5 L296.9,109.4 L297.1,99.7 L297.4,90.4 L297.6,81.7 L297.8,73.7 L298,66.5 L298.3,60.2 L298.5,54.9 L298.7,50.6 L298.9,47.6 L299.1,45.7 L299.3,45 L299.5,45.5 L299.7,47.3 L299.9,50.3 L300.1,54.4 L300.2,59.5 L300.4,65.7 L300.6,72.9 L300.8,80.8 L300.9,89.5 L301.1,98.7 L301.3,108.4 L301.4,118.4 L301.6,128.5 L301.7,138.7 L301.9,148.8 L302,158.6 L302.2,168 L302.3,176.8 L302.5,184.9 L302.6,192.3 L302.8,198.8 L302.9,204.3 L303,208.7 L303.2,212 L303.3,214.1 L303.4,215 L303.5,214.6 L303.7,213.1 L303.8,210.4 L303.9,206.5 L304,201.5 L304.1,195.4 L304.3,188.5 L304.4,180.7 L304.5,172.1 L304.6,163 L304.7,153.4 L304.8,143.4 L304.9,133.3 L305,123.1 L305.1,113 L305.2,103.2 L305.3,93.7 L305.4,84.8 L305.5,76.5 L305.6,69 L305.7,62.3 L305.8,56.6 L305.9,52 L306,48.5 L306.1,46.2 L306.2,45.1 L306.3,45.2 L306.3,46.5 L306.4,49.1 L306.5,52.8 L306.6,57.6 L306.7,63.4 L306.8,70.2 L306.8,77.9 L306.9,86.3 L307,95.3 L307.1,104.9 L307.2,114.8 L307.2,124.9 L307.3,135.1 L307.4,145.2 L307.5,155.1 L307.5,164.6 L307.6,173.7 L307.7,182.1 L307.7,189.8 L307.8,196.6 L307.9,202.4 L307.9,207.2 L308,210.9 L308.1,213.5 L308.1,214.8 L308.2,214.9 L308.3,213.8 L308.3,211.5 L308.4,208 L308.5,203.4 L308.5,197.7 L308.6,191.1 L308.6,183.6 L308.7,175.3 L308.8,166.4 L308.8,156.9 L308.9,147 L308.9,137 L309,126.8 L309,116.6 L309.1,106.7 L309.1,97.1 L309.2,87.9 L309.3,79.4 L309.3,71.6 L309.4,64.6 L309.4,58.6 L309.5,53.6 L309.5,49.7 L309.6,46.9 L309.6,45.4 L309.7,45 L309.7,45.9 L309.8,48 L309.8,51.3 L309.9,55.7 L309.9,61.2 L310,67.6 L310,75 L310,83.2 L310.1,92 L310.1,101.4 L310.2,111.2 L310.2,121.2 L310.3,131.4 L310.3,141.6 L310.4,151.6 L310.4,161.2 L310.4,170.5 L310.5,179.1 L310.5,187.1 L310.6,194.2 L310.6,200.4 L310.6,205.6 L310.7,209.7 L310.7,212.7 L310.8,214.4 L310.8,215 L310.8,214.3 L310.9,212.4 L310.9,209.4 L311,205.2 L311,199.9 L311,193.6 L311.1,186.4 L311.1,178.4 L311.1,169.6 L311.2,160.4 L311.2,150.6 L311.3,140.6 L311.3,130.4 L311.3,120.3 L311.4,110.2 L311.4,100.5 L311.4,91.1 L311.5,82.4 L311.5,74.3 L311.5,67 L311.6,60.6 L311.6,55.2 L311.6,50.9 L311.7,47.8 L311.7,45.8 L311.7,45 L311.8,45.5 L311.8,47.1 L311.8,50 L311.8,54 L311.9,59.1 L311.9,65.2 L311.9,72.3 L312,80.1 L312,88.7 L312,97.9 L312.1,107.6 L312.1,117.6 L312.1,127.7 L312.1,137.9 L312.2,148 L312.2,157.8 L312.2,167.2 L312.3,176.1 L312.3,184.3 L312.3,191.8 L312.3,198.3 L312.4,203.9 L312.4,208.4 L312.4,211.7 L312.4,213.9 L312.5,214.9 L312.5,214.7 L312.5,213.3 L312.5,210.6 L312.6,206.8 L312.6,201.9 L312.6,196 L312.6,189.1 L312.7,181.3 L312.7,172.8 L312.7,163.8 L312.7,154.2 L312.8,144.2 L312.8,134.1 L312.8,123.9 L312.8,113.8 L312.9,103.9 L312.9,94.4 L312.9,85.4 L312.9,77.1 L313,69.5 L313,62.8 L313,57.1 L313,52.4 L313,48.8 L313.1,46.4 L313.1,45.1 L313.1,45.2 L313.1,46.4 L313.2,48.8 L313.2,52.4 L313.2,57.1 L313.2,62.9 L313.2,69.6 L313.3,77.2 L313.3,85.6 L313.3,94.6 L313.3,104.1 L313.3,114 L313.4,124.1 L313.4,134.3 L313.4,144.4 L313.4,154.3 L313.4,163.9 L313.5,173 L313.5,181.4 L313.5,189.2 L313.5,196.1 L313.5,202 L313.6,206.9 L313.6,210.7 L313.6,213.3 L313.6,214.7 L313.6,214.9 L313.7,213.9 L313.7,211.7 L313.7,208.3 L313.7,203.8 L313.7,198.2 L313.8,191.7 L313.8,184.2 L313.8,176 L313.8,167.1 L313.8,157.7 L313.8,147.8 L313.9,137.8 L313.9,127.6 L313.9,117.4 L313.9,107.5 L313.9,97.8 L313.9,88.6 L314,80 L314,72.2 L314,65.1 L314,59 L314,53.9 L314,49.9 L314.1,47.1 L314.1,45.4 L314.1,45 L314.1,45.8 L314.1,47.8 L314.1,51 L314.2,55.3 L314.2,60.7 L314.2,67.1 L314.2,74.4 L314.2,82.5 L314.2,91.3 L314.2,100.6 L314.3,110.4 L314.3,120.4 L314.3,130.6 L314.3,140.8 L314.3,150.8 L314.3,160.5 L314.4,169.8 L314.4,178.5 L314.4,186.5 L314.4,193.7 L314.4,200 L314.4,205.2 L314.4,209.4 L314.5,212.5 L314.5,214.3 L314.5,215 L314.5,214.4 L314.5,212.6 L314.5,209.7 L314.5,205.5 L314.6,200.3 L314.6,194.1 L314.6,187 L314.6,179 L314.6,170.4 L314.6,161.1 L314.6,151.4 L314.6,141.4 L314.7,131.2 L314.7,121.1 L314.7,111 L314.7,101.2 L314.7,91.9 L314.7,83 L314.7,74.9 L314.7,67.5 L314.8,61.1 L314.8,55.6 L314.8,51.2 L314.8,48 L314.8,45.9 L314.8,45 L314.8,45.4 L314.8,46.9 L314.9,49.7 L314.9,53.6 L314.9,58.6 L314.9,64.7 L314.9,71.7 L314.9,79.5 L314.9,88 L314.9,97.2 L315,106.8 L315,116.8 L315,126.9 L315,137.1 L315,147.2 L315,157 L315,166.5 L315,175.4 L315,183.7 L315.1,191.2 L315.1,197.8 L315.1,203.5 L315.1,208.1 L315.1,211.5 L315.1,213.8 L315.1,214.9 L315.1,214.8 L315.1,213.4 L315.2,210.9 L315.2,207.2 L315.2,202.3 L315.2,196.5 L315.2,189.6 L315.2,182 L315.2,173.5 L315.2,164.5 L315.2,154.9 L315.3,145 L315.3,134.9 L315.3,124.7 L315.3,114.6 L315.3,104.7 L315.3,95.2 L315.3,86.1 L315.3,77.7 L315.3,70.1 L315.3,63.3 L315.4,57.5 L315.4,52.7 L315.4,49 L315.4,46.5 L315.4,45.2 L315.4,45.1 L315.4,46.2 L315.4,48.6 L315.4,52.1 L315.4,56.7 L315.5,62.4 L315.5,69.1 L315.5,76.6 L315.5,84.9 L315.5,93.8 L315.5,103.3 L315.5,113.2 L315.5,123.3 L315.5,133.4 L315.5,143.6 L315.5,153.5 L315.6,163.1 L315.6,172.3 L315.6,180.8 L315.6,188.6 L315.6,195.5 L315.6,201.5 L315.6,206.5 L315.6,210.4 L315.6,213.1 L315.6,214.7 L315.6,215 L315.7,214 L315.7,211.9 L315.7,208.6 L315.7,204.2 L315.7,198.7 L315.7,192.2 L315.7,184.8 L315.7,176.7 L315.7,167.8 L315.7,158.4 L315.7,148.6 L315.7,138.6 L315.8,128.4 L315.8,118.2 L315.8,108.2 L315.8,98.6 L315.8,89.3 L315.8,80.7 L315.8,72.8 L315.8,65.6 L315.8,59.5 L315.8,54.3 L315.8,50.2 L315.8,47.3 L315.9,45.5 L315.9,45 L315.9,45.7 L315.9,47.6 L315.9,50.7 L315.9,54.9 L315.9,60.2 L315.9,66.6 L315.9,73.8 L315.9,81.8 L315.9,90.5 L315.9,99.8 L315.9,109.6 L316,119.6 L316,129.8 L316,140 L316,150 L316,159.7 L316,169.1 L316,177.8 L316,185.9 L316,193.1 L316,199.5 L316,204.9 L316,209.1 L316,212.3 L316.1,214.2 L316.1,215 L316.1,214.5 L316.1,212.8 L316.1,209.9 L316.1,205.9 L316.1,200.8 L316.1,194.7 L316.1,187.6 L316.1,179.7 L316.1,171.1 L316.1,161.9 L316.1,152.2 L316.1,142.2 L316.1,132.1 L316.2,121.9 L316.2,111.8 L316.2,102 L316.2,92.6 L316.2,83.7 L316.2,75.5 L316.2,68.1 L316.2,61.6 L316.2,56 L316.2,51.5 L316.2,48.2 L316.2,46 L316.2,45.1 L316.2,45.3 L316.2,46.8 L316.3,49.4 L316.3,53.3 L316.3,58.2 L316.3,64.2 L316.3,71.1 L316.3,78.8 L316.3,87.3 L316.3,96.4 L316.3,106 L316.3,116 L316.3,126.1 L316.3,136.3 L316.3,146.4 L316.3,156.3 L316.3,165.8 L316.4,174.7 L316.4,183.1" class="fig-curve" style="stroke-width: 1.3"/>
+<line x1="35" y1="130" x2="612" y2="130" class="fig-axis" marker-end="url(#seta-1-1-2)"/>
+<line x1="320" y1="245" x2="320" y2="12" class="fig-axis" marker-end="url(#seta-1-1-2)"/>
+<text x="606" y="148" class="fig-label fig-it">x</text>
+<text x="327" y="20" class="fig-label fig-it">y</text>
+<text x="285.8" y="240" text-anchor="end" class="fig-label">−h</text>
+<text x="354.2" y="240" class="fig-label">h</text>
+<text x="580" y="148" text-anchor="middle" class="fig-label">1</text>
+<text x="60" y="148" text-anchor="middle" class="fig-label">−1</text>
+<text x="52" y="50" text-anchor="end" class="fig-label">1</text>
+<text x="52" y="220" text-anchor="end" class="fig-label">−1</text>
+</svg>
+                    <figcaption><strong>Figura 1.1.2.</strong> Gráfico da função do Exemplo 1.1.11. Perto de zero ela oscila infinitas vezes entre $-1$ e $1$. A parte do gráfico em $[-h, h]$ cabe num retângulo de base $2h$ e altura $2$, cuja área é tão pequena quanto
+                        quisermos.</figcaption>
+                </figure>
+
+                <div class="definition-box observacao" id="obs-1-1-12">
+                    <p><strong>Observação 1.1.12 (Critério de Lebesgue).</strong> Dizemos que um conjunto $A$ de números reais tem <em>medida nula</em> se, para todo $\varepsilon \gt 0$, existe uma sequência de intervalos que cobre $A$ e cujos comprimentos têm soma menor que
+                        $\varepsilon$. Todo conjunto finito tem medida nula. Lebesgue provou que uma função limitada em $[a, b]$ é integrável se, e somente se, o conjunto dos pontos em que ela é descontínua tem medida nula. O Teorema 1.1.10 é um caso
+                        particular. A função de Dirichlet é descontínua em todos os pontos de $[0, 1]$, e esse intervalo não tem medida nula. Não usaremos esse critério no curso.</p>
+                </div>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 6. ed. Rio de Janeiro: LTC, 2019. v. 2. Seções 1.1 e 1.2.</li>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 1. Seção 11.3 e Apêndice 4.</li>
+                </ol>
+                <p>Próximo: <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html">1ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../index.html" class="page-nav__btn page-nav__btn--prev" title="Overview">
@@ -267,6 +505,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#funcoes-integraveis">Funções Integráveis e Não Integráveis</a></li>
+                    <li><a href="#integral-de-riemann">A integral de Riemann</a></li>
+                    <li><a href="#funcoes-ilimitadas">Toda função integrável é limitada</a></li>
+                    <li><a href="#somas-inferior-e-superior">Somas inferior e superior</a></li>
+                    <li><a href="#condicoes-suficientes">Duas condições suficientes</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

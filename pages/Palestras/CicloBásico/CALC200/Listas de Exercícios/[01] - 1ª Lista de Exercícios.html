@@ -245,13 +245,97 @@
             <div class="prose">
 
                 <h1 id="lista-1">1ª Lista de Exercícios</h1>
-                <p class="lead">Exercícios do Guidorizzi, resolvidos passo a passo, sobre o capítulo 1 — Funções Integráveis.</p>
+                <p class="lead">Nove exercícios resolvidos sobre a definição de integral, as somas inferior e superior e o reconhecimento de funções integráveis.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Todos os problemas usam os resultados do tópico <a href="../Conteúdo/[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html">1.1</a>. Resolvemos os Problemas 1.1, 1.2 e 1.4 com somas de Riemann. No
+                    Problema 1.3 usamos o critério de integrabilidade. Nos Problemas 1.5 a 1.9 mostramos que algumas funções não são integráveis e justificamos a integrabilidade de outras pelas condições suficientes. Dois enunciados do Material Suplementar têm erros de impressão, que corrigimos aqui: no Problema 1.1, o livro traz $ax + \beta$ no lugar de $\alpha x + \beta$, e no Problema 1.9, “uma função que não $f$ tal que” no lugar de “uma função $f$ tal que”.</p>
 
                 <h2 id="problemas">Problemas</h2>
 
+                <p id="prb-1-1"><strong>Problema 1.1.</strong> (G2, Material Suplementar, Capítulo 1, n.º 1) Verifique pela definição se a função $f(x) = \alpha x + \beta$, $\alpha \ne 0$, é integrável em $[0, 1]$.</p>
+                <p><em>Solução.</em> Seja $0 = x_0 \lt x_1 \lt \cdots \lt x_n = 1$ uma partição qualquer. Calculamos primeiro a soma de Riemann com os pontos médios $\bar x_i = \frac{x_{i-1} + x_i}{2}$. Como
+                    $\bar x_i\,\Delta x_i = \frac12 (x_i + x_{i-1})(x_i - x_{i-1}) = \frac12 (x_i^2 - x_{i-1}^2)$,</p>
+                <p>$$ \sum_{i=1}^{n} (\alpha \bar x_i + \beta)\,\Delta x_i = \frac{\alpha}{2} \sum_{i=1}^{n} (x_i^2 - x_{i-1}^2) + \beta \sum_{i=1}^{n} \Delta x_i = \frac{\alpha}{2} + \beta, $$</p>
+                <p>pois na primeira soma do segundo membro só restam $x_n^2 = 1$ e $x_0^2 = 0$. Esse é o candidato a integral. Se $c_i$ é um ponto qualquer de $[x_{i-1}, x_i]$, a distância entre $c_i$ e $\bar x_i$ é no máximo $\frac{\Delta x_i}{2} \le \frac{\Delta}{2}$. Portanto</p>
+                <p>$$ \begin{aligned} \left| \sum_{i=1}^{n} (\alpha c_i + \beta)\,\Delta x_i - \left( \frac{\alpha}{2} + \beta \right) \right| &= \left| \sum_{i=1}^{n} \alpha (c_i - \bar x_i)\,\Delta x_i \right| \\
+                    &\le \frac{|\alpha|\,\Delta}{2} \sum_{i=1}^{n} \Delta x_i = \frac{|\alpha|\,\Delta}{2}. \end{aligned} $$</p>
+                <p>Dado $\varepsilon \gt 0$, tomamos $\delta = \frac{2\varepsilon}{|\alpha|}$. Se $\Delta \lt \delta$, a diferença é menor que $\varepsilon$ para qualquer escolha dos $c_i$. Logo $f$ é integrável em $[0, 1]$ e</p>
+                <p>$$ \int_0^1 (\alpha x + \beta)\,dx = \frac{\alpha}{2} + \beta. $$</p>
+
+                <p id="prb-1-2"><strong>Problema 1.2.</strong> (G2, Exercícios 1.1, n.º 1) Seja $f : [0, 1] \to \mathbb{R}$ dada por</p>
+                <p>$$ f(x) = \begin{cases} 0, & \text{se } x \notin \left\{ 0, \tfrac12, 1 \right\}, \\ 1, & \text{se } x \in \left\{ 0, \tfrac12, 1 \right\}. \end{cases} $$</p>
+                <p>Prove que $f$ é integrável em $[0, 1]$ e que $\int_0^1 f(x)\,dx = 0$.</p>
+                <p><em>Solução.</em> Numa soma de Riemann, a parcela $f(c_i)\,\Delta x_i$ é igual a $\Delta x_i$ quando $c_i$ é um dos três pontos e é zero nos outros casos. O ponto $0$ só pertence ao primeiro subintervalo, e o ponto $1$, só ao último. O ponto $\frac12$ pertence a um
+                    subintervalo ou, se for ponto de divisão, a dois. Há, portanto, no máximo quatro parcelas não nulas, e cada uma é menor ou igual a $\Delta$:</p>
+                <p>$$ 0 \le \sum_{i=1}^{n} f(c_i)\,\Delta x_i \le 4\Delta. $$</p>
+                <p>Dado $\varepsilon \gt 0$, tomamos $\delta = \frac{\varepsilon}{4}$. Se $\Delta \lt \delta$, a distância entre a soma e zero é menor que $\varepsilon$, qualquer que seja a escolha dos $c_i$. Pela definição, $f$ é integrável e a integral é zero. $\blacksquare$</p>
+
+                <p id="prb-1-3"><strong>Problema 1.3.</strong> (G2, Exercícios 1.1, n.º 3(a) e (b)) Calcule, caso exista, e justifique sua resposta.</p>
+                <p>$$ \text{(a) } \int_0^2 f(x)\,dx, \text{ em que } f(x) = \begin{cases} 1, & \text{se } 0 \le x \lt 1, \\ 4, & \text{se } x = 1, \\ 2, & \text{se } 1 \lt x \le 2; \end{cases} $$</p>
+                <p>$$ \text{(b) } \int_0^3 f(x)\,dx, \text{ em que } f(x) = \begin{cases} 1, & \text{se } 0 \le x \lt 2, \\ 3, & \text{se } 2 \le x \le 3. \end{cases} $$</p>
+                <p><em>Solução.</em> Usamos o <a href="../Conteúdo/[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#teo-1-1-7">critério de integrabilidade</a>. Em cada item, colocamos a descontinuidade num subintervalo curto.</p>
+                <p>(a) Para $0 \lt h \lt 1$, consideremos a partição $0 \lt 1 - h \lt 1 + h \lt 2$. Em $[1 - h, 1 + h]$ a função toma os valores $1$, $4$ e $2$. O ínfimo é $1$ e o supremo é $4$. Logo</p>
+                <p>$$ \begin{aligned} s &= (1 - h) + 1 \cdot 2h + 2(1 - h) = 3 - h, \\ S &= (1 - h) + 4 \cdot 2h + 2(1 - h) = 3 + 5h. \end{aligned} $$</p>
+                <p>Como a diferença $6h$ é tão pequena quanto quisermos, $f$ é integrável. A integral está entre $3 - h$ e $3 + 5h$ para todo $h$ entre $0$ e $1$. Fazendo $h$ tender a zero, obtemos $\int_0^2 f(x)\,dx = 3$. O valor $f(1) = 4$ não influi no resultado.</p>
+                <p>(b) Para $0 \lt h \lt 2$, tomamos a partição $0 \lt 2 - h \lt 2 \lt 3$. Em $[2 - h, 2]$ o ínfimo é $1$ e o supremo é $3$, porque $f(2) = 3$. Assim,</p>
+                <p>$$ \begin{aligned} s &= (2 - h) + h + 3 \cdot 1 = 5, \\ S &= (2 - h) + 3h + 3 \cdot 1 = 5 + 2h. \end{aligned} $$</p>
+                <p>Pela mesma razão, $f$ é integrável e $\int_0^3 f(x)\,dx = 5$.</p>
+
+                <p id="prb-1-4"><strong>Problema 1.4.</strong> (G2, Material Suplementar, Capítulo 1, n.º 5) Seja $f$ uma função integrável em $[a, b]$ tal que existe $M \in \mathbb{R}$, de modo que $|f(x)| \le M$, para todo $x \in [a, b]$. Mostre que</p>
+                <p>$$ \left| \int_a^b f(x)\,dx \right| \le M(b - a). $$</p>
+                <p><em>Solução.</em> Pela desigualdade triangular, toda soma de Riemann de $f$ satisfaz</p>
+                <p>$$ \left| \sum_{i=1}^{n} f(c_i)\,\Delta x_i \right| \le \sum_{i=1}^{n} |f(c_i)|\,\Delta x_i \le M \sum_{i=1}^{n} \Delta x_i = M(b - a). $$</p>
+                <p>Como $f$ é integrável, para todo $\varepsilon \gt 0$ existe uma soma de Riemann cuja distância à integral é menor que $\varepsilon$. Logo $\left| \int_a^b f(x)\,dx \right| \lt M(b - a) + \varepsilon$. Como isso vale para todo $\varepsilon \gt 0$, o módulo da integral não pode ser maior que
+                    $M(b - a)$. $\blacksquare$</p>
+
+                <p id="prb-1-5"><strong>Problema 1.5.</strong> (G2, Exercícios 1.1, n.º 3(c)) Calcule, caso exista, e justifique sua resposta: $\int_0^1 f(x)\,dx$, em que $f(x) = \frac{1}{x^2}$ se $0 \lt x \le 1$ e $f(0) = 2$.</p>
+                <p><em>Solução.</em> A integral não existe. Dado $K \ge 1$, o ponto $x = \frac{1}{\sqrt{K + 1}}$ está em $]0, 1]$ e $f(x) = K + 1 \gt K$. Logo $f$ não é limitada em $[0, 1]$. Pelo
+                    <a href="../Conteúdo/[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#teo-1-1-5">Teorema 1.1.5</a>, ela não é integrável nesse intervalo.</p>
+
+                <p id="prb-1-6"><strong>Problema 1.6.</strong> (G2, Exercícios 1.1, n.º 2) Seja $f : [0, 1] \to \mathbb{R}$ dada por</p>
+                <p>$$ f(x) = \begin{cases} x, & \text{se } x \in \mathbb{Q}, \\ 0, & \text{se } x \notin \mathbb{Q}. \end{cases} $$</p>
+                <p>(a) Verifique que, se os $c_i$ forem racionais, $\sum_{i=1}^{n} f(c_i)\,\Delta x_i$ tende a $\frac12$ quando $\text{máx}\,\Delta x_i \to 0$.</p>
+                <p>(b) Prove que $f$ não é integrável em $[0, 1]$.</p>
+                <p><em>Solução.</em> (a) Se todos os $c_i$ são racionais, $\sum_{i=1}^{n} f(c_i)\,\Delta x_i = \sum_{i=1}^{n} c_i\,\Delta x_i$. Essa é uma soma de Riemann da função $g(x) = x$, que é contínua e, portanto, integrável em $[0, 1]$. Quando o maior dos $\Delta x_i$ tende a zero, a soma tende a
+                    $\int_0^1 x\,dx = \frac12$.</p>
+                <p>(b) Se todos os pontos $d_i$ são irracionais, a soma $\sum_{i=1}^{n} f(d_i)\,\Delta x_i$ é zero em qualquer partição. Pelo item (a), existe $\delta_1 \gt 0$ tal que as somas com pontos racionais são maiores que $\frac14$ quando $\Delta \lt \delta_1$. Nessas partições, a diferença entre as duas somas é maior que $\frac14$. Se
+                    $f$ fosse integrável, o <a href="../Conteúdo/[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#teo-1-1-2">Teorema 1.1.2</a>, com $\varepsilon = \frac14$, daria uma diferença menor que $\frac14$ para todo $\Delta$ suficientemente pequeno. Logo
+                    $f$ não é integrável em $[0, 1]$. $\blacksquare$</p>
+
+                <p id="prb-1-7"><strong>Problema 1.7.</strong> (G2, Exercícios 1.1, n.º 3(d)) Calcule, caso exista, e justifique sua resposta: $\int_{-1}^{1} f(x)\,dx$, em que</p>
+                <p>$$ f(x) = \begin{cases} x, & \text{se } x \in \mathbb{Q}, \\ -x, & \text{se } x \notin \mathbb{Q}. \end{cases} $$</p>
+                <p><em>Solução.</em> Se escolhemos só pontos racionais, obtemos somas de Riemann da função $x$, que tendem a $\int_{-1}^{1} x\,dx = 0$. Se escolhemos só pontos irracionais, obtemos somas de Riemann de $-x$, que também tendem a zero. Essas duas escolhas não bastam para decidir se a integral existe. Vamos comparar a primeira com uma
+                    escolha de pontos em que $f$ não é negativa.</p>
+                <p>Nos subintervalos contidos em $[0, 1]$, escolhemos $c_i$ racional, e então $f(c_i) = c_i = |c_i|$. Nos contidos em $[-1, 0]$, escolhemos $c_i$ irracional, e então $f(c_i) = -c_i = |c_i|$. Se $0$ é interior a um dos subintervalos, escolhemos nele $c_i = 0$, e $f(0) = 0 = |0|$. Com
+                    esses pontos,</p>
+                <p>$$ \sum_{i=1}^{n} f(c_i)\,\Delta x_i = \sum_{i=1}^{n} |c_i|\,\Delta x_i, $$</p>
+                <p>que é uma soma de Riemann da função contínua $|x|$ e tende a $\int_{-1}^{1} |x|\,dx = 1$ quando $\Delta \to 0$. Em partições finas há, portanto, somas de $f$ próximas de $0$ e somas próximas de $1$. Se $f$ fosse
+                    integrável, isso contrariaria o <a href="../Conteúdo/[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#teo-1-1-2">Teorema 1.1.2</a> com $\varepsilon = \frac12$. Logo a integral não existe.</p>
+
+                <p id="prb-1-8"><strong>Problema 1.8.</strong> (G2, Exercícios 1.2, n.º 1(c), (d), (e) e (f)) A função dada é integrável? Justifique.</p>
+                <p>$$ \text{(c) } f(x) = \begin{cases} x^2, & \text{se } {-2} \le x \lt 1, \\ \frac2x, & \text{se } 1 \le x \le 2; \end{cases} $$</p>
+                <p>$$ \text{(d) } f(x) = \begin{cases} 1, & \text{se } x = 0, \\ \frac{\operatorname{sen} x}{x}, & \text{se } 0 \lt x \le 1; \end{cases} $$</p>
+                <p>$$ \text{(e) } f(x) = \begin{cases} 0, & \text{se } x = 0, \\ \operatorname{sen}\frac1x, & \text{se } 0 \lt x \le 1; \end{cases} $$</p>
+                <p>$$ \text{(f) } f(x) = \begin{cases} 0, & \text{se } x = 0, \\ \frac1x \operatorname{sen}\frac1x, & \text{se } 0 \lt x \le \frac2\pi. \end{cases} $$</p>
+                <p><em>Solução.</em> Usamos o <a href="../Conteúdo/[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#teo-1-1-10">Teorema 1.1.10</a> em (c), (d) e (e).</p>
+                <p>(c) É integrável. Em $[-2, 1[$ temos $0 \le x^2 \le 4$, e em $[1, 2]$, $1 \le \frac2x \le 2$. Logo $f$ é limitada. Ela é contínua em todo ponto diferente de $1$. Em $x = 1$ é descontínua, pois o limite pela esquerda é $1$ e $f(1) = 2$.</p>
+                <p>(d) É integrável, pois é contínua em $[0, 1]$. Para $x \gt 0$, a continuidade é imediata. Em $x = 0$, ela decorre do limite fundamental $\lim_{x \to 0} \frac{\operatorname{sen} x}{x} = 1 = f(0)$.</p>
+                <p>(e) É integrável. Temos $|f(x)| \le 1$, e $f$ é contínua em $]0, 1]$. O único ponto de descontinuidade é $x = 0$, onde o limite não existe, pois $f$ toma os valores $1$ e $-1$ em pontos tão próximos de zero quanto quisermos.</p>
+                <p>(f) Não é integrável. Nos pontos $x_k = \frac{2}{(4k + 1)\pi}$, com $k = 0, 1, 2, \ldots$, que pertencem a $\left] 0, \frac2\pi \right]$, temos $\frac{1}{x_k} = 2k\pi + \frac\pi2$ e $\operatorname{sen}\frac{1}{x_k} = 1$. Portanto</p>
+                <p>$$ f(x_k) = \frac{1}{x_k} = \frac{(4k + 1)\pi}{2}, $$</p>
+                <p>que cresce sem limite com $k$. Como $f$ não é limitada, não é integrável, pelo <a href="../Conteúdo/[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#teo-1-1-5">Teorema 1.1.5</a>. Nesse caso há um único ponto de descontinuidade, mas falta a hipótese de $f$ ser
+                    limitada.</p>
+
+                <p id="prb-1-9"><strong>Problema 1.9.</strong> (G2, Material Suplementar, Capítulo 1, n.º 11) Dê exemplo de uma função $f$ tal que $f$ não é integrável, mas $|f|$ é integrável.</p>
+                <p><em>Solução.</em> Seja $f$ a função que vale $1$ nos racionais e $-1$ nos irracionais de $[a, b]$. Com pontos racionais, as somas de Riemann são iguais a $b - a$. Com pontos irracionais, são iguais a $-(b - a)$. A diferença é $2(b - a)$ em toda partição, e $f$ não é integrável, pelo
+                    <a href="../Conteúdo/[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#teo-1-1-2">Teorema 1.1.2</a>. Já $|f(x)| = 1$ para todo $x$, e $|f|$ é constante e integrável, com integral $b - a$.</p>
+                <p>A função do Problema 1.7 é outro exemplo. Ela não é integrável em $[-1, 1]$, mas $|f(x)| = |x|$ é contínua e, portanto, integrável.</p>
+
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 6. ed. Rio de Janeiro: LTC, 2019. v. 2. Exercícios 1.1 e 1.2 e Material Suplementar, Capítulo 1.</li>
+                </ol>
+                <p>Próximo tópico: <a href="../Conteúdo/[1] - Função Dada por Integral/[01] - Integral de Função com Descontinuidades.html">2.1 Integral de Função com Descontinuidades</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../Conteúdo/[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html" class="page-nav__btn page-nav__btn--prev" title="1.1 Funções Integráveis e Não Integráveis">
