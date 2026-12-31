@@ -245,11 +245,110 @@
             <div class="prose">
 
                 <h1 id="continuidade">7.2 Continuidade</h1>
-                <p class="lead">Funções contínuas de várias variáveis, as operações que preservam a continuidade e a composição.</p>
+                <p class="lead">Continuidade de funções de duas variáveis, operações, funções compostas e o estudo de funções definidas por partes na origem.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Uma função de uma variável definida num intervalo é contínua em $x_0$ quando o seu limite em $x_0$ existe e é igual ao valor da função nesse ponto. Para duas variáveis a ideia é a mesma, e podemos usar os limites do tópico <a href="[01] - Limite.html">7.1</a>.</p>
+                <p>Na maioria dos casos, a continuidade se verifica sem calcular limites, porque as operações e a composição de funções contínuas dão funções contínuas. Restam os pontos em que a função é definida à parte, em geral porque a fórmula não tem sentido neles. Nesses pontos comparamos o limite com o valor da função.</p>
+
+                <h2 id="definicao">Definição</h2>
+
+                <div class="definition-box" id="def-7-2-1">
+                    <p><strong>Definição 7.2.1 (Continuidade).</strong> Sejam $f : A \to \mathbb{R}$, com $A \subset \mathbb{R}^2$, e $(x_0, y_0) \in A$. A função $f$ é <em>contínua em</em> $(x_0, y_0)$ se para todo $\varepsilon \gt 0$ existe $\delta \gt 0$ tal que, para todo $(x, y) \in A$,</p>
+                    <p>$$ \|(x, y) - (x_0, y_0)\| \lt \delta \ \Rightarrow\ |f(x, y) - f(x_0, y_0)| \lt \varepsilon. \tag{7.2.1} $$</p>
+                    <p>A função é <em>contínua num conjunto</em> $B \subset A$ se é contínua em todos os pontos de $B$, e é <em>contínua</em> se é contínua em todos os pontos do domínio.</p>
+                </div>
+
+                <p>Só tem sentido perguntar se $f$ é contínua num ponto do seu domínio. Se $(x_0, y_0) \in A$ é ponto de acumulação de $A$, a condição (7.2.1) equivale a</p>
+                <p>$$ \lim_{(x, y) \to (x_0, y_0)} f(x, y) = f(x_0, y_0), \tag{7.2.2} $$</p>
+                <p>porque as duas condições só diferem no próprio $(x_0, y_0)$, que a definição de limite exclui. Nesse ponto, a diferença $f(x, y) - f(x_0, y_0)$ é zero, e a segunda desigualdade de (7.2.1) vale sempre. Se $(x_0, y_0)$ é ponto isolado de $A$, isto é, se alguma bola de centro $(x_0, y_0)$ não contém outros pontos de $A$, basta tomar $\delta$ igual ao raio dessa bola. A função é, então, contínua em $(x_0, y_0)$, como na <a href="../[4] - Curvas/[02] - Limite, Continuidade e Derivada.html#def-5-2-4">Definição 5.2.4</a>. A definição para funções de três ou mais variáveis é a mesma, com pontos de $\mathbb{R}^n$.</p>
+                <p>No tópico 7.1 vimos que o limite de uma constante é a própria constante e que os limites de $x$ e de $y$ em $(x_0, y_0)$ são $x_0$ e $y_0$. As funções constantes e as funções $(x, y) \mapsto x$ e $(x, y) \mapsto y$ são, portanto, contínuas em $\mathbb{R}^2$.</p>
+
+                <h2 id="operacoes">Operações e composição</h2>
+
+                <div class="definition-box teorema" id="teo-7-2-2">
+                    <p><strong>Teorema 7.2.2 (Operações com funções contínuas).</strong> Sejam $f$ e $g$ funções de $A \subset \mathbb{R}^2$ em $\mathbb{R}$, contínuas em $(x_0, y_0) \in A$, e $k$ um número real. Então $f + g$, $kf$ e $fg$ são contínuas em $(x_0, y_0)$. Se $g(x_0, y_0) \ne 0$, o quociente $\dfrac fg$, definido nos pontos de $A$ em que $g$ não se anula, também é contínuo em $(x_0, y_0)$.</p>
+                </div>
+
+                <p><em>Ideia.</em> Se $(x_0, y_0)$ é ponto de acumulação do domínio, basta usar (7.2.2) e o <a href="[01] - Limite.html#teo-7-1-2">Teorema 7.1.2</a>, com $L = f(x_0, y_0)$ e $M = g(x_0, y_0)$. Nos pontos isolados do domínio, toda função é contínua.</p>
+
+                <p>Os polinômios em $x$ e $y$ são obtidos a partir das constantes e das coordenadas por somas e produtos. Eles são, portanto, contínuos em $\mathbb{R}^2$. Um quociente de polinômios é contínuo em todos os pontos em que o denominador não se anula, que são os pontos do seu domínio.</p>
+                <p>Para funções como $\operatorname{sen}(xy)$ ou $\ln(x^2 + y^2 - 1)$ precisamos também da composição. No próximo teorema, o item (a) trata de uma função de uma variável aplicada a $f(x, y)$, e o item (b), de $f$ calculada ao longo de uma curva.</p>
+
+                <div class="definition-box teorema" id="teo-7-2-3">
+                    <p><strong>Teorema 7.2.3 (Composta de funções contínuas).</strong> Seja $f : A \to \mathbb{R}$, com $A \subset \mathbb{R}^2$.</p>
+                    <p>(a) Seja $g$ uma função de uma variável cujo domínio contém a imagem de $f$. Se $f$ é contínua em $(x_0, y_0)$ e $g$ é contínua em $u_0 = f(x_0, y_0)$, então a função $h(x, y) = g(f(x, y))$ é contínua em $(x_0, y_0)$.</p>
+                    <p>(b) Seja $\gamma : I \to \mathbb{R}^2$ uma curva com $\gamma(t) \in A$ para todo $t \in I$. Se $\gamma$ é contínua em $t_0$ e $f$ é contínua em $\gamma(t_0)$, então a função $h(t) = f(\gamma(t))$ é contínua em $t_0$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> (a) Seja $\varepsilon \gt 0$. Como $g$ é contínua em $u_0$, existe $\delta_1 \gt 0$ tal que, para todo $u$ do domínio de $g$,</p>
+                <p>$$ |u - u_0| \lt \delta_1 \ \Rightarrow\ |g(u) - g(u_0)| \lt \varepsilon. $$</p>
+                <p>Como $f$ é contínua em $(x_0, y_0)$, existe $\delta \gt 0$ tal que, para todo $(x, y) \in A$,</p>
+                <p>$$ \|(x, y) - (x_0, y_0)\| \lt \delta \ \Rightarrow\ |f(x, y) - u_0| \lt \delta_1. $$</p>
+                <p>Seja $(x, y) \in A$ com $\|(x, y) - (x_0, y_0)\| \lt \delta$. Então $|f(x, y) - u_0| \lt \delta_1$. Usando a primeira implicação com $u = f(x, y)$, obtemos $|g(f(x, y)) - g(u_0)| \lt \varepsilon$, isto é, $|h(x, y) - h(x_0, y_0)| \lt \varepsilon$.</p>
+                <p>(b) O argumento é o mesmo. Dado $\varepsilon \gt 0$, a continuidade de $f$ em $\gamma(t_0)$ dá $\delta_1 \gt 0$ tal que $|f(x, y) - f(\gamma(t_0))| \lt \varepsilon$ para todo $(x, y) \in A$ com $\|(x, y) - \gamma(t_0)\| \lt \delta_1$. A continuidade de $\gamma$ em $t_0$ dá $\delta \gt 0$ tal que $\|\gamma(t) - \gamma(t_0)\| \lt \delta_1$ para todo $t \in I$ com $|t - t_0| \lt \delta$. Para esses valores de $t$, $|f(\gamma(t)) - f(\gamma(t_0))| \lt \varepsilon$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-7-2-4">
+                    <p><strong>Exemplo 7.2.4 (Logaritmo de um polinômio).</strong> Determine o conjunto em que $f(x, y) = \ln(x^2 + y^2 - 1)$ é contínua.</p>
+                    <p><em>Solução.</em> O logaritmo exige $x^2 + y^2 - 1 \gt 0$. O domínio de $f$ é, portanto,</p>
+                    <p>$$ D_f = \{ (x, y) \in \mathbb{R}^2 \mid x^2 + y^2 \gt 1 \}, $$</p>
+                    <p>o exterior do disco de centro na origem e raio $1$, sem a circunferência (<a href="#fig-7-2-1">Figura 7.2.1</a>). Nesse conjunto, $f$ é a composta do polinômio $x^2 + y^2 - 1$, que é contínuo e só assume ali valores positivos, com a função $g(u) = \ln u$, que é contínua para $u \gt 0$. Pelo Teorema 7.2.3(a), $f$ é contínua em todos os pontos do domínio.</p>
+                    <p>Nos pontos da circunferência $x^2 + y^2 = 1$ a função não está definida, e nenhuma escolha de valor a tornaria contínua. De fato, quando $(x, y)$ se aproxima de um ponto da circunferência por pontos do domínio, $x^2 + y^2 - 1$ tende a zero por valores positivos. Por isso, $f(x, y)$ tende a $-\infty$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-7-2-1">
+                    <svg viewBox="0 0 640 300" role="img" aria-label="Figura 7.2.1: região sombreada fora da circunferência tracejada de centro na origem e raio 1">
+<defs><marker id="seta-7-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M134,22.9 H506 V277.1 H134 Z M258,150 a62,62 0 1,0 124,0 a62,62 0 1,0 -124,0 Z" class="fig-band" fill-rule="evenodd"/>
+<line x1="109.2" y1="150" x2="537" y2="150" class="fig-axis" marker-end="url(#seta-7-2-1)"/>
+<line x1="320" y1="289.5" x2="320" y2="4.3" class="fig-axis" marker-end="url(#seta-7-2-1)"/>
+<text x="531" y="168" class="fig-label fig-it">x</text>
+<text x="329" y="12.3" class="fig-label fig-it">y</text>
+<circle cx="320" cy="150" r="62" class="fig-shape fig-dashed"/>
+<text x="389" y="168" class="fig-label">1</text>
+<text x="329" y="81" class="fig-label">1</text>
+<text x="403.7" y="75.6" class="fig-label fig-it">x² + y² &gt; 1</text>
+</svg>
+                    <figcaption><strong>Figura 7.2.1.</strong> O domínio de $f(x, y) = \ln(x^2 + y^2 - 1)$ é a região sombreada, que se prolonga em todas as direções. A circunferência tracejada e os pontos dentro dela não pertencem ao domínio.</figcaption>
+                </figure>
+
+                <h2 id="funcoes-por-partes">Funções definidas por partes</h2>
+                <p>Nos exemplos seguintes, a função é dada por um quociente fora da origem, e ali a continuidade vem dos Teoremas 7.2.2 e 7.2.3. O valor na origem é definido à parte. Como a origem é ponto de acumulação do domínio, nela usamos (7.2.2).</p>
+
+                <div class="definition-box exemplo" id="ex-7-2-5">
+                    <p><strong>Exemplo 7.2.5 (Uma função contínua na origem).</strong> Determine os pontos em que é contínua a função</p>
+                    <p>$$ f(x, y) = \begin{cases} \dfrac{x^2 y}{x^2 + y^2} &amp; \text{se } (x, y) \ne (0, 0), \\ 0 &amp; \text{se } (x, y) = (0, 0). \end{cases} $$</p>
+                    <p><em>Solução.</em> Se $(x_0, y_0) \ne (0, 0)$, há uma bola de centro $(x_0, y_0)$ que não contém a origem. Nela, $f$ é o quociente de dois polinômios com denominador diferente de zero, e é contínua em $(x_0, y_0)$. Na origem, o limite calculado no <a href="[01] - Limite.html#ex-7-1-8">Exemplo 7.1.8</a> dá</p>
+                    <p>$$ \lim_{(x, y) \to (0, 0)} f(x, y) = 0 = f(0, 0). $$</p>
+                    <p>A função é, portanto, contínua em $\mathbb{R}^2$.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-7-2-6">
+                    <p><strong>Exemplo 7.2.6 (Continuidade em cada variável).</strong> Seja</p>
+                    <p>$$ f(x, y) = \begin{cases} \dfrac{xy}{x^2 + y^2} &amp; \text{se } (x, y) \ne (0, 0), \\ 0 &amp; \text{se } (x, y) = (0, 0). \end{cases} $$</p>
+                    <p>Mostre que $f$ não é contínua na origem, embora as funções $x \mapsto f(x, 0)$ e $y \mapsto f(0, y)$ sejam contínuas em $\mathbb{R}$.</p>
+                    <p><em>Solução.</em> No <a href="[01] - Limite.html#ex-7-1-5">Exemplo 7.1.5</a> vimos que o limite de $f$ na origem não existe. A igualdade (7.2.2) não pode valer, e $f$ não é contínua em $(0, 0)$. Mudar o valor de $f(0, 0)$ não resolve o problema, porque o limite não depende desse valor. Nos outros pontos do plano $f$ é contínua, como quociente de polinômios.</p>
+                    <p>Sobre os eixos temos $f(x, 0) = 0$ para todo $x$ e $f(0, y) = 0$ para todo $y$. As duas funções de uma variável são constantes e, portanto, contínuas.</p>
+                </div>
+
+                <p>Esse exemplo mostra que não basta verificar a continuidade em $x$, com $y$ fixo, e em $y$, com $x$ fixo. Quando uma das variáveis está fixa, só examinamos os pontos de uma reta paralela a um dos eixos. A continuidade em $(0, 0)$ é uma condição sobre todos os pontos próximos da origem.</p>
+
+                <div class="definition-box exemplo" id="ex-7-2-7">
+                    <p><strong>Exemplo 7.2.7 (Escolha do valor na origem).</strong> Que valor devemos dar a $f(0, 0)$ para que a função</p>
+                    <p>$$ f(x, y) = \frac{\operatorname{sen}(2x^2 + 2y^2)}{x^2 + y^2}, \qquad (x, y) \ne (0, 0), $$</p>
+                    <p>fique contínua em $\mathbb{R}^2$?</p>
+                    <p><em>Solução.</em> A função depende só de $u = x^2 + y^2$. Consideremos a função de uma variável</p>
+                    <p>$$ g(u) = \begin{cases} \dfrac{\operatorname{sen} 2u}{u} &amp; \text{se } u \ne 0, \\ 2 &amp; \text{se } u = 0. \end{cases} $$</p>
+                    <p>Como vimos no <a href="../[4] - Curvas/[02] - Limite, Continuidade e Derivada.html#ex-5-2-3">Exemplo 5.2.3</a>, $\frac{\operatorname{sen} 2u}{u}$ tende a $2$ quando $u \to 0$. Logo $g$ é contínua em $0$. Como nos outros pontos ela é um quociente de funções contínuas com denominador diferente de zero, $g$ é contínua em $\mathbb{R}$. Pelo Teorema 7.2.3(a), a função $g(x^2 + y^2)$ é contínua em $\mathbb{R}^2$. Fora da origem ela coincide com $f$, e na origem vale $g(0) = 2$. Basta, então, definir $f(0, 0) = 2$.</p>
+                    <p>Essa é a única escolha possível, porque $f(0, 0)$ deve ser igual ao limite de $f$ na origem, que é $2$.</p>
+                </div>
+
+                <p>No tópico <a href="../[8] - Funções Diferenciáveis/[01] - Função Diferenciável.html">9.1</a> mostraremos que toda função diferenciável é contínua. No tópico <a href="../[13] - Máximos e Mínimos/[03] - Máximos e Mínimos em Compactos.html">14.3</a> usaremos o teorema de Weierstrass, segundo o qual uma função contínua num conjunto fechado, limitado e não vazio tem valor máximo e valor mínimo nesse conjunto.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 6. ed. Rio de Janeiro: LTC, 2019. v. 2. Seção 9.2.</li>
+                </ol>
+                <p>Próximo tópico: <a href="../../Listas de Exercícios/[07] - 7ª Lista de Exercícios.html">7ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Limite.html" class="page-nav__btn page-nav__btn--prev" title="7.1 Limite">
@@ -267,6 +366,9 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#continuidade">Continuidade</a></li>
+                    <li><a href="#definicao">Definição</a></li>
+                    <li><a href="#operacoes">Operações e composição</a></li>
+                    <li><a href="#funcoes-por-partes">Funções definidas por partes</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

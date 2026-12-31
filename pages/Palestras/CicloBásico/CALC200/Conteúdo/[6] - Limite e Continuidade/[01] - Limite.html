@@ -245,11 +245,212 @@
             <div class="prose">
 
                 <h1 id="limite">7.1 Limite</h1>
-                <p class="lead">O limite de uma função de duas variáveis num ponto de acumulação, e por que os caminhos importam.</p>
+                <p class="lead">O limite de uma função de duas variáveis num ponto de acumulação do domínio, o cálculo pelo confronto e a verificação de que um limite não existe.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Na reta, um ponto $x$ pode se aproximar de $x_0$ por dois lados. Se uma função de uma variável está definida dos dois lados de $x_0$, o seu limite nesse ponto existe quando os dois limites laterais existem e são iguais. No plano, um ponto pode se aproximar de $(x_0, y_0)$ por qualquer reta que passe por ele e também por parábolas, espirais e outras curvas. O limite de $f(x, y)$ só existe quando os valores da função se aproximam do mesmo número em todos esses casos.</p>
+                <p>Neste tópico definimos o limite com a distância e os pontos de acumulação do tópico <a href="../[3] - Os Espaços ℝⁿ/[02] - Norma, Conjuntos Abertos e Pontos de Acumulação.html">4.2</a>. Depois mostramos como usar curvas para provar que um limite não existe e como usar desigualdades para provar que ele existe.</p>
+
+                <h2 id="definicao">Definição</h2>
+
+                <div class="definition-box" id="def-7-1-1">
+                    <p><strong>Definição 7.1.1 (Limite).</strong> Sejam $f : A \to \mathbb{R}$, com $A \subset \mathbb{R}^2$, $(x_0, y_0)$ um ponto de acumulação de $A$ e $L$ um número real. Dizemos que $f(x, y)$ <em>tende a</em> $L$ quando $(x, y)$ tende a $(x_0, y_0)$, e escrevemos</p>
+                    <p>$$ \lim_{(x, y) \to (x_0, y_0)} f(x, y) = L, $$</p>
+                    <p>se para todo $\varepsilon \gt 0$ existe $\delta \gt 0$ tal que, para todo $(x, y) \in A$,</p>
+                    <p>$$ 0 \lt \|(x, y) - (x_0, y_0)\| \lt \delta \ \Rightarrow\ |f(x, y) - L| \lt \varepsilon. \tag{7.1.1} $$</p>
+                </div>
+
+                <p>A primeira desigualdade exclui o próprio $(x_0, y_0)$. O valor de $f$ nesse ponto não interfere no limite, e $f$ pode nem estar definida nele. A segunda diz que $(x, y)$ está na bola aberta de centro $(x_0, y_0)$ e raio $\delta$. Como $(x_0, y_0)$ é ponto de acumulação de $A$, em toda bola desse tipo há pontos do domínio diferentes do centro, e existem sempre pontos aos quais a condição (7.1.1) se aplica. A definição é a mesma para funções de $n$ variáveis, com pontos de $\mathbb{R}^n$ no lugar de $(x, y)$ e $(x_0, y_0)$.</p>
+                <p>Os casos mais simples são os das funções constantes e das coordenadas. Se $f$ é constante, com valor $c$, então $|f(x, y) - c| = 0$, e o limite é $c$ em qualquer ponto de acumulação do domínio. Se $f(x, y) = x$, usamos</p>
+                <p>$$ \begin{aligned} |x - x_0| &amp;= \sqrt{(x - x_0)^2} \\ &amp;\le \sqrt{(x - x_0)^2 + (y - y_0)^2} \\ &amp;= \|(x, y) - (x_0, y_0)\|. \end{aligned} \tag{7.1.2} $$</p>
+                <p>Dado $\varepsilon \gt 0$, basta tomar $\delta = \varepsilon$, e o limite é $x_0$. Do mesmo modo, o limite de $y$ é $y_0$.</p>
+
+                <div class="definition-box teorema" id="teo-7-1-2">
+                    <p><strong>Teorema 7.1.2 (Operações com limites).</strong> Sejam $f$ e $g$ funções de $A \subset \mathbb{R}^2$ em $\mathbb{R}$ e $(x_0, y_0)$ um ponto de acumulação de $A$. Se $f(x, y) \to L$ e $g(x, y) \to M$ quando $(x, y) \to (x_0, y_0)$, então, para $(x, y) \to (x_0, y_0)$:</p>
+                    <p>(a) $f(x, y) + g(x, y) \to L + M$ e, para todo $k$ real, $k\,f(x, y) \to kL$;</p>
+                    <p>(b) $f(x, y)\,g(x, y) \to LM$;</p>
+                    <p>(c) se $M \ne 0$, $\dfrac{f(x, y)}{g(x, y)} \to \dfrac LM$.</p>
+                </div>
+
+                <p><em>Ideia.</em> As demonstrações são as do Cálculo I, com $\|(x, y) - (x_0, y_0)\|$ no lugar de $|x - x_0|$. Na soma, por exemplo, escolhemos $\delta$ de modo que $|f(x, y) - L|$ e $|g(x, y) - M|$ sejam menores que $\frac{\varepsilon}{2}$ e usamos a desigualdade triangular.</p>
+
+                <p>Com o teorema e os limites das coordenadas, podemos calcular o limite de um polinômio substituindo $x$ por $x_0$ e $y$ por $y_0$. O mesmo vale para um quociente de polinômios, quando o denominador não se anula em $(x_0, y_0)$. Por exemplo,</p>
+                <p>$$ \lim_{(x, y) \to (1, 2)} \frac{x^2 y + 3}{x + y} = \frac{1 \cdot 2 + 3}{1 + 2} = \frac53. $$</p>
+                <p>Quando o numerador e o denominador se anulam no ponto, o Teorema 7.1.2 não decide se o limite existe. Os exemplos seguintes são desse tipo.</p>
+
+                <h2 id="curvas">Limite ao longo de curvas</h2>
+                <p>O teorema seguinte relaciona o limite de $f$ com os valores que ela assume sobre uma curva que chega a $(x_0, y_0)$.</p>
+
+                <div class="definition-box teorema" id="teo-7-1-3">
+                    <p><strong>Teorema 7.1.3 (Limite ao longo de uma curva).</strong> Sejam $f : A \to \mathbb{R}$, com $A \subset \mathbb{R}^2$, $I$ um intervalo com mais de um ponto e $\gamma : I \to \mathbb{R}^2$ uma curva contínua em $t_0 \in I$, com $\gamma(t_0) = (x_0, y_0)$. Suponhamos que, para todo $t \in I$ diferente de $t_0$, $\gamma(t) \in A$ e $\gamma(t) \ne (x_0, y_0)$. Se $\displaystyle\lim_{(x, y) \to (x_0, y_0)} f(x, y) = L$, então</p>
+                    <p>$$ \lim_{t \to t_0} f(\gamma(t)) = L. $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Seja $\varepsilon \gt 0$. Pela definição de limite, existe $\delta_1 \gt 0$ para o qual vale (7.1.1). Como $\gamma$ é contínua em $t_0$ e $\gamma(t_0) = (x_0, y_0)$, existe $\delta \gt 0$ tal que, para todo $t \in I$,</p>
+                <p>$$ |t - t_0| \lt \delta \ \Rightarrow\ \|\gamma(t) - (x_0, y_0)\| \lt \delta_1. $$</p>
+                <p>Se $t \in I$ e $0 \lt |t - t_0| \lt \delta$, o ponto $\gamma(t)$ está em $A$ e é diferente de $(x_0, y_0)$. Logo $0 \lt \|\gamma(t) - (x_0, y_0)\| \lt \delta_1$ e, por (7.1.1), $|f(\gamma(t)) - L| \lt \varepsilon$. $\blacksquare$</p>
+
+                <div class="definition-box teorema" id="cor-7-1-4">
+                    <p><strong>Corolário 7.1.4 (Dois caminhos).</strong> Sejam $\gamma_1$ e $\gamma_2$ duas curvas nas condições do Teorema 7.1.3, com $\gamma_1(t_1) = \gamma_2(t_2) = (x_0, y_0)$. Se</p>
+                    <p>$$ \lim_{t \to t_1} f(\gamma_1(t)) = L_1 \quad \text{e} \quad \lim_{t \to t_2} f(\gamma_2(t)) = L_2, \quad \text{com } L_1 \ne L_2, $$</p>
+                    <p>então $\displaystyle\lim_{(x, y) \to (x_0, y_0)} f(x, y)$ não existe.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Se o limite existisse e fosse $L$, o Teorema 7.1.3, aplicado a cada uma das curvas, daria $L_1 = L$ e $L_2 = L$, porque o limite de uma função de uma variável é único. Isso contradiz $L_1 \ne L_2$. $\blacksquare$</p>
+
+                <p>Pelo mesmo teorema, o limite também não existe se $f(\gamma(t))$ não tem limite ao longo de uma só curva. As curvas são chamadas de <em>caminhos</em>.</p>
+
+                <div class="definition-box exemplo" id="ex-7-1-5">
+                    <p><strong>Exemplo 7.1.5 (Retas pela origem).</strong> Mostre que $\displaystyle\lim_{(x, y) \to (0, 0)} \frac{xy}{x^2 + y^2}$ não existe.</p>
+                    <p><em>Solução.</em> O domínio de $f(x, y) = \frac{xy}{x^2 + y^2}$ é o plano sem a origem. Sobre a reta $y = mx$, isto é, para $\gamma(t) = (t, mt)$, com $t \ne 0$,</p>
+                    <p>$$ f(t, mt) = \frac{m t^2}{t^2 + m^2 t^2} = \frac{m}{1 + m^2}. $$</p>
+                    <p>Fora da origem, a função é constante em cada uma dessas retas, e o seu limite ao longo da reta é essa constante. No eixo $x$, em que $m = 0$, o limite é $0$. Na reta $y = x$, em que $m = 1$, é $\frac12$. Pelo Corolário 7.1.4, o limite de $f$ na origem não existe.</p>
+                    <p>No eixo $y$, a função também vale $0$. As curvas de nível de $f$ são, portanto, formadas por retas que passam pela origem, sem a origem (<a href="#fig-7-1-1">Figura 7.1.1</a>). Por menor que seja, uma bola de centro na origem contém pontos de todas elas. Assim, $f$ assume na bola todos os valores da sua imagem. Essa imagem é o intervalo $\left[ -\frac12, \frac12 \right]$. De fato, $2|xy| \le x^2 + y^2$ dá $|f(x, y)| \le \frac12$, e a função contínua $\frac{m}{1 + m^2}$ assume todos os valores entre $-\frac12$ e $\frac12$ quando $m$ varia de $-1$ a $1$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-7-1-1">
+                    <svg viewBox="0 0 640 340" role="img" aria-label="Figura 7.1.1: retas que passam pela origem com o valor da função em cada uma: 0 nos eixos, 2/5 nas retas de inclinação 1/2 e 2, 1/2 na reta y = x, e os valores opostos nas retas de inclinação negativa; a origem está marcada com um círculo vazio">
+<defs><marker id="seta-7-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="127.8" y1="170" x2="518.4" y2="170" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<line x1="320" y1="328.1" x2="320" y2="8.8" class="fig-axis" marker-end="url(#seta-7-1-1)"/>
+<text x="512.4" y="188" class="fig-label fig-it">x</text>
+<text x="329" y="16.8" class="fig-label fig-it">y</text>
+<line x1="324.5" y1="167.8" x2="450.3" y2="104.8" class="fig-curve"/>
+<text x="463.3" y="103.3" class="fig-label">2/5</text>
+<line x1="315.5" y1="172.2" x2="189.7" y2="235.2" class="fig-curve"/>
+<text x="176.7" y="246.7" text-anchor="end" class="fig-label">2/5</text>
+<line x1="323.5" y1="166.5" x2="423" y2="67" class="fig-curve"/>
+<text x="433.3" y="61.7" class="fig-label">1/2</text>
+<line x1="316.5" y1="173.5" x2="217" y2="273" class="fig-curve"/>
+<text x="206.7" y="288.3" text-anchor="end" class="fig-label">1/2</text>
+<line x1="322.2" y1="165.5" x2="385.2" y2="39.7" class="fig-curve"/>
+<text x="391.7" y="31.7" text-anchor="middle" class="fig-label">2/5</text>
+<line x1="317.8" y1="174.5" x2="254.8" y2="300.3" class="fig-curve"/>
+<text x="248.3" y="318.3" text-anchor="middle" class="fig-label">2/5</text>
+<line x1="324.5" y1="172.2" x2="450.3" y2="235.2" class="fig-curve"/>
+<text x="463.3" y="246.7" class="fig-label">−2/5</text>
+<line x1="315.5" y1="167.8" x2="189.7" y2="104.8" class="fig-curve"/>
+<text x="176.7" y="103.3" text-anchor="end" class="fig-label">−2/5</text>
+<line x1="323.5" y1="173.5" x2="423" y2="273" class="fig-curve"/>
+<text x="433.3" y="288.3" class="fig-label">−1/2</text>
+<line x1="316.5" y1="166.5" x2="217" y2="67" class="fig-curve"/>
+<text x="206.7" y="61.7" text-anchor="end" class="fig-label">−1/2</text>
+<line x1="322.2" y1="174.5" x2="385.2" y2="300.3" class="fig-curve"/>
+<text x="391.7" y="318.3" text-anchor="middle" class="fig-label">−2/5</text>
+<line x1="317.8" y1="165.5" x2="254.8" y2="39.7" class="fig-curve"/>
+<text x="248.3" y="31.7" text-anchor="middle" class="fig-label">−2/5</text>
+<text x="481.2" y="162" text-anchor="middle" class="fig-label">0</text>
+<text x="158.8" y="162" text-anchor="middle" class="fig-label">0</text>
+<text x="311" y="315.7" text-anchor="end" class="fig-label">0</text>
+<text x="311" y="27.4" text-anchor="end" class="fig-label">0</text>
+<circle cx="320" cy="170" r="4" class="fig-shape"/>
+</svg>
+                    <figcaption><strong>Figura 7.1.1.</strong> Retas pela origem e o valor constante de $f(x, y) = \frac{xy}{x^2 + y^2}$ em cada uma. Os pontos próximos da origem, que não pertence ao domínio, estão em retas de valores diferentes.</figcaption>
+                </figure>
+
+                <p>Dois caminhos com limites diferentes bastam para provar que o limite não existe. Para provar que ele existe, porém, não basta encontrar o mesmo limite em vários caminhos. Esse número é o único valor possível para o limite de $f$, mas pode haver outro caminho em que o resultado seja diferente. No próximo exemplo, o limite é o mesmo ao longo de todas as retas que passam pela origem e é diferente ao longo de uma parábola.</p>
+
+                <div class="definition-box exemplo" id="ex-7-1-6">
+                    <p><strong>Exemplo 7.1.6 (As retas não bastam).</strong> Estude o limite de $f(x, y) = \dfrac{x^2 y}{x^4 + y^2}$ na origem.</p>
+                    <p><em>Solução.</em> Ao longo da reta $y = mx$, com $m \ne 0$, temos, para $t \ne 0$,</p>
+                    <p>$$ f(t, mt) = \frac{m t^3}{t^4 + m^2 t^2} = \frac{mt}{t^2 + m^2} \longrightarrow 0 \quad \text{quando } t \to 0. $$</p>
+                    <p>Nos dois eixos, $f$ vale zero fora da origem. O limite é, portanto, $0$ ao longo de todas as retas que passam pela origem.</p>
+                    <p>Para que os dois termos do denominador, $x^4$ e $y^2$, sejam proporcionais, tomamos a parábola $y = kx^2$, com $k \ne 0$. Para $t \ne 0$,</p>
+                    <p>$$ f(t, kt^2) = \frac{k t^4}{t^4 + k^2 t^4} = \frac{k}{1 + k^2}. $$</p>
+                    <p>Na parábola $y = x^2$ esse valor é $\frac12$, e o limite ao longo dela é $\frac12$. Ao longo do eixo $x$ o limite é $0$. Pelo Corolário 7.1.4, o limite de $f$ na origem não existe.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-7-1-2">
+                    <svg viewBox="0 0 640 380" role="img" aria-label="Figura 7.1.2: parábolas y = kx² com k = 1/2, 1, 2 e 4, para cima, e k = −1/2, −1, −2 e −4, para baixo, com o valor da função em cada uma: 2/5, 1/2, 2/5 e 4/17 e os opostos; a reta y = x, tracejada, corta cada parábola num ponto cada vez mais próximo da origem">
+<defs><marker id="seta-7-1-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="94.5" y1="190" x2="553.7" y2="190" class="fig-axis" marker-end="url(#seta-7-1-2)"/>
+<line x1="320" y1="369.4" x2="320" y2="6.7" class="fig-axis" marker-end="url(#seta-7-1-2)"/>
+<text x="547.7" y="208" class="fig-label fig-it">x</text>
+<text x="329" y="14.7" class="fig-label fig-it">y</text>
+<path d="M324.5,189.9 L328.5,189.6 L332.6,189.1 L336.6,188.4 L340.7,187.5 L344.7,186.5 L348.7,185.2 L352.8,183.8 L356.8,182.1 L360.9,180.3 L364.9,178.3 L368.9,176.1 L373,173.7 L377,171.2 L381,168.4 L385.1,165.4 L389.1,162.3 L393.2,159 L397.2,155.4 L401.2,151.7 L405.3,147.8 L409.3,143.7 L413.4,139.5 L417.4,135 L421.4,130.3 L425.5,125.5 L429.5,120.5 L433.5,115.2 L437.6,109.8 L441.6,104.2 L445.7,98.4 L449.7,92.4 L453.7,86.3 L457.8,79.9 L461.8,73.4 L465.8,66.6 L469.9,59.7 L473.9,52.6 L478,45.3 L482,37.8 L486,30.1" class="fig-curve"/>
+<path d="M315.5,189.9 L311.5,189.6 L307.4,189.1 L303.4,188.4 L299.3,187.5 L295.3,186.5 L291.3,185.2 L287.2,183.8 L283.2,182.1 L279.1,180.3 L275.1,178.3 L271.1,176.1 L267,173.7 L263,171.2 L259,168.4 L254.9,165.4 L250.9,162.3 L246.8,159 L242.8,155.4 L238.8,151.7 L234.7,147.8 L230.7,143.7 L226.6,139.5 L222.6,135 L218.6,130.3 L214.5,125.5 L210.5,120.5 L206.5,115.2 L202.4,109.8 L198.4,104.2 L194.3,98.4 L190.3,92.4 L186.3,86.3 L182.2,79.9 L178.2,73.4 L174.2,66.6 L170.1,59.7 L166.1,52.6 L162,45.3 L158,37.8 L154,30.1" class="fig-curve"/>
+<text x="490" y="24.1" text-anchor="middle" class="fig-label fig-small">2/5</text>
+<path d="M324.5,190.1 L328.5,190.4 L332.6,190.9 L336.6,191.6 L340.7,192.5 L344.7,193.5 L348.7,194.8 L352.8,196.2 L356.8,197.9 L360.9,199.7 L364.9,201.7 L368.9,203.9 L373,206.3 L377,208.8 L381,211.6 L385.1,214.6 L389.1,217.7 L393.2,221 L397.2,224.6 L401.2,228.3 L405.3,232.2 L409.3,236.3 L413.4,240.5 L417.4,245 L421.4,249.7 L425.5,254.5 L429.5,259.5 L433.5,264.8 L437.6,270.2 L441.6,275.8 L445.7,281.6 L449.7,287.6 L453.7,293.7 L457.8,300.1 L461.8,306.6 L465.8,313.4 L469.9,320.3 L473.9,327.4 L478,334.7 L482,342.2 L486,349.9" class="fig-curve"/>
+<path d="M315.5,190.1 L311.5,190.4 L307.4,190.9 L303.4,191.6 L299.3,192.5 L295.3,193.5 L291.3,194.8 L287.2,196.2 L283.2,197.9 L279.1,199.7 L275.1,201.7 L271.1,203.9 L267,206.3 L263,208.8 L259,211.6 L254.9,214.6 L250.9,217.7 L246.8,221 L242.8,224.6 L238.8,228.3 L234.7,232.2 L230.7,236.3 L226.6,240.5 L222.6,245 L218.6,249.7 L214.5,254.5 L210.5,259.5 L206.5,264.8 L202.4,270.2 L198.4,275.8 L194.3,281.6 L190.3,287.6 L186.3,293.7 L182.2,300.1 L178.2,306.6 L174.2,313.4 L170.1,320.3 L166.1,327.4 L162,334.7 L158,342.2 L154,349.9" class="fig-curve"/>
+<text x="490" y="364.9" text-anchor="middle" class="fig-label fig-small">−2/5</text>
+<path d="M324.5,189.8 L327.3,189.4 L330.2,188.8 L333,188 L335.8,187.1 L338.6,186 L341.4,184.7 L344.3,183.2 L347.1,181.5 L349.9,179.6 L352.7,177.6 L355.6,175.3 L358.4,172.9 L361.2,170.3 L364,167.5 L366.8,164.5 L369.7,161.4 L372.5,158 L375.3,154.5 L378.1,150.8 L381,146.9 L383.8,142.8 L386.6,138.5 L389.4,134.1 L392.2,129.4 L395.1,124.6 L397.9,119.6 L400.7,114.4 L403.5,109 L406.4,103.5 L409.2,97.7 L412,91.8 L414.8,85.7 L417.6,79.4 L420.5,72.9 L423.3,66.2 L426.1,59.4 L428.9,52.3 L431.8,45.1 L434.6,37.7 L437.4,30.1" class="fig-curve"/>
+<path d="M315.5,189.8 L312.7,189.4 L309.8,188.8 L307,188 L304.2,187.1 L301.4,186 L298.6,184.7 L295.7,183.2 L292.9,181.5 L290.1,179.6 L287.3,177.6 L284.4,175.3 L281.6,172.9 L278.8,170.3 L276,167.5 L273.2,164.5 L270.3,161.4 L267.5,158 L264.7,154.5 L261.9,150.8 L259,146.9 L256.2,142.8 L253.4,138.5 L250.6,134.1 L247.8,129.4 L244.9,124.6 L242.1,119.6 L239.3,114.4 L236.5,109 L233.6,103.5 L230.8,97.7 L228,91.8 L225.2,85.7 L222.4,79.4 L219.5,72.9 L216.7,66.2 L213.9,59.4 L211.1,52.3 L208.2,45.1 L205.4,37.7 L202.6,30.1" class="fig-curve"/>
+<text x="441.4" y="24.1" text-anchor="middle" class="fig-label fig-small">1/2</text>
+<path d="M324.5,190.2 L327.3,190.6 L330.2,191.2 L333,192 L335.8,192.9 L338.6,194 L341.4,195.3 L344.3,196.8 L347.1,198.5 L349.9,200.4 L352.7,202.4 L355.6,204.7 L358.4,207.1 L361.2,209.7 L364,212.5 L366.8,215.5 L369.7,218.6 L372.5,222 L375.3,225.5 L378.1,229.2 L381,233.1 L383.8,237.2 L386.6,241.5 L389.4,245.9 L392.2,250.6 L395.1,255.4 L397.9,260.4 L400.7,265.6 L403.5,271 L406.4,276.5 L409.2,282.3 L412,288.2 L414.8,294.3 L417.6,300.6 L420.5,307.1 L423.3,313.8 L426.1,320.6 L428.9,327.7 L431.8,334.9 L434.6,342.3 L437.4,349.9" class="fig-curve"/>
+<path d="M315.5,190.2 L312.7,190.6 L309.8,191.2 L307,192 L304.2,192.9 L301.4,194 L298.6,195.3 L295.7,196.8 L292.9,198.5 L290.1,200.4 L287.3,202.4 L284.4,204.7 L281.6,207.1 L278.8,209.7 L276,212.5 L273.2,215.5 L270.3,218.6 L267.5,222 L264.7,225.5 L261.9,229.2 L259,233.1 L256.2,237.2 L253.4,241.5 L250.6,245.9 L247.8,250.6 L244.9,255.4 L242.1,260.4 L239.3,265.6 L236.5,271 L233.6,276.5 L230.8,282.3 L228,288.2 L225.2,294.3 L222.4,300.6 L219.5,307.1 L216.7,313.8 L213.9,320.6 L211.1,327.7 L208.2,334.9 L205.4,342.3 L202.6,349.9" class="fig-curve"/>
+<text x="441.4" y="364.9" text-anchor="middle" class="fig-label fig-small">−1/2</text>
+<path d="M324.5,189.5 L326.5,189 L328.4,188.3 L330.4,187.5 L332.4,186.5 L334.3,185.2 L336.3,183.8 L338.2,182.3 L340.2,180.5 L342.2,178.6 L344.1,176.5 L346.1,174.2 L348.1,171.7 L350,169.1 L352,166.3 L354,163.3 L355.9,160.1 L357.9,156.7 L359.8,153.2 L361.8,149.5 L363.8,145.6 L365.7,141.5 L367.7,137.2 L369.7,132.8 L371.6,128.2 L373.6,123.4 L375.5,118.4 L377.5,113.3 L379.5,108 L381.4,102.5 L383.4,96.8 L385.4,90.9 L387.3,84.9 L389.3,78.6 L391.2,72.2 L393.2,65.7 L395.2,58.9 L397.1,52 L399.1,44.9 L401.1,37.6 L403,30.1" class="fig-curve"/>
+<path d="M315.5,189.5 L313.5,189 L311.6,188.3 L309.6,187.5 L307.6,186.5 L305.7,185.2 L303.7,183.8 L301.8,182.3 L299.8,180.5 L297.8,178.6 L295.9,176.5 L293.9,174.2 L291.9,171.7 L290,169.1 L288,166.3 L286,163.3 L284.1,160.1 L282.1,156.7 L280.2,153.2 L278.2,149.5 L276.2,145.6 L274.3,141.5 L272.3,137.2 L270.3,132.8 L268.4,128.2 L266.4,123.4 L264.5,118.4 L262.5,113.3 L260.5,108 L258.6,102.5 L256.6,96.8 L254.6,90.9 L252.7,84.9 L250.7,78.6 L248.8,72.2 L246.8,65.7 L244.8,58.9 L242.9,52 L240.9,44.9 L238.9,37.6 L237,30.1" class="fig-curve"/>
+<text x="409" y="24.1" text-anchor="middle" class="fig-label fig-small">2/5</text>
+<path d="M324.5,190.5 L326.5,191 L328.4,191.7 L330.4,192.5 L332.4,193.5 L334.3,194.8 L336.3,196.2 L338.2,197.7 L340.2,199.5 L342.2,201.4 L344.1,203.5 L346.1,205.8 L348.1,208.3 L350,210.9 L352,213.7 L354,216.7 L355.9,219.9 L357.9,223.3 L359.8,226.8 L361.8,230.5 L363.8,234.4 L365.7,238.5 L367.7,242.8 L369.7,247.2 L371.6,251.8 L373.6,256.6 L375.5,261.6 L377.5,266.7 L379.5,272 L381.4,277.5 L383.4,283.2 L385.4,289.1 L387.3,295.1 L389.3,301.4 L391.2,307.8 L393.2,314.3 L395.2,321.1 L397.1,328 L399.1,335.1 L401.1,342.4 L403,349.9" class="fig-curve"/>
+<path d="M315.5,190.5 L313.5,191 L311.6,191.7 L309.6,192.5 L307.6,193.5 L305.7,194.8 L303.7,196.2 L301.8,197.7 L299.8,199.5 L297.8,201.4 L295.9,203.5 L293.9,205.8 L291.9,208.3 L290,210.9 L288,213.7 L286,216.7 L284.1,219.9 L282.1,223.3 L280.2,226.8 L278.2,230.5 L276.2,234.4 L274.3,238.5 L272.3,242.8 L270.3,247.2 L268.4,251.8 L266.4,256.6 L264.5,261.6 L262.5,266.7 L260.5,272 L258.6,277.5 L256.6,283.2 L254.6,289.1 L252.7,295.1 L250.7,301.4 L248.8,307.8 L246.8,314.3 L244.8,321.1 L242.9,328 L240.9,335.1 L238.9,342.4 L237,349.9" class="fig-curve"/>
+<text x="409" y="364.9" text-anchor="middle" class="fig-label fig-small">−2/5</text>
+<path d="M324.5,189.1 L325.9,188.4 L327.2,187.6 L328.6,186.6 L329.9,185.4 L331.3,184.1 L332.6,182.6 L334,180.9 L335.3,179.1 L336.7,177.1 L338.1,174.9 L339.4,172.5 L340.8,170 L342.1,167.3 L343.5,164.4 L344.8,161.4 L346.2,158.2 L347.5,154.8 L348.9,151.3 L350.3,147.5 L351.6,143.6 L353,139.6 L354.3,135.4 L355.7,131 L357,126.4 L358.4,121.6 L359.7,116.7 L361.1,111.7 L362.4,106.4 L363.8,101 L365.2,95.4 L366.5,89.6 L367.9,83.7 L369.2,77.6 L370.6,71.3 L371.9,64.9 L373.3,58.3 L374.6,51.5 L376,44.5 L377.3,37.4 L378.7,30.1" class="fig-curve"/>
+<path d="M315.5,189.1 L314.1,188.4 L312.8,187.6 L311.4,186.6 L310.1,185.4 L308.7,184.1 L307.4,182.6 L306,180.9 L304.7,179.1 L303.3,177.1 L301.9,174.9 L300.6,172.5 L299.2,170 L297.9,167.3 L296.5,164.4 L295.2,161.4 L293.8,158.2 L292.5,154.8 L291.1,151.3 L289.7,147.5 L288.4,143.6 L287,139.6 L285.7,135.4 L284.3,131 L283,126.4 L281.6,121.6 L280.3,116.7 L278.9,111.7 L277.6,106.4 L276.2,101 L274.8,95.4 L273.5,89.6 L272.1,83.7 L270.8,77.6 L269.4,71.3 L268.1,64.9 L266.7,58.3 L265.4,51.5 L264,44.5 L262.7,37.4 L261.3,30.1" class="fig-curve"/>
+<text x="371.7" y="24.1" text-anchor="middle" class="fig-label fig-small">4/17</text>
+<path d="M324.5,190.9 L325.9,191.6 L327.2,192.4 L328.6,193.4 L329.9,194.6 L331.3,195.9 L332.6,197.4 L334,199.1 L335.3,200.9 L336.7,202.9 L338.1,205.1 L339.4,207.5 L340.8,210 L342.1,212.7 L343.5,215.6 L344.8,218.6 L346.2,221.8 L347.5,225.2 L348.9,228.7 L350.3,232.5 L351.6,236.4 L353,240.4 L354.3,244.6 L355.7,249 L357,253.6 L358.4,258.4 L359.7,263.3 L361.1,268.3 L362.4,273.6 L363.8,279 L365.2,284.6 L366.5,290.4 L367.9,296.3 L369.2,302.4 L370.6,308.7 L371.9,315.1 L373.3,321.7 L374.6,328.5 L376,335.5 L377.3,342.6 L378.7,349.9" class="fig-curve"/>
+<path d="M315.5,190.9 L314.1,191.6 L312.8,192.4 L311.4,193.4 L310.1,194.6 L308.7,195.9 L307.4,197.4 L306,199.1 L304.7,200.9 L303.3,202.9 L301.9,205.1 L300.6,207.5 L299.2,210 L297.9,212.7 L296.5,215.6 L295.2,218.6 L293.8,221.8 L292.5,225.2 L291.1,228.7 L289.7,232.5 L288.4,236.4 L287,240.4 L285.7,244.6 L284.3,249 L283,253.6 L281.6,258.4 L280.3,263.3 L278.9,268.3 L277.6,273.6 L276.2,279 L274.8,284.6 L273.5,290.4 L272.1,296.3 L270.8,302.4 L269.4,308.7 L268.1,315.1 L266.7,321.7 L265.4,328.5 L264,335.5 L262.7,342.6 L261.3,349.9" class="fig-curve"/>
+<text x="371.7" y="364.9" text-anchor="middle" class="fig-label fig-small">−4/17</text>
+<line x1="151.9" y1="349.9" x2="488.1" y2="30.1" class="fig-axis fig-dashed"/>
+<circle cx="484" cy="34" r="3" class="fig-arrowhead"/>
+<circle cx="402" cy="112" r="3" class="fig-arrowhead"/>
+<circle cx="361" cy="151" r="3" class="fig-arrowhead"/>
+<circle cx="340.5" cy="170.5" r="3" class="fig-arrowhead"/>
+<circle cx="299.5" cy="209.5" r="3" class="fig-arrowhead"/>
+<circle cx="279" cy="229" r="3" class="fig-arrowhead"/>
+<circle cx="238" cy="268" r="3" class="fig-arrowhead"/>
+<circle cx="156" cy="346" r="3" class="fig-arrowhead"/>
+<circle cx="320" cy="190" r="4" class="fig-shape"/>
+</svg>
+                    <figcaption><strong>Figura 7.1.2.</strong> Parábolas $y = kx^2$ e o valor constante de $f(x, y) = \frac{x^2 y}{x^4 + y^2}$ em cada uma, fora da origem. A reta tracejada corta as parábolas em pontos cada vez mais próximos da origem quando $|k|$ aumenta, e o valor $\frac{k}{1 + k^2}$ tende a zero.</figcaption>
+                </figure>
+
+                <p>A <a href="#fig-7-1-2">Figura 7.1.2</a> mostra por que as retas dão o limite $0$. Se $m \ne 0$ e $t \ne 0$, o ponto $(t, mt)$ da reta $y = mx$ está na parábola em que $k = \frac mt$. Quando $t$ tende a zero, $|k|$ tende a infinito, e $\frac{k}{1 + k^2}$ tende a zero.</p>
+
+                <h2 id="confronto">O teorema do confronto</h2>
+                <p>Para provar que um limite existe, é preciso controlar $f$ em todos os pontos do domínio próximos de $(x_0, y_0)$, e não só nos pontos de algumas curvas. O modo mais comum é majorar $|f(x, y) - L|$ por uma função que tende a zero.</p>
+
+                <div class="definition-box teorema" id="teo-7-1-7">
+                    <p><strong>Teorema 7.1.7 (Confronto).</strong> Sejam $f$ e $g$ funções de $A \subset \mathbb{R}^2$ em $\mathbb{R}$, $(x_0, y_0)$ um ponto de acumulação de $A$ e $L$ um número real. Suponhamos que exista $r \gt 0$ tal que, para todo $(x, y) \in A$ com $0 \lt \|(x, y) - (x_0, y_0)\| \lt r$,</p>
+                    <p>$$ |f(x, y) - L| \le g(x, y). $$</p>
+                    <p>Se $\displaystyle\lim_{(x, y) \to (x_0, y_0)} g(x, y) = 0$, então $\displaystyle\lim_{(x, y) \to (x_0, y_0)} f(x, y) = L$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Seja $\varepsilon \gt 0$. Como $g(x, y)$ tende a zero, existe $\delta_1 \gt 0$ tal que $|g(x, y)| \lt \varepsilon$ para todo $(x, y) \in A$ com $0 \lt \|(x, y) - (x_0, y_0)\| \lt \delta_1$. Seja $\delta$ o menor dos números $\delta_1$ e $r$. Se $(x, y) \in A$ e $0 \lt \|(x, y) - (x_0, y_0)\| \lt \delta$, valem as duas desigualdades, e $|f(x, y) - L| \le g(x, y) \lt \varepsilon$. $\blacksquare$</p>
+
+                <p>Um caso usado com frequência é o de um produto. Se $g(x, y)$ tende a zero e $h$ é <em>limitada</em>, isto é, se existe $K$ tal que $|h(x, y)| \le K$ para todo $(x, y) \in A$, então $g(x, y)\,h(x, y)$ tende a zero. De fato, $|g(x, y)\,h(x, y)| \le K\,|g(x, y)|$, e o lado direito tende a zero.</p>
+
+                <div class="definition-box exemplo" id="ex-7-1-8">
+                    <p><strong>Exemplo 7.1.8 (Um limite pelo confronto).</strong> Mostre que $\displaystyle\lim_{(x, y) \to (0, 0)} \frac{x^2 y}{x^2 + y^2} = 0$.</p>
+                    <p><em>Solução.</em> Para $(x, y) \ne (0, 0)$ temos $0 \le x^2 \le x^2 + y^2$ e, portanto, $0 \le \frac{x^2}{x^2 + y^2} \le 1$. Assim,</p>
+                    <p>$$ \left| \frac{x^2 y}{x^2 + y^2} \right| = \frac{x^2}{x^2 + y^2}\,|y| \le |y|. $$</p>
+                    <p>Quando $(x, y) \to (0, 0)$, $|y|$ tende a zero. Pelo Teorema 7.1.7, com $L = 0$ e $g(x, y) = |y|$, o limite é $0$.</p>
+                </div>
+
+                <p>O numerador desse exemplo tem grau $3$, e o denominador, grau $2$. Quando o denominador é $x^2 + y^2$ e todos os termos do numerador têm grau maior que $2$, o limite na origem é $0$. De fato, cada termo tem um fator $x^2$ ou $y^2$. Dividido por $x^2 + y^2$, esse fator fica entre $0$ e $1$, e os outros fatores tendem a zero. Se há termos de grau $2$, como no Exemplo 7.1.5, o limite pode não existir. Para outros denominadores, a comparação dos graus não basta. No Exemplo 7.1.6, o denominador $x^4 + y^2$ é igual a $x^4$ no eixo $x$ e a $y^2$ no eixo $y$, e o limite não existe, embora o numerador tenha grau $3$.</p>
+
+                <h2 id="polares">Coordenadas polares</h2>
+                <p>Para limites na origem, às vezes é útil escrever $x = \rho\cos\theta$ e $y = \rho\operatorname{sen}\theta$, com $\rho = \sqrt{x^2 + y^2}$, que é a distância de $(x, y)$ à origem.</p>
+
+                <div class="definition-box exemplo" id="ex-7-1-9">
+                    <p><strong>Exemplo 7.1.9 (Uso das coordenadas polares).</strong> Calcule $\displaystyle\lim_{(x, y) \to (0, 0)} \frac{x^3 + y^3}{x^2 + y^2}$.</p>
+                    <p><em>Solução.</em> Para $(x, y) \ne (0, 0)$, com $x = \rho\cos\theta$ e $y = \rho\operatorname{sen}\theta$,</p>
+                    <p>$$ \frac{x^3 + y^3}{x^2 + y^2} = \frac{\rho^3(\cos^3\theta + \operatorname{sen}^3\theta)}{\rho^2} = \rho\,(\cos^3\theta + \operatorname{sen}^3\theta). $$</p>
+                    <p>Como $|\cos^3\theta + \operatorname{sen}^3\theta| \le 2$ para todo $\theta$,</p>
+                    <p>$$ \left| \frac{x^3 + y^3}{x^2 + y^2} \right| \le 2\rho = 2\sqrt{x^2 + y^2}. $$</p>
+                    <p>O lado direito tende a zero: dado $\varepsilon \gt 0$, ele é menor que $\varepsilon$ se $\sqrt{x^2 + y^2} \lt \frac{\varepsilon}{2}$. Pelo Teorema 7.1.7, o limite é $0$.</p>
+                </div>
+
+                <div class="definition-box observacao" id="obs-7-1-10">
+                    <p><strong>Observação 7.1.10 (O ângulo não está fixo).</strong> No Exemplo 7.1.9, a majoração $2\rho$ não depende de $\theta$. Por isso, dado $\varepsilon \gt 0$, um mesmo $\delta$ serve para todos os ângulos. Não basta mostrar que, para cada $\theta$ fixo, a função tende a $0$ quando $\rho \to 0$, porque fixar $\theta$ é o mesmo que considerar só uma semirreta que sai da origem. Para a função do Exemplo 7.1.6, o limite é $0$ para cada $\theta$ fixo, mas o limite na origem não existe.</p>
+                </div>
+
+                <p>No tópico <a href="[02] - Continuidade.html">7.2</a> usamos o limite para estudar a continuidade. No tópico <a href="../[8] - Funções Diferenciáveis/[01] - Função Diferenciável.html">9.1</a>, a definição de função diferenciável será dada por um limite de duas variáveis, do tipo que calculamos aqui.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 6. ed. Rio de Janeiro: LTC, 2019. v. 2. Seção 9.1.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Continuidade.html">7.2 Continuidade</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[06] - 6ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="6ª Lista de Exercícios">
@@ -267,6 +468,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#limite">Limite</a></li>
+                    <li><a href="#definicao">Definição</a></li>
+                    <li><a href="#curvas">Limite ao longo de curvas</a></li>
+                    <li><a href="#confronto">O teorema do confronto</a></li>
+                    <li><a href="#polares">Coordenadas polares</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
