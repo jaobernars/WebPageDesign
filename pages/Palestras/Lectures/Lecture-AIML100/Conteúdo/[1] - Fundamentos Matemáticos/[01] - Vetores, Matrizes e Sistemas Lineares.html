@@ -258,7 +258,238 @@
                 <h1 id="vetores-matrizes-sistemas">2.1 Vetores, Matrizes e Sistemas Lineares</h1>
                 <p class="lead">Dados como matrizes, produto interno e normas, espaço coluna e posto, sistemas lineares e a projeção ortogonal que está por trás dos mínimos quadrados.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Uma planilha traz cinco casas vendidas em um bairro, com a área, o número de quartos, a idade e o preço de cada uma:</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Casa</th><th>Área (m²)</th><th>Quartos</th><th>Idade (anos)</th><th>Preço (milhares de reais)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>50</td><td>1</td><td>20</td><td>210</td></tr>
+                            <tr><td>2</td><td>70</td><td>2</td><td>5</td><td>340</td></tr>
+                            <tr><td>3</td><td>80</td><td>3</td><td>15</td><td>330</td></tr>
+                            <tr><td>4</td><td>100</td><td>2</td><td>10</td><td>450</td></tr>
+                            <tr><td>5</td><td>120</td><td>4</td><td>2</td><td>560</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Queremos escrever o preço como uma soma ponderada das outras colunas: tantos reais por metro quadrado, tantos por quarto, tantos por ano de idade. Que pesos chegam mais perto dos preços observados? No vocabulário do tópico <a href="../[0] - Introdução/[02] - Tipos de Aprendizado e Aplicações.html">1.2</a>, esse é um problema de regressão, com entradas $x_i$ (as medidas da casa) e respostas $y_i$ (o preço).</p>
+
+                <p>Neste tópico traduzimos a planilha para vetores e matrizes e respondemos à pergunta com geometria. A resposta é uma projeção: a melhor previsão linear é a "sombra" do vetor de preços sobre o conjunto de tudo o que as colunas conseguem produzir. Os dados são inventados, e são só cinco casas para que as contas caibam no papel.</p>
+
+                <h2 id="dados-como-matriz">Dados como matrizes</h2>
+
+                <p>Um vetor é uma lista ordenada de números. Os cinco preços formam o vetor $\mathbf y = (210, 340, 330, 450, 560)$, que tratamos como uma coluna. Uma matriz é uma tabela de números com linhas e colunas. As entradas da planilha formam uma matriz em que cada linha é uma casa e cada coluna é uma medida.</p>
+
+                <div class="definition-box" id="def-2-1-1" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 2.1.1 (Matriz de dados).</strong> Com $n$ observações e $p$ variáveis, a matriz de dados $\mathbf X$ tem $n$ linhas e $p$ colunas. O elemento $x_{ij}$ é o valor da variável $j$ na observação $i$. As respostas formam o vetor $\mathbf y$, com $n$ componentes.</p>
+                </div>
+
+                <p>Na planilha, $n = 5$ e $p = 3$. Uma previsão como "28 mil reais fixos mais 4 mil por metro quadrado" tem também um termo que não multiplica variável nenhuma, chamado intercepto. Para tratá-lo como os outros, acrescentamos a $\mathbf X$ uma coluna de uns, e a matriz passa a ter $p + 1$ colunas:</p>
+
+                <p>$$ \mathbf X = \begin{pmatrix} 1 & 50 & 1 & 20\\ 1 & 70 & 2 & 5\\ 1 & 80 & 3 & 15\\ 1 & 100 & 2 & 10\\ 1 & 120 & 4 & 2 \end{pmatrix}, \qquad \mathbf y = \begin{pmatrix} 210\\ 340\\ 330\\ 450\\ 560 \end{pmatrix}. $$</p>
+
+                <p>No restante deste tópico, $\mathbf X$ inclui a coluna de uns.</p>
+
+                <p>Alguns dados pedem mais de dois índices. Uma foto em tons de cinza é uma matriz de intensidades, e um lote de 32 fotos de $28 \times 28$ pixels é um bloco de números com três índices, chamado tensor de ordem 3. Nas bibliotecas de Python, o atributo <code>shape</code> informa o tamanho em cada direção, nesse caso <code>(32, 28, 28)</code>. Quando uma operação entre matrizes dá erro, a primeira coisa a conferir é o <code>shape</code> de cada uma.</p>
+
+                <h2 id="produto-interno-e-normas">Produto interno, normas e ângulos</h2>
+
+                <p>Para dizer que uma previsão está perto dos preços, precisamos medir distâncias entre vetores. A ferramenta é o produto interno, que multiplica componente por componente e soma. O expoente $T$ indica a transposta: $u^T$ é a coluna $u$ escrita como linha.</p>
+
+                <p>$$ u^Tv = \sum_{i=1}^{n} u_i v_i. $$</p>
+
+                <p>O produto de um vetor por ele mesmo é a soma dos quadrados das componentes, e a raiz dessa soma é o comprimento do vetor, a norma $L_2$: $\lVert u\rVert = \sqrt{u^Tu}$. É a distância do teorema de Pitágoras, escrita para qualquer número de componentes. Quando $u$ é um vetor de erros, $\lVert u\rVert^2$ é a soma dos erros ao quadrado, a medida que a regressão linear minimiza.</p>
+
+                <p>Há outras formas de medir o tamanho de um vetor. A norma $L_1$ soma os valores absolutos, $\lVert u\rVert_1 = \sum_i |u_i|$, e a norma $L_\infty$ toma o maior deles, $\lVert u\rVert_\infty = \max_i |u_i|$. Para $u = (3, 4)$ obtemos $\lVert u\rVert = 5$, $\lVert u\rVert_1 = 7$ e $\lVert u\rVert_\infty = 4$. A diferença parece pequena, mas separa dois métodos do capítulo 8 que controlam o tamanho dos coeficientes de um modelo: a <a href="../[7] - Seleção de Modelos e Regularização/[02] - Ridge.html">ridge</a> penaliza o quadrado da norma $L_2$, e o <a href="../[7] - Seleção de Modelos e Regularização/[03] - Lasso.html">lasso</a>, a $L_1$.</p>
+
+                <p>O produto interno também mede ângulos. Se $\theta$ é o ângulo entre $u$ e $v$, ambos não nulos,</p>
+
+                <p>$$ \cos\theta = \frac{u^Tv}{\lVert u\rVert\,\lVert v\rVert}. $$</p>
+
+                <p>Esse número fica entre $-1$ e $1$ e é chamado de similaridade de cosseno. Ele compara direções e ignora comprimentos. Os vetores $(3, 4)$ e $(4, 3)$ têm cosseno $24/25 = 0{,}96$: apontam quase para o mesmo lado. Essa medida serve, por exemplo, para comparar textos representados pelas contagens de suas palavras. Se um texto longo e um curto usam as mesmas palavras em proporções parecidas, os vetores têm comprimentos diferentes e direções próximas.</p>
+
+                <p>Quando $u^Tv = 0$, os vetores são <strong>ortogonais</strong>. Se nenhum deles é nulo, formam um ângulo reto. Nesse caso, nenhum múltiplo de $u$ aproxima $v$ melhor do que o vetor nulo: a direção de $u$ não ajuda a descrever $v$. Essa ideia vai caracterizar a melhor previsão.</p>
+
+                <h2 id="produto-matricial">Produto matricial, espaço coluna e posto</h2>
+
+                <p>Escolha um peso para cada coluna de $\mathbf X$ e reúna os pesos no vetor $\beta = (\beta_0, \beta_1, \dots, \beta_p)$. A previsão para a casa $i$ é $\beta_0 + \beta_1 x_{i1} + \dots + \beta_p x_{ip}$, o produto interno da linha $i$ com $\beta$. Fazendo isso para todas as linhas de uma vez, obtemos o produto $\mathbf X\beta$, um vetor com $n$ previsões.</p>
+
+                <p>A mesma conta pode ser lida pelas colunas. Se $\mathbf x_1, \dots, \mathbf x_p$ são as colunas de variáveis e $\mathbf 1$ é a coluna de uns,</p>
+
+                <p>$$ \mathbf X\beta = \beta_0\mathbf 1 + \beta_1\mathbf x_1 + \dots + \beta_p\mathbf x_p. \tag{2.1.1} $$</p>
+
+                <p>Em palavras: $\mathbf X\beta$ é uma mistura das colunas de $\mathbf X$, e $\beta$ diz quanto entra de cada uma. A leitura por linhas dá a previsão de cada casa. A leitura por colunas mostra que vetores de previsões podemos obter ao variar os pesos.</p>
+
+                <div class="definition-box" id="def-2-1-2" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 2.1.2 (Espaço coluna e posto).</strong> O espaço coluna de uma matriz $A$ é o conjunto de todos os vetores da forma $Ax$, ou seja, de todas as somas ponderadas das colunas de $A$, chamadas combinações lineares. As colunas são linearmente independentes se $Ax = 0$ só acontece para $x = 0$. O posto de $A$ é o maior número de colunas linearmente independentes que ela tem.</p>
+                </div>
+
+                <p>Se as colunas são dependentes, alguma delas é combinação das outras e não acrescenta nada ao espaço coluna. Suponha que a planilha tivesse a área em metros quadrados e também em pés quadrados. A segunda coluna seria um múltiplo da primeira, e o posto não aumentaria. Pior, os pesos deixariam de ser únicos: poderíamos diminuir o peso de uma coluna e compensar no peso da outra, com o fator de conversão entre as unidades, sem mudar previsão alguma. O caso extremo é raro, mas colunas <em>quase</em> dependentes são comuns, e o tópico <a href="../[3] - Regressão Linear/[04] - Problemas do Modelo Linear.html">4.4</a> mostra como elas tornam os coeficientes de uma regressão muito sensíveis a pequenas mudanças nos dados.</p>
+
+                <h2 id="sistemas">Sistemas lineares</h2>
+
+                <p>Se quisermos previsões exatas, temos de resolver $\mathbf X\beta = \mathbf y$. Esse é um sistema linear, que escrevemos na forma geral $Ax = b$, com $A$ e $b$ conhecidos e $x$ a determinar. A leitura por colunas responde às duas perguntas básicas:</p>
+
+                <ul>
+                    <li><strong>Existe solução?</strong> Exatamente quando $b$ é uma combinação linear das colunas de $A$, isto é, quando pertence ao espaço coluna.</li>
+                    <li><strong>Ela é única?</strong> Se existe, ela é única exatamente quando as colunas são linearmente independentes. Se $Ax = b$ e $Ax' = b$, então $A(x - x') = 0$, e a independência obriga $x = x'$.</li>
+                </ul>
+
+                <p>Quando $A$ é quadrada, $n \times n$, com posto $n$, as duas condições valem para todo $b$. Nesse caso existe a matriz inversa $A^{-1}$, que satisfaz $A^{-1}A = AA^{-1} = I$, em que $I$ é a matriz identidade (uns na diagonal e zeros fora dela), e a solução é $x = A^{-1}b$. Se o posto é menor que $n$, a matriz é chamada singular e não tem inversa. No computador, em geral não calculamos a inversa para resolver um sistema: rotinas como <code>np.linalg.solve</code> chegam à solução com menos operações e costumam acumular menos erro de arredondamento.</p>
+
+                <p>Os dados quase nunca dão sistemas quadrados. Na planilha há 5 equações, uma por casa, e 4 incógnitas. Em muitos conjuntos reais há milhares de equações e algumas dezenas de incógnitas. O sistema é sobredeterminado e, em geral, não tem solução: o vetor $\mathbf y$ tem 5 componentes, e as combinações de 4 colunas não alcançam todos os vetores desse espaço. Precisamos trocar a pergunta "que $x$ resolve $Ax = b$?" por "que $x$ deixa $Ax$ o mais perto possível de $b$?".</p>
+
+                <h2 id="projecao">Projeção ortogonal</h2>
+
+                <p>Imagine o espaço coluna de $A$ como um plano que passa pela origem e $b$ como um ponto fora dele. O ponto do plano mais próximo de $b$ é o pé da perpendicular, a projeção ortogonal de $b$, como na Figura 2.1.1.</p>
+
+                <figure class="lecture-figure" id="fig-2-1-1">
+                    <svg viewBox="0 0 640 320" role="img" aria-label="Figura 2.1.1">
+<defs><marker id="arr-2-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M83.5,245 L406.5,292.6 L553.8,160.9 L230.8,113.2 Z" class="fig-band"/>
+<path d="M83.5,245 L406.5,292.6 L553.8,160.9 L230.8,113.2 Z" class="fig-axis"/>
+<line x1="150" y1="235" x2="340" y2="263" class="fig-axis" marker-end="url(#arr-2-1-1)"/>
+<line x1="150" y1="235" x2="245" y2="150" class="fig-axis" marker-end="url(#arr-2-1-1)"/>
+<line x1="150" y1="235" x2="411.2" y2="189.4" class="fig-curve" marker-end="url(#arr-2-1-1)"/>
+<line x1="150" y1="235" x2="411.2" y2="49.4" class="fig-curve" marker-end="url(#arr-2-1-1)"/>
+<line x1="411.2" y1="189.4" x2="411.2" y2="49.4" class="fig-curve fig-dashed"/>
+<path d="M423.1,191.1 L423.1,179.1 L411.2,177.4" class="fig-axis"/>
+<text x="346" y="277" class="fig-label fig-it">a₁</text>
+<text x="225" y="148" class="fig-label fig-it">a₂</text>
+<text x="405.2" y="41.4" class="fig-label fig-it">b</text>
+<text x="425.2" y="211.4" class="fig-label">Ax̂ (projeção)</text>
+<text x="421.2" y="119.4" class="fig-label">b − Ax̂ (resíduo)</text>
+<text x="136" y="251" class="fig-label">0</text>
+<text x="256.5" y="310.6" class="fig-label fig-small">espaço coluna de A</text>
+</svg>
+                    <figcaption><strong>Figura 2.1.1.</strong> O vetor $b$ não está no plano gerado pelas colunas $a_1$ e $a_2$ de $A$. O ponto do plano mais próximo de $b$ é a projeção $A\hat x$, e o resíduo $b - A\hat x$ é perpendicular ao plano. Qualquer outro ponto do plano fica mais longe: o segmento que o liga a $b$ é a hipotenusa de um triângulo retângulo em que o resíduo é um cateto.</figcaption>
+                </figure>
+
+                <div class="definition-box" id="res-2-1-3">
+                    <p><strong>Resultado 2.1.3 (Projeção no espaço coluna).</strong> Se as colunas de $A$ são linearmente independentes, existe um único $\hat x$ que minimiza $\lVert b - Ax\rVert$. Ele é a solução de $A^TA\hat x = A^Tb$, isto é,</p>
+                    <p>$$ \hat x = (A^TA)^{-1}A^Tb, \tag{2.1.2} $$</p>
+                    <p>e a projeção de $b$ no espaço coluna de $A$ é $A\hat x = A(A^TA)^{-1}A^Tb$.</p>
+                </div>
+
+                <p><em>De onde vem.</em> <strong>Passo 1: a condição de perpendicularidade.</strong> O resíduo $b - A\hat x$ tem de ser ortogonal a todas as colunas de $A$. O produto interno com a coluna $j$ é a componente $j$ do vetor $A^T(b - A\hat x)$, de modo que a condição inteira cabe em uma linha:</p>
+
+                <p>$$ A^T(b - A\hat x) = 0, \qquad \text{ou seja,} \qquad A^TA\hat x = A^Tb. \tag{2.1.3} $$</p>
+
+                <p><strong>Passo 2: o sistema tem solução única.</strong> A matriz $A^TA$ é quadrada, e basta ver que suas colunas são independentes. Se $A^TAv = 0$, multiplicamos à esquerda por $v^T$ e obtemos $v^TA^TAv = \lVert Av\rVert^2 = 0$. Logo $Av = 0$ e, como as colunas de $A$ são independentes, $v = 0$. Portanto $A^TA$ é invertível, e a Equação (2.1.2) segue.</p>
+
+                <p><strong>Passo 3: esse $\hat x$ é o melhor.</strong> Tome qualquer outro $x$ e escreva $b - Ax = (b - A\hat x) + A(\hat x - x)$. A primeira parcela é ortogonal às colunas de $A$, e a segunda é uma combinação dessas colunas. As duas são, portanto, ortogonais entre si, e vale o teorema de Pitágoras:</p>
+
+                <p>$$ \lVert b - Ax\rVert^2 = \lVert b - A\hat x\rVert^2 + \lVert A(\hat x - x)\rVert^2 \ge \lVert b - A\hat x\rVert^2. $$</p>
+
+                <p>A igualdade exige $A(\hat x - x) = 0$, isto é, $x = \hat x$. $\blacksquare$</p>
+
+                <p>A matriz que leva $b$ à sua projeção, $H = A(A^TA)^{-1}A^T$, é chamada de matriz de projeção. Duas propriedades a caracterizam. Projetar duas vezes é o mesmo que projetar uma, pois o ponto já está no plano:</p>
+
+                <p>$$ H^2 = A(A^TA)^{-1}\,(A^TA)\,(A^TA)^{-1}A^T = A(A^TA)^{-1}A^T = H. $$</p>
+
+                <p>Além disso, $H$ é simétrica, $H^T = H$, porque $A^TA$ é simétrica e sua inversa também. Na regressão, $H$ reaparece com o nome de <em>hat matrix</em>, pois transforma $\mathbf y$ em $\hat{\mathbf y}$, e a sua diagonal mede quanto a previsão de cada observação depende da resposta dela mesma, o que se chama alavancagem.</p>
+
+                <p id="ex-2-1-4"><strong>Exemplo 2.1.4 (Preço e área).</strong> Vamos prever o preço usando só a área. A matriz $A$ tem a coluna de uns e a coluna de áreas, e $b = \mathbf y$. Precisamos de cinco somas: o número de casas (5), a soma das áreas (420), a soma dos seus quadrados (38 200), a soma dos preços (1 890) e a soma dos produtos área × preço (172 900). Com elas,</p>
+
+                <p>$$ A^TA = \begin{pmatrix} 5 & 420\\ 420 & 38\,200 \end{pmatrix}, \qquad A^Tb = \begin{pmatrix} 1\,890\\ 172\,900 \end{pmatrix}. $$</p>
+
+                <p>Resolvemos o sistema de duas equações eliminando uma incógnita de cada vez. O denominador que aparece é o determinante de $A^TA$, $5 \cdot 38\,200 - 420^2 = 14\,600$:</p>
+
+                <p>$$ \begin{aligned} \hat x_1 &= \frac{38\,200\cdot 1\,890 - 420\cdot 172\,900}{14\,600} \approx -28{,}77,\\[4pt] \hat x_2 &= \frac{5\cdot 172\,900 - 420\cdot 1\,890}{14\,600} \approx 4{,}84. \end{aligned} $$</p>
+
+                <p>Cada metro quadrado a mais corresponde a cerca de 4,84 mil reais no preço previsto. As previsões são 213,4; 310,2; 358,6; 455,5 e 552,3 mil reais. O modelo erra quase 30 mil na segunda e na terceira casas, em sentidos opostos. O intercepto negativo não tem interpretação como preço, pois não há casa de área zero: ele só posiciona a reta na faixa de áreas observada.</p>
+
+                <h2 id="na-pratica">Na prática</h2>
+
+                <p>O código abaixo refaz o exemplo e depois usa as três variáveis da planilha. Em cada caso, calculamos $\hat x$ de duas maneiras: resolvendo $A^TA\hat x = A^Tb$ com <code>solve</code> e chamando <code>lstsq</code>, a rotina de mínimos quadrados do NumPy. No fim, conferimos a condição de perpendicularidade.</p>
+
+                <div class="code-block" id="cod-2-1-1">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+
+# cinco casas: uns, área (m²), quartos, idade (anos)
+X = np.array([[1,  50, 1, 20],
+              [1,  70, 2,  5],
+              [1,  80, 3, 15],
+              [1, 100, 2, 10],
+              [1, 120, 4,  2]], dtype=float)
+y = np.array([210, 340, 330, 450, 560], dtype=float)  # milhares de reais
+
+for nome, A in [("só área", X[:, :2]), ("três variáveis", X)]:
+    b1 = np.linalg.solve(A.T @ A, A.T @ y)        # equações da projeção
+    b2, *_ = np.linalg.lstsq(A, y, rcond=None)    # rotina de mínimos quadrados
+    r = y - A @ b1
+    print(nome)
+    print("  solve :", np.round(b1, 3))
+    print("  lstsq :", np.round(b2, 3))
+    print("  resíduo:", np.round(r, 1), " norma:", round(np.linalg.norm(r), 2))
+    print("  maior |A^T r|:", f"{np.abs(A.T @ r).max():.0e}")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>só área
+  solve : [-28.767   4.842]
+  lstsq : [-28.767   4.842]
+  resíduo: [ -3.4  29.8 -28.6  -5.5   7.7]  norma: 42.52
+  maior |A^T r|: 3e-11
+três variáveis
+  solve : [ 76.181   4.387 -10.081  -4.082]
+  lstsq : [ 76.181   4.387 -10.081  -4.082]
+  resíduo: [ 6.2 -2.7 -5.6 -3.8  5.9]  norma: 11.28
+  maior |A^T r|: 1e-12</code></pre>
+                </div>
+
+                <p>As duas rotas dão os mesmos coeficientes, e os da primeira parte são os do Exemplo 2.1.4. Os produtos das colunas com o resíduo, que em aritmética exata seriam zero, ficam em $3 \times 10^{-11}$ ou menos, por causa do arredondamento. Com três variáveis, a norma do resíduo cai de 42,5 para 11,3. Essa queda não prova que o modelo ficou melhor: acrescentar colunas nunca diminui o espaço coluna, e a distância até ele nunca cresce. Com quatro coeficientes para cinco casas, o modelo tem liberdade para se moldar às particularidades dessas casas. O coeficiente dos quartos também pede cautela. Ele diz que, com área e idade fixas, cada quarto a mais reduz o preço previsto em cerca de 10 mil reais, mas cinco casas são pouco para saber se isso vale em geral. Voltaremos a isso no tópico <a href="../[2] - Noções de Aprendizado Estatístico/[02] - Acurácia e o Dilema Viés-Variância.html">3.2</a>.</p>
+
+                <h2 id="quando-usar">Quando usar e onde falha</h2>
+
+                <p>A projeção responde à pergunta "qual a melhor combinação linear destas colunas, no sentido da soma dos erros ao quadrado?". Dois pontos pedem atenção.</p>
+
+                <ul>
+                    <li><strong>Colunas dependentes.</strong> A projeção continua existindo e é única, mas $A^TA$ não tem inversa, e há muitos $\hat x$ que a produzem. Se as colunas forem quase dependentes, a inversa existe, mas a conta fica instável: pequenas mudanças nos dados podem produzir grandes mudanças em $\hat x$. Nesse caso, prefira rotinas como <code>lstsq</code>, que não formam $A^TA$. O próximo tópico explica por quê.</li>
+                    <li><strong>Erros ao quadrado.</strong> Elevar ao quadrado dá muito peso aos erros grandes, e uma única casa com preço digitado errado pode desviar o ajuste inteiro.</li>
+                </ul>
+
+                <p>Repare também no que a projeção não diz. Ela encontra a melhor combinação linear, mas não informa se uma combinação linear é adequada, nem se funcionará para a sexta casa.</p>
+
+                <h2 id="exercicios">Exercícios Resolvidos</h2>
+
+                <p id="exr-2-1-1"><strong>Exercício 2.1.1.</strong> Calcule a projeção de $b = (1, 2, 2)$ sobre a reta gerada por $a = (1, 1, 0)$ e confira que o resíduo é ortogonal a $a$.</p>
+
+                <p><em>Solução.</em> A matriz $A$ tem uma única coluna, $a$, e a Equação (2.1.2) se reduz a uma divisão de números:</p>
+
+                <p>$$ \hat x = \frac{a^Tb}{a^Ta} = \frac{1 + 2 + 0}{1 + 1 + 0} = \frac32. $$</p>
+
+                <p>A projeção é $\tfrac32 a = (1{,}5;\ 1{,}5;\ 0)$, e o resíduo é $b - \tfrac32a = (-0{,}5;\ 0{,}5;\ 2)$. O produto interno do resíduo com $a$ é $-0{,}5 + 0{,}5 + 0 = 0$, como esperado.</p>
+
+                <p id="exr-2-1-2"><strong>Exercício 2.1.2.</strong> Considere a matriz $A$ de colunas $(1, 2, 3)$ e $(2, 4, 6)$. Qual é o posto de $A$? Por que $A^TA$ não é invertível?</p>
+
+                <p><em>Solução.</em> A segunda coluna é o dobro da primeira. Há só uma coluna independente, e o posto é 1. Para $v = (2, -1)$ temos $Av = 2(1, 2, 3) - (2, 4, 6) = 0$, logo $A^TAv = 0$ com $v \ne 0$. Uma matriz que leva um vetor não nulo ao zero não tem inversa. A conta direta confirma:</p>
+
+                <p>$$ A^TA = \begin{pmatrix} 14 & 28\\ 28 & 56 \end{pmatrix}, \qquad \det(A^TA) = 14\cdot 56 - 28^2 = 0. $$</p>
+
+                <p>A projeção de $b$ sobre a reta gerada por $(1, 2, 3)$ continua existindo. O que deixa de ser único são os pesos que a produzem.</p>
+
+                <p id="exr-2-1-3"><strong>Exercício 2.1.3.</strong> O que a coluna de uns de $\mathbf X$ representa nos dados? O que a condição de perpendicularidade diz quando aplicada a ela?</p>
+
+                <p><em>Solução.</em> Ela não é uma medida das casas. É uma "variável" que vale 1 para todas, e o seu peso é a parte da previsão que não depende de nenhuma medida, o intercepto. A ortogonalidade entre o resíduo $r = \mathbf y - \mathbf X\hat\beta$ e a coluna de uns diz que $\mathbf 1^Tr = \sum_i r_i = 0$: os erros positivos e negativos se compensam, e a média das previsões é igual à média dos preços. Sem a coluna de uns, essa garantia desaparece.</p>
+
+                <h2 id="o-que-construimos">O que construímos</h2>
+
+                <p>A planilha virou a matriz $\mathbf X$, uma previsão linear virou $\mathbf X\beta$ e a melhor previsão virou uma projeção ortogonal, dada pelo Resultado 2.1.3. No tópico <a href="../[3] - Regressão Linear/[02] - Regressão Linear Múltipla.html">4.2</a> usaremos essa projeção para ajustar a regressão linear múltipla, e o sistema $A^TA\hat x = A^Tb$ receberá o nome de equações normais.</p>
+
+                <p>Deixamos duas perguntas em aberto: por que a conta fica instável quando $A^TA$ é quase singular? E o que fazer nesse caso? Para responder, precisamos saber em que direções uma matriz estica o espaço e em que direções quase o achata. Esse é o assunto do próximo tópico, <a href="[02] - Autovalores, Matrizes Positivas Definidas e Decomposições.html">Autovalores, Matrizes Positivas Definidas e Decomposições</a>.</p>
+
+                <h2 id="leituras">Leituras</h2>
+
+                <ul>
+                    <li>Murphy, <em>Probabilistic Machine Learning: An Introduction</em>, cap. 7 (Linear Algebra).</li>
+                    <li>Hastie, Tibshirani e Friedman, <em>The Elements of Statistical Learning</em>, cap. 3, geometria dos mínimos quadrados.</li>
+                    <li>James e coautores, <em>An Introduction to Statistical Learning with Applications in Python</em>, cap. 3 (Linear Regression), para ver a mesma ideia no contexto da regressão.</li>
+                </ul>
 
             </div>
         </main>
@@ -268,6 +499,16 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#vetores-matrizes-sistemas">Vetores, Matrizes e Sistemas Lineares</a></li>
+                    <li><a href="#dados-como-matriz">Dados como matrizes</a></li>
+                    <li><a href="#produto-interno-e-normas">Produto interno, normas e ângulos</a></li>
+                    <li><a href="#produto-matricial">Produto matricial, espaço coluna e posto</a></li>
+                    <li><a href="#sistemas">Sistemas lineares</a></li>
+                    <li><a href="#projecao">Projeção ortogonal</a></li>
+                    <li><a href="#na-pratica">Na prática</a></li>
+                    <li><a href="#quando-usar">Quando usar e onde falha</a></li>
+                    <li><a href="#exercicios">Exercícios Resolvidos</a></li>
+                    <li><a href="#o-que-construimos">O que construímos</a></li>
+                    <li><a href="#leituras">Leituras</a></li>
                 </ul>
             </div>
         </aside>

@@ -258,7 +258,242 @@
                 <h1 id="estimacao-e-inferencia">2.4 Estimação e Inferência</h1>
                 <p class="lead">Estimadores, viés e variância, máxima verossimilhança, intervalos de confiança e testes de hipótese.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Lançamos uma moeda 10 vezes e saem 7 caras. Qual é o melhor palpite para a probabilidade de cara? E até que ponto podemos confiar nele? Uma moeda honesta também dá 7 caras de vez em quando, de modo que o resultado não prova que ela é viciada. Com 70 caras em 100 lançamentos a proporção é a mesma, mas um desvio desse tamanho é muito mais raro em uma moeda honesta.</p>
+
+                <p>No <a href="[03] - Probabilidade e Variáveis Aleatórias.html">tópico anterior</a> partimos de uma distribuição conhecida e calculamos probabilidades. Agora o caminho é o inverso: partimos dos dados e tentamos descobrir os números da distribuição, que chamamos de parâmetros. É o que fazemos, por exemplo, ao ajustar um modelo probabilístico aos dados. As ferramentas deste tópico voltam na tabela de coeficientes da regressão, no tópico <a href="../[3] - Regressão Linear/[01] - Regressão Linear Simples.html">4.1</a>.</p>
+
+                <h2 id="estimadores">Estimadores, viés e variância</h2>
+
+                <p>Seja $\theta$ o parâmetro desconhecido, por exemplo a probabilidade de cara. Um estimador $\hat\theta$ é uma receita que transforma a amostra em um palpite para $\theta$, como "a fração de caras". Se repetíssemos os 10 lançamentos, a receita seria a mesma e o palpite provavelmente seria outro. O estimador é, portanto, uma variável aleatória, e podemos perguntar pela sua média e pela sua variância.</p>
+
+                <div class="definition-box" id="def-2-4-1" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 2.4.1 (Viés e erro quadrático médio).</strong> O viés de um estimador é $\operatorname{Viés}(\hat\theta) = \mathbb E[\hat\theta] - \theta$. Se ele é zero para todo $\theta$, o estimador é não viesado. O erro quadrático médio é $\operatorname{EQM}(\hat\theta) = \mathbb E[(\hat\theta - \theta)^2]$. As esperanças são tomadas sobre todas as amostras possíveis.</p>
+                </div>
+
+                <p>O viés é o erro sistemático, o que resta na média de muitas repetições. A variância é a oscilação de uma amostra para outra. Imagine um atirador: o viés diz se a mira está desregulada, e a variância diz se a mão treme. O erro quadrático médio reúne os dois.</p>
+
+                <div class="definition-box" id="res-2-4-2">
+                    <p><strong>Resultado 2.4.2 (Decomposição do erro).</strong> Para todo estimador com variância finita,</p>
+                    <p>$$ \operatorname{EQM}(\hat\theta) = \operatorname{Viés}(\hat\theta)^2 + \operatorname{Var}(\hat\theta). \tag{2.4.1} $$</p>
+                </div>
+
+                <p><em>De onde vem.</em> Seja $m = \mathbb E[\hat\theta]$. Somamos e subtraímos $m$ dentro do quadrado, $\hat\theta - \theta = (\hat\theta - m) + (m - \theta)$, e expandimos:</p>
+
+                <p>$$ \begin{aligned} \mathbb E[(\hat\theta - \theta)^2] &= \mathbb E[(\hat\theta - m)^2] + 2(m - \theta)\,\mathbb E[\hat\theta - m]\\ &\quad + (m - \theta)^2. \end{aligned} $$</p>
+
+                <p>O fator $m - \theta$ saiu da esperança porque não é aleatório. A primeira parcela é a variância, e a última é o quadrado do viés. A do meio é zero, pois $\mathbb E[\hat\theta - m] = m - m = 0$. $\blacksquare$</p>
+
+                <p>A consequência importante é que um estimador com algum viés pode ser melhor do que um não viesado, se a variância cair o bastante. Essa troca reaparece como o dilema viés-variância no tópico <a href="../[2] - Noções de Aprendizado Estatístico/[02] - Acurácia e o Dilema Viés-Variância.html">3.2</a> e ajuda a justificar a regularização do capítulo 8.</p>
+
+                <p id="ex-2-4-3"><strong>Exemplo 2.4.3 (Média amostral).</strong> Para estimar a média $\mu$ de uma distribuição com variância $\sigma^2$, usamos $\bar x = \frac1n\sum_i x_i$, com observações independentes. A Equação (2.3.5) do tópico anterior mostra que $\mathbb E[\bar x] = \mu$ e $\operatorname{Var}(\bar x) = \sigma^2/n$. O viés é zero, e o erro quadrático médio é $\sigma^2/n$. O erro típico é a raiz desse valor, $\sigma/\sqrt n$, e para reduzi-lo à metade precisamos de quatro vezes mais dados.</p>
+
+                <h2 id="maxima-verossimilhanca">Máxima verossimilhança</h2>
+
+                <p>A média amostral é um palpite natural para a média. Para um parâmetro qualquer, de onde tiramos um estimador? Uma ideia muito usada é escolher o valor de $\theta$ que dá a maior probabilidade aos dados observados (ou a maior densidade, se eles são contínuos).</p>
+
+                <p>Para a moeda, a probabilidade de uma sequência específica com 7 caras e 3 coroas é $p^7(1 - p)^3$. Com $p = 0{,}5$, ela vale cerca de $0{,}00098$. Com $p = 0{,}7$, vale $0{,}00222$, mais do que o dobro. Os dados favorecem $0{,}7$.</p>
+
+                <div class="definition-box" id="def-2-4-4" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 2.4.4 (Verossimilhança).</strong> Dadas observações independentes $x_1, \dots, x_n$ e um modelo $p_\theta(x)$ (probabilidade ou densidade), a verossimilhança e a log-verossimilhança são as funções de $\theta$</p>
+                    <p>$$ \mathcal L(\theta) = \prod_{i=1}^{n}p_\theta(x_i), \qquad \ell(\theta) = \ln\mathcal L(\theta) = \sum_{i=1}^{n}\ln p_\theta(x_i). $$</p>
+                    <p>O estimador de máxima verossimilhança (<em>maximum likelihood estimator</em>, MLE) é o valor $\hat\theta$ que maximiza $\mathcal L(\theta)$.</p>
+                </div>
+
+                <p>Neste capítulo, $\mathcal L$ é sempre a verossimilhança. Os dados estão fixos, e a variável é $\theta$. Por isso $\mathcal L(\theta)$ não é uma distribuição de probabilidade para $\theta$, e sua área não precisa ser 1. O logaritmo é crescente e não muda a posição do máximo. Ele transforma o produto em soma, o que simplifica as derivadas e evita que o computador multiplique milhares de números menores do que 1 até chegar a zero.</p>
+
+                <div class="definition-box" id="res-2-4-5">
+                    <p><strong>Resultado 2.4.5 (MLE da Bernoulli).</strong> Se $k$ das $n$ observações valem 1 e as demais valem 0, o estimador de máxima verossimilhança é a fração observada, $\hat p = k/n$.</p>
+                </div>
+
+                <p><em>De onde vem.</em> A log-verossimilhança é $\ell(p) = k\ln p + (n - k)\ln(1 - p)$. Para $0 \lt k \lt n$, derivamos e igualamos a zero:</p>
+
+                <p>$$ \ell'(p) = \frac kp - \frac{n - k}{1 - p} = 0 \quad\Longrightarrow\quad k(1 - p) = (n - k)p \quad\Longrightarrow\quad p = \frac kn. $$</p>
+
+                <p>A segunda derivada, $-k/p^2 - (n - k)/(1 - p)^2$, é negativa em todo o intervalo, de modo que o ponto é o único máximo. Se $k = 0$, $\ell(p) = n\ln(1 - p)$ é decrescente, e o máximo está em $p = 0$. Se $k = n$, está em $p = 1$. A fórmula $k/n$ vale também nesses casos. $\blacksquare$</p>
+
+                <p>A Figura 2.4.1 mostra $\ell(p) - \ell(\hat p)$ para 7 caras em 10 e para 70 em 100. O máximo ocorre no mesmo ponto, mas a segunda curva é muito mais fechada: valores como $p = 0{,}5$, compatíveis com os 10 lançamentos, tornam-se implausíveis com 100. A largura da curva mede a incerteza.</p>
+
+                <figure class="lecture-figure" id="fig-2-4-1">
+                    <svg viewBox="0 0 640 292" role="img" aria-label="Figura 2.4.1">
+<line x1="70" y1="240" x2="610" y2="240" class="fig-axis"/>
+<line x1="70" y1="240" x2="70" y2="20" class="fig-axis"/>
+<line x1="70" y1="240" x2="70" y2="245" class="fig-axis"/>
+<text x="70" y="260" text-anchor="middle" class="fig-label fig-small">0,0</text>
+<line x1="176" y1="240" x2="176" y2="245" class="fig-axis"/>
+<text x="176" y="260" text-anchor="middle" class="fig-label fig-small">0,2</text>
+<line x1="282" y1="240" x2="282" y2="245" class="fig-axis"/>
+<text x="282" y="260" text-anchor="middle" class="fig-label fig-small">0,4</text>
+<line x1="388" y1="240" x2="388" y2="245" class="fig-axis"/>
+<text x="388" y="260" text-anchor="middle" class="fig-label fig-small">0,6</text>
+<line x1="494" y1="240" x2="494" y2="245" class="fig-axis"/>
+<text x="494" y="260" text-anchor="middle" class="fig-label fig-small">0,8</text>
+<line x1="600" y1="240" x2="600" y2="245" class="fig-axis"/>
+<text x="600" y="260" text-anchor="middle" class="fig-label fig-small">1,0</text>
+<line x1="65" y1="30" x2="70" y2="30" class="fig-axis"/>
+<text x="60" y="34" text-anchor="end" class="fig-label fig-small">0</text>
+<line x1="65" y1="100" x2="70" y2="100" class="fig-axis"/>
+<text x="60" y="104" text-anchor="end" class="fig-label fig-small">−2</text>
+<line x1="65" y1="170" x2="70" y2="170" class="fig-axis"/>
+<text x="60" y="174" text-anchor="end" class="fig-label fig-small">−4</text>
+<line x1="65" y1="240" x2="70" y2="240" class="fig-axis"/>
+<text x="60" y="244" text-anchor="end" class="fig-label fig-small">−6</text>
+<path d="M173.2,239.8 L174.6,236.8 L176,233.9 L177.4,231 L178.9,228.1 L180.3,225.3 L181.7,222.6 L183.1,219.8 L184.5,217.2 L185.9,214.5 L187.3,211.9 L188.7,209.3 L190.2,206.8 L191.6,204.3 L193,201.8 L194.4,199.4 L195.8,197 L197.2,194.6 L198.6,192.3 L200,190 L201.4,187.7 L202.9,185.5 L204.3,183.3 L205.7,181.1 L207.1,178.9 L208.5,176.8 L209.9,174.7 L211.3,172.6 L212.7,170.6 L214.1,168.5 L215.6,166.5 L217,164.5 L218.4,162.6 L219.8,160.7 L221.2,158.8 L222.6,156.9 L224,155 L225.4,153.2 L226.8,151.4 L228.3,149.6 L229.7,147.8 L231.1,146 L232.5,144.3 L233.9,142.6 L235.3,140.9 L236.7,139.2 L238.1,137.5 L239.6,135.9 L241,134.3 L242.4,132.7 L243.8,131.1 L245.2,129.5 L246.6,128 L248,126.5 L249.4,125 L250.8,123.5 L252.3,122 L253.7,120.5 L255.1,119.1 L256.5,117.6 L257.9,116.2 L259.3,114.8 L260.7,113.4 L262.1,112.1 L263.5,110.7 L265,109.4 L266.4,108.1 L267.8,106.7 L269.2,105.4 L270.6,104.2 L272,102.9 L273.4,101.6 L274.8,100.4 L276.2,99.2 L277.7,98 L279.1,96.8 L280.5,95.6 L281.9,94.4 L283.3,93.3 L284.7,92.1 L286.1,91 L287.5,89.9 L289,88.7 L290.4,87.6 L291.8,86.6 L293.2,85.5 L294.6,84.4 L296,83.4 L297.4,82.3 L298.8,81.3 L300.2,80.3 L301.7,79.3 L303.1,78.3 L304.5,77.3 L305.9,76.4 L307.3,75.4 L308.7,74.5 L310.1,73.5 L311.5,72.6 L312.9,71.7 L314.4,70.8 L315.8,69.9 L317.2,69 L318.6,68.2 L320,67.3 L321.4,66.4 L322.8,65.6 L324.2,64.8 L325.6,64 L327.1,63.2 L328.5,62.4 L329.9,61.6 L331.3,60.8 L332.7,60 L334.1,59.3 L335.5,58.5 L336.9,57.8 L338.4,57.1 L339.8,56.3 L341.2,55.6 L342.6,54.9 L344,54.2 L345.4,53.6 L346.8,52.9 L348.2,52.2 L349.6,51.6 L351.1,51 L352.5,50.3 L353.9,49.7 L355.3,49.1 L356.7,48.5 L358.1,47.9 L359.5,47.3 L360.9,46.7 L362.3,46.2 L363.8,45.6 L365.2,45.1 L366.6,44.5 L368,44 L369.4,43.5 L370.8,43 L372.2,42.5 L373.6,42 L375,41.5 L376.5,41.1 L377.9,40.6 L379.3,40.1 L380.7,39.7 L382.1,39.3 L383.5,38.8 L384.9,38.4 L386.3,38 L387.8,37.6 L389.2,37.2 L390.6,36.9 L392,36.5 L393.4,36.1 L394.8,35.8 L396.2,35.5 L397.6,35.1 L399,34.8 L400.5,34.5 L401.9,34.2 L403.3,33.9 L404.7,33.6 L406.1,33.4 L407.5,33.1 L408.9,32.9 L410.3,32.6 L411.7,32.4 L413.2,32.2 L414.6,32 L416,31.8 L417.4,31.6 L418.8,31.4 L420.2,31.2 L421.6,31.1 L423,30.9 L424.5,30.8 L425.9,30.7 L427.3,30.5 L428.7,30.4 L430.1,30.3 L431.5,30.3 L432.9,30.2 L434.3,30.1 L435.7,30.1 L437.2,30 L438.6,30 L440,30 L441.4,30 L442.8,30 L444.2,30 L445.6,30.1 L447,30.1 L448.4,30.2 L449.9,30.2 L451.3,30.3 L452.7,30.4 L454.1,30.5 L455.5,30.6 L456.9,30.8 L458.3,30.9 L459.7,31.1 L461.1,31.3 L462.6,31.5 L464,31.7 L465.4,31.9 L466.8,32.1 L468.2,32.4 L469.6,32.6 L471,32.9 L472.4,33.2 L473.9,33.5 L475.3,33.8 L476.7,34.2 L478.1,34.5 L479.5,34.9 L480.9,35.3 L482.3,35.7 L483.7,36.2 L485.1,36.6 L486.6,37.1 L488,37.6 L489.4,38.1 L490.8,38.6 L492.2,39.1 L493.6,39.7 L495,40.3 L496.4,40.9 L497.8,41.5 L499.3,42.2 L500.7,42.9 L502.1,43.6 L503.5,44.3 L504.9,45 L506.3,45.8 L507.7,46.6 L509.1,47.4 L510.5,48.3 L512,49.2 L513.4,50.1 L514.8,51 L516.2,52 L517.6,53 L519,54.1 L520.4,55.2 L521.8,56.3 L523.3,57.4 L524.7,58.6 L526.1,59.8 L527.5,61.1 L528.9,62.4 L530.3,63.8 L531.7,65.2 L533.1,66.6 L534.5,68.1 L536,69.6 L537.4,71.2 L538.8,72.9 L540.2,74.6 L541.6,76.4 L543,78.2 L544.4,80.1 L545.8,82.1 L547.2,84.1 L548.7,86.3 L550.1,88.5 L551.5,90.8 L552.9,93.1 L554.3,95.6 L555.7,98.2 L557.1,100.9 L558.5,103.7 L559.9,106.6 L561.4,109.7 L562.8,112.9 L564.2,116.3 L565.6,119.8 L567,123.5 L568.4,127.4 L569.8,131.5 L571.2,135.8 L572.7,140.4 L574.1,145.3 L575.5,150.5 L576.9,156 L578.3,162 L579.7,168.3 L581.1,175.2 L582.5,182.7 L583.9,190.9 L585.4,199.9 L586.8,209.9 L588.2,221 L589.6,233.7" class="fig-curve fig-dashed"/>
+<path d="M351.1,239.5 L352.5,233.2 L353.9,227 L355.3,220.9 L356.7,214.9 L358.1,208.9 L359.5,203.1 L360.9,197.4 L362.3,191.7 L363.8,186.2 L365.2,180.7 L366.6,175.4 L368,170.1 L369.4,164.9 L370.8,159.9 L372.2,154.9 L373.6,150 L375,145.2 L376.5,140.5 L377.9,135.9 L379.3,131.4 L380.7,127 L382.1,122.6 L383.5,118.4 L384.9,114.3 L386.3,110.2 L387.8,106.3 L389.2,102.4 L390.6,98.7 L392,95 L393.4,91.4 L394.8,88 L396.2,84.6 L397.6,81.3 L399,78.1 L400.5,75 L401.9,72.1 L403.3,69.2 L404.7,66.4 L406.1,63.7 L407.5,61.1 L408.9,58.6 L410.3,56.2 L411.7,53.9 L413.2,51.7 L414.6,49.6 L416,47.6 L417.4,45.7 L418.8,43.9 L420.2,42.3 L421.6,40.7 L423,39.2 L424.5,37.8 L425.9,36.6 L427.3,35.4 L428.7,34.4 L430.1,33.4 L431.5,32.6 L432.9,31.9 L434.3,31.3 L435.7,30.8 L437.2,30.4 L438.6,30.2 L440,30 L441.4,30 L442.8,30.1 L444.2,30.3 L445.6,30.6 L447,31.1 L448.4,31.7 L449.9,32.4 L451.3,33.2 L452.7,34.2 L454.1,35.3 L455.5,36.5 L456.9,37.8 L458.3,39.3 L459.7,40.9 L461.1,42.7 L462.6,44.6 L464,46.7 L465.4,48.8 L466.8,51.2 L468.2,53.7 L469.6,56.3 L471,59.1 L472.4,62 L473.9,65.1 L475.3,68.4 L476.7,71.8 L478.1,75.4 L479.5,79.2 L480.9,83.1 L482.3,87.3 L483.7,91.6 L485.1,96 L486.6,100.7 L488,105.6 L489.4,110.6 L490.8,115.9 L492.2,121.3 L493.6,127 L495,132.9 L496.4,139 L497.8,145.3 L499.3,151.8 L500.7,158.6 L502.1,165.6 L503.5,172.8 L504.9,180.4 L506.3,188.1 L507.7,196.1 L509.1,204.4 L510.5,213 L512,221.9 L513.4,231" class="fig-curve"/>
+<line x1="441" y1="30" x2="441" y2="240" class="fig-guide"/>
+<text x="441" y="20" text-anchor="middle" class="fig-label">p̂ = 0,7</text>
+<text x="244.9" y="107" text-anchor="end" class="fig-label">n = 10</text>
+<text x="341.6" y="205" text-anchor="end" class="fig-label">n = 100</text>
+<text x="340" y="282" text-anchor="middle" class="fig-label">probabilidade de cara p</text>
+<text x="78" y="20" class="fig-label">ℓ(p) − ℓ(p̂)</text>
+</svg>
+                    <figcaption><strong>Figura 2.4.1.</strong> Log-verossimilhança da moeda, medida a partir do máximo, para a mesma fração de caras com $n = 10$ (tracejada) e $n = 100$ (cheia). Com mais dados, a curva cai mais depressa quando nos afastamos de $\hat p = 0{,}7$.</figcaption>
+                </figure>
+
+                <div class="definition-box" id="res-2-4-6">
+                    <p><strong>Resultado 2.4.6 (MLE da normal).</strong> Para observações independentes de $\mathcal N(\mu, \sigma^2)$, não todas iguais, os estimadores de máxima verossimilhança são</p>
+                    <p>$$ \hat\mu = \bar x, \qquad \hat\sigma^2 = \frac1n\sum_{i=1}^{n}(x_i - \bar x)^2. \tag{2.4.2} $$</p>
+                </div>
+
+                <p><em>De onde vem.</em> Tomando o logaritmo da densidade normal e somando,</p>
+
+                <p>$$ \ell(\mu, \sigma^2) = -\frac n2\ln(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^{n}(x_i - \mu)^2. $$</p>
+
+                <p>Para qualquer $\sigma^2$ fixo, maximizar em $\mu$ é minimizar a soma dos quadrados. A sua derivada, $-2\sum_i(x_i - \mu)$, se anula em $\mu = \bar x$, e esse é o mínimo, porque a soma é uma parábola em $\mu$ com concavidade para cima. Substituímos $\mu = \bar x$, chamamos a soma de $S = \sum_i(x_i - \bar x)^2$ e derivamos em relação a $v = \sigma^2$:</p>
+
+                <p>$$ \frac{\partial\ell}{\partial v} = -\frac{n}{2v} + \frac{S}{2v^2} = \frac{n}{2v^2}\left(\frac Sn - v\right). $$</p>
+
+                <p>A derivada é positiva para $v \lt S/n$ e negativa para $v \gt S/n$. O máximo está em $\hat\sigma^2 = S/n$. $\blacksquare$</p>
+
+                <p>A conta mostra algo que usaremos na regressão: com erros normais, independentes, de média zero e mesma variância, maximizar a verossimilhança equivale a minimizar a soma dos quadrados. É uma das justificativas para o critério dos mínimos quadrados.</p>
+
+                <p>O estimador $\hat\sigma^2$ é viesado. Ele mede desvios em relação a $\bar x$, o ponto que torna a soma dos quadrados a menor possível. Em relação à média verdadeira $\mu$, a soma seria maior ou igual. O resultado é, em média, pequeno demais: $\mathbb E[\hat\sigma^2] = \frac{n - 1}{n}\sigma^2$, como mostra o Exercício 2.4.2. Dividir por $n - 1$ em vez de $n$ corrige o viés e dá a variância amostral $s^2$.</p>
+
+                <h2 id="intervalos">Erro padrão e intervalos de confiança</h2>
+
+                <p>Para dizer quanto uma estimativa pode variar de uma amostra para outra, usamos o desvio padrão do estimador.</p>
+
+                <div class="definition-box" id="def-2-4-7" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 2.4.7 (Erro padrão e intervalo de confiança).</strong> O erro padrão $\mathrm{SE}(\hat\theta)$ é o desvio padrão do estimador, em geral estimado com os próprios dados. Um intervalo de confiança de 95% é um intervalo calculado a partir da amostra por um procedimento que, em amostras repetidas, contém o valor verdadeiro $\theta$ em 95% das vezes.</p>
+                </div>
+
+                <p>O erro padrão não é o desvio padrão dos dados. Nas alturas de uma população, o desvio padrão $\sigma$ descreve quanto as pessoas diferem entre si e não diminui quando medimos mais gente. O erro padrão da média, $\sigma/\sqrt n$, descreve quanto a média amostral varia de uma amostra para outra e diminui quando medimos mais pessoas.</p>
+
+                <div class="definition-box" id="res-2-4-8">
+                    <p><strong>Resultado 2.4.8 (Normalidade do MLE em amostras grandes).</strong> Em modelos regulares com um único parâmetro $\theta$, no interior do conjunto de valores possíveis, e com $n$ grande, o MLE tem distribuição aproximadamente normal, centrada em $\theta$, com variância próxima de $-1/\ell''(\hat\theta)$. Um intervalo aproximado de 95% é</p>
+                    <p>$$ \hat\theta \pm 1{,}96\,\mathrm{SE}(\hat\theta). \tag{2.4.3} $$</p>
+                </div>
+
+                <p><em>Por que funciona.</em> A derivada $\ell'(\theta)$ é uma soma de $n$ termos independentes, e pelo teorema central do limite (<a href="[03] - Probabilidade e Variáveis Aleatórias.html#res-2-3-6">Resultado 2.3.6</a>) o seu valor no parâmetro verdadeiro é aproximadamente normal. Perto do máximo, a derivada é quase uma reta que se anula em $\hat\theta$, de modo que $\hat\theta - \theta \approx -\ell'(\theta)/\ell''(\hat\theta)$, e o estimador herda a normalidade. A segunda derivada mede quão fechada é a curva da Figura 2.4.1: curva fechada, variância pequena. Para a moeda, se $0 \lt \hat p \lt 1$, $\ell''(\hat p) = -n/[\hat p(1 - \hat p)]$, e o erro padrão estimado é $\sqrt{\hat p(1 - \hat p)/n}$. É a fórmula exata, $\sqrt{p(1 - p)/n}$, com $\hat p$ no lugar do valor desconhecido $p$. Ver Murphy, cap. 4.</p>
+
+                <p>A interpretação exige cuidado. Depois de calculado, o intervalo é um par de números, e $\theta$ está dentro dele ou não está. Os 95% descrevem o procedimento: se muitas pessoas repetissem o experimento e cada uma calculasse o seu intervalo, cerca de 95% deles conteriam o valor verdadeiro. Não sabemos se o nosso é um deles.</p>
+
+                <h2 id="testes">Testes de hipótese</h2>
+
+                <p>Às vezes a pergunta é de sim ou não: a moeda é honesta? Um teste de hipótese parte de uma <strong>hipótese nula</strong> $H_0$, que costuma representar a ausência de efeito, aqui $p = 0{,}5$. Escolhemos uma <strong>estatística de teste</strong>, um número que resume os dados, como a quantidade de caras, e perguntamos se o valor observado seria surpreendente caso $H_0$ fosse verdadeira.</p>
+
+                <div class="definition-box" id="def-2-4-9" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 2.4.9 ($p$-valor).</strong> O $p$-valor é a probabilidade, calculada supondo $H_0$ verdadeira, de obter uma estatística de teste pelo menos tão extrema quanto a observada.</p>
+                </div>
+
+                <p id="ex-2-4-10"><strong>Exemplo 2.4.10 (A moeda é honesta?).</strong> Com uma moeda honesta, a probabilidade de 7 ou mais caras em 10 lançamentos é</p>
+
+                <p>$$ \frac{\binom{10}{7} + \binom{10}{8} + \binom{10}{9} + \binom{10}{10}}{2^{10}} = \frac{120 + 45 + 10 + 1}{1024} = \frac{176}{1024} \approx 0{,}172. $$</p>
+
+                <p>Um resultado com 3 caras ou menos seria igualmente estranho para uma moeda honesta, e por simetria tem a mesma probabilidade. O $p$-valor é $2 \cdot 0{,}172 \approx 0{,}34$. Em um terço das séries de 10 lançamentos, uma moeda honesta se afasta tanto assim da metade, ou mais. O resultado é compatível com $H_0$. Com 70 caras em 100 lançamentos, a mesma conta dá um $p$-valor de cerca de $0{,}00008$, uma evidência forte contra $H_0$.</p>
+
+                <p>Para tomar uma decisão, rejeitamos $H_0$ quando o $p$-valor fica abaixo de um limite fixado antes, como $0{,}05$. Há dois tipos de erro possíveis. O erro do <strong>tipo I</strong> é rejeitar uma hipótese verdadeira, e sua probabilidade é no máximo o limite escolhido. O erro do <strong>tipo II</strong> é não rejeitar uma hipótese falsa. Com 10 lançamentos e limite de $0{,}05$, só rejeitamos com 0, 1, 9 ou 10 caras. Se a moeda tiver de fato $p = 0{,}7$, isso acontece em apenas 15% das vezes: em 85% dos casos o teste deixa passar uma moeda viciada. Não rejeitar, portanto, não é o mesmo que provar que a moeda é honesta. No capítulo 4 usaremos a mesma lógica, com os testes $t$ e $F$, para perguntar se uma variável tem alguma relação com a resposta.</p>
+
+                <h2 id="na-pratica">Na prática</h2>
+
+                <p>Nem sempre há uma fórmula para o máximo da verossimilhança, e então recorremos a um otimizador numérico. Vamos testá-lo em dois casos cuja resposta conhecemos. Como a rotina <code>minimize</code> minimiza, passamos a ela $-\ell$.</p>
+
+                <div class="code-block" id="cod-2-4-1">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+from scipy.optimize import minimize
+
+# moeda: 7 caras em 10
+def menos_ell_moeda(q):
+    p = q[0]
+    return -(7 * np.log(p) + 3 * np.log(1 - p))
+
+r = minimize(menos_ell_moeda, x0=[0.5], bounds=[(0.01, 0.99)])
+print("moeda :", np.round(r.x, 4), " fórmula: 0.7")
+
+# normal: 50 pontos com média 10 e desvio 2
+x = np.random.default_rng(0).normal(10, 2, size=50)
+def menos_ell_normal(q):
+    mu, log_s = q                        # log do desvio: s fica sempre positivo
+    return x.size * log_s + ((x - mu)**2).sum() / (2 * np.exp(2 * log_s))
+
+r = minimize(menos_ell_normal, x0=[x[0], 0.0])
+print("normal:", np.round([r.x[0], np.exp(2 * r.x[1])], 4),
+      " fórmulas:", np.round([x.mean(), ((x - x.mean())**2).mean()], 4))</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>moeda : [0.7]  fórmula: 0.7
+normal: [10.258   3.3206]  fórmulas: [10.258   3.3206]</code></pre>
+                </div>
+
+                <p>O otimizador encontra os valores dos Resultados 2.4.5 e 2.4.6. No segundo caso, a estimativa da variância, $3{,}32$, ficou abaixo do valor verdadeiro, 4. Com 50 observações, o viés é de apenas $-4/50 = -0{,}08$, e o resto da diferença é acaso da amostra. Para enxergar o viés, usamos amostras menores e repetimos muitas vezes: sorteamos 10 mil amostras de tamanho $n = 10$, com $\sigma^2 = 4$, e comparamos os dois divisores.</p>
+
+                <div class="code-block" id="cod-2-4-2">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+
+rng = np.random.default_rng(0)
+n, sigma2 = 10, 4.0
+x = rng.normal(0, 2, size=(10_000, n))       # 10 mil amostras de tamanho 10
+for nome, ddof in [("1/n", 0), ("1/(n-1)", 1)]:
+    s2 = x.var(axis=1, ddof=ddof)
+    vies, var = s2.mean() - sigma2, s2.var()
+    eqm = ((s2 - sigma2)**2).mean()
+    print(f"{nome:8s} viés {vies:+.3f}   variância {var:.3f}   "
+          f"EQM {eqm:.3f}   viés² + variância {vies**2 + var:.3f}")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>1/n      viés -0.399   variância 2.894   EQM 3.053   viés² + variância 3.053
+1/(n-1)  viés +0.002   variância 3.573   EQM 3.573   viés² + variância 3.573</code></pre>
+                </div>
+
+                <p>O estimador com $1/n$ tem viés próximo de $-0{,}4$, e o valor teórico é $-\sigma^2/n = -0{,}4$. Com $1/(n - 1)$ o viés teórico é zero, e a simulação deu $+0{,}002$. Olhe agora para o erro quadrático médio: o estimador viesado tem o menor dos dois, $3{,}05$ contra $3{,}57$, porque sua variância é menor. É a troca prevista pelo Resultado 2.4.2, e a última coluna confirma a decomposição.</p>
+
+                <h2 id="quando-usar">Quando usar e onde falha</h2>
+
+                <ul>
+                    <li><strong>A máxima verossimilhança</strong> funciona muito bem com muitos dados e um modelo correto. Com poucos dados pode ser viesada, como na variância da normal, ou dar respostas extremas: três caras em três lançamentos levam a $\hat p = 1$, e o modelo ajustado considera a coroa impossível. Na regressão logística, os coeficientes podem até divergir (<a href="../[4] - Classificação/[02] - Logística Múltipla e Multinomial.html">5.2</a>).</li>
+                    <li><strong>O intervalo $\hat\theta \pm 1{,}96\,\mathrm{SE}$</strong> depende da aproximação normal. Para a moeda com $p = 0{,}7$, ele contém o valor verdadeiro em 95% das amostras quando $n = 100$, mas em apenas 84% quando $n = 10$. Quando não há fórmula para o erro padrão, o bootstrap (<a href="../[5] - Métodos de Reamostragem/[03] - Bootstrap.html">6.3</a>) é uma saída.</li>
+                    <li><strong>O $p$-valor</strong> não é a probabilidade de $H_0$ ser verdadeira. Confundir as duas coisas é a mesma troca de condicionais do teste médico. Ele também não mede o tamanho do efeito: com muitos dados, uma diferença real, mas sem importância prática, pode ter $p$-valor minúsculo. E, se testarmos vinte hipóteses nulas verdadeiras, cada uma com 5% de chance de rejeição indevida, esperamos rejeitar uma por acaso.</li>
+                </ul>
+
+                <h2 id="exercicios">Exercícios Resolvidos</h2>
+
+                <p id="exr-2-4-1"><strong>Exercício 2.4.1.</strong> Com 7 caras em 10 lançamentos, calcule $\hat p$, o erro padrão e o intervalo aproximado de 95%. Repita para 70 caras em 100 e compare com o Exemplo 2.4.10.</p>
+
+                <p><em>Solução.</em> Nos dois casos $\hat p = 0{,}7$. Para $n = 10$, o erro padrão é $\sqrt{0{,}7 \cdot 0{,}3/10} \approx 0{,}145$, e o intervalo é $0{,}7 \pm 0{,}284$, de $0{,}42$ a $0{,}98$. Ele contém $0{,}5$, e a conclusão coincide com a do teste, que não rejeita $H_0$ com o limite de $0{,}05$. Para $n = 100$, o erro padrão cai para $0{,}046$, e o intervalo vai de $0{,}61$ a $0{,}79$. O valor $0{,}5$ fica fora, e o teste também rejeita $H_0$. Dez vezes mais dados estreitaram o intervalo por um fator $\sqrt{10} \approx 3{,}2$.</p>
+
+                <p id="exr-2-4-2"><strong>Exercício 2.4.2.</strong> Mostre que o viés de $\hat\sigma^2 = \frac1n\sum_i(x_i - \bar x)^2$ é $-\sigma^2/n$ e compare com a simulação.</p>
+
+                <p><em>Solução.</em> Escrevemos $x_i - \mu = (x_i - \bar x) + (\bar x - \mu)$, elevamos ao quadrado e somamos. O termo cruzado é $2(\bar x - \mu)\sum_i(x_i - \bar x) = 0$, e resta</p>
+
+                <p>$$ \sum_{i=1}^{n}(x_i - \bar x)^2 = \sum_{i=1}^{n}(x_i - \mu)^2 - n(\bar x - \mu)^2. $$</p>
+
+                <p>Tomamos a esperança. Cada $\mathbb E[(x_i - \mu)^2]$ vale $\sigma^2$, e $\mathbb E[(\bar x - \mu)^2] = \operatorname{Var}(\bar x) = \sigma^2/n$. O lado direito dá $n\sigma^2 - \sigma^2$. Dividindo por $n$, $\mathbb E[\hat\sigma^2] = \sigma^2 - \sigma^2/n$, e o viés é $-\sigma^2/n$. Com $\sigma^2 = 4$ e $n = 10$ isso dá $-0{,}4$, e a simulação encontrou $-0{,}399$. A conta não usou a normalidade: basta que as observações sejam independentes, com a mesma média e a mesma variância finita.</p>
+
+                <h2 id="o-que-construimos">O que construímos</h2>
+
+                <p>Sabemos agora obter estimativas por máxima verossimilhança, separar o erro quadrático médio em viés ao quadrado e variância, medir a incerteza de uma estimativa (erro padrão e intervalo) e testar uma hipótese. Vimos também de onde vêm os mínimos quadrados quando os erros são normais, independentes e de mesma variância.</p>
+
+                <p>Para dados discretos, a log-verossimilhança é uma soma de logaritmos de probabilidades. Com o sinal trocado, cada um desses logaritmos mede quanta informação a observação carrega segundo o modelo. A média deles é a função de perda de muitas redes neurais. É o que veremos no próximo tópico, <a href="[05] - Teoria da Informação.html">Teoria da Informação</a>.</p>
+
+                <h2 id="leituras">Leituras</h2>
+
+                <ul>
+                    <li>Murphy, <em>Probabilistic Machine Learning: An Introduction</em>, cap. 4 (Statistics).</li>
+                    <li>James e coautores, <em>An Introduction to Statistical Learning with Applications in Python</em>, cap. 3 (Linear Regression), para o uso de erros padrão, intervalos e testes na regressão.</li>
+                </ul>
 
             </div>
         </main>
@@ -268,6 +503,15 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#estimacao-e-inferencia">Estimação e Inferência</a></li>
+                    <li><a href="#estimadores">Estimadores, viés e variância</a></li>
+                    <li><a href="#maxima-verossimilhanca">Máxima verossimilhança</a></li>
+                    <li><a href="#intervalos">Erro padrão e intervalos de confiança</a></li>
+                    <li><a href="#testes">Testes de hipótese</a></li>
+                    <li><a href="#na-pratica">Na prática</a></li>
+                    <li><a href="#quando-usar">Quando usar e onde falha</a></li>
+                    <li><a href="#exercicios">Exercícios Resolvidos</a></li>
+                    <li><a href="#o-que-construimos">O que construímos</a></li>
+                    <li><a href="#leituras">Leituras</a></li>
                 </ul>
             </div>
         </aside>

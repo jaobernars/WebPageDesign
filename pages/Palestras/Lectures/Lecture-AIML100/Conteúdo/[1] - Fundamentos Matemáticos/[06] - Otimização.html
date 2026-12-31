@@ -258,7 +258,401 @@
                 <h1 id="otimizacao">2.6 Otimização</h1>
                 <p class="lead">Convexidade, gradientes, descida de gradiente e sua versão estocástica, e otimização com restrições pelos multiplicadores de Lagrange e pelas condições de KKT.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Um caminhante está em uma encosta coberta de nevoeiro e quer chegar ao fundo do vale. Ele não enxerga nada além dos próprios pés, mas sente a inclinação do chão. Uma estratégia razoável é dar um passo na direção em que o terreno mais desce, parar, sentir de novo a inclinação e repetir. Se os passos forem curtos demais, a descida leva o dia inteiro. Se forem longos demais, ele pode passar por cima do fundo do vale e parar do outro lado, mais alto do que estava.</p>
+
+                <p>Esse é o algoritmo que treina a maior parte dos modelos de aprendizado de máquina. A altura do terreno é a perda, a posição do caminhante é o vetor de parâmetros, e a inclinação é o gradiente. No <a href="[05] - Teoria da Informação.html">tópico anterior</a> definimos uma perda para modelos de probabilidade, e no <a href="[01] - Vetores, Matrizes e Sistemas Lineares.html">tópico 2.1</a>, a soma dos erros ao quadrado. Falta o método para reduzi-las quando não há uma fórmula pronta. No fim do tópico tratamos de um caso diferente, em que há também restrições a respeitar, necessário para o capítulo 10.</p>
+
+                <p>Vamos sempre minimizar. Para maximizar uma função $f$, como a log-verossimilhança, basta minimizar $-f$.</p>
+
+                <h2 id="convexidade">Convexidade</h2>
+
+                <p>O caminhante no nevoeiro corre um risco: chegar ao fundo de uma depressão pequena, onde o chão é plano, e concluir que está no vale. O ponto é um <strong>mínimo local</strong>, que não é mais alto do que nenhum ponto da sua vizinhança, mas pode não ser o <strong>mínimo global</strong>, o mais baixo de todos. Para uma classe importante de funções esse risco não existe.</p>
+
+                <p>Um conjunto é convexo se, para quaisquer dois de seus pontos, contém também o segmento que os liga. Um disco é convexo, e uma lua crescente não é. Para funções, a ideia já apareceu na desigualdade de Jensen: o segmento que liga dois pontos do gráfico nunca passa por baixo da curva.</p>
+
+                <div class="definition-box" id="def-2-6-1" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 2.6.1 (Função convexa).</strong> Uma função $f$, definida em um conjunto convexo, é convexa se, para quaisquer $x$ e $y$ desse conjunto e todo $t$ entre 0 e 1,</p>
+                    <p>$$ f\big((1 - t)x + ty\big) \le (1 - t)f(x) + tf(y). \tag{2.6.1} $$</p>
+                </div>
+
+                <p>O ponto $(1 - t)x + ty$ percorre o segmento de $x$ até $y$ quando $t$ vai de 0 a 1. O lado direito é a altura do segmento que liga os dois pontos do gráfico, e o esquerdo é a altura da função. As funções $x^2$, $|x|$ e $-\log x$ são convexas. O seno não é.</p>
+
+                <p>Verificar a definição diretamente é trabalhoso. Para funções com derivadas segundas contínuas há um critério mais prático. A matriz das derivadas segundas, chamada <strong>hessiana</strong>, tem na posição $(j, k)$ a derivada de $f$ em relação a $x_j$ e $x_k$, e é simétrica. A função é convexa exatamente quando a hessiana é positiva semidefinida em todos os pontos (<a href="[02] - Autovalores, Matrizes Positivas Definidas e Decomposições.html#def-2-2-4">Definição 2.2.4</a>). Em uma variável, isso se reduz a $f'' \ge 0$: a curva nunca se dobra para baixo.</p>
+
+                <div class="definition-box" id="res-2-6-2">
+                    <p><strong>Resultado 2.6.2 (Mínimos de funções convexas).</strong> Se $f$ é convexa, todo mínimo local é um mínimo global.</p>
+                </div>
+
+                <p><em>De onde vem.</em> Seja $x^*$ um mínimo local e suponha que exista um ponto $y$ mais baixo, $f(y) \lt f(x^*)$. Andamos de $x^*$ em direção a $y$. Pela Equação (2.6.1), para todo $t$ com $0 \lt t \le 1$,</p>
+
+                <p>$$ f\big((1 - t)x^* + ty\big) \le (1 - t)f(x^*) + tf(y) \lt f(x^*). $$</p>
+
+                <p>Tomando $t$ pequeno, encontramos pontos tão próximos de $x^*$ quanto quisermos e mais baixos do que ele. Isso contradiz a hipótese de que $x^*$ é um mínimo local. Logo, não existe tal $y$. $\blacksquare$</p>
+
+                <p>O resultado não diz que o mínimo é único, pois uma função convexa pode ter um fundo plano. Também não garante que ele exista: $e^{-x}$ é convexa e diminui sempre, sem alcançar o zero.</p>
+
+                <h2 id="gradientes">Gradientes</h2>
+
+                <p>O <strong>gradiente</strong> de $f$ no ponto $x$, escrito $\nabla f(x)$, é o vetor das derivadas parciais, uma para cada variável. Ele descreve como a função muda em um passo pequeno $h$:</p>
+
+                <p>$$ f(x + h) \approx f(x) + \nabla f(x)^Th. \tag{2.6.2} $$</p>
+
+                <p>Se todos os passos possíveis têm o mesmo comprimento, qual deles faz $f$ subir mais? O produto interno $\nabla f(x)^Th$ é o produto dos dois comprimentos pelo cosseno do ângulo entre os vetores, e é máximo quando $h$ aponta na direção do gradiente. O gradiente é, portanto, a direção de maior subida, e $-\nabla f(x)$ é a de maior descida. Nas curvas de nível de um mapa, ele é perpendicular às curvas.</p>
+
+                <p>Em um mínimo no interior do domínio, o gradiente é zero, pois de outro modo haveria uma direção de descida. Para funções convexas vale também a recíproca: se o gradiente se anula em um ponto, esse ponto é um mínimo global. Sem convexidade, ele pode ser um máximo ou um ponto de sela, onde há direções de subida e de descida.</p>
+
+                <div class="definition-box" id="res-2-6-3">
+                    <p><strong>Resultado 2.6.3 (Gradiente do erro quadrático).</strong> A função $f(x) = \lVert Ax - b\rVert^2$ é convexa, e seu gradiente é</p>
+                    <p>$$ \nabla f(x) = 2A^T(Ax - b). \tag{2.6.3} $$</p>
+                </div>
+
+                <p><em>De onde vem.</em> Em vez de derivar componente por componente, damos um passo $h$ e comparamos com a Equação (2.6.2). Como $A(x + h) - b = (Ax - b) + Ah$,</p>
+
+                <p>$$ \begin{aligned} f(x + h) &= \lVert Ax - b\rVert^2 + 2(Ax - b)^TAh + \lVert Ah\rVert^2\\ &= f(x) + \big[2A^T(Ax - b)\big]^Th + \lVert Ah\rVert^2. \end{aligned} $$</p>
+
+                <p>O termo linear em $h$ identifica o gradiente. O último termo é quadrático em $h$ e fica desprezível para passos pequenos. Ele também dá a hessiana: $\lVert Ah\rVert^2 = \frac12h^T(2A^TA)h$, de modo que a hessiana é $2A^TA$, a mesma em todos os pontos. Pelo <a href="[02] - Autovalores, Matrizes Positivas Definidas e Decomposições.html#res-2-2-5">Resultado 2.2.5</a>, ela é positiva semidefinida, e $f$ é convexa. $\blacksquare$</p>
+
+                <p>Igualando o gradiente a zero, reencontramos $A^TA\hat x = A^Tb$, a condição da projeção no <a href="[01] - Vetores, Matrizes e Sistemas Lineares.html#res-2-1-3">Resultado 2.1.3</a>.</p>
+
+                <h2 id="descida-de-gradiente">Descida de gradiente</h2>
+
+                <p>Para os mínimos quadrados, a equação $\nabla f = 0$ é um sistema linear e tem solução em fórmula. Para a maioria das perdas, não. Fazemos então como o caminhante. O tamanho do passo é controlado por um número positivo $\rho$, a <strong>taxa de aprendizado</strong> (<em>learning rate</em>). Muitos textos usam a letra $\eta$ para ela. E atenção: esse $\rho$ não tem relação com a correlação do tópico 2.3.</p>
+
+                <div class="definition-box" id="alg-2-6-4">
+                    <p><strong>Algoritmo 2.6.4 (Descida de gradiente, <em>gradient descent</em>).</strong></p>
+                    <ol>
+                        <li>Escolha um ponto inicial $x^{(0)}$ e uma taxa de aprendizado $\rho \gt 0$.</li>
+                        <li>Para $k = 0, 1, 2, \dots$, calcule o gradiente no ponto atual e dê o passo</li>
+                    </ol>
+                    <p>$$ x^{(k+1)} = x^{(k)} - \rho\,\nabla f(x^{(k)}). \tag{2.6.4} $$</p>
+                    <ol start="3">
+                        <li>Pare quando o gradiente for pequeno, quando $f$ quase não diminuir ou ao atingir um número máximo de passos.</li>
+                    </ol>
+                </div>
+
+                <p>O passo é proporcional ao gradiente. Onde o terreno é íngreme, os passos são grandes. Perto do mínimo o gradiente encolhe, e os passos também, sem que seja preciso mudar $\rho$.</p>
+
+                <p>A escolha de $\rho$ decide o resultado. A Figura 2.6.1 mostra uma função quadrática cujas curvas de nível são elipses alongadas. Com a taxa pequena, o caminho é suave, mas avança cada vez mais devagar ao longo do vale. Com a taxa perto do limite, os passos atravessam o vale de um lado para o outro. Acima do limite, as oscilações na direção íngreme aumentam a cada passo e acabam fazendo a função crescer.</p>
+
+                <figure class="lecture-figure" id="fig-2-6-1" style="overflow-x: auto; overflow-y: hidden;">
+                    <svg viewBox="0 0 640 200" role="img" style="min-width: 560px;" aria-label="Figura 2.6.1">
+<path d="M126.4,100 L126.3,99.3 L126.1,98.7 L125.8,98.1 L125.3,97.4 L124.7,96.8 L123.9,96.2 L123.1,95.7 L122.1,95.2 L121,94.7 L119.8,94.2 L118.6,93.8 L117.2,93.5 L115.8,93.2 L114.3,92.9 L112.8,92.7 L111.2,92.6 L109.6,92.5 L108,92.5 L106.4,92.5 L104.8,92.6 L103.2,92.7 L101.7,92.9 L100.2,93.2 L98.8,93.5 L97.4,93.8 L96.2,94.2 L95,94.7 L93.9,95.2 L92.9,95.7 L92.1,96.2 L91.3,96.8 L90.7,97.4 L90.2,98.1 L89.9,98.7 L89.7,99.3 L89.6,100 L89.7,100.7 L89.9,101.3 L90.2,101.9 L90.7,102.6 L91.3,103.2 L92.1,103.8 L92.9,104.3 L93.9,104.8 L95,105.3 L96.2,105.8 L97.4,106.2 L98.8,106.5 L100.2,106.8 L101.7,107.1 L103.2,107.3 L104.8,107.4 L106.4,107.5 L108,107.5 L109.6,107.5 L111.2,107.4 L112.8,107.3 L114.3,107.1 L115.8,106.8 L117.2,106.5 L118.6,106.2 L119.8,105.8 L121,105.3 L122.1,104.8 L123.1,104.3 L123.9,103.8 L124.7,103.2 L125.3,102.6 L125.8,101.9 L126.1,101.3 L126.3,100.7 L126.4,100 Z" class="fig-axis"/>
+<path d="M150.5,100 L150.3,98.5 L149.9,97 L149.1,95.5 L147.9,94.1 L146.5,92.7 L144.8,91.3 L142.8,90 L140.6,88.8 L138.1,87.7 L135.3,86.7 L132.4,85.8 L129.3,85 L126,84.3 L122.5,83.7 L119,83.2 L115.4,82.9 L111.7,82.7 L108,82.6 L104.3,82.7 L100.6,82.9 L97,83.2 L93.5,83.7 L90,84.3 L86.7,85 L83.6,85.8 L80.7,86.7 L77.9,87.7 L75.4,88.8 L73.2,90 L71.2,91.3 L69.5,92.7 L68.1,94.1 L66.9,95.5 L66.1,97 L65.7,98.5 L65.5,100 L65.7,101.5 L66.1,103 L66.9,104.5 L68.1,105.9 L69.5,107.3 L71.2,108.7 L73.2,110 L75.4,111.2 L77.9,112.3 L80.7,113.3 L83.6,114.2 L86.7,115 L90,115.7 L93.5,116.3 L97,116.8 L100.6,117.1 L104.3,117.3 L108,117.4 L111.7,117.3 L115.4,117.1 L119,116.8 L122.5,116.3 L126,115.7 L129.3,115 L132.4,114.2 L135.3,113.3 L138.1,112.3 L140.6,111.2 L142.8,110 L144.8,108.7 L146.5,107.3 L147.9,105.9 L149.1,104.5 L149.9,103 L150.3,101.5 L150.5,100 Z" class="fig-axis"/>
+<path d="M175.2,100 L174.9,97.6 L174.2,95.2 L172.9,92.9 L171.1,90.6 L168.9,88.4 L166.2,86.3 L163,84.3 L159.5,82.4 L155.5,80.6 L151.2,79 L146.5,77.5 L141.6,76.2 L136.4,75.1 L131,74.2 L125.4,73.5 L119.7,73 L113.9,72.7 L108,72.6 L102.1,72.7 L96.3,73 L90.6,73.5 L85,74.2 L79.6,75.1 L74.4,76.2 L69.5,77.5 L64.8,79 L60.5,80.6 L56.5,82.4 L53,84.3 L49.8,86.3 L47.1,88.4 L44.9,90.6 L43.1,92.9 L41.8,95.2 L41.1,97.6 L40.8,100 L41.1,102.4 L41.8,104.8 L43.1,107.1 L44.9,109.4 L47.1,111.6 L49.8,113.7 L53,115.7 L56.5,117.6 L60.5,119.4 L64.8,121 L69.5,122.5 L74.4,123.8 L79.6,124.9 L85,125.8 L90.6,126.5 L96.3,127 L102.1,127.3 L108,127.4 L113.9,127.3 L119.7,127 L125.4,126.5 L131,125.8 L136.4,124.9 L141.6,123.8 L146.5,122.5 L151.2,121 L155.5,119.4 L159.5,117.6 L163,115.7 L166.2,113.7 L168.9,111.6 L171.1,109.4 L172.9,107.1 L174.2,104.8 L174.9,102.4 L175.2,100 Z" class="fig-axis"/>
+<path d="M200.6,100 L200.3,96.7 L199.2,93.4 L197.5,90.2 L195,87.1 L192,84 L188.2,81.1 L183.9,78.3 L179,75.7 L173.5,73.3 L167.5,71 L161.1,69 L154.3,67.3 L147.1,65.7 L139.7,64.5 L132,63.5 L124.1,62.8 L116.1,62.3 L108,62.2 L99.9,62.3 L91.9,62.8 L84,63.5 L76.3,64.5 L68.9,65.7 L61.7,67.3 L54.9,69 L48.5,71 L42.5,73.3 L37,75.7 L32.1,78.3 L27.8,81.1 L24,84 L21,87.1 L18.5,90.2 L16.8,93.4 L15.7,96.7 L15.4,100 L15.7,103.3 L16.8,106.6 L18.5,109.8 L21,112.9 L24,116 L27.8,118.9 L32.1,121.7 L37,124.3 L42.5,126.7 L48.5,129 L54.9,131 L61.7,132.7 L68.9,134.3 L76.3,135.5 L84,136.5 L91.9,137.2 L99.9,137.7 L108,137.8 L116.1,137.7 L124.1,137.2 L132,136.5 L139.7,135.5 L147.1,134.3 L154.3,132.7 L161.1,131 L167.5,129 L173.5,126.7 L179,124.3 L183.9,121.7 L188.2,118.9 L192,116 L195,112.9 L197.5,109.8 L199.2,106.6 L200.3,103.3 L200.6,100 Z" class="fig-axis"/>
+<path d="M24,49.6 L28.2,64.7 L32.2,75.3 L36,82.7 L39.6,87.9 L43,91.5 L46.3,94.1 L49.3,95.8 L52.3,97.1 L55.1,98 L57.7,98.6 L60.2,99 L62.6,99.3 L64.9,99.5 L67,99.7 L69.1,99.8 L71,99.8 L72.9,99.9 L74.6,99.9 L76.3,99.9 L77.9,100 L79.4,100 L80.8,100 L82.2,100 L83.5,100 L84.7,100 L85.9,100 L87,100 L88,100 L89,100 L90,100" class="fig-curve"/>
+<circle cx="24" cy="49.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="28.2" cy="64.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="32.2" cy="75.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="36" cy="82.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="39.6" cy="87.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="43" cy="91.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="46.3" cy="94.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="49.3" cy="95.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="52.3" cy="97.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="55.1" cy="98" r="2.2" class="fig-arrowhead"/>
+<circle cx="57.7" cy="98.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="60.2" cy="99" r="2.2" class="fig-arrowhead"/>
+<circle cx="62.6" cy="99.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="64.9" cy="99.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="67" cy="99.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="69.1" cy="99.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="71" cy="99.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="72.9" cy="99.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="74.6" cy="99.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="76.3" cy="99.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="77.9" cy="100" r="2.2" class="fig-arrowhead"/>
+<circle cx="79.4" cy="100" r="2.2" class="fig-arrowhead"/>
+<circle cx="80.8" cy="100" r="2.2" class="fig-arrowhead"/>
+<circle cx="82.2" cy="100" r="2.2" class="fig-arrowhead"/>
+<circle cx="83.5" cy="100" r="2.2" class="fig-arrowhead"/>
+<circle cx="84.7" cy="100" r="2.2" class="fig-arrowhead"/>
+<circle cx="85.9" cy="100" r="2.2" class="fig-arrowhead"/>
+<circle cx="87" cy="100" r="2.2" class="fig-arrowhead"/>
+<circle cx="88" cy="100" r="2.2" class="fig-arrowhead"/>
+<circle cx="89" cy="100" r="2.2" class="fig-arrowhead"/>
+<circle cx="90" cy="100" r="2.2" class="fig-arrowhead"/>
+<path d="M103,95 L113,105 M103,105 L113,95" class="fig-axis"/>
+<text x="108" y="188" text-anchor="middle" class="fig-label">(a) taxa pequena</text>
+<path d="M338.4,100 L338.3,99.3 L338.1,98.7 L337.8,98.1 L337.3,97.4 L336.7,96.8 L335.9,96.2 L335.1,95.7 L334.1,95.2 L333,94.7 L331.8,94.2 L330.6,93.8 L329.2,93.5 L327.8,93.2 L326.3,92.9 L324.8,92.7 L323.2,92.6 L321.6,92.5 L320,92.5 L318.4,92.5 L316.8,92.6 L315.2,92.7 L313.7,92.9 L312.2,93.2 L310.8,93.5 L309.4,93.8 L308.2,94.2 L307,94.7 L305.9,95.2 L304.9,95.7 L304.1,96.2 L303.3,96.8 L302.7,97.4 L302.2,98.1 L301.9,98.7 L301.7,99.3 L301.6,100 L301.7,100.7 L301.9,101.3 L302.2,101.9 L302.7,102.6 L303.3,103.2 L304.1,103.8 L304.9,104.3 L305.9,104.8 L307,105.3 L308.2,105.8 L309.4,106.2 L310.8,106.5 L312.2,106.8 L313.7,107.1 L315.2,107.3 L316.8,107.4 L318.4,107.5 L320,107.5 L321.6,107.5 L323.2,107.4 L324.8,107.3 L326.3,107.1 L327.8,106.8 L329.2,106.5 L330.6,106.2 L331.8,105.8 L333,105.3 L334.1,104.8 L335.1,104.3 L335.9,103.8 L336.7,103.2 L337.3,102.6 L337.8,101.9 L338.1,101.3 L338.3,100.7 L338.4,100 Z" class="fig-axis"/>
+<path d="M362.5,100 L362.3,98.5 L361.9,97 L361.1,95.5 L359.9,94.1 L358.5,92.7 L356.8,91.3 L354.8,90 L352.6,88.8 L350.1,87.7 L347.3,86.7 L344.4,85.8 L341.3,85 L338,84.3 L334.5,83.7 L331,83.2 L327.4,82.9 L323.7,82.7 L320,82.6 L316.3,82.7 L312.6,82.9 L309,83.2 L305.5,83.7 L302,84.3 L298.7,85 L295.6,85.8 L292.7,86.7 L289.9,87.7 L287.4,88.8 L285.2,90 L283.2,91.3 L281.5,92.7 L280.1,94.1 L278.9,95.5 L278.1,97 L277.7,98.5 L277.5,100 L277.7,101.5 L278.1,103 L278.9,104.5 L280.1,105.9 L281.5,107.3 L283.2,108.7 L285.2,110 L287.4,111.2 L289.9,112.3 L292.7,113.3 L295.6,114.2 L298.7,115 L302,115.7 L305.5,116.3 L309,116.8 L312.6,117.1 L316.3,117.3 L320,117.4 L323.7,117.3 L327.4,117.1 L331,116.8 L334.5,116.3 L338,115.7 L341.3,115 L344.4,114.2 L347.3,113.3 L350.1,112.3 L352.6,111.2 L354.8,110 L356.8,108.7 L358.5,107.3 L359.9,105.9 L361.1,104.5 L361.9,103 L362.3,101.5 L362.5,100 Z" class="fig-axis"/>
+<path d="M387.2,100 L386.9,97.6 L386.2,95.2 L384.9,92.9 L383.1,90.6 L380.9,88.4 L378.2,86.3 L375,84.3 L371.5,82.4 L367.5,80.6 L363.2,79 L358.5,77.5 L353.6,76.2 L348.4,75.1 L343,74.2 L337.4,73.5 L331.7,73 L325.9,72.7 L320,72.6 L314.1,72.7 L308.3,73 L302.6,73.5 L297,74.2 L291.6,75.1 L286.4,76.2 L281.5,77.5 L276.8,79 L272.5,80.6 L268.5,82.4 L265,84.3 L261.8,86.3 L259.1,88.4 L256.9,90.6 L255.1,92.9 L253.8,95.2 L253.1,97.6 L252.8,100 L253.1,102.4 L253.8,104.8 L255.1,107.1 L256.9,109.4 L259.1,111.6 L261.8,113.7 L265,115.7 L268.5,117.6 L272.5,119.4 L276.8,121 L281.5,122.5 L286.4,123.8 L291.6,124.9 L297,125.8 L302.6,126.5 L308.3,127 L314.1,127.3 L320,127.4 L325.9,127.3 L331.7,127 L337.4,126.5 L343,125.8 L348.4,124.9 L353.6,123.8 L358.5,122.5 L363.2,121 L367.5,119.4 L371.5,117.6 L375,115.7 L378.2,113.7 L380.9,111.6 L383.1,109.4 L384.9,107.1 L386.2,104.8 L386.9,102.4 L387.2,100 Z" class="fig-axis"/>
+<path d="M412.6,100 L412.3,96.7 L411.2,93.4 L409.5,90.2 L407,87.1 L404,84 L400.2,81.1 L395.9,78.3 L391,75.7 L385.5,73.3 L379.5,71 L373.1,69 L366.3,67.3 L359.1,65.7 L351.7,64.5 L344,63.5 L336.1,62.8 L328.1,62.3 L320,62.2 L311.9,62.3 L303.9,62.8 L296,63.5 L288.3,64.5 L280.9,65.7 L273.7,67.3 L266.9,69 L260.5,71 L254.5,73.3 L249,75.7 L244.1,78.3 L239.8,81.1 L236,84 L233,87.1 L230.5,90.2 L228.8,93.4 L227.7,96.7 L227.4,100 L227.7,103.3 L228.8,106.6 L230.5,109.8 L233,112.9 L236,116 L239.8,118.9 L244.1,121.7 L249,124.3 L254.5,126.7 L260.5,129 L266.9,131 L273.7,132.7 L280.9,134.3 L288.3,135.5 L296,136.5 L303.9,137.2 L311.9,137.7 L320,137.8 L328.1,137.7 L336.1,137.2 L344,136.5 L351.7,135.5 L359.1,134.3 L366.3,132.7 L373.1,131 L379.5,129 L385.5,126.7 L391,124.3 L395.9,121.7 L400.2,118.9 L404,116 L407,112.9 L409.5,109.8 L411.2,106.6 L412.3,103.3 L412.6,100 Z" class="fig-axis"/>
+<path d="M236,49.6 L262,143.3 L280,62.7 L292.4,132.1 L301,72.4 L306.9,123.7 L310.9,79.6 L313.7,117.5 L315.7,84.9 L317,113 L317.9,88.8 L318.6,109.6 L319,91.8 L319.3,107.1 L319.5,93.9 L319.7,105.2 L319.8,95.5 L319.8,103.9 L319.9,96.7 L319.9,102.9 L319.9,97.5 L320,102.1 L320,98.2" class="fig-curve"/>
+<circle cx="236" cy="49.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="262" cy="143.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="280" cy="62.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="292.4" cy="132.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="301" cy="72.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="306.9" cy="123.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="310.9" cy="79.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="313.7" cy="117.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="315.7" cy="84.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="317" cy="113" r="2.2" class="fig-arrowhead"/>
+<circle cx="317.9" cy="88.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="318.6" cy="109.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="319" cy="91.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="319.3" cy="107.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="319.5" cy="93.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="319.7" cy="105.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="319.8" cy="95.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="319.8" cy="103.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="319.9" cy="96.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="319.9" cy="102.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="319.9" cy="97.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="320" cy="102.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="320" cy="98.2" r="2.2" class="fig-arrowhead"/>
+<path d="M315,95 L325,105 M315,105 L325,95" class="fig-axis"/>
+<text x="320" y="188" text-anchor="middle" class="fig-label">(b) taxa perto do limite</text>
+<path d="M550.4,100 L550.3,99.3 L550.1,98.7 L549.8,98.1 L549.3,97.4 L548.7,96.8 L547.9,96.2 L547.1,95.7 L546.1,95.2 L545,94.7 L543.8,94.2 L542.6,93.8 L541.2,93.5 L539.8,93.2 L538.3,92.9 L536.8,92.7 L535.2,92.6 L533.6,92.5 L532,92.5 L530.4,92.5 L528.8,92.6 L527.2,92.7 L525.7,92.9 L524.2,93.2 L522.8,93.5 L521.4,93.8 L520.2,94.2 L519,94.7 L517.9,95.2 L516.9,95.7 L516.1,96.2 L515.3,96.8 L514.7,97.4 L514.2,98.1 L513.9,98.7 L513.7,99.3 L513.6,100 L513.7,100.7 L513.9,101.3 L514.2,101.9 L514.7,102.6 L515.3,103.2 L516.1,103.8 L516.9,104.3 L517.9,104.8 L519,105.3 L520.2,105.8 L521.4,106.2 L522.8,106.5 L524.2,106.8 L525.7,107.1 L527.2,107.3 L528.8,107.4 L530.4,107.5 L532,107.5 L533.6,107.5 L535.2,107.4 L536.8,107.3 L538.3,107.1 L539.8,106.8 L541.2,106.5 L542.6,106.2 L543.8,105.8 L545,105.3 L546.1,104.8 L547.1,104.3 L547.9,103.8 L548.7,103.2 L549.3,102.6 L549.8,101.9 L550.1,101.3 L550.3,100.7 L550.4,100 Z" class="fig-axis"/>
+<path d="M574.5,100 L574.3,98.5 L573.9,97 L573.1,95.5 L571.9,94.1 L570.5,92.7 L568.8,91.3 L566.8,90 L564.6,88.8 L562.1,87.7 L559.3,86.7 L556.4,85.8 L553.3,85 L550,84.3 L546.5,83.7 L543,83.2 L539.4,82.9 L535.7,82.7 L532,82.6 L528.3,82.7 L524.6,82.9 L521,83.2 L517.5,83.7 L514,84.3 L510.7,85 L507.6,85.8 L504.7,86.7 L501.9,87.7 L499.4,88.8 L497.2,90 L495.2,91.3 L493.5,92.7 L492.1,94.1 L490.9,95.5 L490.1,97 L489.7,98.5 L489.5,100 L489.7,101.5 L490.1,103 L490.9,104.5 L492.1,105.9 L493.5,107.3 L495.2,108.7 L497.2,110 L499.4,111.2 L501.9,112.3 L504.7,113.3 L507.6,114.2 L510.7,115 L514,115.7 L517.5,116.3 L521,116.8 L524.6,117.1 L528.3,117.3 L532,117.4 L535.7,117.3 L539.4,117.1 L543,116.8 L546.5,116.3 L550,115.7 L553.3,115 L556.4,114.2 L559.3,113.3 L562.1,112.3 L564.6,111.2 L566.8,110 L568.8,108.7 L570.5,107.3 L571.9,105.9 L573.1,104.5 L573.9,103 L574.3,101.5 L574.5,100 Z" class="fig-axis"/>
+<path d="M599.2,100 L598.9,97.6 L598.2,95.2 L596.9,92.9 L595.1,90.6 L592.9,88.4 L590.2,86.3 L587,84.3 L583.5,82.4 L579.5,80.6 L575.2,79 L570.5,77.5 L565.6,76.2 L560.4,75.1 L555,74.2 L549.4,73.5 L543.7,73 L537.9,72.7 L532,72.6 L526.1,72.7 L520.3,73 L514.6,73.5 L509,74.2 L503.6,75.1 L498.4,76.2 L493.5,77.5 L488.8,79 L484.5,80.6 L480.5,82.4 L477,84.3 L473.8,86.3 L471.1,88.4 L468.9,90.6 L467.1,92.9 L465.8,95.2 L465.1,97.6 L464.8,100 L465.1,102.4 L465.8,104.8 L467.1,107.1 L468.9,109.4 L471.1,111.6 L473.8,113.7 L477,115.7 L480.5,117.6 L484.5,119.4 L488.8,121 L493.5,122.5 L498.4,123.8 L503.6,124.9 L509,125.8 L514.6,126.5 L520.3,127 L526.1,127.3 L532,127.4 L537.9,127.3 L543.7,127 L549.4,126.5 L555,125.8 L560.4,124.9 L565.6,123.8 L570.5,122.5 L575.2,121 L579.5,119.4 L583.5,117.6 L587,115.7 L590.2,113.7 L592.9,111.6 L595.1,109.4 L596.9,107.1 L598.2,104.8 L598.9,102.4 L599.2,100 Z" class="fig-axis"/>
+<path d="M624.6,100 L624.3,96.7 L623.2,93.4 L621.5,90.2 L619,87.1 L616,84 L612.2,81.1 L607.9,78.3 L603,75.7 L597.5,73.3 L591.5,71 L585.1,69 L578.3,67.3 L571.1,65.7 L563.7,64.5 L556,63.5 L548.1,62.8 L540.1,62.3 L532,62.2 L523.9,62.3 L515.9,62.8 L508,63.5 L500.3,64.5 L492.9,65.7 L485.7,67.3 L478.9,69 L472.5,71 L466.5,73.3 L461,75.7 L456.1,78.3 L451.8,81.1 L448,84 L445,87.1 L442.5,90.2 L440.8,93.4 L439.7,96.7 L439.4,100 L439.7,103.3 L440.8,106.6 L442.5,109.8 L445,112.9 L448,116 L451.8,118.9 L456.1,121.7 L461,124.3 L466.5,126.7 L472.5,129 L478.9,131 L485.7,132.7 L492.9,134.3 L500.3,135.5 L508,136.5 L515.9,137.2 L523.9,137.7 L532,137.8 L540.1,137.7 L548.1,137.2 L556,136.5 L563.7,135.5 L571.1,134.3 L578.3,132.7 L585.1,131 L591.5,129 L597.5,126.7 L603,124.3 L607.9,121.7 L612.2,118.9 L616,116 L619,112.9 L621.5,109.8 L623.2,106.6 L624.3,103.3 L624.6,100 Z" class="fig-axis"/>
+<path d="M448,49.6 L464.1,86.9 L473.1,100.4 L478.4,119.4 L473.5,116.7 L496,102.1 L504.9,104.6 L525.4,110.2 L518.1,93 L527.2,92 L527.4,102.6 L512.5,99.2 L509,101 L498.5,105.9 L492.2,93.5 L498.4,92 L491,102.7 L498.3,97.3 L498.7,94 L509.7,101.9 L493.7,98.7 L502.5,90.8 L516.2,101.4 L511.6,100.5 L511.6,101 L513,88.7 L518.7,97.7 L526.2,95.8 L533.1,96.3 L526.5,95.9 L528.4,105 L523.9,114.2 L540.7,110.5 L543.3,103.9 L535.6,109.3 L527.3,103.8 L515.7,98.9 L518.7,105.7 L524.5,117.9 L517.7,121.5 L519.6,103.1 L519.8,106.4 L525.7,104.7 L526.6,113.5 L532.3,111.7 L537.1,96" class="fig-curve"/>
+<circle cx="448" cy="49.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="464.1" cy="86.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="473.1" cy="100.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="478.4" cy="119.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="473.5" cy="116.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="496" cy="102.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="504.9" cy="104.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="525.4" cy="110.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="518.1" cy="93" r="2.2" class="fig-arrowhead"/>
+<circle cx="527.2" cy="92" r="2.2" class="fig-arrowhead"/>
+<circle cx="527.4" cy="102.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="512.5" cy="99.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="509" cy="101" r="2.2" class="fig-arrowhead"/>
+<circle cx="498.5" cy="105.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="492.2" cy="93.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="498.4" cy="92" r="2.2" class="fig-arrowhead"/>
+<circle cx="491" cy="102.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="498.3" cy="97.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="498.7" cy="94" r="2.2" class="fig-arrowhead"/>
+<circle cx="509.7" cy="101.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="493.7" cy="98.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="502.5" cy="90.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="516.2" cy="101.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="511.6" cy="100.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="511.6" cy="101" r="2.2" class="fig-arrowhead"/>
+<circle cx="513" cy="88.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="518.7" cy="97.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="526.2" cy="95.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="533.1" cy="96.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="526.5" cy="95.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="528.4" cy="105" r="2.2" class="fig-arrowhead"/>
+<circle cx="523.9" cy="114.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="540.7" cy="110.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="543.3" cy="103.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="535.6" cy="109.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="527.3" cy="103.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="515.7" cy="98.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="518.7" cy="105.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="524.5" cy="117.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="517.7" cy="121.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="519.6" cy="103.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="519.8" cy="106.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="525.7" cy="104.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="526.6" cy="113.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="532.3" cy="111.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="537.1" cy="96" r="2.2" class="fig-arrowhead"/>
+<path d="M527,95 L537,105 M527,105 L537,95" class="fig-axis"/>
+<text x="532" y="188" text-anchor="middle" class="fig-label">(c) estocástica</text>
+</svg>
+                    <figcaption><strong>Figura 2.6.1.</strong> Trajetórias na função $f(x, y) = \frac12(x^2 + 6y^2)$, cujo limite para a taxa é $1/3$. (a) Com $\rho = 0{,}05$, 30 passos ainda não chegam ao mínimo, marcado com a cruz. (b) Com $\rho = 0{,}31$, o caminho oscila na direção íngreme. (c) Com gradientes ruidosos, como na versão estocástica, o caminho é irregular e fica rondando o mínimo.</figcaption>
+                </figure>
+
+                <div class="definition-box" id="res-2-6-5">
+                    <p><strong>Resultado 2.6.5 (Convergência da descida de gradiente).</strong> Seja $f$ convexa, com derivadas segundas contínuas e um mínimo, e suponha que nenhum autovalor da hessiana passe de $L \gt 0$, em ponto algum. Se</p>
+                    <p>$$ 0 \lt \rho \lt \frac2L, \tag{2.6.5} $$</p>
+                    <p>a descida de gradiente converge para um mínimo global a partir de qualquer ponto inicial.</p>
+                </div>
+
+                <p><em>Por que funciona.</em> Considere uma função quadrática com mínimo na origem, $f(x) = \frac12x^THx$, com $H$ simétrica e positiva definida. O gradiente é $Hx$. Na direção de um autovetor de $H$ com autovalor $\lambda$, o passo multiplica a coordenada por $1 - \rho\lambda$. A distância ao mínimo diminui nessa direção se $|1 - \rho\lambda| \lt 1$, isto é, se $\rho \lt 2/\lambda$. A condição tem de valer para todos os autovalores, e o maior deles é o mais exigente. Perto do seu mínimo, uma função com hessiana positiva definida se parece com uma quadrática, o que explica por que $L$ também controla o caso geral. Ver Murphy, cap. 8.</p>
+
+                <p>O mesmo argumento explica a lentidão. A taxa é limitada pelo maior autovalor, mas quem demora mais a convergir, com taxas pequenas, é a direção do menor. Se um é mil vezes maior do que o outro, um passo seguro para a direção íngreme quase não avança na direção plana. A razão entre os dois é o número de condição do <a href="[02] - Autovalores, Matrizes Positivas Definidas e Decomposições.html">tópico 2.2</a>, agora aplicado à hessiana.</p>
+
+                <h2 id="sgd">Descida de gradiente estocástica</h2>
+
+                <p>A perda de um modelo costuma ser uma média sobre os $n$ exemplos, $f(\theta) = \frac1n\sum_i f_i(\theta)$, em que $f_i$ é a perda no exemplo $i$. O gradiente também é uma média, e calculá-lo exige passar por todos os exemplos. Com milhões deles, um único passo sai caro.</p>
+
+                <p>A saída vem da estatística: para estimar uma média, basta uma amostra. Sorteamos um pequeno conjunto de exemplos $\mathcal B$, o <strong>minilote</strong> (<em>mini-batch</em>), e usamos</p>
+
+                <p>$$ g = \frac{1}{|\mathcal B|}\sum_{i \in \mathcal B}\nabla f_i(\theta), \qquad \theta \leftarrow \theta - \rho\,g. \tag{2.6.6} $$</p>
+
+                <p>Se todos os exemplos têm a mesma chance de entrar no minilote, a esperança de cada parcela é a média $\frac1n\sum_i\nabla f_i(\theta)$. Logo $\mathbb E[g] = \nabla f(\theta)$: o gradiente do minilote é um estimador não viesado do gradiente completo, no sentido da <a href="[04] - Estimação e Inferência.html#def-2-4-1">Definição 2.4.1</a>. Ele aponta na direção certa em média, com um ruído cujo desvio padrão cai aproximadamente com $1/\sqrt{|\mathcal B|}$. Quadruplicar o minilote quadruplica o custo do passo e só reduz o ruído à metade. Por isso costuma compensar dar muitos passos baratos e imprecisos. O método se chama descida de gradiente estocástica (<em>stochastic gradient descent</em>, SGD).</p>
+
+                <p>Na prática, embaralhamos os exemplos, dividimos a lista em minilotes e usamos um de cada vez. Uma passagem completa pelos dados é uma <strong>época</strong>. Como os exemplos já usados não voltam na mesma época, a igualdade $\mathbb E[g] = \nabla f(\theta)$ deixa de ser exata a cada passo, mas o método continua funcionando bem.</p>
+
+                <p>O ruído tem um preço. No mínimo o gradiente completo é zero, mas o de um minilote em geral não é, e com $\rho$ fixa a trajetória fica rondando o mínimo sem parar nele, como na Figura 2.6.1(c). A solução usual é diminuir a taxa ao longo do treino.</p>
+
+                <h2 id="restricoes">Otimização com restrições</h2>
+
+                <p>Até agora o parâmetro podia assumir qualquer valor. Em alguns problemas ele precisa obedecer a condições, e o mínimo sem restrição pode estar fora do conjunto permitido.</p>
+
+                <h3 id="lagrange">Multiplicadores de Lagrange</h3>
+
+                <p>Queremos minimizar $f(x)$ entre os pontos que satisfazem $g(x) = 0$. Imagine que a restrição é uma trilha desenhada no mapa. Enquanto o terreno sobe ou desce ao longo da trilha, ainda dá para melhorar. No ponto de mínimo, andar pela trilha não muda a altura em primeira ordem: ali o gradiente de $f$ é perpendicular à trilha. O gradiente de $g$ também é, porque a trilha é uma curva de nível de $g$. Se $\nabla g \ne 0$ nesse ponto, os dois são paralelos, isto é, existe um número $\lambda$, o <strong>multiplicador de Lagrange</strong>, tal que</p>
+
+                <p>$$ \nabla f(x) + \lambda\,\nabla g(x) = 0, \qquad g(x) = 0. \tag{2.6.7} $$</p>
+
+                <p>A primeira equação diz que o gradiente da função $f(x) + \lambda g(x)$, chamada lagrangiana, é zero. As equações dão os candidatos, e é preciso verificar qual deles é o mínimo.</p>
+
+                <p id="ex-2-6-6"><strong>Exemplo 2.6.6 (O maior retângulo).</strong> Com 20 metros de cerca, qual é o retângulo de maior área? Sejam $x$ e $y$ os lados. Maximizar $xy$ é minimizar $f(x, y) = -xy$, com $g(x, y) = 2x + 2y - 20 = 0$. A Equação (2.6.7) dá</p>
+
+                <p>$$ -y + 2\lambda = 0, \qquad -x + 2\lambda = 0, \qquad 2x + 2y = 20. $$</p>
+
+                <p>As duas primeiras mostram que $x = y = 2\lambda$, e a terceira dá $x = y = 5$. O melhor retângulo é um quadrado de 25 metros quadrados, e $\lambda = 2{,}5$. É de fato o máximo: com $x + y = 10$, a área é $x(10 - x)$, uma parábola com concavidade para baixo e vértice em $x = 5$. O multiplicador também tem significado. Com um perímetro $P$, a área máxima é $P^2/16$, cuja derivada em $P = 20$ é $2{,}5$. Perto de $P = 20$, um metro a mais de cerca aumenta a área em aproximadamente $2{,}5$ metros quadrados: $\lambda$ mede quanto vale afrouxar a restrição.</p>
+
+                <h3 id="kkt">Condições de KKT</h3>
+
+                <p>Muitas restrições são desigualdades, $g(x) \le 0$, como um orçamento que não pode ser ultrapassado. Há duas possibilidades. Se a solução está no interior da região permitida, a restrição não interfere, e o gradiente de $f$ é zero. Se está na borda, a restrição está <strong>ativa</strong> e age como uma igualdade. Nesse caso o multiplicador tem sinal definido: $-\nabla f$, a direção em que gostaríamos de ir, precisa apontar para fora da região, no sentido de $\nabla g$. As condições de Karush–Kuhn–Tucker (KKT) reúnem os dois casos.</p>
+
+                <div class="definition-box" id="res-2-6-7">
+                    <p><strong>Resultado 2.6.7 (Condições de KKT).</strong> Considere minimizar $f(x)$ sujeito a $g_i(x) \le 0$, $i = 1, \dots, m$, com $f$ convexa e diferenciável e cada $g_i$ afim (linear mais uma constante). Um ponto $x^*$ é solução se, e somente se, existem números $\alpha_1, \dots, \alpha_m$ tais que</p>
+                    <ul>
+                        <li>o gradiente se equilibra: $\nabla f(x^*) + \sum_i\alpha_i\nabla g_i(x^*) = 0$;</li>
+                        <li>as restrições são respeitadas: $g_i(x^*) \le 0$;</li>
+                        <li>os multiplicadores não são negativos: $\alpha_i \ge 0$;</li>
+                        <li>vale a complementaridade: $\alpha_i\,g_i(x^*) = 0$.</li>
+                    </ul>
+                </div>
+
+                <p><em>Por que funciona.</em> Pense em uma bola que rola para o ponto mais baixo de um terreno cercado por paredes. Em repouso, a força que a puxa para baixo, $-\nabla f$, é equilibrada pelos empurrões das paredes, $-\sum_i\alpha_i\nabla g_i$. O sinal vem de que $\nabla g_i$ aponta para fora da região, e a parede empurra para dentro. Uma parede só empurra, nunca puxa ($\alpha_i \ge 0$), e só empurra se a bola encosta nela ($\alpha_i = 0$ quando $g_i(x^*) \lt 0$). Com $f$ convexa e restrições afins, esse equilíbrio é também suficiente para que o ponto seja o mínimo. Em problemas mais gerais são necessárias hipóteses adicionais. Ver Murphy, cap. 8.</p>
+
+                <p>A complementaridade é a condição mais útil. Para cada $i$, ou a restrição está ativa, ou o multiplicador é zero (ou as duas coisas). Restrições com multiplicador zero podem ser retiradas do problema, e o ponto encontrado continua sendo uma solução. No capítulo 10 haverá uma restrição para cada exemplo de treino, e os poucos exemplos com multiplicador positivo serão os <strong>vetores de suporte</strong>, que sozinhos determinam o classificador.</p>
+
+                <p id="ex-2-6-8"><strong>Exemplo 2.6.8 (Uma restrição, dois casos).</strong> Vamos minimizar $f(x) = (x - 2)^2$ com $x \le c$, isto é, $g(x) = x - c \le 0$. O equilíbrio do gradiente exige $2(x - 2) + \alpha = 0$.</p>
+
+                <ul>
+                    <li>Se $c = 3$, tentamos $\alpha = 0$ e obtemos $x = 2$, que respeita $x \le 3$. Todas as condições valem: a restrição está inativa e a solução é o mínimo de sempre.</li>
+                    <li>Se $c = 1$, a tentativa $\alpha = 0$ dá $x = 2$, que é proibido. A complementaridade obriga então $x = 1$, e o equilíbrio dá $\alpha = 2$, positivo como deve ser. A restrição está ativa e segura a solução na borda.</li>
+                </ul>
+
+                <h2 id="na-pratica">Na prática</h2>
+
+                <p>Ajustamos uma regressão linear por descida de gradiente e comparamos com a solução exata. Os dados são sintéticos: 200 pontos com duas variáveis, coeficientes verdadeiros $(1, 2, -1)$ e um ruído normal. A perda é a média dos erros ao quadrado, que é $\frac1n\lVert\mathbf X\beta - \mathbf y\rVert^2$. Pelo Resultado 2.6.3, dividido por $n$, sua hessiana é $\frac2n\mathbf X^T\mathbf X$, e dela tiramos o limite $2/L$. Testamos três taxas e imprimimos a perda a cada 10 passos.</p>
+
+                <div class="code-block" id="cod-2-6-1">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+
+rng = np.random.default_rng(0)
+n = 200
+# a segunda variável varia mais do que a primeira
+x = rng.normal(size=(n, 2)) * [1.0, 2.0]
+X = np.column_stack([np.ones(n), x])
+y = X @ [1.0, 2.0, -1.0] + rng.normal(0, 0.4, size=n)
+
+def perda(beta):
+    return ((X @ beta - y)**2).mean()
+
+def gradiente(beta):
+    return 2 / n * X.T @ (X @ beta - y)
+
+# L: maior autovalor da hessiana
+L = np.linalg.eigvalsh(2 / n * X.T @ X).max()
+print(f"limite 2/L = {2 / L:.3f}")
+print("perda no passo", "  ".join(f"{p:8d}" for p in range(0, 41, 10)))
+for rho in (0.005, 0.1, 0.3):
+    beta, perdas = np.zeros(3), []
+    for passo in range(41):
+        if passo % 10 == 0:
+            perdas.append(perda(beta))
+        beta = beta - rho * gradiente(beta)
+    print(f"rho = {rho:&lt;8}", "  ".join(f"{v:8.3g}" for v in perdas))
+
+beta_ls = np.linalg.lstsq(X, y, rcond=None)[0]
+print(f"perda mínima (lstsq) = {perda(beta_ls):.3g}")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>limite 2/L = 0.246
+perda no passo        0        10        20        30        40
+rho = 0.005        7.95      5.36      3.94      3.07      2.48
+rho = 0.1          7.95     0.247     0.159     0.157     0.157
+rho = 0.3          7.95  4.62e+03  6.52e+06  9.21e+09   1.3e+13
+perda mínima (lstsq) = 0.157</code></pre>
+                </div>
+
+                <p>Com $\rho = 0{,}005$, a perda diminui sempre, mas depois de 40 passos ainda está muito acima do mínimo. Com $\rho = 0{,}1$, chega a ele em cerca de 30 passos. Com $\rho = 0{,}3$, um pouco acima do limite $0{,}246$, a perda cresce cerca de 580 vezes nos primeiros 10 passos e, a partir daí, cerca de 1400 vezes a cada 10 passos. No treino de uma rede neural, uma perda que cresce sem parar ou vira <code>nan</code> é, muitas vezes, sinal de taxa alta demais.</p>
+
+                <p>Agora a versão estocástica, com minilotes de 8 exemplos. Comparamos uma taxa fixa com uma que diminui a cada passo.</p>
+
+                <div class="code-block" id="cod-2-6-2">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+
+# os mesmos dados do bloco anterior
+rng = np.random.default_rng(0)
+n = 200
+X = np.column_stack([np.ones(n), rng.normal(size=(n, 2)) * [1.0, 2.0]])
+y = X @ [1.0, 2.0, -1.0] + rng.normal(0, 0.4, size=n)
+beta_ls = np.linalg.lstsq(X, y, rcond=None)[0]
+print("lstsq           :", np.round(beta_ls, 3))
+
+def sgd(taxa, epocas=40, lote=8):
+    beta, passo = np.zeros(3), 0
+    for _ in range(epocas):
+        ordem = rng.permutation(n)  # embaralha a cada época
+        for i in range(0, n, lote):
+            B = ordem[i:i + lote]
+            g = 2 / len(B) * X[B].T @ (X[B] @ beta - y[B])
+            beta = beta - taxa(passo) * g
+            passo += 1
+    return beta
+
+for nome, taxa in [("taxa fixa       ", lambda t: 0.05),
+                   ("taxa decrescente", lambda t: 0.05 / (1 + 0.02 * t))]:
+    beta = sgd(taxa)
+    dist = np.linalg.norm(beta - beta_ls)
+    print(f"{nome}:", np.round(beta, 3), f" distância {dist:.4f}")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>lstsq           : [ 0.999  1.98  -0.976]
+taxa fixa       : [ 1.004  1.96  -0.967]  distância 0.0228
+taxa decrescente: [ 0.999  1.98  -0.976]  distância 0.0003</code></pre>
+                </div>
+
+                <p>As duas versões passam 40 vezes pelos dados. Com taxa fixa, os coeficientes terminam a uma distância de $0{,}023$ da solução de mínimos quadrados. Com mais épocas, essa distância continuaria oscilando, por causa do ruído dos minilotes. Com a taxa decrescente, a distância final cai para $0{,}0003$. Note que o <code>lstsq</code> também não devolve $(1, 2, -1)$. Essa diferença vem do ruído nos dados, e nenhum otimizador a remove.</p>
+
+                <h2 id="quando-usar">Quando usar e onde falha</h2>
+
+                <ul>
+                    <li><strong>Problemas convexos.</strong> Na regressão linear, na logística e nas SVMs, a perda é convexa, e qualquer método que chegue a um mínimo local chegou ao global. Se há uma fórmula e o problema é pequeno, como nos mínimos quadrados, ela é preferível à descida de gradiente.</li>
+                    <li><strong>Problemas não convexos.</strong> A perda de uma rede neural tem muitos mínimos locais e pontos de sela, e não há garantia de chegar ao melhor ponto. Mesmo assim, a SGD e suas variantes costumam encontrar soluções boas o bastante (<a href="../[11] - Deep Learning/[03] - Treinando Redes na Prática.html">12.3</a>).</li>
+                    <li><strong>Escalas muito diferentes.</strong> Se uma variável é medida em milhares e outra em centésimos, a hessiana fica mal condicionada, e a descida se arrasta. Padronizar as variáveis, subtraindo a média e dividindo pelo desvio padrão, costuma resolver boa parte do problema. O mesmo cuidado será necessário na ridge (<a href="../[7] - Seleção de Modelos e Regularização/[02] - Ridge.html">8.2</a>), por outro motivo.</li>
+                    <li><strong>A escolha da taxa.</strong> O limite $2/L$ raramente pode ser calculado, porque em geral não conhecemos $L$. Na prática testamos valores em escala logarítmica ($0{,}001$; $0{,}01$; $0{,}1$) e acompanhamos a perda.</li>
+                </ul>
+
+                <p>Vale separar duas perguntas. A otimização trata de reduzir a perda nos dados que temos. Se o modelo funciona em dados novos é outra questão, e às vezes minimizar a perda até o fim piora a resposta a ela.</p>
+
+                <h2 id="exercicios">Exercícios Resolvidos</h2>
+
+                <p id="exr-2-6-1"><strong>Exercício 2.6.1.</strong> Calcule o gradiente de $f(x, y) = x^2 + 3y^2$ e dê dois passos de descida de gradiente a partir de $(1, 1)$, com $\rho = 0{,}1$. A partir de que taxa o método deixa de convergir?</p>
+
+                <p><em>Solução.</em> O gradiente é $\nabla f = (2x, 6y)$. No ponto $(1, 1)$ ele vale $(2, 6)$, e o primeiro passo leva a $(1 - 0{,}2;\ 1 - 0{,}6) = (0{,}8;\ 0{,}4)$. Ali o gradiente é $(1{,}6;\ 2{,}4)$, e o segundo passo leva a $(0{,}64;\ 0{,}16)$. A função cai de $4$ para $1{,}12$ e depois para $0{,}4864$. A cada passo, $x$ é multiplicado por $1 - 0{,}2 = 0{,}8$ e $y$ por $1 - 0{,}6 = 0{,}4$. A hessiana é diagonal, com autovalores 2 e 6, logo $L = 6$, e a condição é $\rho \lt 1/3$. Em $\rho = 1/3$, $y$ apenas troca de sinal a cada passo, sem se aproximar de zero.</p>
+
+                <p id="exr-2-6-2"><strong>Exercício 2.6.2.</strong> Use um multiplicador de Lagrange para achar o ponto da reta $x + y = 1$ mais próximo da origem.</p>
+
+                <p><em>Solução.</em> Minimizar a distância é o mesmo que minimizar o seu quadrado, $f(x, y) = x^2 + y^2$, com $g(x, y) = x + y - 1 = 0$. A Equação (2.6.7) dá $2x + \lambda = 0$ e $2y + \lambda = 0$, logo $x = y$. Com a restrição, $x = y = \frac12$ e $\lambda = -1$. A distância é $\sqrt{1/4 + 1/4} = 1/\sqrt2 \approx 0{,}71$. O vetor $(\frac12, \frac12)$ é perpendicular à reta, como na projeção do tópico 2.1. O multiplicador pode ser negativo porque a restrição é uma igualdade: a exigência de sinal só existe para desigualdades.</p>
+
+                <p id="exr-2-6-3"><strong>Exercício 2.6.3.</strong> No primeiro código, o maior autovalor da hessiana é $L \approx 8{,}12$. Use esse valor para explicar por que $\rho = 0{,}3$ diverge e por que $\rho = 0{,}1$ converge.</p>
+
+                <p><em>Solução.</em> Na direção do autovetor de $L$, cada passo multiplica o deslocamento em relação ao mínimo por $1 - \rho L$. Com $\rho = 0{,}3$, o fator é $1 - 2{,}44 = -1{,}44$: o ponto salta para o outro lado do vale e cai 44% mais longe. A parte da perda que vem dessa direção cresce com o quadrado da distância, isto é, cerca de $1{,}44^2 \approx 2{,}07$ vezes por passo. Quando ela passa a dominar, a perda cresce cerca de $1{,}4 \times 10^3$ vezes a cada 10 passos, como na tabela a partir do passo 10. Com $\rho = 0{,}1$, o fator nessa direção é $1 - 0{,}81 = 0{,}19$, e a convergência é rápida. Nas outras direções, os autovalores próximos de 2 dão fatores próximos de $0{,}8$, e são elas que determinam os cerca de 30 passos necessários.</p>
+
+                <h2 id="o-que-construimos">O que construímos</h2>
+
+                <p>Vimos como reduzir uma perda passo a passo com o gradiente, por que a taxa de aprendizado tem um limite, como economizar contas com minilotes e o que muda quando há restrições. Para funções convexas, chegar a um mínimo local basta.</p>
+
+                <p>Com isso terminamos os fundamentos. Temos os dados como matrizes, a incerteza como probabilidade, a perda como verossimilhança e a otimização como método de ajuste. Falta a pergunta central do curso: o que estamos tentando aprender, e como saber se aprendemos? O capítulo 3 começa por ela, em <a href="../[2] - Noções de Aprendizado Estatístico/[01] - O Que É Estimar f.html">O Que É Estimar f</a>.</p>
+
+                <h2 id="leituras">Leituras</h2>
+
+                <ul>
+                    <li>Murphy, <em>Probabilistic Machine Learning: An Introduction</em>, cap. 8 (Optimization).</li>
+                    <li>Géron, <em>Hands-On Machine Learning with Scikit-Learn and PyTorch</em>, cap. 4, descida de gradiente na prática.</li>
+                </ul>
 
             </div>
         </main>
@@ -268,6 +662,22 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#otimizacao">Otimização</a></li>
+                    <li><a href="#convexidade">Convexidade</a></li>
+                    <li><a href="#gradientes">Gradientes</a></li>
+                    <li><a href="#descida-de-gradiente">Descida de gradiente</a></li>
+                    <li><a href="#sgd">Descida de gradiente estocástica</a></li>
+                    <li>
+                        <a href="#restricoes">Otimização com restrições</a>
+                        <ul>
+                            <li><a href="#lagrange">Multiplicadores de Lagrange</a></li>
+                            <li><a href="#kkt">Condições de KKT</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#na-pratica">Na prática</a></li>
+                    <li><a href="#quando-usar">Quando usar e onde falha</a></li>
+                    <li><a href="#exercicios">Exercícios Resolvidos</a></li>
+                    <li><a href="#o-que-construimos">O que construímos</a></li>
+                    <li><a href="#leituras">Leituras</a></li>
                 </ul>
             </div>
         </aside>

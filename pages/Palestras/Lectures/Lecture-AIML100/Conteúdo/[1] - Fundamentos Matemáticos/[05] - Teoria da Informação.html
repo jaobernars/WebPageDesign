@@ -258,7 +258,232 @@
                 <h1 id="teoria-da-informacao">2.5 Teoria da Informação</h1>
                 <p class="lead">Entropia, entropia cruzada e divergência de Kullback–Leibler, e por que minimizar a entropia cruzada é o mesmo que maximizar a verossimilhança.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Alguém lança uma moeda honesta e esconde o resultado. Para descobri-lo, você precisa de uma pergunta de sim ou não: "deu cara?". Suponha agora mil lançamentos de uma moeda que dá cara 99% das vezes. Perguntar um por um exige mil perguntas, mas há um jeito melhor: "os 50 primeiros deram todos cara?". A resposta é sim com probabilidade $0{,}99^{50} \approx 0{,}6$, e nesse caso uma única pergunta resolve 50 lançamentos. Quantas perguntas por lançamento são necessárias, em média, com a melhor estratégia possível?</p>
+
+                <p>O limite é um número chamado entropia, que para essa segunda moeda vale cerca de $0{,}08$. Nenhuma estratégia usa menos do que isso, e perguntas sobre blocos grandes de lançamentos chegam tão perto quanto quisermos. Quanto mais previsível o resultado, menos informação ele traz. A partir da entropia chegaremos a uma medida do erro cometido por um modelo de probabilidades. Ela é a função de perda da regressão logística, de muitas redes neurais e dos modelos de linguagem, e veremos que minimizá-la é o mesmo que maximizar a verossimilhança do <a href="[04] - Estimação e Inferência.html">tópico 2.4</a>.</p>
+
+                <h2 id="entropia">Entropia</h2>
+
+                <p>Comecemos por medir a surpresa de um único resultado. Um evento certo não surpreende, e um evento raro surpreende muito. Também é razoável pedir que as surpresas de dois eventos independentes se somem. Como as suas probabilidades se multiplicam, a função adequada é um logaritmo: a surpresa de um resultado com probabilidade $p$ é $-\log p$. Ela vale 0 para $p = 1$ e cresce sem limite quando $p$ se aproxima de 0.</p>
+
+                <p>A base do logaritmo define a unidade. Com $\log_2$, medimos em <strong>bits</strong>: cada bit é a resposta a uma pergunta de sim ou não com chances iguais. Com o logaritmo natural $\ln$, medimos em <strong>nats</strong>, a unidade usada nas bibliotecas de aprendizado de máquina. Um nat vale $1/\ln 2 \approx 1{,}44$ bit. Escrevemos $\log$ quando a base não importa.</p>
+
+                <div class="definition-box" id="def-2-5-1" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 2.5.1 (Entropia).</strong> A entropia de uma distribuição discreta $p$ é a surpresa média dos seus resultados,</p>
+                    <p>$$ H(p) = -\sum_x p(x)\log p(x), \tag{2.5.1} $$</p>
+                    <p>em que termos com $p(x) = 0$ contam como zero.</p>
+                </div>
+
+                <p>Para uma moeda com probabilidade de cara $p$, a entropia é $-p\log_2p - (1 - p)\log_2(1 - p)$ bits, a curva da Figura 2.5.1. Ela é máxima em $p = 1/2$, onde vale 1 bit, e se anula nos extremos, onde não há nada a descobrir.</p>
+
+                <figure class="lecture-figure" id="fig-2-5-1">
+                    <svg viewBox="0 0 640 292" role="img" aria-label="Figura 2.5.1">
+<line x1="90" y1="240" x2="580" y2="240" class="fig-axis"/>
+<line x1="90" y1="240" x2="90" y2="25" class="fig-axis"/>
+<line x1="90" y1="240" x2="90" y2="245" class="fig-axis"/>
+<text x="90" y="260" text-anchor="middle" class="fig-label fig-small">0</text>
+<line x1="210" y1="240" x2="210" y2="245" class="fig-axis"/>
+<text x="210" y="260" text-anchor="middle" class="fig-label fig-small">0,25</text>
+<line x1="330" y1="240" x2="330" y2="245" class="fig-axis"/>
+<text x="330" y="260" text-anchor="middle" class="fig-label fig-small">0,5</text>
+<line x1="450" y1="240" x2="450" y2="245" class="fig-axis"/>
+<text x="450" y="260" text-anchor="middle" class="fig-label fig-small">0,75</text>
+<line x1="570" y1="240" x2="570" y2="245" class="fig-axis"/>
+<text x="570" y="260" text-anchor="middle" class="fig-label fig-small">1</text>
+<line x1="85" y1="240" x2="90" y2="240" class="fig-axis"/>
+<text x="80" y="244" text-anchor="end" class="fig-label fig-small">0</text>
+<line x1="85" y1="140" x2="90" y2="140" class="fig-axis"/>
+<text x="80" y="144" text-anchor="end" class="fig-label fig-small">0,5</text>
+<line x1="85" y1="40" x2="90" y2="40" class="fig-axis"/>
+<text x="80" y="44" text-anchor="end" class="fig-label fig-small">1</text>
+<path d="M90,240 L91,235.8 L94,226.2 L97,218.1 L100,210.8 L103,204.1 L106,197.8 L109,191.9 L112,186.3 L115,180.9 L118,175.8 L121,170.9 L124,166.1 L127,161.6 L130,157.2 L133.1,152.9 L136.1,148.8 L139.1,144.8 L142.1,140.9 L145.1,137.2 L148.1,133.5 L151.1,130 L154.1,126.6 L157.1,123.3 L160.1,120 L163.1,116.9 L166.1,113.8 L169.1,110.8 L172.1,107.9 L175.2,105.1 L178.2,102.4 L181.2,99.7 L184.2,97.2 L187.2,94.6 L190.2,92.2 L193.2,89.8 L196.2,87.5 L199.2,85.3 L202.2,83.1 L205.2,81 L208.2,78.9 L211.2,76.9 L214.2,75 L217.2,73.1 L220.3,71.3 L223.3,69.6 L226.3,67.9 L229.3,66.2 L232.3,64.6 L235.3,63.1 L238.3,61.6 L241.3,60.2 L244.3,58.8 L247.3,57.5 L250.3,56.2 L253.3,55 L256.3,53.8 L259.3,52.7 L262.3,51.6 L265.4,50.6 L268.4,49.6 L271.4,48.7 L274.4,47.8 L277.4,47 L280.4,46.2 L283.4,45.5 L286.4,44.8 L289.4,44.1 L292.4,43.6 L295.4,43 L298.4,42.5 L301.4,42 L304.4,41.6 L307.4,41.3 L310.5,41 L313.5,40.7 L316.5,40.5 L319.5,40.3 L322.5,40.1 L325.5,40.1 L328.5,40 L331.5,40 L334.5,40.1 L337.5,40.1 L340.5,40.3 L343.5,40.5 L346.5,40.7 L349.5,41 L352.6,41.3 L355.6,41.6 L358.6,42 L361.6,42.5 L364.6,43 L367.6,43.6 L370.6,44.1 L373.6,44.8 L376.6,45.5 L379.6,46.2 L382.6,47 L385.6,47.8 L388.6,48.7 L391.6,49.6 L394.6,50.6 L397.7,51.6 L400.7,52.7 L403.7,53.8 L406.7,55 L409.7,56.2 L412.7,57.5 L415.7,58.8 L418.7,60.2 L421.7,61.6 L424.7,63.1 L427.7,64.6 L430.7,66.2 L433.7,67.9 L436.7,69.6 L439.7,71.3 L442.8,73.1 L445.8,75 L448.8,76.9 L451.8,78.9 L454.8,81 L457.8,83.1 L460.8,85.3 L463.8,87.5 L466.8,89.8 L469.8,92.2 L472.8,94.6 L475.8,97.2 L478.8,99.7 L481.8,102.4 L484.8,105.1 L487.9,107.9 L490.9,110.8 L493.9,113.8 L496.9,116.9 L499.9,120 L502.9,123.3 L505.9,126.6 L508.9,130 L511.9,133.5 L514.9,137.2 L517.9,140.9 L520.9,144.8 L523.9,148.8 L526.9,152.9 L530,157.2 L533,161.6 L536,166.1 L539,170.9 L542,175.8 L545,180.9 L548,186.3 L551,191.9 L554,197.8 L557,204.1 L560,210.8 L563,218.1 L566,226.2 L569,235.8 L570,240" class="fig-curve"/>
+<line x1="330" y1="40" x2="330" y2="240" class="fig-guide"/>
+<line x1="90" y1="40" x2="330" y2="40" class="fig-guide"/>
+<circle cx="330" cy="40" r="3.5" class="fig-arrowhead"/>
+<text x="330" y="28" text-anchor="middle" class="fig-label">moeda honesta: 1 bit</text>
+<circle cx="522" cy="146.2" r="3.5" class="fig-arrowhead"/>
+<text x="530" y="142.2" class="fig-label">0,47</text>
+<circle cx="565.2" cy="223.8" r="3.5" class="fig-arrowhead"/>
+<text x="573.2" y="225.8" class="fig-label">0,08</text>
+<text x="335" y="282" text-anchor="middle" class="fig-label">probabilidade de cara p</text>
+<text x="98" y="24" class="fig-label">H (bits)</text>
+</svg>
+                    <figcaption><strong>Figura 2.5.1.</strong> Entropia de uma moeda em função da probabilidade de cara. A incerteza é máxima na moeda honesta e cai devagar no começo: com $p = 0{,}9$ ainda resta quase meio bit. Com $p = 0{,}99$, resta 0,08 bit.</figcaption>
+                </figure>
+
+                <p id="ex-2-5-2"><strong>Exemplo 2.5.2 (Um código para quatro letras).</strong> Uma mensagem usa quatro letras, A, B, C e D, com probabilidades $1/2$, $1/4$, $1/8$ e $1/8$. Queremos escrevê-la com zeros e uns. Dar dois símbolos a cada letra (00, 01, 10, 11) custa 2 bits por letra. Mas podemos usar palavras curtas para as letras frequentes: A = 0, B = 10, C = 110, D = 111. Nenhuma palavra é o começo de outra, e por isso a mensagem pode ser lida sem separadores. O custo médio é</p>
+
+                <p>$$ \tfrac12\cdot 1 + \tfrac14\cdot 2 + \tfrac18\cdot 3 + \tfrac18\cdot 3 = 1{,}75 \text{ bit por letra.} $$</p>
+
+                <p>Cada palavra tem comprimento $-\log_2p(x)$, exatamente a surpresa da letra, e a média é a entropia, $1{,}75$ bit. Shannon mostrou em 1948 que, para letras independentes com essas probabilidades, nenhum código binário que permita recuperar a mensagem consegue uma média menor.</p>
+
+                <h2 id="entropia-cruzada">Entropia cruzada</h2>
+
+                <p>O código do exemplo foi feito sob medida para as probabilidades das letras. O que acontece se elas mudarem e continuarmos usando o mesmo código? Suponha que as quatro letras passem a ser igualmente prováveis. O custo médio se torna $\frac14(1 + 2 + 3 + 3) = 2{,}25$ bits, embora 2 bastassem. Pagamos $0{,}25$ bit por letra por acreditar em um modelo errado.</p>
+
+                <div class="definition-box" id="def-2-5-3" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 2.5.3 (Entropia cruzada).</strong> Se os dados seguem a distribuição $p$ e usamos o modelo $q$, a entropia cruzada é a surpresa média medida pelo modelo,</p>
+                    <p>$$ H(p, q) = -\sum_x p(x)\log q(x). \tag{2.5.2} $$</p>
+                    <p>Termos com $p(x) = 0$ contam como zero. Se $q(x) = 0$ para algum $x$ com $p(x) \gt 0$, a entropia cruzada é infinita.</p>
+                </div>
+
+                <p>Cada resultado $x$ ocorre com probabilidade $p(x)$, mas custa $-\log q(x)$. Aqui $p$ é a realidade e $q$ é o nosso modelo. Quando $q = p$, a entropia cruzada é a própria entropia. Nos outros casos ela é maior, como vamos provar.</p>
+
+                <h2 id="divergencia-kl">Divergência de Kullback–Leibler</h2>
+
+                <div class="definition-box" id="def-2-5-4" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 2.5.4 (Divergência KL).</strong> A divergência de Kullback–Leibler de $p$ em relação a $q$ é o custo extra de usar $q$ no lugar de $p$. Quando $H(p)$ é finita,</p>
+                    <p>$$ D_{\mathrm{KL}}(p\,\Vert\,q) = H(p, q) - H(p) = \sum_x p(x)\log\frac{p(x)}{q(x)}. \tag{2.5.3} $$</p>
+                    <p>A soma percorre os valores com $p(x) \gt 0$, e o resultado é infinito se $q(x) = 0$ para algum deles.</p>
+                </div>
+
+                <p>No exemplo do código, $D_{\mathrm{KL}} = 2{,}25 - 2 = 0{,}25$ bit. Para provar que esse custo nunca é negativo, precisamos de um fato sobre funções convexas, aquelas em que o segmento que liga dois pontos quaisquer do gráfico nunca passa por baixo da curva.</p>
+
+                <p>A <strong>desigualdade de Jensen</strong> diz que, se $\varphi$ é convexa, então $\mathbb E[\varphi(Z)] \ge \varphi(\mathbb E[Z])$. Se $\varphi$ é estritamente convexa, a igualdade só ocorre quando $Z$ é constante. Para dois valores igualmente prováveis de $Z$, $\mathbb E[\varphi(Z)]$ é a altura do ponto médio desse segmento, e $\varphi(\mathbb E[Z])$ é a altura da curva logo abaixo dele. Estritamente convexa quer dizer que a curva só toca o segmento nas pontas, e esse é o caso de $-\log$.</p>
+
+                <div class="definition-box" id="res-2-5-5">
+                    <p><strong>Resultado 2.5.5 (A divergência KL não é negativa).</strong> Para quaisquer distribuições discretas $p$ e $q$, $D_{\mathrm{KL}}(p\,\Vert\,q) \ge 0$, com igualdade se, e somente se, $p = q$.</p>
+                </div>
+
+                <p><em>De onde vem.</em> Se $q(x) = 0$ em algum ponto com $p(x) \gt 0$, a divergência é infinita e não há o que provar. Nos demais casos, a soma é uma esperança em relação a $p$ da variável $-\log Z$, com $Z = q(x)/p(x)$. Pela desigualdade de Jensen,</p>
+
+                <p>$$ \begin{aligned} D_{\mathrm{KL}}(p\,\Vert\,q) &= \sum_{x:\,p(x) \gt 0}p(x)\left(-\log\frac{q(x)}{p(x)}\right)\\ &\ge -\log\sum_{x:\,p(x) \gt 0}p(x)\,\frac{q(x)}{p(x)}\\ &= -\log\sum_{x:\,p(x) \gt 0}q(x) \;\ge\; -\log 1 = 0. \end{aligned} $$</p>
+
+                <p>A última passagem usa que $q$ soma no máximo 1 nesses pontos. Para haver igualdade, as duas desigualdades têm de ser igualdades. A primeira exige que $q(x)/p(x)$ seja constante onde $p(x) \gt 0$, e a segunda exige que $q$ some 1 nesses mesmos pontos. Juntas, obrigam a constante a ser 1, isto é, $q = p$. $\blacksquare$</p>
+
+                <p>Consequência: para $p$ fixa, a entropia cruzada $H(p, q) = H(p) + D_{\mathrm{KL}}(p\,\Vert\,q)$ é mínima quando $q = p$. Ao minimizá-la, aproximamos o modelo da realidade. O menor valor possível é $H(p)$, que em geral não é zero, e só o atingimos se o modelo for capaz de representar $p$.</p>
+
+                <p>A divergência se comporta como uma distância em alguns aspectos, mas não é simétrica: em geral $D_{\mathrm{KL}}(p\,\Vert\,q) \ne D_{\mathrm{KL}}(q\,\Vert\,p)$. Isso combina com o seu significado, pois trocar os papéis da realidade e do modelo muda o custo. O Exercício 2.5.2 mostra a diferença em números.</p>
+
+                <h2 id="ligacao-com-mle">Entropia cruzada e verossimilhança</h2>
+
+                <p>Na prática não conhecemos $p$. Temos uma amostra $y_1, \dots, y_n$ e um modelo $q_\theta$ com parâmetros a ajustar. Trocamos então a média sobre $p$ pela média sobre os dados. O resultado é a entropia cruzada empírica: a surpresa média que o modelo atribui ao que de fato aconteceu.</p>
+
+                <div class="definition-box" id="res-2-5-6">
+                    <p><strong>Resultado 2.5.6 (Entropia cruzada e máxima verossimilhança).</strong> Sejam $y_1, \dots, y_n$ observações discretas independentes, modeladas por $q_\theta$, e seja $\hat p(y)$ a fração das observações iguais a $y$ (a distribuição empírica). Então, com logaritmo natural,</p>
+                    <p>$$ H(\hat p, q_\theta) = -\frac1n\sum_{i=1}^{n}\ln q_\theta(y_i) = -\frac1n\,\ell(\theta). \tag{2.5.4} $$</p>
+                    <p>Logo, o $\theta$ que minimiza a entropia cruzada é o que maximiza a verossimilhança.</p>
+                </div>
+
+                <p><em>De onde vem.</em> Se $n_y$ é o número de observações iguais a $y$, então $\hat p(y) = n_y/n$, e</p>
+
+                <p>$$ H(\hat p, q_\theta) = -\sum_y\frac{n_y}{n}\ln q_\theta(y) = -\frac1n\sum_{i=1}^{n}\ln q_\theta(y_i). $$</p>
+
+                <p>A segunda igualdade só reorganiza a soma: em vez de somar por valor, com peso $n_y$, somamos por observação. Como as observações são independentes, $\sum_i\ln q_\theta(y_i)$ é a log-verossimilhança $\ell(\theta)$ da <a href="[04] - Estimação e Inferência.html#def-2-4-4">Definição 2.4.4</a>. Como $-1/n$ é um fator negativo que não depende de $\theta$, o mínimo de um lado é o máximo do outro. $\blacksquare$</p>
+
+                <p>Na classificação, o modelo prevê uma distribuição para cada entrada, $q_\theta(y \mid x_i)$, e a perda é a média de $-\ln q_\theta(y_i \mid x_i)$. Se as respostas são independentes dadas as entradas, essa perda é, do mesmo modo, $-\frac1n$ vezes a log-verossimilhança das respostas.</p>
+
+                <h3 id="caso-binario">O caso binário</h3>
+
+                <p>Com duas classes, $y_i \in \{0, 1\}$, basta ao modelo prever $\hat p_i$, a probabilidade de $y_i = 1$. (Aqui $\hat p_i$ é uma previsão, e não a distribuição empírica de há pouco.) A probabilidade atribuída ao que aconteceu é $\hat p_i$ se $y_i = 1$ e $1 - \hat p_i$ se $y_i = 0$. Uma única expressão cobre os dois casos, e a perda, chamada <strong>entropia cruzada binária</strong>, é</p>
+
+                <p>$$ -\frac1n\sum_{i=1}^{n}\big[y_i\ln\hat p_i + (1 - y_i)\ln(1 - \hat p_i)\big]. \tag{2.5.5} $$</p>
+
+                <p>Ela pune o excesso de confiança. Se a classe certa recebeu probabilidade $0{,}9$, a contribuição é $0{,}11$ nat. Se recebeu $0{,}1$, é $2{,}30$. Se recebeu $0{,}01$, é $4{,}61$. Um classificador que erra com muita certeza paga caro, enquanto a taxa de erro contaria os dois últimos casos da mesma forma.</p>
+
+                <p>Essa perda reaparece na regressão logística (<a href="../[4] - Classificação/[01] - Regressão Logística.html">5.1</a>), na versão para várias classes com a softmax (<a href="../[4] - Classificação/[02] - Logística Múltipla e Multinomial.html">5.2</a>), nas redes neurais (<a href="../[11] - Deep Learning/[01] - Redes Neurais de uma Camada.html">12.1</a>) e no modelo de linguagem do tópico <a href="../[12] - Um GPT do Zero/[02] - Modelos de Bigramas e Trigramas.html">13.2</a>. A entropia sozinha volta como medida de impureza nas árvores de classificação (<a href="../[10] - Árvores e Ensembles/[02] - Árvores de Classificação.html">11.2</a>).</p>
+
+                <h2 id="na-pratica">Na prática</h2>
+
+                <p>Comparamos a conta feita com o NumPy e as funções do PyTorch. No caso de várias classes, o modelo produz um número real para cada classe, chamado <em>logit</em>. A softmax transforma os logits em probabilidades: toma a exponencial de cada um e divide pela soma de todas as exponenciais.</p>
+
+                <div class="code-block" id="cod-2-5-1">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+import torch
+import torch.nn.functional as F
+
+# três exemplos, três classes: scores do modelo (logits) e rótulos certos
+z = np.array([[2.0, 0.5, -1.0], [0.0, 1.0, 0.0], [0.2, 0.1, 0.3]])
+y = np.array([0, 1, 0])
+q = np.exp(z) / np.exp(z).sum(axis=1, keepdims=True)   # softmax
+q_certa = q[np.arange(3), y]          # probabilidade dada à classe certa
+print("classe certa:", np.round(q_certa, 3))
+print(f"numpy: {-np.log(q_certa).mean():.6f}")
+print(f"torch: {F.cross_entropy(torch.tensor(z), torch.tensor(y)):.6f}")
+
+# caso binário: rótulos 0/1 e a probabilidade prevista de y = 1
+y2, p2 = np.array([1.0, 0.0, 1.0]), np.array([0.9, 0.2, 0.6])
+bce = -(y2 * np.log(p2) + (1 - y2) * np.log(1 - p2)).mean()
+print(f"numpy: {bce:.6f}")
+print(f"torch: {F.binary_cross_entropy(torch.tensor(p2), torch.tensor(y2)):.6f}")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>classe certa: [0.786 0.576 0.332]
+numpy: 0.631566
+torch: 0.631566
+numpy: 0.279777
+torch: 0.279777</code></pre>
+                </div>
+
+                <p>Os valores coincidem e estão em nats. Há duas armadilhas comuns. A função <code>cross_entropy</code> recebe os logits, e não as probabilidades, porque aplica a softmax internamente. Se passarmos probabilidades, ela não dá erro: apenas calcula a perda errada. E os rótulos inteiros são os índices das classes, contados a partir de 0. (A função também aceita, em ponto flutuante, um vetor de probabilidades por exemplo.) Já a <code>binary_cross_entropy</code> espera probabilidades. O terceiro exemplo ajuda a ler a perda: a classe certa recebeu $0{,}332$, quase o mesmo que um palpite uniforme entre três classes, cuja perda seria $\ln 3 \approx 1{,}10$.</p>
+
+                <p>O segundo código mostra a assimetria da KL e o que acontece quando o modelo declara algo impossível.</p>
+
+                <div class="code-block" id="cod-2-5-2">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+
+def kl(p, q):
+    m = p &gt; 0                            # termos com p = 0 valem 0
+    with np.errstate(divide="ignore"):
+        return (p[m] * np.log2(p[m] / q[m])).sum()
+
+p = np.array([0.7, 0.2, 0.1])
+q = np.array([0.4, 0.4, 0.2])
+print(f"KL(p||q) = {kl(p, q):.4f}   KL(q||p) = {kl(q, p):.4f}   (bits)")
+
+r = np.array([0.8, 0.2, 0.0])            # r diz: a terceira classe é impossível
+print(f"KL(p||r) = {kl(p, r)}      KL(r||p) = {kl(r, p):.4f}   (bits)")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>KL(p||q) = 0.2651   KL(q||p) = 0.2771   (bits)
+KL(p||r) = inf      KL(r||p) = 0.1541   (bits)</code></pre>
+                </div>
+
+                <p>As duas primeiras divergências são próximas, mas diferentes. Na segunda linha, $r$ atribui probabilidade zero à terceira classe, que ocorre em 10% dos casos segundo $p$. Quando ela ocorrer, a surpresa do modelo será infinita, e a média também. No sentido contrário a divergência é finita, porque $p$ considera possível tudo o que $r$ considera.</p>
+
+                <h2 id="quando-usar">Quando usar e onde falha</h2>
+
+                <ul>
+                    <li><strong>A entropia cruzada</strong> é a escolha mais comum quando o modelo produz probabilidades. Ela avalia as probabilidades, e não só a classe escolhida. Por isso pode piorar enquanto a taxa de acerto melhora, se o modelo passar a errar com mais confiança.</li>
+                    <li><strong>Um resultado possível não pode receber probabilidade zero.</strong> Um único exemplo com $q(y_i) = 0$ torna a perda infinita. Um modelo de linguagem que nunca viu certa sequência de letras precisa reservar para ela alguma probabilidade, o que se chama suavização (<a href="../[12] - Um GPT do Zero/[02] - Modelos de Bigramas e Trigramas.html">13.2</a>).</li>
+                    <li><strong>Rótulos errados pesam muito.</strong> Se um exemplo foi rotulado de forma incorreta e o modelo tem certeza da resposta verdadeira, a perda desse exemplo é enorme, e o ajuste tentará acomodá-lo.</li>
+                    <li><strong>A KL compara distribuições</strong>, mas é preciso escolher a ordem. Ela não é uma distância, e valores em bits e em nats não podem ser misturados.</li>
+                </ul>
+
+                <h2 id="exercicios">Exercícios Resolvidos</h2>
+
+                <p id="exr-2-5-1"><strong>Exercício 2.5.1.</strong> Calcule, em bits, a entropia de um dado honesto de seis faces e a de uma moeda que dá cara com probabilidade $0{,}9$.</p>
+
+                <p><em>Solução.</em> No dado, todas as faces têm a mesma surpresa, $\log_26$, e a média é esse próprio valor: $H = \log_26 \approx 2{,}585$ bits. Com três perguntas de sim ou não, sempre descobrimos a face. Com duas, nem sempre, pois só distinguimos quatro casos. Para a moeda,</p>
+
+                <p>$$ H = -0{,}9\log_20{,}9 - 0{,}1\log_20{,}1 \approx 0{,}137 + 0{,}332 = 0{,}469 \text{ bit.} $$</p>
+
+                <p>A maior parte da entropia vem do resultado raro: ele ocorre pouco, mas surpreende muito.</p>
+
+                <p id="exr-2-5-2"><strong>Exercício 2.5.2.</strong> Sejam $p = (0{,}5;\ 0{,}5)$ e $q = (0{,}9;\ 0{,}1)$. Calcule $D_{\mathrm{KL}}(p\,\Vert\,q)$ e $D_{\mathrm{KL}}(q\,\Vert\,p)$ em bits e interprete a diferença.</p>
+
+                <p><em>Solução.</em> Pela Equação (2.5.3),</p>
+
+                <p>$$ \begin{aligned} D_{\mathrm{KL}}(p\,\Vert\,q) &= 0{,}5\log_2\frac{0{,}5}{0{,}9} + 0{,}5\log_2\frac{0{,}5}{0{,}1}\\ &\approx -0{,}424 + 1{,}161 = 0{,}737,\\[4pt] D_{\mathrm{KL}}(q\,\Vert\,p) &= 0{,}9\log_2\frac{0{,}9}{0{,}5} + 0{,}1\log_2\frac{0{,}1}{0{,}5}\\ &\approx 0{,}763 - 0{,}232 = 0{,}531. \end{aligned} $$</p>
+
+                <p>No primeiro caso a moeda é honesta e acreditamos que ela é viciada. Em média, metade dos lançamentos dá coroa, que o modelo julgava rara, e cada coroa custa $-\log_20{,}1 \approx 3{,}32$ bits. No segundo caso a moeda é viciada e a tratamos como honesta. Desperdiçamos informação, mas nenhum resultado nos surpreende muito. O erro por excesso de confiança sai mais caro. Repare que uma parcela da soma pode ser negativa; a soma, pelo Resultado 2.5.5, não.</p>
+
+                <h2 id="o-que-construimos">O que construímos</h2>
+
+                <p>Medimos a incerteza de uma distribuição (entropia), o custo de usar um modelo errado (entropia cruzada) e a diferença entre os dois (divergência KL, nunca negativa). O Resultado 2.5.6 liga este tópico ao anterior: treinar um modelo pela entropia cruzada é estimá-lo por máxima verossimilhança.</p>
+
+                <p>Falta encontrar os parâmetros que minimizam a perda. Para a moeda e para a normal chegamos a fórmulas, mas em uma rede neural com milhões de parâmetros isso em geral não é possível. O próximo tópico, <a href="[06] - Otimização.html">Otimização</a>, trata dos métodos que reduzem a perda passo a passo.</p>
+
+                <h2 id="leituras">Leituras</h2>
+
+                <ul>
+                    <li>Murphy, <em>Probabilistic Machine Learning: An Introduction</em>, cap. 6 (Information Theory).</li>
+                    <li>Hastie, Tibshirani e Friedman, <em>The Elements of Statistical Learning</em>, cap. 9, para o uso da entropia nas árvores.</li>
+                </ul>
 
             </div>
         </main>
@@ -268,6 +493,20 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#teoria-da-informacao">Teoria da Informação</a></li>
+                    <li><a href="#entropia">Entropia</a></li>
+                    <li><a href="#entropia-cruzada">Entropia cruzada</a></li>
+                    <li><a href="#divergencia-kl">Divergência de Kullback–Leibler</a></li>
+                    <li>
+                        <a href="#ligacao-com-mle">Entropia cruzada e verossimilhança</a>
+                        <ul>
+                            <li><a href="#caso-binario">O caso binário</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#na-pratica">Na prática</a></li>
+                    <li><a href="#quando-usar">Quando usar e onde falha</a></li>
+                    <li><a href="#exercicios">Exercícios Resolvidos</a></li>
+                    <li><a href="#o-que-construimos">O que construímos</a></li>
+                    <li><a href="#leituras">Leituras</a></li>
                 </ul>
             </div>
         </aside>

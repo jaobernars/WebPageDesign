@@ -256,9 +256,266 @@
             <div class="prose">
 
                 <h1 id="autovalores-e-decomposicoes">2.2 Autovalores, Matrizes Positivas Definidas e Decomposições</h1>
-                <p class="lead">Autovalores e autovetores, matrizes simétricas e positivas definidas, e as decomposições SVD e QR, que reaparecem na regressão, na regularização e no PCA.</p>
+                <p class="lead">Autovalores e autovetores, matrizes simétricas e positivas definidas, e as decomposições SVD e QR, que reaparecem na regressão, na regularização e na análise de componentes principais (PCA).</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Tome todos os vetores de comprimento 1 no plano, que formam um círculo, e multiplique cada um deles por uma matriz $2 \times 2$ invertível. O resultado é uma elipse (que pode ser um círculo). No exemplo da Figura 2.2.1(a), a matriz alonga alguns vetores, encurta outros e muda a direção de quase todos. Existem vetores que ela só estica ou encolhe, sem mudar a direção?</p>
+
+                <figure class="lecture-figure" id="fig-2-2-1">
+                    <svg viewBox="0 0 640 300" role="img" aria-label="Figura 2.2.1">
+<defs><marker id="arr-2-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="20" y1="135" x2="300" y2="135" class="fig-axis"/>
+<line x1="160" y1="10" x2="160" y2="260" class="fig-axis"/>
+<path d="M222,135 L221.9,131.8 L221.7,128.5 L221.2,125.3 L220.6,122.1 L219.9,119 L219,115.8 L217.9,112.8 L216.6,109.8 L215.2,106.9 L213.7,104 L212,101.2 L210.2,98.6 L208.2,96 L206.1,93.5 L203.8,91.2 L201.5,88.9 L199,86.8 L196.4,84.8 L193.8,83 L191,81.3 L188.1,79.8 L185.2,78.4 L182.2,77.1 L179.2,76 L176,75.1 L172.9,74.4 L169.7,73.8 L166.5,73.3 L163.2,73.1 L160,73 L156.8,73.1 L153.5,73.3 L150.3,73.8 L147.1,74.4 L144,75.1 L140.8,76 L137.8,77.1 L134.8,78.4 L131.9,79.8 L129,81.3 L126.2,83 L123.6,84.8 L121,86.8 L118.5,88.9 L116.2,91.2 L113.9,93.5 L111.8,96 L109.8,98.6 L108,101.2 L106.3,104 L104.8,106.9 L103.4,109.8 L102.1,112.8 L101,115.8 L100.1,119 L99.4,122.1 L98.8,125.3 L98.3,128.5 L98.1,131.8 L98,135 L98.1,138.2 L98.3,141.5 L98.8,144.7 L99.4,147.9 L100.1,151 L101,154.2 L102.1,157.2 L103.4,160.2 L104.8,163.1 L106.3,166 L108,168.8 L109.8,171.4 L111.8,174 L113.9,176.5 L116.2,178.8 L118.5,181.1 L121,183.2 L123.6,185.2 L126.2,187 L129,188.7 L131.9,190.2 L134.8,191.6 L137.8,192.9 L140.8,194 L144,194.9 L147.1,195.6 L150.3,196.2 L153.5,196.7 L156.8,196.9 L160,197 L163.2,196.9 L166.5,196.7 L169.7,196.2 L172.9,195.6 L176,194.9 L179.2,194 L182.2,192.9 L185.2,191.6 L188.1,190.2 L191,188.7 L193.8,187 L196.4,185.2 L199,183.2 L201.5,181.1 L203.8,178.8 L206.1,176.5 L208.2,174 L210.2,171.4 L212,168.8 L213.7,166 L215.2,163.1 L216.6,160.2 L217.9,157.2 L219,154.2 L219.9,151 L220.6,147.9 L221.2,144.7 L221.7,141.5 L221.9,138.2 L222,135" class="fig-curve fig-dashed"/>
+<path d="M253,135 L256.1,131.8 L259,128.5 L261.6,125.3 L263.9,122.1 L265.9,119 L267.6,115.8 L269,112.8 L270.2,109.8 L271,106.9 L271.5,104 L271.8,101.2 L271.7,98.6 L271.3,96 L270.6,93.5 L269.6,91.2 L268.3,88.9 L266.7,86.8 L264.8,84.8 L262.6,83 L260.2,81.3 L257.5,79.8 L254.5,78.4 L251.2,77.1 L247.7,76 L244,75.1 L240,74.4 L235.8,73.8 L231.4,73.3 L226.8,73.1 L222,73 L217,73.1 L211.9,73.3 L206.7,73.8 L201.3,74.4 L195.8,75.1 L190.2,76 L184.6,77.1 L178.8,78.4 L173,79.8 L167.2,81.3 L161.3,83 L155.5,84.8 L149.7,86.8 L143.8,88.9 L138.1,91.2 L132.4,93.5 L126.7,96 L121.2,98.6 L115.8,101.2 L110.5,104 L105.3,106.9 L100.3,109.8 L95.4,112.8 L90.7,115.8 L86.2,119 L81.9,122.1 L77.8,125.3 L74,128.5 L70.4,131.8 L67,135 L63.9,138.2 L61,141.5 L58.4,144.7 L56.1,147.9 L54.1,151 L52.4,154.2 L51,157.2 L49.8,160.2 L49,163.1 L48.5,166 L48.2,168.8 L48.3,171.4 L48.7,174 L49.4,176.5 L50.4,178.8 L51.7,181.1 L53.3,183.2 L55.2,185.2 L57.4,187 L59.8,188.7 L62.5,190.2 L65.5,191.6 L68.8,192.9 L72.3,194 L76,194.9 L80,195.6 L84.2,196.2 L88.6,196.7 L93.2,196.9 L98,197 L103,196.9 L108.1,196.7 L113.3,196.2 L118.7,195.6 L124.2,194.9 L129.8,194 L135.4,192.9 L141.2,191.6 L147,190.2 L152.8,188.7 L158.7,187 L164.5,185.2 L170.3,183.2 L176.2,181.1 L181.9,178.8 L187.6,176.5 L193.3,174 L198.8,171.4 L204.2,168.8 L209.5,166 L214.7,163.1 L219.7,160.2 L224.6,157.2 L229.3,154.2 L233.8,151 L238.1,147.9 L242.2,144.7 L246,141.5 L249.6,138.2 L253,135" class="fig-curve"/>
+<text x="160" y="285" text-anchor="middle" class="fig-label">(a) matriz não simétrica</text>
+<line x1="160" y1="135" x2="205.6" y2="93" class="fig-axis" marker-end="url(#arr-2-2-1)"/>
+<line x1="160" y1="135" x2="270.4" y2="93" class="fig-curve" marker-end="url(#arr-2-2-1)"/>
+<line x1="160" y1="135" x2="118" y2="89.4" class="fig-axis" marker-end="url(#arr-2-2-1)"/>
+<line x1="160" y1="135" x2="142.7" y2="89.4" class="fig-curve" marker-end="url(#arr-2-2-1)"/>
+<text x="268.4" y="83" class="fig-label">σ₁u₁</text>
+<text x="138.7" y="61.4" class="fig-label">σ₂u₂</text>
+<text x="209.6" y="89" class="fig-label fig-small">v₁</text>
+<text x="102" y="87.4" class="fig-label fig-small">v₂</text>
+<line x1="340" y1="135" x2="620" y2="135" class="fig-axis"/>
+<line x1="480" y1="10" x2="480" y2="260" class="fig-axis"/>
+<path d="M520,135 L519.9,132.9 L519.8,130.8 L519.5,128.7 L519.1,126.7 L518.6,124.6 L518,122.6 L517.3,120.7 L516.5,118.7 L515.6,116.8 L514.6,115 L513.5,113.2 L512.4,111.5 L511.1,109.8 L509.7,108.2 L508.3,106.7 L506.8,105.3 L505.2,103.9 L503.5,102.6 L501.8,101.5 L500,100.4 L498.2,99.4 L496.3,98.5 L494.3,97.7 L492.4,97 L490.4,96.4 L488.3,95.9 L486.3,95.5 L484.2,95.2 L482.1,95.1 L480,95 L477.9,95.1 L475.8,95.2 L473.7,95.5 L471.7,95.9 L469.6,96.4 L467.6,97 L465.7,97.7 L463.7,98.5 L461.8,99.4 L460,100.4 L458.2,101.5 L456.5,102.6 L454.8,103.9 L453.2,105.3 L451.7,106.7 L450.3,108.2 L448.9,109.8 L447.6,111.5 L446.5,113.2 L445.4,115 L444.4,116.8 L443.5,118.7 L442.7,120.7 L442,122.6 L441.4,124.6 L440.9,126.7 L440.5,128.7 L440.2,130.8 L440.1,132.9 L440,135 L440.1,137.1 L440.2,139.2 L440.5,141.3 L440.9,143.3 L441.4,145.4 L442,147.4 L442.7,149.3 L443.5,151.3 L444.4,153.2 L445.4,155 L446.5,156.8 L447.6,158.5 L448.9,160.2 L450.3,161.8 L451.7,163.3 L453.2,164.7 L454.8,166.1 L456.5,167.4 L458.2,168.5 L460,169.6 L461.8,170.6 L463.7,171.5 L465.7,172.3 L467.6,173 L469.6,173.6 L471.7,174.1 L473.7,174.5 L475.8,174.8 L477.9,174.9 L480,175 L482.1,174.9 L484.2,174.8 L486.3,174.5 L488.3,174.1 L490.4,173.6 L492.4,173 L494.3,172.3 L496.3,171.5 L498.2,170.6 L500,169.6 L501.8,168.5 L503.5,167.4 L505.2,166.1 L506.8,164.7 L508.3,163.3 L509.7,161.8 L511.1,160.2 L512.4,158.5 L513.5,156.8 L514.6,155 L515.6,153.2 L516.5,151.3 L517.3,149.3 L518,147.4 L518.6,145.4 L519.1,143.3 L519.5,141.3 L519.8,139.2 L519.9,137.1 L520,135" class="fig-curve fig-dashed"/>
+<path d="M560,95 L562,90.9 L563.7,86.9 L565.3,83 L566.6,79.2 L567.6,75.7 L568.4,72.2 L569,69 L569.4,65.9 L569.4,63 L569.3,60.4 L568.9,57.9 L568.2,55.6 L567.3,53.6 L566.2,51.7 L564.9,50.1 L563.3,48.8 L561.4,47.7 L559.4,46.8 L557.1,46.1 L554.6,45.7 L552,45.6 L549.1,45.6 L546,46 L542.8,46.6 L539.3,47.4 L535.8,48.4 L532,49.7 L528.1,51.3 L524.1,53 L520,55 L515.8,57.2 L511.4,59.6 L507,62.2 L502.5,65.1 L497.9,68.1 L493.3,71.3 L488.7,74.6 L484,78.2 L479.3,81.9 L474.6,85.7 L470,89.7 L465.3,93.8 L460.7,98 L456.2,102.3 L451.7,106.7 L447.3,111.2 L443,115.7 L438.8,120.3 L434.7,125 L430.7,129.6 L426.9,134.3 L423.2,139 L419.6,143.7 L416.3,148.3 L413.1,152.9 L410.1,157.5 L407.2,162 L404.6,166.4 L402.2,170.8 L400,175 L398,179.1 L396.3,183.1 L394.7,187 L393.4,190.8 L392.4,194.3 L391.6,197.8 L391,201 L390.6,204.1 L390.6,207 L390.7,209.6 L391.1,212.1 L391.8,214.4 L392.7,216.4 L393.8,218.3 L395.1,219.9 L396.7,221.2 L398.6,222.3 L400.6,223.2 L402.9,223.9 L405.4,224.3 L408,224.4 L410.9,224.4 L414,224 L417.2,223.4 L420.7,222.6 L424.2,221.6 L428,220.3 L431.9,218.7 L435.9,217 L440,215 L444.2,212.8 L448.6,210.4 L453,207.8 L457.5,204.9 L462.1,201.9 L466.7,198.7 L471.3,195.4 L476,191.8 L480.7,188.1 L485.4,184.3 L490,180.3 L494.7,176.2 L499.3,172 L503.8,167.7 L508.3,163.3 L512.7,158.8 L517,154.3 L521.2,149.7 L525.3,145 L529.3,140.4 L533.1,135.7 L536.8,131 L540.4,126.3 L543.7,121.7 L546.9,117.1 L549.9,112.5 L552.8,108 L555.4,103.6 L557.8,99.2 L560,95" class="fig-curve"/>
+<text x="480" y="285" text-anchor="middle" class="fig-label">(b) matriz simétrica</text>
+<line x1="480" y1="135" x2="564.9" y2="50.1" class="fig-curve" marker-end="url(#arr-2-2-1)"/>
+<text x="570.9" y="54.1" class="fig-label">3q₁</text>
+<line x1="480" y1="135" x2="451.7" y2="106.7" class="fig-curve" marker-end="url(#arr-2-2-1)"/>
+<text x="431.7" y="106.7" class="fig-label">q₂</text>
+<line x1="480" y1="135" x2="520" y2="135" class="fig-axis" marker-end="url(#arr-2-2-1)"/>
+<line x1="480" y1="135" x2="560" y2="95" class="fig-axis" marker-end="url(#arr-2-2-1)"/>
+<text x="526" y="152" class="fig-label">w</text>
+<text x="566" y="99" class="fig-label">Aw</text>
+</svg>
+                    <figcaption><strong>Figura 2.2.1.</strong> O círculo unitário (tracejado) e a sua imagem (linha cheia). (a) Para uma matriz não simétrica, os vetores ortogonais $v_1$ e $v_2$ são levados aos semieixos da elipse, $\sigma_1u_1$ e $\sigma_2u_2$, que aqui apontam para outras direções. (b) Para uma matriz simétrica, os semieixos estão nas próprias direções que não giram: $q_1$ é multiplicado por 3 e $q_2$ por 1. O vetor $w$, fora dessas duas direções, muda de direção.</figcaption>
+                </figure>
+
+                <p>No <a href="[01] - Vetores, Matrizes e Sistemas Lineares.html">tópico anterior</a> ficou em aberto por que a fórmula da projeção, <a href="[01] - Vetores, Matrizes e Sistemas Lineares.html#res-2-1-3">Resultado 2.1.3</a>, se torna instável quando as colunas de $A$ são quase dependentes. Vamos ver que isso acontece quando a elipse é muito achatada, e que há decomposições de matrizes que contornam o problema. Elas voltam mais tarde na ridge (<a href="../[7] - Seleção de Modelos e Regularização/[02] - Ridge.html">8.2</a>) e nos componentes principais (<a href="../[13] - Aprendizado Não Supervisionado/[01] - Componentes Principais.html">14.1</a>).</p>
+
+                <h2 id="autovalores">Autovalores e autovetores</h2>
+
+                <div class="definition-box" id="def-2-2-1" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 2.2.1 (Autovalor e autovetor).</strong> Seja $A$ uma matriz quadrada. Um vetor $v \ne 0$ é um autovetor de $A$, com autovalor $\lambda$, se $Av = \lambda v$.</p>
+                </div>
+
+                <p>Sobre um autovetor, a matriz age como um número. Se $\lambda = 3$, o vetor triplica; se $\lambda = 0{,}5$, cai à metade; se $\lambda$ é negativo, inverte o sentido. Qualquer múltiplo não nulo de um autovetor também é autovetor, de modo que o que importa é a direção.</p>
+
+                <p>Para achar os autovalores, reescrevemos a definição como $(A - \lambda I)v = 0$. Só há solução $v \ne 0$ se as colunas de $A - \lambda I$ forem dependentes, isto é, se $\det(A - \lambda I) = 0$.</p>
+
+                <p id="ex-2-2-2"><strong>Exemplo 2.2.2 (A matriz da Figura 2.2.1(a)).</strong> Para</p>
+
+                <p>$$ A = \begin{pmatrix} 1{,}5 & 1\\ 0 & 1 \end{pmatrix}, \qquad \det(A - \lambda I) = (1{,}5 - \lambda)(1 - \lambda), $$</p>
+
+                <p>os autovalores são $1{,}5$ e $1$. Escrevemos $v = (x, y)$. Com $\lambda = 1{,}5$, a equação $(A - 1{,}5I)v = 0$ exige $y = 0$, e o autovetor é $(1, 0)$. Com $\lambda = 1$, ela exige $0{,}5x + y = 0$, e o autovetor é $(2, -1)$. De fato, $A(2, -1)^T = (3 - 1, -1)^T = (2, -1)^T$. As duas direções não são perpendiculares e não coincidem com os eixos da elipse. Em geral, portanto, autovetores e eixos da elipse são coisas diferentes.</p>
+
+                <h2 id="simetricas">Matrizes simétricas</h2>
+
+                <p>Uma matriz é simétrica se $A^T = A$. As matrizes que mais usaremos têm essa propriedade: $A^TA$ na projeção, as matrizes de covariância na probabilidade e as de derivadas segundas na otimização. Para elas, os autovetores são os eixos da elipse.</p>
+
+                <div class="definition-box" id="res-2-2-3">
+                    <p><strong>Resultado 2.2.3 (Teorema espectral).</strong> Toda matriz simétrica real $A$, $p \times p$, tem $p$ autovetores ortogonais entre si e de comprimento 1, com autovalores reais. Se $Q$ é a matriz que tem esses autovetores como colunas e $\Lambda$ é a matriz diagonal dos autovalores, então $Q^TQ = I$ e</p>
+                    <p>$$ A = Q\Lambda Q^T. \tag{2.2.1} $$</p>
+                </div>
+
+                <p><em>Por que funciona.</em> A ortogonalidade vem direto da simetria. Se $Av_1 = \lambda_1v_1$ e $Av_2 = \lambda_2v_2$, podemos calcular $v_1^TAv_2$ aplicando $A$ em $v_2$ ou em $v_1$, e obtemos $\lambda_2v_1^Tv_2 = \lambda_1v_1^Tv_2$. Se $\lambda_1 \ne \lambda_2$, isso só é possível com $v_1^Tv_2 = 0$. A parte mais trabalhosa, que não mostramos, é garantir que sempre podemos escolher $p$ autovetores ortogonais, mesmo com autovalores repetidos. Ver Murphy, cap. 7.</p>
+
+                <p>A Equação (2.2.1) se lê da direita para a esquerda. O produto por $Q^T$ escreve o vetor nas coordenadas dos autovetores, $\Lambda$ multiplica cada coordenada pelo seu autovalor, e $Q$ volta às coordenadas originais. Na base certa, toda matriz simétrica é uma simples mudança de escala.</p>
+
+                <h2 id="positivas-definidas">Matrizes positivas definidas</h2>
+
+                <p>Dada uma matriz simétrica $A$, a função que leva cada vetor $v$ ao número $v^TAv$ é chamada forma quadrática. No plano, ela é um polinômio de segundo grau nas duas componentes, e o seu gráfico pode ser uma tigela, uma sela ou uma calha. O sinal dela é o que distingue esses casos.</p>
+
+                <div class="definition-box" id="def-2-2-4" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 2.2.4 (Matriz positiva definida).</strong> Uma matriz simétrica $A$ é positiva definida se $v^TAv \gt 0$ para todo $v \ne 0$, e positiva semidefinida se $v^TAv \ge 0$ para todo $v$.</p>
+                </div>
+
+                <p>O teorema espectral traduz a definição para os autovalores. Se $c_i = q_i^Tv$ é a componente de $v$ na direção do autovetor $q_i$, então</p>
+
+                <p>$$ v^TAv = \sum_{i=1}^{p}\lambda_i c_i^2. $$</p>
+
+                <p>Logo $A$ é positiva definida exatamente quando todos os autovalores são positivos, e semidefinida quando nenhum é negativo. No caso definido, as curvas de nível $v^TAv = c$, com $c \gt 0$, são elipses (elipsoides, em mais dimensões) de eixos $q_i$ e semieixos $\sqrt{c/\lambda_i}$. Quanto maior o autovalor, mais depressa a forma cresce naquela direção e menor é o semieixo correspondente. No tópico <a href="[06] - Otimização.html">2.6</a>, esse critério, aplicado à matriz de derivadas segundas de uma função, ajudará a decidir se um ponto de gradiente nulo é um mínimo.</p>
+
+                <div class="definition-box" id="res-2-2-5">
+                    <p><strong>Resultado 2.2.5 ($A^TA$ é positiva semidefinida).</strong> Para qualquer matriz $A$, a matriz $A^TA$ é simétrica e positiva semidefinida. Ela é positiva definida se, e somente se, as colunas de $A$ são linearmente independentes.</p>
+                </div>
+
+                <p><em>De onde vem.</em> A simetria é imediata: $(A^TA)^T = A^T(A^T)^T = A^TA$. Para o sinal, agrupamos os fatores:</p>
+
+                <p>$$ v^T(A^TA)v = (Av)^T(Av) = \lVert Av\rVert^2 \ge 0. $$</p>
+
+                <p>O valor zero só ocorre se $Av = 0$. Se as colunas de $A$ são independentes, isso obriga $v = 0$, e a matriz é positiva definida. Se são dependentes, existe $v \ne 0$ com $Av = 0$, e para esse $v$ a forma vale zero. $\blacksquare$</p>
+
+                <h2 id="svd">Decomposição em valores singulares</h2>
+
+                <p>O teorema espectral vale para matrizes simétricas, e uma tabela de dados em geral nem é quadrada. A decomposição em valores singulares (<em>singular value decomposition</em>, SVD) estende a ideia a qualquer matriz. O preço é usar duas bases ortogonais, uma na entrada e outra na saída.</p>
+
+                <div class="definition-box" id="def-2-2-6" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 2.2.6 (SVD).</strong> A decomposição em valores singulares de uma matriz $A$, $n \times p$, é</p>
+                    <p>$$ A = U\Sigma V^T, \tag{2.2.2} $$</p>
+                    <p>em que $U$ ($n \times n$) e $V$ ($p \times p$) têm colunas ortogonais de comprimento 1, e $\Sigma$ ($n \times p$) tem zeros fora da diagonal e, na diagonal, os valores singulares $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$.</p>
+                </div>
+
+                <p>Toda matriz tem uma SVD. A leitura é a mesma de antes: $V^T$ gira ou reflete o vetor, $\Sigma$ muda a escala de cada coordenada (e ajusta o número delas, de $p$ para $n$), e $U$ gira ou reflete de novo. Na Figura 2.2.1(a), os vetores $v_1$ e $v_2$ são levados aos semieixos da elipse, $Av_i = \sigma_iu_i$, com $\sigma_1 \approx 1{,}91$ e $\sigma_2 \approx 0{,}79$. Compare com os autovalores $1{,}5$ e $1$ da mesma matriz. Valores singulares e autovalores só coincidem quando a matriz é simétrica e positiva semidefinida.</p>
+
+                <p>Há uma relação útil entre os dois. Como $U^TU = I$,</p>
+
+                <p>$$ A^TA = V\Sigma^TU^TU\Sigma V^T = V(\Sigma^T\Sigma)V^T. $$</p>
+
+                <p>Essa é a decomposição espectral de $A^TA$. As colunas de $V$ são autovetores de $A^TA$, e os autovalores são os quadrados $\sigma_i^2$, completados com zeros se $n \lt p$. O posto de $A$ é o número de valores singulares não nulos.</p>
+
+                <h3 id="posto-baixo">Aproximação de posto baixo</h3>
+
+                <p>Desenvolvendo o produto da Equação (2.2.2) e descartando as parcelas nulas, escrevemos a matriz como uma soma de matrizes de posto 1, na ordem dos valores singulares: $A = \sigma_1u_1v_1^T + \sigma_2u_2v_2^T + \cdots$. Se os valores singulares caem depressa, podemos ficar com as $r$ primeiras parcelas. Para medir o erro, usamos a norma de Frobenius, $\lVert A\rVert_F = \sqrt{\sum_{ij}a_{ij}^2}$, aplicada à diferença entre $A$ e a aproximação.</p>
+
+                <div class="definition-box" id="res-2-2-7">
+                    <p><strong>Resultado 2.2.7 (Eckart–Young).</strong> Entre todas as matrizes de posto no máximo $r$, a que minimiza $\lVert A - B\rVert_F$ é $A_r = \sum_{i=1}^{r}\sigma_iu_iv_i^T$, e o erro é</p>
+                    <p>$$ \lVert A - A_r\rVert_F = \sqrt{\sum_{i \gt r}\sigma_i^2}. \tag{2.2.3} $$</p>
+                </div>
+
+                <p><em>Por que funciona.</em> Girar não altera a norma de Frobenius, de modo que podemos trocar $A$ por $\Sigma$. Se a matriz é diagonal e só podemos guardar $r$ números da diagonal, o melhor é guardar os maiores, e o erro é formado pelos que ficaram de fora. O teorema completo garante que nenhuma matriz de posto $r$, diagonal ou não, faz melhor. Quando $\sigma_r = \sigma_{r+1} \gt 0$, a melhor aproximação não é única, mas o erro é o mesmo. Ver ESL, cap. 14.</p>
+
+                <p>Essa é a base dos componentes principais e do preenchimento da tabela de filmes, no capítulo 14: uma tabela grande com estrutura simples cabe em poucas parcelas.</p>
+
+                <h2 id="qr">Decomposição QR</h2>
+
+                <p>Para os mínimos quadrados há uma decomposição mais barata. Se as colunas de $A$, $n \times p$, são independentes, podemos construir a partir delas vetores ortogonais de comprimento 1 que geram o mesmo espaço coluna. O procedimento de Gram–Schmidt faz isso uma coluna por vez: tira de cada coluna as suas projeções sobre os vetores ortogonais já construídos e normaliza o que sobra.</p>
+
+                <p id="ex-2-2-8"><strong>Exemplo 2.2.8 (Gram–Schmidt com duas colunas).</strong> Sejam $a_1 = (1, 1, 0)$ e $a_2 = (1, 0, 1)$. A primeira direção é $q_1 = a_1/\sqrt2$. A componente de $a_2$ nessa direção é $q_1^Ta_2 = 1/\sqrt2$. Retirando-a, sobra</p>
+
+                <p>$$ w = a_2 - \tfrac{1}{\sqrt2}\,q_1 = (1, 0, 1) - \tfrac12(1, 1, 0) = \left(\tfrac12, -\tfrac12, 1\right), $$</p>
+
+                <p>de comprimento $\sqrt{3/2}$. Normalizando, $q_2 = (1, -1, 2)/\sqrt6$. As colunas originais se escrevem como $a_1 = \sqrt2\,q_1$ e $a_2 = \tfrac{1}{\sqrt2}q_1 + \sqrt{\tfrac32}\,q_2$, o que em forma de matriz é</p>
+
+                <p>$$ A = \begin{pmatrix} q_1 & q_2 \end{pmatrix}\begin{pmatrix} \sqrt2 & \tfrac{1}{\sqrt2}\\ 0 & \sqrt{\tfrac32} \end{pmatrix} = QR. $$</p>
+
+                <p>Em geral, $A = QR$, em que $Q$ ($n \times p$) tem colunas ortogonais de comprimento 1 e $R$ ($p \times p$) é triangular superior e invertível. O ganho aparece ao substituir isso nas equações da projeção. Como $Q^TQ = I$, temos $A^TA = R^TQ^TQR = R^TR$, e $A^TA\hat x = A^Tb$ se torna $R^TR\hat x = R^TQ^Tb$. Como $R^T$ é invertível, podemos cancelá-la, e resta</p>
+
+                <p>$$ R\hat x = Q^Tb. \tag{2.2.4} $$</p>
+
+                <p>O sistema é triangular e se resolve de baixo para cima. Continuando o exemplo com $b = (1, 2, 2)$, temos $Q^Tb = \left(3/\sqrt2,\ 3/\sqrt6\right)$. A última linha, $\sqrt{3/2}\,\hat x_2 = 3/\sqrt6$, dá $\hat x_2 = 1$. A primeira, $\sqrt2\,\hat x_1 + 1/\sqrt2 = 3/\sqrt2$, dá $\hat x_1 = 1$. Em nenhum momento formamos $A^TA$.</p>
+
+                <h2 id="na-pratica">Na prática</h2>
+
+                <p>Começamos pela compressão. A "imagem" abaixo é uma matriz $64 \times 64$ inventada: um degradê, uma mancha inclinada, um retângulo claro e um pouco de ruído. Guardamos 1, 5 e 20 parcelas da SVD e comparamos o erro medido com o da Equação (2.2.3), ambos divididos por $\lVert A\rVert_F$.</p>
+
+                <div class="code-block" id="cod-2-2-1">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+
+S = np.array([[2.0, 1.0], [1.0, 2.0]])
+lam, Q = np.linalg.eigh(S)          # eigh: para matrizes simétricas
+print("autovalores:", lam)
+
+# "imagem" 64 x 64: fundo em degradê, uma mancha suave, um retângulo e ruído
+t = np.linspace(0, 1, 64)
+u, v = np.meshgrid(t, t)
+rng = np.random.default_rng(0)
+du, dv = u - 0.35, v - 0.4
+A = 0.4 * u + np.exp(-(du**2 + dv**2 + du * dv) / 0.02)
+A[40:56, 36:58] += 0.6
+A += 0.02 * rng.normal(size=A.shape)
+
+U, s, Vt = np.linalg.svd(A)
+print("primeiros valores singulares:", np.round(s[:6], 2))
+for r in (1, 5, 20):
+    Ar = U[:, :r] @ np.diag(s[:r]) @ Vt[:r]
+    erro = np.linalg.norm(A - Ar) / np.linalg.norm(A)
+    teoria = np.sqrt((s[r:]**2).sum() / (s**2).sum())
+    print(f"r = {r:2d}: {r * (64 + 64 + 1):4d} números, "
+          f"erro relativo {erro:.4f}, pela fórmula {teoria:.4f}")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>autovalores: [1. 3.]
+primeiros valores singulares: [23.62 10.96  3.24  2.54  0.66  0.33]
+r =  1:  129 números, erro relativo 0.4465, pela fórmula 0.4465
+r =  5:  645 números, erro relativo 0.0452, pela fórmula 0.0452
+r = 20: 2580 números, erro relativo 0.0272, pela fórmula 0.0272</code></pre>
+                </div>
+
+                <p>O erro medido e o da fórmula coincidem. Com 5 parcelas, guardamos 645 números em vez de 4 096 e erramos 4,5%. Com 20, guardamos quatro vezes essa quantidade, e o erro só cai para 2,7%. O Exercício 2.2.3 explica por que o ganho diminui tanto.</p>
+
+                <p>No começo do código, usamos <code>eigh</code>, e não <code>eig</code>, porque a matriz $S$, a da Figura 2.2.1(b), é simétrica: a rotina aproveita essa propriedade, devolve autovalores reais em ordem crescente e autovetores ortogonais. Outro cuidado é com os sinais. Se $u_i$ e $v_i$ trocam de sinal juntos, o produto $u_iv_i^T$ não muda. Por isso duas bibliotecas podem devolver vetores com sinais opostos, ambas corretas.</p>
+
+                <p>O segundo experimento responde à pergunta do tópico anterior. Montamos uma matriz com uma coluna de uns e duas colunas quase iguais, escolhemos $x = (1, 2, 3)$ e calculamos $b = Ax$. Como a solução é conhecida, podemos comparar o erro de três formas de resolver os mínimos quadrados.</p>
+
+                <div class="code-block" id="cod-2-2-2">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+
+rng = np.random.default_rng(0)
+n = 50
+x1 = rng.normal(size=n)
+x2 = x1 + 1e-6 * rng.normal(size=n)      # quase uma cópia de x1
+A = np.column_stack([np.ones(n), x1, x2])
+x_certo = np.array([1.0, 2.0, 3.0])
+b = A @ x_certo                          # sem ruído: a resposta é conhecida
+
+Q, R = np.linalg.qr(A)
+metodos = {
+    "solve em A^T A": np.linalg.solve(A.T @ A, A.T @ b),
+    "QR": np.linalg.solve(R, Q.T @ b),
+    "lstsq (SVD)": np.linalg.lstsq(A, b, rcond=None)[0],
+}
+print(f"condição de A:     {np.linalg.cond(A):.0e}")
+print(f"condição de A^T A: {np.linalg.cond(A.T @ A):.0e}")
+for nome, x in metodos.items():
+    print(f"{nome:15s} erro = {np.abs(x - x_certo).max():.0e}")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>condição de A:     2e+06
+condição de A^T A: 3e+12
+solve em A^T A  erro = 7e-04
+QR              erro = 3e-10
+lstsq (SVD)     erro = 2e-10</code></pre>
+                </div>
+
+                <p>O <strong>número de condição</strong> de $A$ é a razão $\sigma_1/\sigma_p$ entre o maior e o menor valor singular: mede quão achatada é a elipse. Ele indica quanto pequenas perturbações, inclusive as de arredondamento, podem ser ampliadas na solução. Como os valores singulares de $A^TA$ são os quadrados $\sigma_i^2$, formar $A^TA$ eleva o número de condição ao quadrado: aqui ele passa de cerca de $2 \times 10^6$ para $3 \times 10^{12}$ (valores arredondados). O computador trabalha com cerca de 16 algarismos, e a rota por $A^TA$ perde a maior parte deles: erra na quarta casa decimal, enquanto a QR e a SVD acertam nove.</p>
+
+                <h2 id="quando-usar">Quando usar e onde falha</h2>
+
+                <ul>
+                    <li><strong>QR</strong> é o padrão para mínimos quadrados com colunas independentes. Custa um pouco mais do que resolver com $A^TA$ e é bem mais estável.</li>
+                    <li><strong>SVD</strong> é a mais robusta e a mais cara das três. Funciona mesmo quando as colunas são dependentes e revela o posto da matriz. É ela que está por trás do <code>lstsq</code>.</li>
+                    <li><strong>Autovalores</strong> são a ferramenta para matrizes simétricas. Matrizes não simétricas podem ter autovalores complexos e autovetores que não formam uma base, casos que não aparecem neste curso.</li>
+                </ul>
+
+                <p>Mesmo um algoritmo estável pode devolver coeficientes pouco confiáveis. No experimento, $b$ não tinha ruído. Com ruído em $b$, até a QR daria coeficientes muito variáveis, porque os dados quase não distinguem uma coluna da outra. A regularização do capítulo 8 trata desse problema.</p>
+
+                <h2 id="exercicios">Exercícios Resolvidos</h2>
+
+                <p id="exr-2-2-1"><strong>Exercício 2.2.1.</strong> Encontre os autovalores e os autovetores da matriz da Figura 2.2.1(b),</p>
+                <p>$$ A = \begin{pmatrix} 2 & 1\\ 1 & 2 \end{pmatrix}, $$</p>
+                <p>e confira que os autovetores são ortogonais.</p>
+
+                <p><em>Solução.</em> A equação $\det(A - \lambda I) = (2 - \lambda)^2 - 1 = 0$ dá $2 - \lambda = \pm1$, isto é, $\lambda = 3$ e $\lambda = 1$. Seja $v = (x, y)$. Para $\lambda = 3$, a primeira linha de $(A - 3I)v = 0$ é $-x + y = 0$, e o autovetor é $(1, 1)$. Para $\lambda = 1$, temos $x + y = 0$, e o autovetor é $(1, -1)$, ou $(-1, 1)$, que tem a mesma direção. O produto interno é $1 \cdot 1 + 1 \cdot (-1) = 0$. Dividindo por $\sqrt2$, obtemos as direções $q_1$ e $q_2$ da figura. Como os dois autovalores são positivos, a matriz é positiva definida.</p>
+
+                <p id="exr-2-2-2"><strong>Exercício 2.2.2.</strong> A matriz</p>
+                <p>$$ B = \begin{pmatrix} 1 & 2\\ 2 & 1 \end{pmatrix} $$</p>
+                <p>só tem elementos positivos. Ela é positiva definida?</p>
+
+                <p><em>Solução.</em> Não. Com $v = (1, -1)$ temos $Bv = (1 - 2,\ 2 - 1) = (-1, 1)$ e $v^TBv = -1 - 1 = -2 \lt 0$. Os autovalores são $3$ e $-1$, um de cada sinal, e o gráfico de $v^TBv$ é uma sela. Ser positiva definida é uma propriedade da forma quadrática, e não do sinal dos elementos.</p>
+
+                <p id="exr-2-2-3"><strong>Exercício 2.2.3.</strong> Na compressão da imagem, por que o erro cai tão depressa até $r = 5$ e tão devagar depois?</p>
+
+                <p><em>Solução.</em> O degradê só depende da coluna, e o retângulo é o produto de uma faixa de linhas por uma faixa de colunas: cada um deles é uma parcela de posto 1. A mancha inclinada não é de posto 1, mas seus valores singulares caem depressa. Poucas parcelas descrevem, portanto, quase toda a imagem. O ruído é diferente: não tem estrutura, e sua energia se espalha pelas 64 direções. Cada elemento do ruído tem desvio $0{,}02$, o que dá uma norma total próxima de $0{,}02 \times 64 = 1{,}28$, cerca de 4,8% da norma da imagem. É mais ou menos o erro que resta em $r = 5$. Dali em diante, as novas parcelas reproduzem sobretudo o ruído.</p>
+
+                <h2 id="o-que-construimos">O que construímos</h2>
+
+                <p>Vimos três decomposições: a espectral, que usa uma base de autovetores e vale para matrizes simétricas; a SVD, que usa duas bases ortogonais e vale para todas; e a QR, produto de uma matriz de colunas ortogonais por uma triangular. Mostramos que $A^TA$ é sempre positiva semidefinida e que o melhor resumo de posto $r$ de uma tabela vem da SVD.</p>
+
+                <p>Até aqui os dados eram números fixos. Se coletarmos dados de outras cinco casas, porém, os números mudam, e os coeficientes também. Para tratar essa variação precisamos de probabilidade, o tema do próximo tópico, <a href="[03] - Probabilidade e Variáveis Aleatórias.html">Probabilidade e Variáveis Aleatórias</a>.</p>
+
+                <h2 id="leituras">Leituras</h2>
+
+                <ul>
+                    <li>Murphy, <em>Probabilistic Machine Learning: An Introduction</em>, cap. 7 (Linear Algebra), partes sobre autovalores e decomposições.</li>
+                    <li>Hastie, Tibshirani e Friedman, <em>The Elements of Statistical Learning</em>, cap. 3 (a SVD na regressão ridge) e cap. 14 (componentes principais).</li>
+                </ul>
 
             </div>
         </main>
@@ -268,6 +525,21 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#autovalores-e-decomposicoes">Autovalores, Matrizes Positivas Definidas e Decomposições</a></li>
+                    <li><a href="#autovalores">Autovalores e autovetores</a></li>
+                    <li><a href="#simetricas">Matrizes simétricas</a></li>
+                    <li><a href="#positivas-definidas">Matrizes positivas definidas</a></li>
+                    <li>
+                        <a href="#svd">Decomposição em valores singulares</a>
+                        <ul>
+                            <li><a href="#posto-baixo">Aproximação de posto baixo</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#qr">Decomposição QR</a></li>
+                    <li><a href="#na-pratica">Na prática</a></li>
+                    <li><a href="#quando-usar">Quando usar e onde falha</a></li>
+                    <li><a href="#exercicios">Exercícios Resolvidos</a></li>
+                    <li><a href="#o-que-construimos">O que construímos</a></li>
+                    <li><a href="#leituras">Leituras</a></li>
                 </ul>
             </div>
         </aside>
