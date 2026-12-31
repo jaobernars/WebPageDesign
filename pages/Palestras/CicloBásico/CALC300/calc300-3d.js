@@ -11,7 +11,8 @@
    curva(pontos, cor, largura): linha por uma lista de pontos [x, y, z].
    setas(lista, cor, cabeca): vetores [[ponto], [vetor]] como hastes e pontas em cone (cabeca = comprimento
        da ponta, na escala do gráfico).
-   opcoes: alcance = semieixo do desenho (os eixos vão de −alcance a alcance); camera = posição do observador. */
+   opcoes: alcance = semieixo do desenho (os eixos vão de −alcance a alcance); camera = posição do observador;
+       centro = ponto para onde a câmera aponta, com o cubo do desenho de lado 1. */
 (function () {
     'use strict';
 
@@ -96,7 +97,7 @@
             font: { family: 'Inter, sans-serif', size: 12, color: cor.guia },
             scene: {
                 xaxis: eixo, yaxis: eixo, zaxis: eixo, aspectmode: 'cube',
-                camera: { eye: op.camera || { x: 1.25, y: 0.75, z: 0.5 }, center: { x: 0, y: 0, z: 0.1 } }
+                camera: { eye: op.camera || { x: 1.25, y: 0.75, z: 0.5 }, center: op.centro || { x: 0, y: 0, z: 0.1 } }
             },
             uirevision: 'fixo'     // o ângulo escolhido pelo leitor se mantém na troca de tema
         };

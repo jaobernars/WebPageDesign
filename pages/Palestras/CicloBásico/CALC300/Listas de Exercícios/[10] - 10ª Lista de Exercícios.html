@@ -230,13 +230,160 @@
             <div class="prose">
 
                 <h1 id="lista-10">10ª Lista de Exercícios</h1>
-                <p class="lead">Exercícios do Guidorizzi, resolvidos passo a passo, sobre o capítulo 10 — Fluxo e Teorema de Gauss.</p>
+                <p class="lead">Nove exercícios resolvidos sobre fluxos calculados pela definição, o teorema da divergência, campos solenoidais e as identidades de Green no espaço.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Nos Problemas 10.1 a 10.4, calculamos fluxos pela definição do tópico <a href="../Conteúdo/[9] - Fluxo e Teorema de Gauss/[01] - Fluxo de um Campo Vetorial.html">10.1</a>. Quando a superfície é a fronteira de um sólido, comparamos o fluxo com a integral tripla do divergente. Os Problemas 10.5 a 10.8 usam o teorema da divergência, do tópico <a href="../Conteúdo/[9] - Fluxo e Teorema de Gauss/[02] - Teorema da Divergência.html">10.2</a>. O Problema 10.9 traz as identidades de Green no espaço.</p>
+                <p>Nos enunciados, a normal $\vec n$ é sempre unitária, como avisa o livro. A expressão <em>normal exterior</em> indica a normal que aponta para fora do sólido.</p>
 
                 <h2 id="problemas">Problemas</h2>
 
+                <p id="prb-10-1"><strong>Problema 10.1.</strong> (G3, Exercícios 10.1, n.º 1) Sejam $B = \{(x, y, z) \in \mathbb{R}^3 \mid x \ge 0, y \ge 0 \text{ e } 0 \le z \le 1 - x - y\}$, $\sigma$ a fronteira de $B$ e $\vec F(x, y, z) = x\,\vec i + y\,\vec j + z\,\vec k$. Verifique que</p>
+                <p>$$ \iint_\sigma \vec F \cdot \vec n\,dS = \iiint_B \operatorname{div}\vec F\,dx\,dy\,dz $$</p>
+                <p>onde $\vec n$ é a normal que aponta para fora de $B$.</p>
+                <p><em>Solução.</em> O sólido é o tetraedro de vértices $(0, 0, 0)$, $(1, 0, 0)$, $(0, 1, 0)$ e $(0, 0, 1)$. Na face $x = 0$, a normal é $-\vec i$ e $\vec F \cdot \vec n = -x = 0$. Do mesmo modo, o fluxo é zero nas faces $y = 0$ e $z = 0$.</p>
+                <p>A face inclinada é o gráfico de $f(x, y) = 1 - x - y$ no triângulo $K$ dado por $x \ge 0$, $y \ge 0$ e $x + y \le 1$. O tetraedro fica abaixo dessa face, e a normal exterior aponta para cima. As duas derivadas parciais de $f$ são $-1$. Pela fórmula <a href="../Conteúdo/[9] - Fluxo e Teorema de Gauss/[01] - Fluxo de um Campo Vetorial.html#graficos">(10.1.5)</a>, o fluxo através dela é</p>
+                <p>$$ \iint_K (x + y + 1 - x - y)\,dx\,dy = \iint_K dx\,dy = \frac12. $$</p>
+                <p>O divergente é $3$, e o volume do tetraedro é $\frac16$. A integral tripla vale $3 \cdot \frac16 = \frac12$, e a igualdade está verificada.</p>
+
+                <p id="prb-10-2"><strong>Problema 10.2.</strong> (G3, Exercícios 10.1, n.º 3) Seja $B$ o cilindro $x^2 + y^2 \le 1$ e $0 \le z \le 1$; seja $\sigma$ a fronteira de $B$. Verifique que</p>
+                <p>$$ \iint_\sigma \vec F \cdot \vec n\,dS = \iiint_B \operatorname{div}\vec F\,dx\,dy\,dz $$</p>
+                <p>onde $\vec F(x, y, z) = xy\,\vec i - \vec j + z^2\,\vec k$ e $\vec n$ a normal a $\sigma$ que aponta para fora de $B$.</p>
+                <p><em>Solução.</em> Na base superior, $z = 1$, $\vec n = \vec k$ e $\vec F \cdot \vec n = 1$. O fluxo é a área do disco, $\pi$. Na base inferior, $z = 0$, $\vec n = -\vec k$ e $\vec F \cdot \vec n = 0$. O fluxo é zero.</p>
+                <p>Parametrizamos a superfície lateral por $(\cos u, \operatorname{sen} u, v)$, com $0 \le u \le 2\pi$ e $0 \le v \le 1$. O produto vetorial das derivadas parciais é $(\cos u, \operatorname{sen} u, 0)$, que tem módulo $1$ e aponta para fora. O fluxo é</p>
+                <p>$$ \int_0^1 dv \int_0^{2\pi} (\cos^2 u\operatorname{sen} u - \operatorname{sen} u)\,du = \left[ -\frac{\cos^3 u}{3} + \cos u \right]_0^{2\pi} = 0. $$</p>
+                <p>O fluxo total é $\pi$. O divergente é $y + 2z$. A integral de $y$ no cilindro é zero, porque o cilindro é simétrico em relação ao plano $y = 0$. Resta</p>
+                <p>$$ \iiint_B 2z\,dx\,dy\,dz = \pi \int_0^1 2z\,dz = \pi. $$</p>
+
+                <p id="prb-10-3"><strong>Problema 10.3.</strong> (G3, Exercícios 10.1, n.º 11) Considere um escoamento com velocidade $\vec v(x, y, z)$ e densidade $\rho(x, y, z)$, tal que $\vec u = \rho\vec v$ seja dado por $\vec u = x\,\vec i + y\,\vec j - 2z\,\vec k$. Seja $\sigma$ a superfície $x^2 + y^2 + z^2 = 4$, $z \ge \sqrt2$, e seja $\vec n$ a normal com componente $z \gt 0$. Calcule o fluxo de $\vec u$ através de $\sigma$. (Observe que, neste caso, o fluxo tem dimensões $MT^{-1}$ (massa por unidade de tempo).)</p>
+                <p><em>Solução.</em> Usamos a parametrização $\sigma(\varphi, \theta)$ da esfera de raio $2$. Como $z = 2\cos\varphi$, a condição $z \ge \sqrt2$ corresponde a $0 \le \varphi \le \frac\pi4$. Por <a href="../Conteúdo/[8] - Área e Integral de Superfície/[01] - Superfícies Parametrizadas e Plano Tangente.html#ex-9-1-7">(9.1.5)</a>, $\vec N = 2\operatorname{sen}\varphi\;\sigma(\varphi, \theta)$, que tem a terceira componente positiva para $0 \lt \varphi \le \frac\pi4$. Usando $x^2 + y^2 = 4 - z^2$ e depois $z = 2\cos\varphi$, obtemos</p>
+                <p>$$ \begin{aligned} \vec u \cdot \vec N &= 2\operatorname{sen}\varphi\,(x^2 + y^2 - 2z^2) \\ &= 2\operatorname{sen}\varphi\,(4 - 3z^2) = 8\operatorname{sen}\varphi - 24\cos^2\varphi\operatorname{sen}\varphi. \end{aligned} $$</p>
+                <p>O fluxo é</p>
+                <p>$$ \begin{aligned} \int_0^{2\pi} d\theta \int_0^{\pi/4} \vec u \cdot \vec N\,d\varphi &= 2\pi \Big[ -8\cos\varphi + 8\cos^3\varphi \Big]_0^{\pi/4} \\ &= 2\pi \left( -4\sqrt2 + 2\sqrt2 \right) = -4\sqrt2\,\pi. \end{aligned} $$</p>
+                <p>O sinal negativo indica que a massa atravessa $\sigma$, no total, no sentido oposto ao de $\vec n$. O escoamento é para baixo, porque a componente vertical de $\vec u$, igual a $-2z$, é negativa em $\sigma$.</p>
+
+                <p id="prb-10-4"><strong>Problema 10.4.</strong> (G3, Exercícios 10.1, n.º 12) Seja $\vec u$ o campo do exercício anterior e seja $B = \{(x, y, z) \in \mathbb{R}^3 \mid x^2 + y^2 + z^2 \le 4 \text{ e } z \ge \sqrt2\}$. Mostre que</p>
+                <p>$$ \iint_\sigma \vec u \cdot \vec n\,dS = \iiint_B \operatorname{div}\vec u\,dx\,dy\,dz $$</p>
+                <p>onde $\sigma$ é a fronteira de $B$ e $\vec n$ a normal unitária apontando para fora de $B$. Interprete.</p>
+                <p><em>Solução.</em> O divergente é $1 + 1 - 2 = 0$, e a integral tripla é zero. A fronteira de $B$ é formada pela superfície do Problema 10.3 e pelo disco do plano $z = \sqrt2$ em que $x^2 + y^2 \le 4 - 2 = 2$ (<a href="#fig-l10-1">Figura 1</a>).</p>
+                <figure class="lecture-figure" id="fig-l10-1">
+                    <svg viewBox="0 0 640 240" role="img" aria-label="Figura 1: corte da calota maciça B, com setas do campo u que entram pela parte esférica e saem pela base plana">
+<defs><marker id="seta-l10-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M86.7,168.0 L92.8,162.0 L99.2,156.1 L105.7,150.4 L112.3,144.9 L119.1,139.5 L126.0,134.4 L133.1,129.4 L140.3,124.6 L147.6,120.0 L155.0,115.6 L162.5,111.3 L170.2,107.3 L177.9,103.5 L185.8,99.9 L193.7,96.5 L201.7,93.3 L209.8,90.3 L218.0,87.5 L226.3,84.9 L234.6,82.6 L243.0,80.5 L251.4,78.6 L259.9,76.9 L268.4,75.4 L276.9,74.2 L285.5,73.2 L294.1,72.4 L302.7,71.8 L311.4,71.5 L320.0,71.3 L328.6,71.5 L337.3,71.8 L345.9,72.4 L354.5,73.2 L363.1,74.2 L371.6,75.4 L380.1,76.9 L388.6,78.6 L397.0,80.5 L405.4,82.6 L413.7,84.9 L422.0,87.5 L430.2,90.3 L438.3,93.3 L446.3,96.5 L454.2,99.9 L462.1,103.5 L469.8,107.3 L477.5,111.3 L485.0,115.6 L492.4,120.0 L499.7,124.6 L506.9,129.4 L514.0,134.4 L520.9,139.5 L527.7,144.9 L534.3,150.4 L540.8,156.1 L547.2,162.0 L553.3,168.0 Z" class="fig-band" style="opacity: 0.4"/>
+<path d="M86.7,168 L92.8,162 L99.2,156.1 L105.7,150.4 L112.3,144.9 L119.1,139.5 L126,134.4 L133.1,129.4 L140.3,124.6 L147.6,120 L155,115.6 L162.5,111.3 L170.2,107.3 L177.9,103.5 L185.8,99.9 L193.7,96.5 L201.7,93.3 L209.8,90.3 L218,87.5 L226.3,84.9 L234.6,82.6 L243,80.5 L251.4,78.6 L259.9,76.9 L268.4,75.4 L276.9,74.2 L285.5,73.2 L294.1,72.4 L302.7,71.8 L311.4,71.5 L320,71.3 L328.6,71.5 L337.3,71.8 L345.9,72.4 L354.5,73.2 L363.1,74.2 L371.6,75.4 L380.1,76.9 L388.6,78.6 L397,80.5 L405.4,82.6 L413.7,84.9 L422,87.5 L430.2,90.3 L438.3,93.3 L446.3,96.5 L454.2,99.9 L462.1,103.5 L469.8,107.3 L477.5,111.3 L485,115.6 L492.4,120 L499.7,124.6 L506.9,129.4 L514,134.4 L520.9,139.5 L527.7,144.9 L534.3,150.4 L540.8,156.1 L547.2,162 L553.3,168 Z" class="fig-curve"/>
+<line x1="320" y1="168" x2="320" y2="71.3" class="fig-guide"/>
+<line x1="320" y1="71.3" x2="320" y2="15.2" class="fig-axis" marker-end="url(#seta-l10-1)"/>
+<text x="330" y="25.2" class="fig-label fig-it">z</text>
+<line x1="138.5" y1="125.7" x2="124.9" y2="167.1" class="fig-curve" marker-end="url(#seta-l10-1)"/>
+<circle cx="138.5" cy="125.7" r="2.6" class="fig-arrowhead"/>
+<line x1="201.2" y1="93.5" x2="192.3" y2="139.7" class="fig-curve" marker-end="url(#seta-l10-1)"/>
+<circle cx="201.2" cy="93.5" r="2.6" class="fig-arrowhead"/>
+<line x1="260.6" y1="76.7" x2="256.1" y2="125.4" class="fig-curve" marker-end="url(#seta-l10-1)"/>
+<circle cx="260.6" cy="76.7" r="2.6" class="fig-arrowhead"/>
+<line x1="320" y1="71.3" x2="320" y2="120.8" class="fig-curve" marker-end="url(#seta-l10-1)"/>
+<circle cx="320" cy="71.3" r="2.6" class="fig-arrowhead"/>
+<line x1="379.4" y1="76.7" x2="383.9" y2="125.4" class="fig-curve" marker-end="url(#seta-l10-1)"/>
+<circle cx="379.4" cy="76.7" r="2.6" class="fig-arrowhead"/>
+<line x1="438.8" y1="93.5" x2="447.7" y2="139.7" class="fig-curve" marker-end="url(#seta-l10-1)"/>
+<circle cx="438.8" cy="93.5" r="2.6" class="fig-arrowhead"/>
+<line x1="501.5" y1="125.7" x2="515.1" y2="167.1" class="fig-curve" marker-end="url(#seta-l10-1)"/>
+<circle cx="501.5" cy="125.7" r="2.6" class="fig-arrowhead"/>
+<line x1="141.8" y1="168" x2="128.4" y2="203" class="fig-curve" marker-end="url(#seta-l10-1)"/>
+<circle cx="141.8" cy="168" r="2.6" class="fig-arrowhead"/>
+<line x1="230.9" y1="168" x2="224.2" y2="203" class="fig-curve" marker-end="url(#seta-l10-1)"/>
+<circle cx="230.9" cy="168" r="2.6" class="fig-arrowhead"/>
+<line x1="320" y1="168" x2="320" y2="203" class="fig-curve" marker-end="url(#seta-l10-1)"/>
+<circle cx="320" cy="168" r="2.6" class="fig-arrowhead"/>
+<line x1="409.1" y1="168" x2="415.8" y2="203" class="fig-curve" marker-end="url(#seta-l10-1)"/>
+<circle cx="409.1" cy="168" r="2.6" class="fig-arrowhead"/>
+<line x1="498.2" y1="168" x2="511.6" y2="203" class="fig-curve" marker-end="url(#seta-l10-1)"/>
+<circle cx="498.2" cy="168" r="2.6" class="fig-arrowhead"/>
+<text x="520.6" y="207" class="fig-label fig-it">u</text>
+<text x="146.8" y="94.4" text-anchor="end" class="fig-label">x² + z² = 4</text>
+<text x="567.5" y="170.3" class="fig-label">z = √2</text>
+<text x="287" y="153.8" class="fig-label fig-it">B</text>
+</svg>
+                    <figcaption><strong>Figura 1.</strong> Corte do sólido do Problema 10.4 pelo plano $y = 0$, com o campo $\vec u$ em alguns pontos. As setas do campo, em escala reduzida, entram pela parte de cima e saem pela base.</figcaption>
+                </figure>
+                <p>No disco, a normal exterior é $-\vec k$ e $\vec u \cdot \vec n = 2z = 2\sqrt2$. Multiplicando pela área do disco, que é $2\pi$, obtemos o fluxo $4\sqrt2\,\pi$. A soma com o fluxo $-4\sqrt2\,\pi$ do Problema 10.3 é zero, e a igualdade está verificada.</p>
+                <p>O fluxo total é a massa que sai de $B$ menos a que entra, por unidade de tempo. Como ele é zero, a massa que entra pela parte esférica é igual à que sai pela base. Se não há fontes nem sumidouros de massa em $B$, a massa contida em $B$ não varia.</p>
+
+                <p id="prb-10-5"><strong>Problema 10.5.</strong> (G3, Exercícios 10.2, n.º 7(a), (b) e (d)) Calcule $\iint_\sigma \vec u \cdot \vec n\,dS$, sendo $\sigma$ a fronteira de $B$ com normal exterior $\vec n$, sendo</p>
+                <p>(a) $B = \{(x, y, z) \in \mathbb{R}^3 \mid 0 \le x \le 1, 0 \le y \le x \text{ e } 0 \le z \le 4\}$ e $\vec u = xy\,\vec i + yz\,\vec j + z^2\,\vec k$.</p>
+                <p>(b) $B = \{(x, y, z) \in \mathbb{R}^3 \mid x^2 + y^2 + z^2 \le 1 \text{ e } z \ge x + y\}$ e $\vec u = -2xy\,\vec i + y^2\,\vec j + 3z\,\vec k$.</p>
+                <p>(d) $B = \{(x, y, z) \in \mathbb{R}^3 \mid x^2 + y^2 \le 1, x^2 + y^2 \le z \le 5 - x^2 - y^2\}$ e $\vec u = 3xy\,\vec i - \frac32 y^2\,\vec j + z\,\vec k$.</p>
+                <p><em>Solução.</em> Nos três itens, integramos o divergente em $B$.</p>
+                <p>(a) O divergente é $y + z + 2z = y + 3z$. Logo</p>
+                <p>$$ \begin{aligned} \iiint_B (y + 3z)\,dx\,dy\,dz &= \int_0^1 \left[ \int_0^x \left( \int_0^4 (y + 3z)\,dz \right) dy \right] dx \\ &= \int_0^1 \left[ \int_0^x (4y + 24)\,dy \right] dx \\ &= \int_0^1 (2x^2 + 24x)\,dx = \frac{38}{3}. \end{aligned} $$</p>
+                <p>(b) O divergente é $-2y + 2y + 3 = 3$, e o fluxo é três vezes o volume de $B$. O plano $z = x + y$ passa pelo centro da bola e a divide em duas partes de mesmo volume. O volume de $B$ é a metade de $\frac{4\pi}{3}$, e o fluxo é $3 \cdot \frac{2\pi}{3} = 2\pi$.</p>
+                <p>(d) O divergente é $3y - 3y + 1 = 1$, e o fluxo é o volume de $B$. Em coordenadas cilíndricas, $z$ vai de $\rho^2$ a $5 - \rho^2$, e o volume é</p>
+                <p>$$ \int_0^{2\pi} d\theta \int_0^1 (5 - \rho^2 - \rho^2)\,\rho\,d\rho = 2\pi \left( \frac52 - \frac12 \right) = 4\pi. $$</p>
+
+                <p id="prb-10-6"><strong>Problema 10.6.</strong> (G3, Exercícios 10.2, n.º 4) Seja $\vec F(x, y, z) = xy^2\,\vec i + xyz\,\vec j + \left( z - y^2z - \frac12 xz^2 \right)\vec k$ e seja $\sigma$ a superfície $x^2 + y^2 + z^2 = 1$, $z \ge 0$, sendo $\vec n$ a normal com componente $z \ge 0$. Calcule $\iint_\sigma \vec F \cdot \vec n\,dS$. (<em>Sugestão</em>: Aplique o teorema da divergência tomando para $B$ o conjunto $x^2 + y^2 + z^2 \le 1$, $z \ge 0$. Cuidado, $\sigma$ não é a fronteira de $B$. Veja o Exemplo 2 desta seção.)</p>
+                <p><em>Solução.</em> O exemplo citado na sugestão é do livro, e a ideia dele é a do nosso <a href="../Conteúdo/[9] - Fluxo e Teorema de Gauss/[02] - Teorema da Divergência.html#ex-10-2-4">Exemplo 10.2.4</a>. A fronteira do hemisfério maciço $B$ é formada por $\sigma$ e pelo disco $x^2 + y^2 \le 1$ do plano $z = 0$, com normal $-\vec k$. No disco, a terceira componente de $\vec F$ é nula, porque todas as suas parcelas têm o fator $z$. O fluxo através dele é zero, e o fluxo através de $\sigma$ é igual ao fluxo através da fronteira de $B$.</p>
+                <p>O divergente é</p>
+                <p>$$ \operatorname{div}\vec F = y^2 + xz + (1 - y^2 - xz) = 1. $$</p>
+                <p>Pelo teorema da divergência, o fluxo através de $\sigma$ é igual ao volume de $B$, que é $\frac{2\pi}{3}$.</p>
+
+                <p id="prb-10-7"><strong>Problema 10.7.</strong> (G3, Exercícios 10.2, n.º 5) Seja $\vec v$ um campo vetorial de classe $C^1$ no aberto $\Omega = \mathbb{R}^3 - \{(0, 0, 0), (1, 1, 1)\}$ e tal que $\operatorname{div}\vec v = 0$ em $\Omega$. Sejam $\sigma_1$ e $\sigma_2$ superfícies esféricas de centros $(0, 0, 0)$ e $(1, 1, 1)$, respectivamente, e raios iguais a $\frac14$, com normais exteriores $\vec n_1$ e $\vec n_2$. Seja $\sigma_3$ uma superfície esférica de centro na origem e raio $5$, com normal exterior $\vec n_3$. Prove que</p>
+                <p>$$ \iint_{\sigma_3} \vec v \cdot \vec n_3\,dS = \iint_{\sigma_1} \vec v \cdot \vec n_1\,dS + \iint_{\sigma_2} \vec v \cdot \vec n_2\,dS. $$</p>
+                <p><em>Solução.</em> A distância entre os centros $(0, 0, 0)$ e $(1, 1, 1)$ é $\sqrt3$, maior que $\frac14 + \frac14$. As duas bolas de raio $\frac14$ não têm, portanto, pontos em comum. Elas estão no interior da bola de raio $5$, porque os seus pontos ficam a uma distância da origem de no máximo $\sqrt3 + \frac14 \lt 5$.</p>
+                <p>Seja $B$ o sólido que se obtém da bola de raio $5$ retirando os pontos interiores às duas bolas menores (<a href="#fig-l10-2">Figura 2</a>). Ele está contido em $\Omega$, e o teorema da divergência se aplica. A fronteira de $B$ é formada pelas três esferas. A normal exterior a $B$ é $\vec n_3$ em $\sigma_3$. Nas esferas menores, ela aponta para o centro da esfera e é igual a $-\vec n_1$ em $\sigma_1$ e a $-\vec n_2$ em $\sigma_2$.</p>
+                <figure class="lecture-figure" id="fig-l10-2">
+                    <svg viewBox="0 0 640 290" role="img" aria-label="Figura 2: bola de raio 5 sem as duas bolas de centros (0, 0, 0) e (1, 1, 1), com as normais n₁, n₂ e n₃ às três esferas">
+<defs><marker id="seta-l10-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M422.0,146.0 L421.7,154.5 L420.8,163.0 L419.3,171.4 L417.3,179.6 L414.6,187.7 L411.5,195.6 L407.7,203.3 L403.5,210.7 L398.7,217.7 L393.5,224.4 L387.8,230.7 L381.6,236.7 L375.1,242.1 L368.2,247.1 L361.0,251.7 L353.5,255.7 L345.7,259.1 L337.7,262.0 L329.5,264.4 L321.2,266.1 L312.8,267.3 L304.3,267.9 L295.7,267.9 L287.2,267.3 L278.8,266.1 L270.5,264.4 L262.3,262.0 L254.3,259.1 L246.5,255.7 L239.0,251.7 L231.8,247.1 L224.9,242.1 L218.4,236.7 L212.2,230.7 L206.5,224.4 L201.3,217.7 L196.5,210.7 L192.3,203.3 L188.5,195.6 L185.4,187.7 L182.7,179.6 L180.7,171.4 L179.2,163.0 L178.3,154.5 L178.0,146.0 L178.3,137.5 L179.2,129.0 L180.7,120.6 L182.7,112.4 L185.4,104.3 L188.5,96.4 L192.3,88.7 L196.5,81.3 L201.3,74.3 L206.5,67.6 L212.2,61.3 L218.4,55.3 L224.9,49.9 L231.8,44.9 L239.0,40.3 L246.5,36.3 L254.3,32.9 L262.3,30.0 L270.5,27.6 L278.8,25.9 L287.2,24.7 L295.7,24.1 L304.3,24.1 L312.8,24.7 L321.2,25.9 L329.5,27.6 L337.7,30.0 L345.7,32.9 L353.5,36.3 L361.0,40.3 L368.2,44.9 L375.1,49.9 L381.6,55.3 L387.8,61.3 L393.5,67.6 L398.7,74.3 L403.5,81.3 L407.7,88.7 L411.5,96.4 L414.6,104.3 L417.3,112.4 L419.3,120.6 L420.8,129.0 L421.7,137.5 Z M327.0,146.0 L326.9,147.9 L326.7,149.8 L326.4,151.6 L326.0,153.4 L325.4,155.2 L324.7,157.0 L323.8,158.7 L322.9,160.3 L321.8,161.9 L320.7,163.4 L319.4,164.8 L318.1,166.1 L316.6,167.3 L315.1,168.4 L313.5,169.4 L311.8,170.3 L310.1,171.0 L308.3,171.7 L306.5,172.2 L304.7,172.6 L302.8,172.9 L300.9,173.0 L299.1,173.0 L297.2,172.9 L295.3,172.6 L293.5,172.2 L291.7,171.7 L289.9,171.0 L288.2,170.3 L286.5,169.4 L284.9,168.4 L283.4,167.3 L281.9,166.1 L280.6,164.8 L279.3,163.4 L278.2,161.9 L277.1,160.3 L276.2,158.7 L275.3,157.0 L274.6,155.2 L274.0,153.4 L273.6,151.6 L273.3,149.8 L273.1,147.9 L273.0,146.0 L273.1,144.1 L273.3,142.2 L273.6,140.4 L274.0,138.6 L274.6,136.8 L275.3,135.0 L276.2,133.3 L277.1,131.7 L278.2,130.1 L279.3,128.6 L280.6,127.2 L281.9,125.9 L283.4,124.7 L284.9,123.6 L286.5,122.6 L288.2,121.7 L289.9,121.0 L291.7,120.3 L293.5,119.8 L295.3,119.4 L297.2,119.1 L299.1,119.0 L300.9,119.0 L302.8,119.1 L304.7,119.4 L306.5,119.8 L308.3,120.3 L310.1,121.0 L311.8,121.7 L313.5,122.6 L315.1,123.6 L316.6,124.7 L318.1,125.9 L319.4,127.2 L320.7,128.6 L321.8,130.1 L322.9,131.7 L323.8,133.3 L324.7,135.0 L325.4,136.8 L326.0,138.6 L326.4,140.4 L326.7,142.2 L326.9,144.1 Z M379.0,104.0 L378.9,105.9 L378.7,107.8 L378.4,109.6 L378.0,111.4 L377.4,113.2 L376.7,115.0 L375.8,116.7 L374.9,118.3 L373.8,119.9 L372.7,121.4 L371.4,122.8 L370.1,124.1 L368.6,125.3 L367.1,126.4 L365.5,127.4 L363.8,128.3 L362.1,129.0 L360.3,129.7 L358.5,130.2 L356.7,130.6 L354.8,130.9 L352.9,131.0 L351.1,131.0 L349.2,130.9 L347.3,130.6 L345.5,130.2 L343.7,129.7 L341.9,129.0 L340.2,128.3 L338.5,127.4 L336.9,126.4 L335.4,125.3 L333.9,124.1 L332.6,122.8 L331.3,121.4 L330.2,119.9 L329.1,118.3 L328.2,116.7 L327.3,115.0 L326.6,113.2 L326.0,111.4 L325.6,109.6 L325.3,107.8 L325.1,105.9 L325.0,104.0 L325.1,102.1 L325.3,100.2 L325.6,98.4 L326.0,96.6 L326.6,94.8 L327.3,93.0 L328.2,91.3 L329.1,89.7 L330.2,88.1 L331.3,86.6 L332.6,85.2 L333.9,83.9 L335.4,82.7 L336.9,81.6 L338.5,80.6 L340.2,79.7 L341.9,79.0 L343.7,78.3 L345.5,77.8 L347.3,77.4 L349.2,77.1 L351.1,77.0 L352.9,77.0 L354.8,77.1 L356.7,77.4 L358.5,77.8 L360.3,78.3 L362.1,79.0 L363.8,79.7 L365.5,80.6 L367.1,81.6 L368.6,82.7 L370.1,83.9 L371.4,85.2 L372.7,86.6 L373.8,88.1 L374.9,89.7 L375.8,91.3 L376.7,93.0 L377.4,94.8 L378.0,96.6 L378.4,98.4 L378.7,100.2 L378.9,102.1 Z" class="fig-band" fill-rule="evenodd"/>
+<circle cx="300" cy="146" r="122" class="fig-curve"/>
+<circle cx="300" cy="146" r="27" class="fig-curve"/>
+<circle cx="352" cy="104" r="27" class="fig-curve"/>
+<circle cx="300" cy="146" r="3" class="fig-arrowhead"/>
+<circle cx="352" cy="104" r="3" class="fig-arrowhead"/>
+<line x1="390.7" y1="227.6" x2="412.2" y2="247" class="fig-curve" marker-end="url(#seta-l10-2)"/>
+<text x="421.2" y="255" class="fig-label fig-it">n₃</text>
+<line x1="277.9" y1="161.5" x2="254.1" y2="178.1" class="fig-curve" marker-end="url(#seta-l10-2)"/>
+<text x="246.1" y="186.1" text-anchor="end" class="fig-label fig-it">n₁</text>
+<line x1="347.3" y1="77.4" x2="342.3" y2="48.9" class="fig-curve" marker-end="url(#seta-l10-2)"/>
+<text x="350.3" y="57.9" class="fig-label fig-it">n₂</text>
+<text x="304" y="191" class="fig-label fig-it">σ₁</text>
+<text x="319" y="94" text-anchor="end" class="fig-label fig-it">σ₂</text>
+<text x="202.2" y="58.2" text-anchor="end" class="fig-label fig-it">σ₃</text>
+<text x="234" y="126" class="fig-label fig-it">B</text>
+<line x1="300" y1="146" x2="475" y2="178" class="fig-guide"/>
+<text x="481" y="183" class="fig-label">(0, 0, 0)</text>
+<line x1="352" y1="104" x2="475" y2="42" class="fig-guide"/>
+<text x="481" y="46" class="fig-label">(1, 1, 1)</text>
+</svg>
+                    <figcaption><strong>Figura 2.</strong> Corte do sólido $B$ do Problema 10.7, fora de escala. Nas esferas menores, a normal exterior a $B$ é oposta a $\vec n_1$ e $\vec n_2$.</figcaption>
+                </figure>
+                <p>Como $\operatorname{div}\vec v = 0$ em $B$,</p>
+                <p>$$ \iint_{\sigma_3} \vec v \cdot \vec n_3\,dS - \iint_{\sigma_1} \vec v \cdot \vec n_1\,dS - \iint_{\sigma_2} \vec v \cdot \vec n_2\,dS = 0, $$</p>
+                <p>que é a igualdade pedida. $\blacksquare$</p>
+
+                <p id="prb-10-8"><strong>Problema 10.8.</strong> (G3, Exercícios 10.2, n.º 9) Seja $\Omega$ um aberto de $\mathbb{R}^3$ e seja $\vec u$ um campo vetorial de classe $C^1$ em $\Omega$. Suponha que</p>
+                <p>$$ \iint_\sigma \vec u \cdot \vec n\,dS = 0 $$</p>
+                <p>para toda superfície esférica $\sigma$, com normal exterior $\vec n$, contida em $\Omega$. Prove, então, que $\vec u$ é <em>solenoidal</em>, isto é, $\operatorname{div}\vec u = 0$ em $\Omega$.</p>
+                <p>(No livro, a normal exterior aparece impressa como $\vec u$. Corrigimos para $\vec n$.)</p>
+                <p><em>Solução.</em> Seja $P_0$ um ponto de $\Omega$ e seja $B_r$ a bola fechada de centro $P_0$ e raio $r$. Como $\Omega$ é aberto, existe $r_0 \gt 0$ tal que $B_r$ está contida em $\Omega$ para todo $r$ com $0 \lt r \le r_0$. O fluxo de $\vec u$ através da fronteira de cada uma dessas bolas é zero, por hipótese. Pelo <a href="../Conteúdo/[9] - Fluxo e Teorema de Gauss/[02] - Teorema da Divergência.html#teo-10-2-7">Teorema 10.2.7</a>,</p>
+                <p>$$ \operatorname{div}\vec u(P_0) = \lim_{r \to 0^+} \frac{1}{\frac43\pi r^3} \iint_{\partial B_r} \vec u \cdot \vec n\,dS = 0. $$</p>
+                <p>Como $P_0$ é um ponto qualquer de $\Omega$, o campo $\vec u$ é solenoidal. $\blacksquare$</p>
+
+                <p id="prb-10-9"><strong>Problema 10.9.</strong> (G3, Exercícios 10.2, n.º 11) Sejam $f, g : \Omega \subset \mathbb{R}^3 \to \mathbb{R}$ de classe $C^2$ no aberto $\Omega$. Seja $B \subset \Omega$ uma esfera e seja $\sigma$ a fronteira de $B$, com normal exterior $\vec n$. Prove</p>
+                <p>(a) $\displaystyle \iint_\sigma \frac{\partial g}{\partial\vec n}\,dS = \iiint_B \nabla^2 g\,dx\,dy\,dz$.</p>
+                <p>(b) $\displaystyle \iint_\sigma f\,\frac{\partial g}{\partial\vec n}\,dS = \iiint_B \big[ f\,\nabla^2 g + \nabla f \cdot \nabla g \big]\,dx\,dy\,dz$. (Veja Exercício 9c da Seção 1.4.)</p>
+                <p>(c) $\displaystyle \iint_\sigma f\,\frac{\partial f}{\partial\vec n}\,dS = \iiint_B \big[ f\,\nabla^2 f + \|\nabla f\|^2 \big]\,dx\,dy\,dz$.</p>
+                <p><em>Solução.</em> No enunciado, <em>esfera</em> é a bola fechada, e $\frac{\partial g}{\partial\vec n}$ é a derivada direcional de $g$ na direção de $\vec n$. Como $g$ é de classe $C^1$, $\frac{\partial g}{\partial\vec n} = \nabla g \cdot \vec n$. Começamos pelo item (b), do qual seguem os outros dois.</p>
+                <p>(b) O campo $f\,\nabla g$ é de classe $C^1$ em $\Omega$, porque $f$ e $g$ são de classe $C^2$. Pela regra do produto para o divergente (<a href="../Conteúdo/[0] - Campos Vetoriais/[04] - Divergente.html#teo-1-4-7">Teorema 1.4.7</a>),</p>
+                <p>$$ \operatorname{div}(f\,\nabla g) = f\operatorname{div}(\nabla g) + \nabla f \cdot \nabla g = f\,\nabla^2 g + \nabla f \cdot \nabla g. $$</p>
+                <p>O teorema da divergência, aplicado a esse campo em $B$, dá</p>
+                <p>$$ \begin{aligned} \iint_\sigma f\,\frac{\partial g}{\partial\vec n}\,dS &= \iint_\sigma (f\,\nabla g) \cdot \vec n\,dS \\ &= \iiint_B \big[ f\,\nabla^2 g + \nabla f \cdot \nabla g \big]\,dx\,dy\,dz. \end{aligned} $$</p>
+                <p>(a) Tomamos em (b) a função constante $f = 1$, cujo gradiente é nulo.</p>
+                <p>(c) Tomamos $g = f$ em (b) e usamos $\nabla f \cdot \nabla f = \|\nabla f\|^2$. $\blacksquare$</p>
+                <p>A versão dessas identidades no plano está no <a href="[08] - 8ª Lista de Exercícios.html#prb-8-8">Problema 8.8</a>. A demonstração não usa a forma de $B$, e as igualdades valem em qualquer sólido contido em $\Omega$ a que se aplique o teorema da divergência.</p>
+
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Exercícios 10.1 e 10.2.</li>
+                </ol>
+                <p>Próximo tópico: <a href="../Conteúdo/[10] - Teorema de Stokes/[01] - Teorema de Stokes no Espaço.html">11.1 Teorema de Stokes no Espaço</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../Conteúdo/[9] - Fluxo e Teorema de Gauss/[03] - Teorema da Divergência, Demonstração e Casos.html" class="page-nav__btn page-nav__btn--prev" title="10.3 Teorema da Divergência, Demonstração e Casos">

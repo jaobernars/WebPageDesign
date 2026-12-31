@@ -230,11 +230,245 @@
             <div class="prose">
 
                 <h1 id="fluxo">10.1 Fluxo de um Campo Vetorial</h1>
-                <p class="lead">Quanto de um campo atravessa uma superfície orientada: definição de fluxo e as maneiras de calculá-lo.</p>
+                <p class="lead">Definição e cálculo do fluxo de um campo vetorial através de uma superfície orientada.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No tópico <a href="../[7] - Teorema de Green/[03] - Stokes e Divergência no Plano.html#def-8-3-4">8.3</a>, definimos o fluxo de um campo do plano através de uma curva. Para um campo de velocidades, ele é a área de fluido que atravessa a curva por unidade de tempo. No espaço, o fluido atravessa uma superfície, e o fluxo passa a ser um volume por unidade de tempo.</p>
+                <p>Começamos com um caso em que o volume se calcula com geometria elementar. Depois definimos o fluxo com a integral de superfície do tópico <a href="../[8] - Área e Integral de Superfície/[03] - Integral de Superfície.html">9.3</a> e a normal do tópico <a href="../[8] - Área e Integral de Superfície/[01] - Superfícies Parametrizadas e Plano Tangente.html#normal-e-plano-tangente">9.1</a>, e o calculamos em superfícies parametrizadas, em gráficos e na fronteira de sólidos.</p>
+
+                <h2 id="escoamento-uniforme">O volume que atravessa um retângulo</h2>
+                <p>Consideremos um fluido que se move com velocidade constante $\vec v$ e um retângulo de área $A$ mergulhado nele. Supomos que $\vec v$ não seja paralela ao retângulo e escolhemos um vetor unitário $\vec n$ normal a ele, no sentido em que o fluido passa, de modo que $\vec v \cdot \vec n \gt 0$. Em um intervalo de tempo $\Delta t$, o deslocamento de cada partícula é $\vec v\,\Delta t$. O fluido que atravessou o retângulo nesse intervalo ocupa um prisma cuja base é o retângulo e cujas arestas laterais são iguais ao vetor $\vec v\,\Delta t$ (<a href="#fig-10-1-1">Figura 10.1.1</a>).</p>
+
+                <figure class="lecture-figure" id="fig-10-1-1">
+                    <svg viewBox="0 0 640 280" role="img" aria-label="Figura 10.1.1: prisma oblíquo cuja base é o retângulo de área A, com as arestas laterais iguais a v Δt e a altura (v · n) Δt na direção da normal n">
+<defs><marker id="seta-10-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M190.0,185.0 L128.8,227.5 L283.2,258.1 L344.4,215.5 Z" class="fig-band" style="opacity: 0.7"/>
+<path d="M128.8,227.5 L283.2,258.1 L344.4,215.5 L437.1,108.5 L282.6,78.0 L221.5,120.5 Z" class="fig-band" style="opacity: 0.35"/>
+<line x1="190" y1="185" x2="128.8" y2="227.5" class="fig-guide"/>
+<line x1="190" y1="185" x2="344.4" y2="215.5" class="fig-guide"/>
+<line x1="190" y1="185" x2="282.6" y2="78" class="fig-guide"/>
+<path d="M128.8,227.5 L283.2,258.1 L344.4,215.5" class="fig-curve"/>
+<path d="M282.6,78 L221.5,120.5 L375.9,151.1 L437.1,108.5 Z" class="fig-curve"/>
+<line x1="283.2" y1="258.1" x2="375.9" y2="151.1" class="fig-curve"/>
+<line x1="344.4" y1="215.5" x2="437.1" y2="108.5" class="fig-curve"/>
+<line x1="128.8" y1="227.5" x2="221.5" y2="120.5" class="fig-curve" marker-end="url(#seta-10-1-1)"/>
+<line x1="236.6" y1="221.5" x2="236.6" y2="147.3" class="fig-curve" marker-end="url(#seta-10-1-1)"/>
+<circle cx="236.6" cy="221.5" r="3.5" class="fig-arrowhead"/>
+<text x="245.6" y="157.3" class="fig-label fig-it">n</text>
+<text x="202" y="262.8" text-anchor="middle" class="fig-label fig-it">A</text>
+<text x="163.1" y="170" text-anchor="end" class="fig-label fig-it">v Δt</text>
+<line x1="344.4" y1="215.5" x2="455.1" y2="237.9" class="fig-guide"/>
+<line x1="437.1" y1="110.5" x2="437.1" y2="232.9" class="fig-axis" marker-start="url(#seta-10-1-1)" marker-end="url(#seta-10-1-1)"/>
+<text x="448.1" y="176.2" class="fig-label">(v · n) Δt</text>
+</svg>
+                    <figcaption><strong>Figura 10.1.1.</strong> O fluido que atravessa o retângulo de área $A$ no intervalo de tempo $\Delta t$ ocupa o prisma de arestas laterais $\vec v\,\Delta t$. A altura do prisma é $(\vec v \cdot \vec n)\,\Delta t$.</figcaption>
+                </figure>
+
+                <p>A altura do prisma é a componente de $\vec v\,\Delta t$ na direção de $\vec n$, que vale $(\vec v \cdot \vec n)\,\Delta t$. O volume do prisma é o produto da área da base pela altura, $(\vec v \cdot \vec n)\,A\,\Delta t$. Dividindo por $\Delta t$, vemos que o volume que atravessa o retângulo por unidade de tempo é</p>
+                <p>$$ (\vec v \cdot \vec n)\,A. \tag{10.1.1} $$</p>
+                <p>A componente de $\vec v$ paralela ao retângulo não contribui. Se trocamos $\vec n$ por $-\vec n$, o número (10.1.1) muda de sinal. Convencionamos, então, contar o volume com sinal positivo quando o fluido passa no sentido de $\vec n$ e com sinal negativo quando passa no sentido oposto.</p>
+
+                <div class="definition-box exemplo" id="ex-10-1-1">
+                    <p><strong>Exemplo 10.1.1 (Um retângulo inclinado).</strong> A velocidade de um fluido, em metros por segundo, é $\vec v = (1, 1, 2)$. Calcule o volume de fluido que atravessa, por unidade de tempo, o retângulo que tem um vértice na origem e lados $\vec a = (2, 0, 0)$ e $\vec b = (0, 4, 3)$, com as distâncias em metros. Use a normal que tem a terceira componente positiva.</p>
+                    <p><em>Solução.</em> O produto vetorial $\vec a \wedge \vec b = (0, -6, 8)$ é normal ao retângulo e tem a terceira componente positiva. O seu módulo é $10$, que é a área do retângulo. Dividindo por $10$, obtemos $\vec n = \left( 0, -\frac35, \frac45 \right)$, e $\vec v \cdot \vec n = -\frac35 + \frac85 = 1$. Por (10.1.1), o volume por unidade de tempo é $1 \cdot 10 = 10\ \text{m}^3/\text{s}$.</p>
+                    <p>O mesmo resultado sai de $\vec v \cdot (\vec a \wedge \vec b) = -6 + 16 = 10$, porque $\vec a \wedge \vec b$ é o produto da área pela normal unitária.</p>
+                </div>
+
+                <h2 id="superficie-orientada">Superfície orientada</h2>
+                <p>Seja $\sigma : K \to \mathbb{R}^3$ uma superfície como na <a href="../[8] - Área e Integral de Superfície/[02] - Área de Superfície.html#def-9-2-1">Definição 9.2.1</a>, de classe $C^1$ em $K$ e regular e injetora no interior de $K$. Escrevemos $\vec N = \frac{\partial\sigma}{\partial u} \wedge \frac{\partial\sigma}{\partial v}$. No interior de $K$, $\vec N$ não se anula, e há dois vetores unitários normais à superfície no ponto $\sigma(u, v)$:</p>
+                <p>$$ \vec n_1 = \frac{\vec N}{\|\vec N\|} \qquad \text{e} \qquad \vec n_2 = -\frac{\vec N}{\|\vec N\|}. \tag{10.1.2} $$</p>
+                <p>Como $\sigma$ é injetora no interior de $K$, cada um dos dois é uma função do ponto $\sigma(u, v)$. <strong>Orientar</strong> $\sigma$ é escolher $\vec n_1$ ou $\vec n_2$, com a mesma escolha em todo o interior de $K$. A superfície com a normal escolhida é uma <strong>superfície orientada</strong>.</p>
+                <p>Um ponto da superfície pode ser a imagem de dois pontos da fronteira de $K$, e ali a normal escolhida pode não ser contínua. É o que ocorre na faixa de Möbius do <a href="../[8] - Área e Integral de Superfície/[01] - Superfícies Parametrizadas e Plano Tangente.html#ex-9-1-10">Exemplo 9.1.10</a>. Se uma normal unitária varia continuamente com $u$ ao longo da circunferência central, ela não pode passar de $\vec n_1$ para $\vec n_2$, porque os dois têm sentidos opostos. Quando a volta se completa, em $u = 2\pi$, ela está no ponto de partida com o sentido oposto ao que tinha em $u = 0$. A faixa não admite, portanto, uma normal unitária contínua em toda a sua extensão, e dizemos que ela não é orientável. Neste curso, só calculamos fluxos através de superfícies em que a normal escolhida é contínua, ou formadas por um número finito de pedaços com essa propriedade, como as faces de um cubo.</p>
+
+                <h2 id="definicao-de-fluxo">Definição de fluxo</h2>
+                <p>Se a velocidade varia com o ponto ou a superfície é curva, dividimos $\sigma$ em pedaços pequenos. Cada pedaço, de área $\Delta S$, é quase plano, e nele a velocidade e a normal quase não variam. Por (10.1.1), o volume que o atravessa por unidade de tempo é aproximadamente $(\vec v \cdot \vec n)\,\Delta S$. Quando refinamos a divisão, a soma dessas parcelas tende à integral de superfície da função $\vec v \cdot \vec n$.</p>
+
+                <div class="definition-box" id="def-10-1-2">
+                    <p><strong>Definição 10.1.2 (Fluxo).</strong> Seja $\sigma$ uma superfície orientada pela normal unitária $\vec n$ e seja $\vec F$ um campo vetorial contínuo na imagem de $\sigma$. O <strong>fluxo</strong> de $\vec F$ através de $\sigma$, na direção de $\vec n$, é</p>
+                    <p>$$ \begin{aligned} &\iint_\sigma \vec F \cdot \vec n\,dS \\ &\quad = \iint_K \vec F(\sigma(u, v)) \cdot \vec n(\sigma(u, v))\,\|\vec N(u, v)\|\,du\,dv. \end{aligned} \tag{10.1.3} $$</p>
+                </div>
+
+                <p>Como $\sigma$ é regular no interior de $K$, $\vec N$ só pode se anular na fronteira. Nos pontos da fronteira em que a normal não está definida, damos ao integrando de (10.1.3) o valor zero. Como o integrando é limitado e a fronteira tem conteúdo nulo, a escolha desse valor não altera a integral. Também é comum a notação $\iint_\sigma \vec F \cdot d\vec S$, em que $d\vec S = \vec n\,dS$.</p>
+                <p>Para calcular, não é preciso obter $\vec n$. Se a normal escolhida é $\vec n_1$, o fator $\|\vec N\|$ se cancela com o denominador de (10.1.2):</p>
+                <p>$$ \iint_\sigma \vec F \cdot \vec n\,dS = \iint_K \vec F(\sigma(u, v)) \cdot \left( \frac{\partial\sigma}{\partial u} \wedge \frac{\partial\sigma}{\partial v} \right) du\,dv. \tag{10.1.4} $$</p>
+                <p>Se a normal escolhida é $\vec n_2$, o segundo membro aparece com o sinal trocado. Antes de aplicar a fórmula, comparamos o sentido de $\vec N$ com o da normal pedida.</p>
+
+                <div class="definition-box exemplo" id="ex-10-1-3">
+                    <p><strong>Exemplo 10.1.3 (Fluxo através de uma esfera).</strong> Calcule o fluxo de $\vec F(x, y, z) = (0, 0, z)$ através da superfície esférica de raio $2$ e centro na origem, com a normal que aponta para fora.</p>
+                    <p><em>Solução.</em> Com a parametrização $\sigma(\varphi, \theta)$ do <a href="../[8] - Área e Integral de Superfície/[01] - Superfícies Parametrizadas e Plano Tangente.html#ex-9-1-3">Exemplo 9.1.3</a> e $R = 2$, a fórmula <a href="../[8] - Área e Integral de Superfície/[01] - Superfícies Parametrizadas e Plano Tangente.html#ex-9-1-7">(9.1.5)</a> dá $\vec N = 2\operatorname{sen}\varphi\;\sigma(\varphi, \theta)$, que aponta para fora quando $0 \lt \varphi \lt \pi$. Em $\sigma(\varphi, \theta)$, o campo vale $(0, 0, 2\cos\varphi)$. Logo</p>
+                    <p>$$ \vec F \cdot \vec N = 2\operatorname{sen}\varphi \cdot (2\cos\varphi)^2 = 8\cos^2\varphi\operatorname{sen}\varphi. $$</p>
+                    <p>Por (10.1.4), o fluxo é</p>
+                    <p>$$ \int_0^{2\pi} d\theta \int_0^\pi 8\cos^2\varphi\operatorname{sen}\varphi\,d\varphi = 16\pi \left[ -\frac{\cos^3\varphi}{3} \right]_0^\pi = \frac{32\pi}{3}. $$</p>
+                    <p>O campo aponta para cima no hemisfério superior e para baixo no inferior (<a href="#fig-10-1-2">Figura 10.1.2</a>). Nos dois hemisférios, ele sai da esfera, e as duas contribuições são positivas.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-10-1-2">
+                    <svg viewBox="0 0 640 350" role="img" aria-label="Figura 10.1.2: esfera de raio 2 com setas do campo (0, 0, z), para cima no hemisfério superior e para baixo no inferior, maiores perto dos polos">
+<defs><marker id="seta-10-1-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<circle cx="320" cy="175" r="108" class="fig-shape"/>
+<path d="M320,74.7 L318,76.2 L316,77.8 L314,79.6 L312,81.5 L310.1,83.5 L308.1,85.7 L306.2,88.1 L304.3,90.5 L302.4,93.1 L300.5,95.9 L298.7,98.7 L296.9,101.7 L295.2,104.8 L293.4,108 L291.8,111.2 L290.1,114.6 L288.5,118.1 L287,121.7 L285.5,125.3 L284.1,129.1 L282.7,132.9 L281.4,136.7 L280.1,140.7 L278.9,144.6 L277.7,148.7 L276.7,152.7 L275.7,156.8 L274.7,161 L273.8,165.1 L273,169.3 L272.3,173.4 L271.7,177.6 L271.1,181.8 L270.6,186 L270.1,190.1 L269.8,194.2 L269.5,198.3 L269.3,202.4 L269.2,206.4 L269.2,210.3 L269.2,214.3 L269.3,218.1 L269.5,221.9 L269.8,225.6 L270.1,229.2 L270.6,232.8 L271.1,236.2 L271.7,239.6 L272.3,242.9 L273,246 L273.8,249.1 L274.7,252 L275.7,254.8 L276.7,257.5 L277.7,260.1 L278.9,262.5 L280.1,264.9 L281.4,267 L282.7,269 L284.1,270.9 L285.5,272.6 L287,274.2 L288.5,275.6 L290.1,276.9 L291.8,278 L293.4,279 L295.2,279.8 L296.9,280.4 L298.7,280.9" class="fig-guide"/>
+<path d="M320,74.7 L320.1,76.4 L320.3,78.2 L320.4,80.1 L320.6,82.2 L320.7,84.4 L320.8,86.8 L321,89.3 L321.1,92 L321.3,94.8 L321.4,97.7 L321.5,100.7 L321.6,103.8 L321.8,107.1 L321.9,110.4 L322,113.9 L322.1,117.4 L322.2,121 L322.4,124.7 L322.5,128.5 L322.6,132.4 L322.7,136.3 L322.8,140.3 L322.8,144.3 L322.9,148.4 L323,152.6 L323.1,156.7 L323.2,160.9 L323.2,165.1 L323.3,169.4 L323.4,173.6 L323.4,177.8 L323.5,182.1 L323.5,186.3 L323.5,190.5 L323.6,194.7 L323.6,198.9 L323.6,203 L323.6,207 L323.6,211.1 L323.6,215 L323.6,218.9 L323.6,222.8 L323.6,226.5 L323.6,230.2 L323.6,233.8 L323.5,237.3 L323.5,240.8 L323.5,244.1 L323.4,247.3 L323.4,250.4 L323.3,253.3 L323.2,256.2 L323.2,258.9 L323.1,261.5 L323,264 L322.9,266.3 L322.8,268.5 L322.8,270.6 L322.7,272.5 L322.6,274.2 L322.5,275.8 L322.4,277.3 L322.2,278.6 L322.1,279.7 L322,280.6 L321.9,281.4 L321.8,282.1 L321.6,282.5 L321.5,282.8 L321.4,283" class="fig-guide"/>
+<path d="M320,74.7 L322.2,76.1 L324.5,77.7 L326.7,79.4 L328.9,81.3 L331.1,83.3 L333.3,85.4 L335.5,87.7 L337.6,90.1 L339.8,92.7 L341.9,95.4 L343.9,98.2 L345.9,101.1 L347.9,104.1 L349.8,107.2 L351.7,110.5 L353.6,113.8 L355.4,117.3 L357.1,120.8 L358.8,124.4 L360.4,128.1 L361.9,131.9 L363.4,135.7 L364.9,139.6 L366.2,143.6 L367.5,147.5 L368.7,151.6 L369.8,155.7 L370.9,159.8 L371.9,163.9 L372.8,168 L373.6,172.2 L374.3,176.3 L375,180.5 L375.5,184.6 L376,188.8 L376.4,192.9 L376.7,197 L376.9,201 L377.1,205 L377.1,209 L377.1,212.9 L376.9,216.8 L376.7,220.6 L376.4,224.3 L376,227.9 L375.5,231.5 L375,234.9 L374.3,238.3 L373.6,241.6 L372.8,244.8 L371.9,247.9 L370.9,250.8 L369.8,253.7 L368.7,256.4 L367.5,259 L366.2,261.5 L364.9,263.8 L363.4,266 L361.9,268 L360.4,270 L358.8,271.7 L357.1,273.3 L355.4,274.8 L353.6,276.1 L351.7,277.3 L349.8,278.3 L347.9,279.1 L345.9,279.8" class="fig-guide"/>
+<path d="M320,74.7 L323.7,75.5 L327.5,76.5 L331.2,77.6 L334.9,78.9 L338.6,80.3 L342.2,81.9 L345.9,83.6 L349.4,85.4 L353,87.4 L356.5,89.6 L359.9,91.8 L363.3,94.2 L366.6,96.7 L369.8,99.3 L372.9,102.1 L376,104.9 L379,107.9 L381.9,111 L384.7,114.1 L387.4,117.4 L390,120.8 L392.5,124.2 L394.8,127.7 L397.1,131.3 L399.2,135 L401.2,138.7 L403.1,142.4 L404.9,146.3 L406.5,150.1 L408,154 L409.4,158 L410.6,161.9 L411.7,165.9 L412.7,169.9 L413.5,173.9 L414.1,177.9 L414.6,181.9 L415,185.9 L415.2,189.9 L415.3,193.9 L415.2,197.8 L415,201.7 L414.6,205.5 L414.1,209.3 L413.5,213.1 L412.7,216.7 L411.7,220.4 L410.6,223.9 L409.4,227.4 L408,230.8 L406.5,234.1 L404.9,237.3 L403.1,240.5 L401.2,243.5 L399.2,246.4 L397.1,249.2 L394.8,251.9 L392.5,254.5 L390,256.9 L387.4,259.3 L384.7,261.4 L381.9,263.5" class="fig-guide"/>
+<path d="M320,74.7 L324.2,74.7 L328.5,74.9 L332.7,75.2 L336.9,75.7 L341.1,76.4 L345.2,77.2 L349.3,78.1 L353.4,79.2 L357.4,80.4 L361.3,81.8 L365.2,83.4 L369,85 L372.7,86.8 L376.4,88.8 L380,90.9 L383.4,93.1 L386.8,95.4 L390.1,97.9 L393.3,100.4 L396.3,103.1 L399.3,105.9 L402.1,108.8 L404.8,111.9 L407.3,115 L409.7,118.2 L412,121.4 L414.2,124.8 L416.2,128.3 L418,131.8 L419.7,135.4 L421.3,139 L422.7,142.7 L423.9,146.5 L425,150.3 L425.9,154.1 L426.6,158 L427.2,161.9" class="fig-guide"/>
+<path d="M320,74.7 L323.6,73.9 L327.2,73.4 L330.8,72.9 L334.3,72.6 L337.9,72.5 L341.4,72.5 L344.9,72.7 L348.3,73.1 L351.7,73.6 L355.1,74.2 L358.4,75 L361.6,76 L364.8,77.1 L367.9,78.4 L370.9,79.8 L373.9,81.4" class="fig-guide"/>
+<path d="M320,74.7 L322,73.4 L324,72.2 L326,71.2 L328,70.4 L329.9,69.7 L331.9,69.2 L333.8,68.9 L335.7,68.7 L337.6,68.7 L339.5,68.8" class="fig-guide"/>
+<path d="M320,74.7 L319.9,73.2 L319.7,71.9 L319.6,70.7 L319.4,69.7 L319.3,68.8 L319.2,68.1 L319,67.6 L318.9,67.2 L318.7,67" class="fig-guide"/>
+<path d="M320,74.7 L317.8,73.4 L315.5,72.3 L313.3,71.4 L311.1,70.6 L308.9,70 L306.7,69.5 L304.5,69.2 L302.4,69.1 L300.2,69.1 L298.1,69.3 L296.1,69.7" class="fig-guide"/>
+<path d="M320,74.7 L316.3,74 L312.5,73.5 L308.8,73.2 L305.1,73 L301.4,73 L297.8,73.1 L294.1,73.4 L290.6,73.8 L287,74.4 L283.5,75.1 L280.1,76 L276.7,77.1 L273.4,78.3 L270.2,79.6 L267.1,81.1 L264,82.8 L261,84.6" class="fig-guide"/>
+<path d="M320,74.7 L315.8,74.8 L311.5,75.1 L307.3,75.6 L303.1,76.1 L298.9,76.9 L294.8,77.8 L290.7,78.8 L286.6,80 L282.6,81.4 L278.7,82.9 L274.8,84.5 L271,86.2 L267.3,88.1 L263.6,90.2 L260,92.4 L256.6,94.6 L253.2,97.1 L249.9,99.6 L246.7,102.3 L243.7,105 L240.7,107.9 L237.9,110.9 L235.2,114 L232.7,117.1 L230.3,120.4 L228,123.7 L225.8,127.2 L223.8,130.7 L222,134.2 L220.3,137.9 L218.7,141.5 L217.3,145.3 L216.1,149.1 L215,152.9 L214.1,156.8 L213.4,160.6 L212.8,164.5 L212.4,168.5 L212.1,172.4 L212.1,176.3 L212.1,180.3 L212.4,184.2" class="fig-guide"/>
+<path d="M320,74.7 L316.4,75.6 L312.8,76.7 L309.2,77.9 L305.7,79.3 L302.1,80.8 L298.6,82.4 L295.1,84.2 L291.7,86.2 L288.3,88.2 L284.9,90.4 L281.6,92.8 L278.4,95.3 L275.2,97.8 L272.1,100.6 L269.1,103.4 L266.1,106.3 L263.3,109.4 L260.5,112.5 L257.8,115.7 L255.2,119.1 L252.7,122.5 L250.3,126 L248,129.5 L245.8,133.2 L243.8,136.9 L241.8,140.7 L240,144.5 L238.3,148.3 L236.8,152.2 L235.3,156.2 L234,160.2 L232.8,164.2 L231.8,168.2 L230.9,172.2 L230.1,176.2 L229.5,180.2 L229,184.2 L228.6,188.2 L228.4,192.2 L228.3,196.2 L228.4,200.1 L228.6,204 L229,207.8 L229.5,211.6 L230.1,215.3 L230.9,219 L231.8,222.6 L232.8,226.1 L234,229.6 L235.3,233 L236.8,236.2 L238.3,239.4 L240,242.5 L241.8,245.5 L243.8,248.3 L245.8,251.1 L248,253.7 L250.3,256.2 L252.7,258.6 L255.2,260.9 L257.8,263 L260.5,265 L263.3,266.9" class="fig-guide"/>
+<path d="M266.4,85.8 L266.2,86.5 L266,87.3 L266,88.1 L266,88.9 L266.2,89.7 L266.4,90.5 L266.7,91.2 L267,92 L267.5,92.8 L268,93.6 L268.6,94.3 L269.3,95 L270.1,95.8 L270.9,96.5 L271.9,97.2 L272.8,97.9 L273.9,98.6 L275.1,99.2 L276.3,99.9 L277.5,100.5 L278.9,101.1 L280.3,101.7 L281.8,102.3 L283.3,102.8 L284.9,103.4 L286.5,103.9 L288.2,104.3 L289.9,104.8 L291.7,105.2 L293.5,105.6 L295.4,106 L297.3,106.3 L299.3,106.6 L301.2,106.9 L303.2,107.2 L305.3,107.4 L307.3,107.6 L309.4,107.8 L311.5,107.9 L313.6,108 L315.7,108.1 L317.8,108.2 L319.9,108.2 L322,108.2 L324.2,108.1 L326.3,108 L328.4,107.9 L330.5,107.8 L332.5,107.6 L334.6,107.4 L336.6,107.2 L338.6,106.9 L340.6,106.7 L342.5,106.3 L344.4,106 L346.3,105.6 L348.2,105.2 L349.9,104.8 L351.7,104.4 L353.4,103.9 L355,103.4 L356.6,102.9 L358.1,102.3 L359.6,101.8 L361,101.2 L362.4,100.6 L363.6,99.9 L364.9,99.3 L366,98.6 L367.1,98 L368.1,97.3 L369,96.6 L369.9,95.8 L370.6,95.1 L371.3,94.4 L372,93.6 L372.5,92.8 L372.9,92.1 L373.3,91.3 L373.6,90.5 L373.8,89.7 L374,89 L374,88.2 L374,87.4 L373.8,86.6 L373.6,85.8 L373.3,85 L373,84.3 L372.5,83.5 L372,82.7 L371.4,82 L370.7,81.2 L369.9,80.5 L369.1,79.8 L368.1,79.1 L367.2,78.4 L366.1,77.7 L364.9,77 L363.7,76.4 L362.5,75.8 L361.1,75.2 L359.7,74.6" class="fig-guide"/>
+<path d="M280.4,74.5 L279,75.1 L277.6,75.7 L276.4,76.3 L275.1,77 L274,77.7 L272.9,78.3 L271.9,79 L271,79.7 L270.1,80.5 L269.4,81.2 L268.7,81.9 L268,82.7 L267.5,83.4 L267.1,84.2 L266.7,85 L266.4,85.8" class="fig-guide"/>
+<path d="M227.1,120.7 L226.8,122.1 L226.5,123.4 L226.5,124.8 L226.5,126.2 L226.7,127.5 L227.1,128.9 L227.6,130.2 L228.2,131.6 L229,132.9 L229.9,134.2 L231,135.5 L232.2,136.8 L233.5,138.1 L235,139.3 L236.6,140.6 L238.3,141.8 L240.2,142.9 L242.2,144.1 L244.3,145.2 L246.5,146.3 L248.8,147.3 L251.2,148.4 L253.8,149.3 L256.4,150.3 L259.2,151.2 L262,152.1 L264.9,152.9 L267.9,153.7 L271,154.4 L274.2,155.1 L277.4,155.7 L280.7,156.3 L284.1,156.9 L287.5,157.4 L291,157.8 L294.5,158.2 L298,158.6 L301.6,158.9 L305.2,159.1 L308.9,159.3 L312.5,159.4 L316.2,159.5 L319.9,159.5 L323.5,159.5 L327.2,159.4 L330.9,159.3 L334.5,159.1 L338.1,158.9 L341.7,158.6 L345.3,158.3 L348.8,157.9 L352.3,157.4 L355.7,156.9 L359,156.4 L362.3,155.8 L365.6,155.1 L368.8,154.5 L371.9,153.7 L374.9,152.9 L377.8,152.1 L380.6,151.3 L383.4,150.4 L386,149.4 L388.6,148.4 L391,147.4 L393.4,146.4 L395.6,145.3 L397.7,144.2 L399.7,143 L401.5,141.8 L403.3,140.6 L404.9,139.4 L406.4,138.2 L407.7,136.9 L408.9,135.6 L410,134.3 L410.9,133 L411.7,131.7 L412.4,130.3 L412.9,129 L413.2,127.6 L413.5,126.3 L413.5,124.9 L413.5,123.5 L413.3,122.2 L412.9,120.8 L412.4,119.5 L411.8,118.1" class="fig-guide"/>
+<path d="M228.3,118 L227.6,119.4 L227.1,120.7" class="fig-guide"/>
+<path d="M212.1,176.5 L212.3,178.1 L212.7,179.7 L213.3,181.2 L214,182.8 L214.9,184.3 L216,185.8 L217.2,187.3 L218.6,188.8 L220.2,190.3 L221.9,191.7 L223.7,193.1 L225.7,194.5 L227.8,195.9 L230.1,197.2 L232.5,198.5 L235.1,199.8 L237.8,201 L240.6,202.2 L243.5,203.3 L246.6,204.4 L249.7,205.4 L253,206.4 L256.4,207.4 L259.9,208.3 L263.4,209.1 L267.1,209.9 L270.8,210.7 L274.6,211.4 L278.5,212 L282.5,212.6 L286.5,213.1 L290.5,213.5 L294.6,213.9 L298.8,214.3 L303,214.6 L307.2,214.8 L311.4,214.9 L315.6,215 L319.8,215.1 L324.1,215 L328.3,214.9 L332.5,214.8 L336.7,214.6 L340.9,214.3 L345.1,214 L349.2,213.6 L353.2,213.1 L357.2,212.6 L361.2,212 L365.1,211.4 L368.9,210.7 L372.6,210 L376.3,209.2 L379.9,208.3 L383.4,207.4 L386.7,206.5 L390,205.5 L393.2,204.5 L396.3,203.4 L399.2,202.2 L402,201.1 L404.7,199.8 L407.3,198.6 L409.7,197.3 L412,196 L414.2,194.6 L416.2,193.2 L418,191.8 L419.7,190.4 L421.3,188.9 L422.7,187.4 L423.9,185.9 L425,184.4 L425.9,182.9 L426.6,181.3 L427.2,179.8 L427.7,178.2 L427.9,176.6 L428,175.1" class="fig-curve"/>
+<path d="M229,233.2 L229.9,234.5 L231,235.8 L232.2,237.1 L233.5,238.4 L235,239.6 L236.6,240.9 L238.3,242.1 L240.2,243.2 L242.2,244.4 L244.3,245.5 L246.5,246.6 L248.8,247.6 L251.2,248.7 L253.8,249.6 L256.4,250.6 L259.2,251.5 L262,252.4 L264.9,253.2 L267.9,254 L271,254.7 L274.2,255.4 L277.4,256 L280.7,256.6 L284.1,257.2 L287.5,257.7 L291,258.1 L294.5,258.5 L298,258.9 L301.6,259.2 L305.2,259.4 L308.9,259.6 L312.5,259.7 L316.2,259.8 L319.9,259.8 L323.5,259.8 L327.2,259.7 L330.9,259.6 L334.5,259.4 L338.1,259.2 L341.7,258.9 L345.3,258.6 L348.8,258.2 L352.3,257.7 L355.7,257.2 L359,256.7 L362.3,256.1 L365.6,255.4 L368.8,254.8 L371.9,254 L374.9,253.2 L377.8,252.4 L380.6,251.6 L383.4,250.7 L386,249.7 L388.6,248.7 L391,247.7 L393.4,246.7 L395.6,245.6 L397.7,244.5 L399.7,243.3 L401.5,242.1 L403.3,240.9 L404.9,239.7 L406.4,238.5 L407.7,237.2 L408.9,235.9 L410,234.6 L410.9,233.3" class="fig-guide"/>
+<path d="M281.8,276 L283.3,276.5 L284.9,277.1 L286.5,277.6 L288.2,278 L289.9,278.5 L291.7,278.9 L293.5,279.3 L295.4,279.7 L297.3,280 L299.3,280.4 L301.2,280.6 L303.2,280.9 L305.3,281.1 L307.3,281.3 L309.4,281.5 L311.5,281.6 L313.6,281.7 L315.7,281.8 L317.8,281.9 L319.9,281.9 L322,281.9 L324.2,281.8 L326.3,281.8 L328.4,281.6 L330.5,281.5 L332.5,281.3 L334.6,281.1 L336.6,280.9 L338.6,280.7 L340.6,280.4 L342.5,280.1 L344.4,279.7 L346.3,279.3 L348.2,279 L349.9,278.5 L351.7,278.1 L353.4,277.6 L355,277.1 L356.6,276.6 L358.1,276" class="fig-guide"/>
+<line x1="320" y1="74.7" x2="320" y2="29.6" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<circle cx="320" cy="74.7" r="2.6" class="fig-arrowhead"/>
+<line x1="320" y1="283.2" x2="320" y2="320.4" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<line x1="293" y1="105.5" x2="293" y2="66.4" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<circle cx="293" cy="105.5" r="2.6" class="fig-arrowhead"/>
+<line x1="347" y1="105.5" x2="347" y2="66.4" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<circle cx="347" cy="105.5" r="2.6" class="fig-arrowhead"/>
+<line x1="374" y1="88.1" x2="374" y2="49.1" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<circle cx="374" cy="88.1" r="2.6" class="fig-arrowhead"/>
+<line x1="347" y1="70.4" x2="347" y2="31.7" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<line x1="293" y1="70.4" x2="293" y2="31.7" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<line x1="266" y1="88.1" x2="266" y2="49.1" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<circle cx="266" cy="88.1" r="2.6" class="fig-arrowhead"/>
+<line x1="273.2" y1="154.9" x2="273.2" y2="132.3" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<circle cx="273.2" cy="154.9" r="2.6" class="fig-arrowhead"/>
+<line x1="366.8" y1="154.9" x2="366.8" y2="132.3" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<circle cx="366.8" cy="154.9" r="2.6" class="fig-arrowhead"/>
+<line x1="413.5" y1="124.9" x2="413.5" y2="102.3" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<circle cx="413.5" cy="124.9" r="2.6" class="fig-arrowhead"/>
+<line x1="226.5" y1="124.9" x2="226.5" y2="102.3" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<circle cx="226.5" cy="124.9" r="2.6" class="fig-arrowhead"/>
+<line x1="273.2" y1="255.2" x2="273.2" y2="277.8" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<circle cx="273.2" cy="255.2" r="2.6" class="fig-arrowhead"/>
+<line x1="366.8" y1="255.2" x2="366.8" y2="277.8" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<circle cx="366.8" cy="255.2" r="2.6" class="fig-arrowhead"/>
+<line x1="293" y1="279.2" x2="293" y2="318.3" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<circle cx="293" cy="279.2" r="2.6" class="fig-arrowhead"/>
+<line x1="347" y1="279.2" x2="347" y2="318.3" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<circle cx="347" cy="279.2" r="2.6" class="fig-arrowhead"/>
+<line x1="374" y1="268.7" x2="374" y2="300.9" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<line x1="266" y1="268.7" x2="266" y2="300.9" class="fig-curve" marker-end="url(#seta-10-1-2)"/>
+<text x="440" y="180" class="fig-label">z = 0</text>
+<line x1="427" y1="175" x2="436" y2="175" class="fig-guide"/>
+</svg>
+                    <div class="plot3d" id="p3d-10-1-2" aria-label="Modelo interativo da esfera de raio 2 com setas do campo (0, 0, z), que saem da esfera para cima no hemisfério superior e para baixo no inferior. Arraste para girar."></div>
+                    <figcaption><strong>Figura 10.1.2.</strong> O campo $(0, 0, z)$ em pontos da esfera de raio $2$, com as setas em escala reduzida. Na linha do equador, o campo é nulo. Na versão interativa, arraste para girar.</figcaption>
+                </figure>
+
+                <h2 id="graficos">Fluxo através de um gráfico</h2>
+                <p>Seja $\sigma$ o gráfico de uma função $f(x, y)$ de classe $C^1$ em $K$. Com $x$ e $y$ como parâmetros, a normal (9.1.6) é $\vec N = \left( -\frac{\partial f}{\partial x}, -\frac{\partial f}{\partial y}, 1 \right)$. Como a terceira componente de $\vec N$ é positiva, dizemos que a normal aponta para cima. Por (10.1.4), o fluxo de $\vec F = (P, Q, R)$ através de $\sigma$, com essa orientação, é</p>
+                <p>$$ \iint_\sigma \vec F \cdot \vec n\,dS = \iint_K \left( -P\,\frac{\partial f}{\partial x} - Q\,\frac{\partial f}{\partial y} + R \right) dx\,dy, \tag{10.1.5} $$</p>
+                <p>com $P$, $Q$ e $R$ calculadas em $(x, y, f(x, y))$. Essa fórmula é o exercício 10 da seção 10.1 do G3.</p>
+
+                <div class="definition-box exemplo" id="ex-10-1-4">
+                    <p><strong>Exemplo 10.1.4 (Fluxo através de um paraboloide).</strong> Seja $\sigma$ a parte do paraboloide $z = 4 - x^2 - y^2$ em que $z \ge 0$, com a normal para cima. Calcule o fluxo de $\vec F(x, y, z) = (x, y, z)$ através de $\sigma$.</p>
+                    <p><em>Solução.</em> A superfície é o gráfico de $f(x, y) = 4 - x^2 - y^2$ no disco $K$ dado por $x^2 + y^2 \le 4$ (<a href="#fig-10-1-3">Figura 10.1.3</a>). Como $\frac{\partial f}{\partial x} = -2x$ e $\frac{\partial f}{\partial y} = -2y$, o integrando de (10.1.5) é</p>
+                    <p>$$ 2x^2 + 2y^2 + (4 - x^2 - y^2) = 4 + x^2 + y^2. $$</p>
+                    <p>Em coordenadas polares, o fluxo é</p>
+                    <p>$$ \int_0^{2\pi} d\theta \int_0^2 (4 + \rho^2)\,\rho\,d\rho = 2\pi \left[ 2\rho^2 + \frac{\rho^4}{4} \right]_0^2 = 2\pi\,(8 + 4) = 24\pi. $$</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-10-1-3">
+                    <svg viewBox="0 0 640 340" role="img" aria-label="Figura 10.1.3: paraboloide z = 4 − x² − y², z ≥ 0, com setas do campo (x, y, z) que se afastam da origem e saem da superfície">
+<defs><marker id="seta-10-1-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M224.0,284.3 L224.2,282.5 L224.7,280.6 L227.1,271.9 L229.5,263.4 L231.9,255.2 L234.3,247.2 L236.6,239.4 L239.0,231.8 L241.4,224.4 L243.8,217.3 L246.2,210.4 L248.5,203.7 L250.9,197.2 L253.3,191.0 L255.7,185.0 L256.2,183.7 L258.6,178.0 L260.9,172.5 L263.3,167.1 L265.7,162.1 L268.0,157.2 L270.4,152.6 L272.7,148.2 L273.2,147.2 L275.6,143.1 L277.9,139.2 L280.3,135.5 L282.6,132.0 L283.1,131.3 L285.4,128.1 L287.7,125.1 L290.0,122.3 L290.5,121.7 L292.8,119.3 L295.0,117.0 L295.5,116.5 L297.8,114.5 L298.3,114.1 L300.4,112.3 L300.9,112.0 L303.1,110.5 L303.6,110.2 L305.6,108.9 L306.1,108.7 L306.6,108.4 L308.5,107.5 L309.0,107.3 L309.5,107.1 L310.0,106.9 L311.7,106.3 L312.1,106.1 L312.6,106.0 L313.1,105.8 L313.7,105.7 L314.2,105.6 L315.4,105.4 L315.8,105.3 L316.3,105.2 L316.7,105.1 L317.2,105.1 L317.7,105.0 L318.2,105.0 L318.7,105.0 L319.2,104.9 L319.7,104.9 L320.2,104.9 L320.7,104.9 L321.2,104.9 L321.7,105.0 L322.2,105.0 L322.7,105.1 L323.1,105.1 L323.6,105.2 L324.1,105.3 L324.5,105.3 L325.6,105.6 L326.2,105.7 L326.7,105.8 L327.2,105.9 L327.7,106.1 L328.2,106.2 L329.8,106.8 L330.4,107.0 L330.9,107.2 L331.4,107.4 L333.3,108.3 L333.8,108.6 L334.3,108.9 L336.3,110.1 L336.8,110.4 L338.9,111.8 L339.4,112.2 L341.6,113.9 L342.1,114.4 L344.3,116.4 L344.8,116.8 L347.1,119.1 L349.3,121.6 L349.8,122.2 L352.1,124.9 L354.4,127.9 L354.9,128.6 L357.3,131.8 L359.6,135.3 L361.9,138.9 L364.3,142.9 L364.8,143.7 L367.1,147.9 L369.5,152.3 L371.8,156.9 L374.2,161.8 L376.6,166.8 L377.0,167.9 L379.4,173.3 L381.8,178.8 L384.2,184.6 L386.6,190.6 L388.9,196.9 L391.3,203.3 L393.7,210.0 L396.1,216.9 L398.4,224.0 L400.8,231.3 L403.2,238.9 L405.6,246.7 L406.1,248.4 L408.5,256.4 L410.9,264.7 L413.3,273.2 L415.6,281.9 L415.9,283.8 L416.0,285.7 L415.8,287.5 L415.3,289.4 L414.5,291.2 L413.5,293.1 L412.2,294.9 L410.7,296.6 L409.0,298.4 L407.0,300.1 L404.7,301.8 L402.2,303.4 L399.5,305.0 L396.6,306.5 L393.5,307.9 L390.1,309.3 L386.6,310.6 L382.9,311.9 L379.0,313.1 L375.0,314.2 L370.8,315.2 L366.4,316.2 L362.0,317.0 L357.4,317.8 L352.7,318.5 L347.9,319.1 L343.1,319.6 L338.2,320.0 L333.2,320.3 L328.2,320.5 L323.2,320.6 L318.2,320.6 L313.2,320.5 L308.2,320.3 L303.2,320.1 L298.3,319.7 L293.4,319.2 L288.6,318.7 L283.9,318.0 L279.3,317.3 L274.8,316.4 L270.4,315.5 L266.2,314.5 L262.1,313.4 L258.2,312.2 L254.4,311.0 L250.9,309.7 L247.5,308.3 L244.3,306.9 L241.3,305.4 L238.5,303.8 L236.0,302.2 L233.7,300.6 L231.6,298.9 L229.7,297.1 L228.2,295.4 L226.8,293.6 L225.7,291.7 L224.9,289.9 L224.4,288.1 L224.1,286.2 Z" class="fig-band" style="opacity: 0.35"/>
+<path d="M224,284.3 L224.2,282.5 L224.7,280.6 L227.1,271.9 L229.5,263.4 L231.9,255.2 L234.3,247.2 L236.6,239.4 L239,231.8 L241.4,224.4 L243.8,217.3 L246.2,210.4 L248.5,203.7 L250.9,197.2 L253.3,191 L255.7,185 L256.2,183.7 L258.6,178 L260.9,172.5 L263.3,167.1 L265.7,162.1 L268,157.2 L270.4,152.6 L272.7,148.2 L273.2,147.2 L275.6,143.1 L277.9,139.2 L280.3,135.5 L282.6,132 L283.1,131.3 L285.4,128.1 L287.7,125.1 L290,122.3 L290.5,121.7 L292.8,119.3 L295,117 L295.5,116.5 L297.8,114.5 L298.3,114.1 L300.4,112.3 L300.9,112 L303.1,110.5 L303.6,110.2 L305.6,108.9 L306.1,108.7 L306.6,108.4 L308.5,107.5 L309,107.3 L309.5,107.1 L310,106.9 L311.7,106.3 L312.1,106.1 L312.6,106 L313.1,105.8 L313.7,105.7 L314.2,105.6 L315.4,105.4 L315.8,105.3 L316.3,105.2 L316.7,105.1 L317.2,105.1 L317.7,105 L318.2,105 L318.7,105 L319.2,104.9 L319.7,104.9 L320.2,104.9 L320.7,104.9 L321.2,104.9 L321.7,105 L322.2,105 L322.7,105.1 L323.1,105.1 L323.6,105.2 L324.1,105.3 L324.5,105.3 L325.6,105.6 L326.2,105.7 L326.7,105.8 L327.2,105.9 L327.7,106.1 L328.2,106.2 L329.8,106.8 L330.4,107 L330.9,107.2 L331.4,107.4 L333.3,108.3 L333.8,108.6 L334.3,108.9 L336.3,110.1 L336.8,110.4 L338.9,111.8 L339.4,112.2 L341.6,113.9 L342.1,114.4 L344.3,116.4 L344.8,116.8 L347.1,119.1 L349.3,121.6 L349.8,122.2 L352.1,124.9 L354.4,127.9 L354.9,128.6 L357.3,131.8 L359.6,135.3 L361.9,138.9 L364.3,142.9 L364.8,143.7 L367.1,147.9 L369.5,152.3 L371.8,156.9 L374.2,161.8 L376.6,166.8 L377,167.9 L379.4,173.3 L381.8,178.8 L384.2,184.6 L386.6,190.6 L388.9,196.9 L391.3,203.3 L393.7,210 L396.1,216.9 L398.4,224 L400.8,231.3 L403.2,238.9 L405.6,246.7 L406.1,248.4 L408.5,256.4 L410.9,264.7 L413.3,273.2 L415.6,281.9 L415.9,283.8 L416,285.7 L415.8,287.5 L415.3,289.4 L414.5,291.2 L413.5,293.1 L412.2,294.9 L410.7,296.6 L409,298.4 L407,300.1 L404.7,301.8 L402.2,303.4 L399.5,305 L396.6,306.5 L393.5,307.9 L390.1,309.3 L386.6,310.6 L382.9,311.9 L379,313.1 L375,314.2 L370.8,315.2 L366.4,316.2 L362,317 L357.4,317.8 L352.7,318.5 L347.9,319.1 L343.1,319.6 L338.2,320 L333.2,320.3 L328.2,320.5 L323.2,320.6 L318.2,320.6 L313.2,320.5 L308.2,320.3 L303.2,320.1 L298.3,319.7 L293.4,319.2 L288.6,318.7 L283.9,318 L279.3,317.3 L274.8,316.4 L270.4,315.5 L266.2,314.5 L262.1,313.4 L258.2,312.2 L254.4,311 L250.9,309.7 L247.5,308.3 L244.3,306.9 L241.3,305.4 L238.5,303.8 L236,302.2 L233.7,300.6 L231.6,298.9 L229.7,297.1 L228.2,295.4 L226.8,293.6 L225.7,291.7 L224.9,289.9 L224.4,288.1 L224.1,286.2 Z" class="fig-curve"/>
+<path d="M416,285 L415.9,283.1 L415.5,281.3 L414.8,279.4 L413.9,277.6 L412.7,275.8 L411.3,274 L409.6,272.2 L407.7,270.5 L405.5,268.8 L403.1,267.2 L400.5,265.6 L397.7,264.1 L394.6,262.6 L391.3,261.2 L387.9,259.8 L384.2,258.5 L380.4,257.3 L376.4,256.2 L372.3,255.1 L368,254.2 L363.6,253.3 L359,252.5 L354.4,251.8 L349.7,251.1 L344.8,250.6 L340,250.2 L335,249.8 L330,249.6 L325,249.4 L320,249.4 L315,249.4 L310,249.6 L305,249.8 L300,250.2 L295.2,250.6 L290.3,251.1 L285.6,251.8 L281,252.5 L276.4,253.3 L272,254.2 L267.7,255.1 L263.6,256.2 L259.6,257.3 L255.8,258.5 L252.1,259.8 L248.7,261.2 L245.4,262.6 L242.3,264.1 L239.5,265.6 L236.9,267.2 L234.5,268.8 L232.3,270.5 L230.4,272.2 L228.7,274 L227.3,275.8 L226.1,277.6 L225.2,279.4 L224.5,281.3 L224.1,283.1 L224,285" class="fig-guide"/>
+<path d="M320,106.7 L319.2,107.3 L318.5,107.9 L317.7,108.7 L317,109.6 L316.2,110.6 L315.5,111.6 L314.7,112.8 L314,114.1 L313.2,115.4 L312.5,116.9 L311.7,118.4 L311,120.1 L310.2,121.9 L309.5,123.7 L308.7,125.7 L308,127.8 L307.2,129.9 L306.4,132.2 L305.7,134.5 L304.9,137 L304.2,139.5 L303.4,142.2 L302.7,144.9 L301.9,147.8 L301.2,150.7 L300.4,153.8 L299.7,156.9 L298.9,160.2 L298.2,163.5 L297.4,167 L296.7,170.5 L295.9,174.2 L295.2,177.9 L294.4,181.8 L293.6,185.7 L292.9,189.7 L292.1,193.9 L291.4,198.1 L290.6,202.5 L289.9,206.9 L289.1,211.4 L288.4,216.1 L287.6,220.8 L286.9,225.6 L286.1,230.6 L285.4,235.6 L284.6,240.7 L283.9,245.9 L283.1,251.3 L282.3,256.7 L281.6,262.2 L280.8,267.9 L280.1,273.6 L279.3,279.4 L278.6,285.3 L277.8,291.3 L277.1,297.5 L276.3,303.7 L275.6,310 L274.8,316.4" class="fig-guide"/>
+<path d="M320,106.7 L320.1,107.3 L320.1,108.1 L320.2,108.9 L320.2,109.9 L320.3,110.9 L320.3,112 L320.4,113.3 L320.4,114.6 L320.5,116 L320.5,117.6 L320.6,119.2 L320.6,120.9 L320.7,122.8 L320.8,124.7 L320.8,126.7 L320.9,128.9 L320.9,131.1 L321,133.4 L321,135.8 L321.1,138.4 L321.1,141 L321.2,143.7 L321.2,146.5 L321.3,149.5 L321.3,152.5 L321.4,155.6 L321.5,158.8 L321.5,162.1 L321.6,165.6 L321.6,169.1 L321.7,172.7 L321.7,176.4 L321.8,180.2 L321.8,184.1 L321.9,188.1 L321.9,192.2 L322,196.4 L322,200.8 L322.1,205.2 L322.1,209.7 L322.2,214.3 L322.3,219 L322.3,223.8 L322.4,228.7 L322.4,233.7 L322.5,238.8 L322.5,244 L322.6,249.3 L322.6,254.7 L322.7,260.2 L322.7,265.8 L322.8,271.5 L322.8,277.3 L322.9,283.2 L323,289.1 L323,295.2 L323.1,301.4 L323.1,307.7 L323.2,314.1 L323.2,320.6" class="fig-guide"/>
+<path d="M320,106.7 L320.8,107.2 L321.7,107.9 L322.5,108.7 L323.4,109.5 L324.2,110.5 L325.1,111.5 L325.9,112.6 L326.8,113.9 L327.6,115.2 L328.5,116.7 L329.3,118.2 L330.2,119.9 L331,121.6 L331.8,123.5 L332.7,125.4 L333.5,127.4 L334.4,129.6 L335.2,131.8 L336.1,134.1 L336.9,136.6 L337.8,139.1 L338.6,141.7 L339.5,144.5 L340.3,147.3 L341.2,150.2 L342,153.3 L342.8,156.4 L343.7,159.6 L344.5,163 L345.4,166.4 L346.2,169.9 L347.1,173.5 L347.9,177.3 L348.8,181.1 L349.6,185 L350.5,189 L351.3,193.1 L352.2,197.4 L353,201.7 L353.8,206.1 L354.7,210.6 L355.5,215.2 L356.4,219.9 L357.2,224.7 L358.1,229.7 L358.9,234.7 L359.8,239.8 L360.6,245 L361.5,250.3 L362.3,255.7 L363.2,261.2 L364,266.8 L364.8,272.5 L365.7,278.3 L366.5,284.2 L367.4,290.2 L368.2,296.3 L369.1,302.5 L369.9,308.8 L370.8,315.2" class="fig-guide"/>
+<path d="M320,106.7 L321.4,107 L322.8,107.5 L324.2,108 L325.6,108.6 L327.1,109.3 L328.5,110.2 L329.9,111.1 L331.3,112.1 L332.7,113.2 L334.1,114.4 L335.5,115.8 L336.9,117.2 L338.4,118.7 L339.8,120.3 L341.2,122 L342.6,123.8 L344,125.8 L345.4,127.8 L346.8,129.9 L348.2,132.1 L349.6,134.4 L351.1,136.8 L352.5,139.3 L353.9,141.9 L355.3,144.6 L356.7,147.4 L358.1,150.3 L359.5,153.3 L360.9,156.4 L362.4,159.7 L363.8,163 L365.2,166.4 L366.6,169.9 L368,173.4 L369.4,177.1 L370.8,180.9 L372.2,184.8 L373.6,188.8 L375.1,192.9 L376.5,197.1 L377.9,201.4 L379.3,205.8 L380.7,210.3 L382.1,214.9 L383.5,219.6 L384.9,224.3 L386.4,229.2 L387.8,234.2 L389.2,239.3 L390.6,244.5 L392,249.8 L393.4,255.1 L394.8,260.6 L396.2,266.2 L397.6,271.9 L399.1,277.7 L400.5,283.5 L401.9,289.5 L403.3,295.6 L404.7,301.8" class="fig-guide"/>
+<path d="M320,106.7 L321.6,106.7 L323.2,106.9 L324.8,107.1 L326.4,107.4 L328,107.8 L329.6,108.4 L331.2,109 L332.8,109.7 L334.4,110.5 L336,111.4 L337.6,112.5 L339.2,113.6 L340.8,114.8 L342.4,116.1 L344,117.5 L345.6,119.1 L347.2,120.7 L348.8,122.4 L350.4,124.2 L352,126.1 L353.6,128.1 L355.2,130.2 L356.8,132.4 L358.4,134.7 L360,137.2 L361.6,139.7 L363.2,142.3 L364.8,145 L366.4,147.8 L368,150.7 L369.6,153.7 L371.2,156.8 L372.8,160 L374.4,163.3 L376,166.7 L377.6,170.2 L379.2,173.8 L380.8,177.5 L382.4,181.3 L384,185.1 L385.6,189.1 L387.2,193.2 L388.8,197.4 L390.4,201.7 L392,206.1 L393.6,210.6 L395.2,215.2 L396.8,219.9 L398.4,224.6 L400,229.5 L401.6,234.5 L403.2,239.6 L404.8,244.8 L406.4,250 L408,255.4 L409.5,260.9 L411.1,266.5 L412.7,272.2 L414.3,277.9 L415.9,283.8" class="fig-guide"/>
+<path d="M320,106.7 L321.4,106.4 L322.7,106.3 L324.1,106.2 L325.4,106.2 L326.8,106.4 L328.1,106.6 L329.5,106.9 L330.9,107.4 L332.2,107.9 L333.6,108.5 L334.9,109.2" class="fig-guide"/>
+<path d="M320,106.7 L320.8,106.2 L321.5,105.8 L322.3,105.6 L323,105.4 L323.8,105.3 L324.5,105.3" class="fig-guide"/>
+<path d="M320,106.7 L319.9,106.2 L319.9,105.7 L319.8,105.4 L319.8,105.1 L319.7,105" class="fig-guide"/>
+<path d="M320,106.7 L319.2,106.2 L318.3,105.9 L317.5,105.6 L316.6,105.5 L315.8,105.4 L314.9,105.5 L314.1,105.6" class="fig-guide"/>
+<path d="M320,106.7 L318.6,106.5 L317.2,106.3 L315.8,106.3 L314.4,106.4 L312.9,106.5 L311.5,106.8 L310.1,107.2 L308.7,107.6 L307.3,108.2 L305.9,108.9 L304.5,109.6 L303.1,110.5" class="fig-guide"/>
+<path d="M320,106.7 L318.4,106.8 L316.8,106.9 L315.2,107.2 L313.6,107.6 L312,108 L310.4,108.6 L308.8,109.3 L307.2,110 L305.6,110.9 L304,111.8 L302.4,112.9 L300.8,114.1 L299.2,115.3 L297.6,116.7 L296,118.1 L294.4,119.7 L292.8,121.3 L291.2,123.1 L289.6,125 L288,126.9 L286.4,129 L284.8,131.1 L283.2,133.4 L281.6,135.7 L280,138.2 L278.4,140.7 L276.8,143.3 L275.2,146.1 L273.6,148.9 L272,151.9 L270.4,154.9 L268.8,158.1 L267.2,161.3 L265.6,164.6 L264,168.1 L262.4,171.6 L260.8,175.2 L259.2,179 L257.6,182.8 L256,186.7 L254.4,190.8 L252.8,194.9 L251.2,199.1 L249.6,203.5 L248,207.9 L246.4,212.4 L244.8,217 L243.2,221.8 L241.6,226.6 L240,231.5 L238.4,236.5 L236.8,241.7 L235.2,246.9 L233.6,252.2 L232,257.6 L230.5,263.1 L228.9,268.8 L227.3,274.5 L225.7,280.3 L224.1,286.2" class="fig-guide"/>
+<path d="M320,106.7 L318.6,107.1 L317.3,107.5 L315.9,108.1 L314.6,108.7 L313.2,109.5 L311.9,110.4 L310.5,111.3 L309.1,112.4 L307.8,113.5 L306.4,114.8 L305.1,116.1 L303.7,117.6 L302.3,119.1 L301,120.8 L299.6,122.5 L298.3,124.4 L296.9,126.3 L295.6,128.4 L294.2,130.5 L292.8,132.8 L291.5,135.1 L290.1,137.6 L288.8,140.1 L287.4,142.8 L286.1,145.5 L284.7,148.3 L283.3,151.3 L282,154.3 L280.6,157.5 L279.3,160.7 L277.9,164 L276.5,167.5 L275.2,171 L273.8,174.6 L272.5,178.4 L271.1,182.2 L269.8,186.1 L268.4,190.1 L267,194.3 L265.7,198.5 L264.3,202.8 L263,207.2 L261.6,211.8 L260.2,216.4 L258.9,221.1 L257.5,225.9 L256.2,230.9 L254.8,235.9 L253.5,241 L252.1,246.2 L250.7,251.5 L249.4,256.9 L248,262.5 L246.7,268.1 L245.3,273.8 L244,279.6 L242.6,285.5 L241.2,291.5 L239.9,297.6 L238.5,303.8" class="fig-guide"/>
+<path d="M297.8,114.4 L297.5,114.8 L297.2,115.1 L296.9,115.4 L296.7,115.8 L296.5,116.1 L296.3,116.4 L296.2,116.8 L296.1,117.1 L296,117.5 L296,117.8 L296,118.2 L296.1,118.5 L296.2,118.9 L296.3,119.2 L296.5,119.6 L296.7,119.9 L296.9,120.3 L297.2,120.6 L297.5,120.9 L297.8,121.2 L298.2,121.6 L298.6,121.9 L299.1,122.2 L299.5,122.5 L300,122.8 L300.6,123.1 L301.2,123.4 L301.8,123.6 L302.4,123.9 L303,124.1 L303.7,124.4 L304.4,124.6 L305.1,124.8 L305.9,125 L306.7,125.2 L307.5,125.4 L308.3,125.6 L309.1,125.8 L310,125.9 L310.8,126.1 L311.7,126.2 L312.6,126.3 L313.5,126.4 L314.4,126.5 L315.3,126.6 L316.2,126.6 L317.2,126.7 L318.1,126.7 L319.1,126.7 L320,126.7 L320.9,126.7 L321.9,126.7 L322.8,126.7 L323.8,126.6 L324.7,126.6 L325.6,126.5 L326.5,126.4 L327.4,126.3 L328.3,126.2 L329.2,126.1 L330,125.9 L330.9,125.8 L331.7,125.6 L332.5,125.4 L333.3,125.2 L334.1,125 L334.9,124.8 L335.6,124.6 L336.3,124.4 L337,124.1 L337.6,123.9 L338.2,123.6 L338.8,123.4 L339.4,123.1 L340,122.8 L340.5,122.5 L340.9,122.2 L341.4,121.9 L341.8,121.6 L342.2,121.2 L342.5,120.9 L342.8,120.6 L343.1,120.3 L343.3,119.9 L343.5,119.6 L343.7,119.2 L343.8,118.9 L343.9,118.5 L344,118.2 L344,117.8 L344,117.5 L343.9,117.1 L343.8,116.8 L343.7,116.4 L343.5,116.1 L343.3,115.8 L343.1,115.4 L342.8,115.1 L342.5,114.8 L342.2,114.4" class="fig-guide"/>
+<path d="M272.9,147.8 L272.6,148.5 L272.3,149.2 L272.1,149.9 L272,150.6 L272,151.3 L272,152 L272.1,152.7 L272.3,153.4 L272.6,154.1 L272.9,154.7 L273.3,155.4 L273.8,156.1 L274.3,156.8 L275,157.4 L275.7,158.1 L276.4,158.7 L277.2,159.4 L278.1,160 L279.1,160.6 L280.1,161.2 L281.2,161.7 L282.3,162.3 L283.5,162.8 L284.8,163.4 L286.1,163.9 L287.4,164.3 L288.8,164.8 L290.3,165.3 L291.8,165.7 L293.3,166.1 L294.9,166.5 L296.5,166.8 L298.2,167.1 L299.9,167.4 L301.6,167.7 L303.4,168 L305.2,168.2 L307,168.4 L308.8,168.6 L310.6,168.7 L312.5,168.9 L314.4,169 L316.2,169 L318.1,169.1 L320,169.1 L321.9,169.1 L323.8,169 L325.6,169 L327.5,168.9 L329.4,168.7 L331.2,168.6 L333,168.4 L334.8,168.2 L336.6,168 L338.4,167.7 L340.1,167.4 L341.8,167.1 L343.5,166.8 L345.1,166.5 L346.7,166.1 L348.2,165.7 L349.7,165.3 L351.2,164.8 L352.6,164.3 L353.9,163.9 L355.2,163.4 L356.5,162.8 L357.7,162.3 L358.8,161.7 L359.9,161.2 L360.9,160.6 L361.9,160 L362.8,159.4 L363.6,158.7 L364.3,158.1 L365,157.4 L365.7,156.8 L366.2,156.1 L366.7,155.4 L367.1,154.7 L367.4,154.1 L367.7,153.4 L367.9,152.7 L368,152 L368,151.3 L368,150.6 L367.9,149.9 L367.7,149.2 L367.4,148.5 L367.1,147.8" class="fig-guide"/>
+<path d="M248.5,203.9 L248.2,204.9 L248.1,205.9 L248,207 L248.1,208 L248.2,209.1 L248.5,210.1 L248.9,211.2 L249.4,212.2 L250,213.2 L250.7,214.2 L251.5,215.2 L252.5,216.2 L253.5,217.2 L254.6,218.2 L255.8,219.1 L257.2,220 L258.6,220.9 L260.1,221.8 L261.8,222.7 L263.5,223.5 L265.3,224.3 L267.1,225.1 L269.1,225.9 L271.1,226.6 L273.2,227.3 L275.4,228 L277.7,228.6 L280,229.2 L282.4,229.8 L284.8,230.3 L287.3,230.8 L289.9,231.2 L292.4,231.7 L295.1,232 L297.8,232.4 L300.5,232.7 L303.2,233 L306,233.2 L308.7,233.4 L311.5,233.5 L314.4,233.6 L317.2,233.7 L320,233.7 L322.8,233.7 L325.6,233.6 L328.5,233.5 L331.3,233.4 L334,233.2 L336.8,233 L339.5,232.7 L342.2,232.4 L344.9,232 L347.6,231.7 L350.1,231.2 L352.7,230.8 L355.2,230.3 L357.6,229.8 L360,229.2 L362.3,228.6 L364.6,228 L366.8,227.3 L368.9,226.6 L370.9,225.9 L372.9,225.1 L374.7,224.3 L376.5,223.5 L378.2,222.7 L379.9,221.8 L381.4,220.9 L382.8,220 L384.2,219.1 L385.4,218.2 L386.5,217.2 L387.5,216.2 L388.5,215.2 L389.3,214.2 L390,213.2 L390.6,212.2 L391.1,211.2 L391.5,210.1 L391.8,209.1 L391.9,208 L392,207 L391.9,205.9 L391.8,204.9 L391.5,203.9" class="fig-guide"/>
+<line x1="274.8" y1="316.4" x2="252.2" y2="332.1" class="fig-axis" marker-end="url(#seta-10-1-3)"/>
+<text x="238.2" y="338.1" class="fig-label fig-it">x</text>
+<line x1="404.7" y1="301.8" x2="447.1" y2="310.1" class="fig-axis" marker-end="url(#seta-10-1-3)"/>
+<text x="453.1" y="316.1" class="fig-label fig-it">y</text>
+<line x1="320" y1="106.7" x2="320" y2="49.6" class="fig-curve" marker-end="url(#seta-10-1-3)"/>
+<circle cx="320" cy="106.7" r="2.6" class="fig-arrowhead"/>
+<line x1="298.4" y1="156.7" x2="291.5" y2="115.6" class="fig-curve" marker-end="url(#seta-10-1-3)"/>
+<circle cx="298.4" cy="156.7" r="2.6" class="fig-arrowhead"/>
+<line x1="341.6" y1="156.7" x2="348.5" y2="115.6" class="fig-curve" marker-end="url(#seta-10-1-3)"/>
+<circle cx="341.6" cy="156.7" r="2.6" class="fig-arrowhead"/>
+<line x1="363.2" y1="142.8" x2="377" y2="97.3" class="fig-curve" marker-end="url(#seta-10-1-3)"/>
+<circle cx="363.2" cy="142.8" r="2.6" class="fig-arrowhead"/>
+<line x1="276.8" y1="142.8" x2="263" y2="97.3" class="fig-curve" marker-end="url(#seta-10-1-3)"/>
+<circle cx="276.8" cy="142.8" r="2.6" class="fig-arrowhead"/>
+<line x1="320" y1="226.2" x2="320" y2="207.4" class="fig-curve" marker-end="url(#seta-10-1-3)"/>
+<circle cx="320" cy="226.2" r="2.6" class="fig-arrowhead"/>
+<line x1="380.3" y1="213.3" x2="399.6" y2="190.4" class="fig-curve" marker-end="url(#seta-10-1-3)"/>
+<circle cx="380.3" cy="213.3" r="2.6" class="fig-arrowhead"/>
+<line x1="259.7" y1="213.3" x2="240.4" y2="190.4" class="fig-curve" marker-end="url(#seta-10-1-3)"/>
+<circle cx="259.7" cy="213.3" r="2.6" class="fig-arrowhead"/>
+<line x1="273.2" y1="306.3" x2="258.2" y2="313.1" class="fig-curve" marker-end="url(#seta-10-1-3)"/>
+<circle cx="273.2" cy="306.3" r="2.6" class="fig-arrowhead"/>
+<line x1="366.8" y1="306.3" x2="381.8" y2="313.1" class="fig-curve" marker-end="url(#seta-10-1-3)"/>
+<circle cx="366.8" cy="306.3" r="2.6" class="fig-arrowhead"/>
+<line x1="413.6" y1="276.2" x2="443.6" y2="273.4" class="fig-curve" marker-end="url(#seta-10-1-3)"/>
+<circle cx="413.6" cy="276.2" r="2.6" class="fig-arrowhead"/>
+<line x1="226.4" y1="276.2" x2="196.4" y2="273.4" class="fig-curve" marker-end="url(#seta-10-1-3)"/>
+<circle cx="226.4" cy="276.2" r="2.6" class="fig-arrowhead"/>
+<text x="202" y="136.7" text-anchor="end" class="fig-label">z = 4 − x² − y²</text>
+</svg>
+                    <div class="plot3d" id="p3d-10-1-3" aria-label="Modelo interativo do paraboloide z = 4 − x² − y², com z ≥ 0, e do campo (x, y, z) em pontos dele, com as setas saindo da superfície no sentido da normal para cima. Arraste para girar."></div>
+                    <figcaption><strong>Figura 10.1.3.</strong> O paraboloide do Exemplo 10.1.4 e o campo $(x, y, z)$ em alguns dos seus pontos, com as setas em escala reduzida. O campo atravessa a superfície no sentido da normal escolhida. Na versão interativa, arraste para girar.</figcaption>
+                </figure>
+
+                <h2 id="fronteira-de-solidos">Fluxo através da fronteira de um sólido</h2>
+                <p>A fronteira de um cubo não é regular nas arestas, e por isso a tratamos como a união das seis faces. Em geral, se uma superfície é formada por um número finito de pedaços orientados $\sigma_1, \ldots, \sigma_m$, que só se encontram nas bordas, o fluxo através dela é a soma dos fluxos:</p>
+                <p>$$ \iint_\sigma \vec F \cdot \vec n\,dS = \iint_{\sigma_1} \vec F \cdot \vec n\,dS + \cdots + \iint_{\sigma_m} \vec F \cdot \vec n\,dS. \tag{10.1.6} $$</p>
+                <p>Quando esses pedaços formam a fronteira de um sólido $B$, orientamos cada um pela normal que aponta para fora de $B$, chamada <strong>normal exterior</strong>. Com essa escolha, o fluxo de um campo de velocidades é a diferença entre o volume de fluido que sai de $B$ e o que entra, por unidade de tempo.</p>
+
+                <div class="definition-box exemplo" id="ex-10-1-5">
+                    <p><strong>Exemplo 10.1.5 (As seis faces de um cubo).</strong> Calcule o fluxo de $\vec F(x, y, z) = (x^2, yz, 3)$ através da fronteira do cubo $0 \le x \le 2$, $0 \le y \le 2$, $0 \le z \le 2$, com a normal exterior.</p>
+                    <p><em>Solução.</em> Em cada face a normal exterior é um dos vetores $\pm\vec i$, $\pm\vec j$ e $\pm\vec k$, e o produto escalar $\vec F \cdot \vec n$ é uma das componentes de $\vec F$, com o sinal correspondente. Nas faces $x = 2$ e $x = 0$, com normais $\vec i$ e $-\vec i$, $\vec F \cdot \vec n$ vale $4$ e $0$. Como a área de cada face é $4$, os fluxos são $16$ e $0$.</p>
+                    <p>Na face $y = 2$, a normal é $\vec j$ e $\vec F \cdot \vec n = 2z$. O fluxo é</p>
+                    <p>$$ \int_0^2 \left[ \int_0^2 2z\,dz \right] dx = 2 \cdot 4 = 8. $$</p>
+                    <p>Na face $y = 0$, a segunda componente do campo é nula, e o fluxo é zero. Nas faces $z = 2$ e $z = 0$, com normais $\vec k$ e $-\vec k$, os fluxos são $3 \cdot 4 = 12$ e $-3 \cdot 4 = -12$, e a soma deles é zero. O fluxo total é $16 + 8 = 24$.</p>
+                </div>
+
+                <div class="definition-box observacao" id="obs-10-1-6">
+                    <p><strong>Observação 10.1.6 (O fluxo e a parametrização).</strong> Na <a href="../[8] - Área e Integral de Superfície/[02] - Área de Superfície.html#obs-9-2-7">Observação 9.2.7</a>, vimos que uma mudança de parâmetros multiplica $\vec N$ pelo jacobiano da mudança. Se o jacobiano é positivo, a normal $\frac{\vec N}{\|\vec N\|}$ não muda. Se é negativo, ela muda de sentido. Fixada a normal $\vec n$ na superfície, o integrando $\vec F \cdot \vec n$ não depende dos parâmetros, e o fluxo é o mesmo com as duas parametrizações. Quando o jacobiano é negativo, os dois produtos vetoriais têm sentidos opostos, e trocamos o sinal do segundo membro de (10.1.4) na parametrização em que $\vec N$ tem o sentido oposto ao de $\vec n$.</p>
+                </div>
+
+                <h2 id="carga-pontual">O fluxo do campo de uma carga</h2>
+                <p>O campo elétrico de uma carga pontual em repouso na origem é radial, e a sua intensidade é inversamente proporcional ao quadrado da distância à origem, como a do campo do <a href="../[0] - Campos Vetoriais/[02] - Campos Vetoriais.html#ex-1-2-9">Exemplo 1.2.9</a>.</p>
+
+                <div class="definition-box aplicacao" id="apl-10-1-7">
+                    <p><strong>Aplicação 10.1.7 (Carga pontual no centro de uma esfera).</strong> Uma carga elétrica $q$, em repouso na origem, produz no vácuo o campo elétrico</p>
+                    <p>$$ \vec E(X) = \frac{q}{4\pi\varepsilon_0}\,\frac{X}{\|X\|^3}, \qquad X \ne \vec 0, \tag{10.1.7} $$</p>
+                    <p>em que $\varepsilon_0 \approx 8{,}854 \cdot 10^{-12}\ \text{C}^2/(\text{N} \cdot \text{m}^2)$ é a permissividade do vácuo. Calcule o fluxo de $\vec E$ através de uma superfície esférica de raio $R$ e centro na carga, com a normal exterior. Obtenha o valor numérico para $q = 1{,}0 \cdot 10^{-9}\ \text{C}$.</p>
+                    <p>Num ponto $X$ da esfera, $\|X\| = R$ e $\vec n = \frac XR$. Como $X \cdot X = R^2$,</p>
+                    <p>$$ \vec E \cdot \vec n = \frac{q}{4\pi\varepsilon_0}\,\frac{X \cdot X}{R^4} = \frac{q}{4\pi\varepsilon_0 R^2}. $$</p>
+                    <p>Esse valor é o mesmo em todos os pontos da esfera. O fluxo é o seu produto pela área $4\pi R^2$:</p>
+                    <p>$$ \iint_\sigma \vec E \cdot \vec n\,dS = \frac{q}{\varepsilon_0}. \tag{10.1.8} $$</p>
+                    <p>Para $q = 1{,}0 \cdot 10^{-9}\ \text{C}$, o fluxo é cerca de $1{,}1 \cdot 10^2\ \text{N} \cdot \text{m}^2/\text{C}$.</p>
+                    <p>O raio não aparece no resultado. Quando $R$ dobra, a intensidade do campo fica dividida por $4$ e a área fica multiplicada por $4$. A igualdade (10.1.8) é um caso particular da lei de Gauss.</p>
+                </div>
+
+                <p>No tópico <a href="[02] - Teorema da Divergência.html">10.2</a>, mostraremos que o fluxo do campo (10.1.7) também é $\frac{q}{\varepsilon_0}$ através de superfícies fechadas mais gerais que envolvem a carga. Para isso, relacionaremos o fluxo através da fronteira de um sólido com a integral do divergente no sólido.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seção 10.1.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Teorema da Divergência.html">10.2 Teorema da Divergência</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[09] - 9ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="9ª Lista de Exercícios">
@@ -252,6 +486,12 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#fluxo">Fluxo de um Campo Vetorial</a></li>
+                    <li><a href="#escoamento-uniforme">O volume que atravessa um retângulo</a></li>
+                    <li><a href="#superficie-orientada">Superfície orientada</a></li>
+                    <li><a href="#definicao-de-fluxo">Definição de fluxo</a></li>
+                    <li><a href="#graficos">Fluxo através de um gráfico</a></li>
+                    <li><a href="#fronteira-de-solidos">Fluxo através da fronteira de um sólido</a></li>
+                    <li><a href="#carga-pontual">O fluxo do campo de uma carga</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
@@ -286,7 +526,47 @@
         </div>
     </div>
 
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="../../../../../../assets/js/class-lecture.js"></script>
+    <script src="../../calc300-3d.js"></script>
+    <script>
+        // Figuras 10.1.2 (campo na esfera) e 10.1.3 (campo no paraboloide)
+        (function () {
+            var passos = function (a, b, n) {
+                var s = [];
+                for (var k = 0; k <= n; k++) s.push(a + (b - a) * k / n);
+                return s;
+            };
+            // superfície (u, v) -> ponto, com cor única
+            var face = function (us, vs, ponto, cor, opacidade) {
+                var c = [0, 1, 2].map(function (i) { return us.map(function (u) { return vs.map(function (v) { return ponto(u, v)[i]; }); }); });
+                return { type: 'surface', x: c[0], y: c[1], z: c[2], showscale: false, hoverinfo: 'skip', opacity: opacidade,
+                    colorscale: [[0, cor], [1, cor]], contours: { x: { highlight: false }, y: { highlight: false }, z: { highlight: false } },
+                    lighting: { ambient: 0.75, diffuse: 0.4, specular: 0 } };
+            };
+            var curva = CALC300_3D.curva, ts = passos(0, 2 * Math.PI, 60);
+
+            CALC300_3D.montar('p3d-10-1-2', function (cor) {
+                var E = function (f, t) { return [2 * Math.sin(f) * Math.cos(t), 2 * Math.sin(f) * Math.sin(t), 2 * Math.cos(f)]; };
+                var fs = passos(0, Math.PI, 40), s = [face(fs, ts, E, cor.guia, 0.3)];
+                for (var k = 0; k < 12; k++) s.push(curva(fs.map(function (f) { return E(f, k * Math.PI / 6); }), cor.guia, 2));
+                for (var j = 1; j < 6; j++) s.push(curva(ts.map(function (t) { return E(j * Math.PI / 6, t); }), j === 3 ? cor.forte : cor.guia, j === 3 ? 4 : 2));
+                var p = [E(0, 0), E(Math.PI, 0)];
+                [1, 2, 4, 5].forEach(function (f) { for (var t = 0; t < 6; t++) p.push(E(f * Math.PI / 6, t * Math.PI / 3)); });
+                return s.concat(CALC300_3D.setas(p.map(function (q) { return [q, [0, 0, 0.45 * q[2]]]; }), cor.forte, 0.2));
+            }, { alcance: 3, camera: { x: 1.3, y: 0.7, z: 0.5 } });
+
+            CALC300_3D.montar('p3d-10-1-3', function (cor) {
+                var S = function (r, t) { return [r * Math.cos(t), r * Math.sin(t), 4 - r * r]; };
+                var rs = passos(0, 2, 24), s = [face(rs, ts, function (r, t) { return S(r, t); }, cor.guia, 0.35)];
+                for (var k = 0; k < 12; k++) s.push(curva(rs.map(function (r) { return S(r, k * Math.PI / 6); }), cor.guia, 2));
+                [0.5, 1, 1.5, 2].forEach(function (r) { s.push(curva(ts.map(function (t) { return S(r, t); }), r === 2 ? cor.forte : cor.guia, r === 2 ? 4 : 2)); });
+                var p = [S(0, 0)];
+                [0.9, 1.45, 1.95].forEach(function (r, i) { for (var t = 0; t < 6; t++) p.push(S(r, (t + 0.5 * (i % 2)) * Math.PI / 3)); });
+                return s.concat(CALC300_3D.setas(p.map(function (q) { return [q, q.map(function (c) { return 0.32 * c; })]; }), cor.forte, 0.2));
+            }, { alcance: 4.9, camera: { x: 0.95, y: 0.5, z: 0.55 }, centro: { x: 0, y: 0, z: 0.22 } });
+        })();
+    </script>
 </body>
 
 </html>

@@ -232,9 +232,171 @@
                 <h1 id="divergencia-demonstracao">10.3 Teorema da Divergência, Demonstração e Casos</h1>
                 <p class="lead">A demonstração do teorema da divergência em paralelepípedos e tetraedros e a extensão para sólidos mais gerais.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No tópico <a href="[02] - Teorema da Divergência.html">10.2</a>, enunciamos e usamos o <a href="[02] - Teorema da Divergência.html#teo-10-2-1">Teorema 10.2.1</a>. Agora demonstramos a igualdade em alguns casos. Seguimos o roteiro usado para o teorema de Green. Começamos pelo paralelepípedo, que faz aqui o papel do retângulo no plano, e passamos à união de dois sólidos com uma parte comum da fronteira.</p>
+                <p>Em seguida, tratamos de sólidos compreendidos entre dois gráficos, como os tetraedros com três faces nos planos coordenados. No fim, descrevemos a classe geral de sólidos em que o teorema vale. Em todo o tópico, $\vec n$ é a normal unitária exterior ao sólido, e o campo $\vec F = (P, Q, R)$ é de classe $C^1$ num aberto que contém o sólido.</p>
+
+                <h2 id="paralelepipedos">Paralelepípedos</h2>
+
+                <div class="definition-box teorema" id="teo-10-3-1">
+                    <p><strong>Teorema 10.3.1 (Divergência para paralelepípedos).</strong> Seja $B$ o paralelepípedo $a_1 \le x \le b_1$, $a_2 \le y \le b_2$, $a_3 \le z \le b_3$. Então</p>
+                    <p>$$ \iint_{\partial B} \vec F \cdot \vec n\,dS = \iiint_B \operatorname{div}\vec F\,dx\,dy\,dz. $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Consideremos primeiro as faces $z = b_3$ e $z = a_3$, cujas normais exteriores são $\vec k$ e $-\vec k$. Nelas, $\vec F \cdot \vec n$ vale $R(x, y, b_3)$ e $-R(x, y, a_3)$. As duas se projetam no retângulo $K$ dado por $a_1 \le x \le b_1$, $a_2 \le y \le b_2$. A soma dos fluxos através delas é</p>
+                <p>$$ \iint_K \big[ R(x, y, b_3) - R(x, y, a_3) \big]\,dx\,dy. $$</p>
+                <p>Pelo teorema fundamental do cálculo, com $x$ e $y$ fixos, a diferença entre colchetes é a integral de $\frac{\partial R}{\partial z}$ de $a_3$ a $b_3$. Logo a soma dos dois fluxos é</p>
+                <p>$$ \iint_K \left[ \int_{a_3}^{b_3} \frac{\partial R}{\partial z}(x, y, z)\,dz \right] dx\,dy = \iiint_B \frac{\partial R}{\partial z}\,dx\,dy\,dz. \tag{10.3.1} $$</p>
+                <p>Nas faces $x = b_1$ e $x = a_1$, só a componente $P$ contribui, e o mesmo cálculo dá a integral de $\frac{\partial P}{\partial x}$ em $B$. Nas faces $y = b_2$ e $y = a_2$, obtemos a integral de $\frac{\partial Q}{\partial y}$. Somando os fluxos através das seis faces, chegamos à integral de $\operatorname{div}\vec F$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-10-3-2">
+                    <p><strong>Exemplo 10.3.2 (Conferência num paralelepípedo).</strong> Verifique o teorema para $\vec F(x, y, z) = (x^2, y^2, z^2)$ no paralelepípedo $0 \le x \le 1$, $0 \le y \le 2$, $0 \le z \le 3$.</p>
+                    <p><em>Solução.</em> Nas três faces contidas nos planos coordenados, $\vec F \cdot \vec n = 0$. Nas faces $x = 1$, $y = 2$ e $z = 3$, $\vec F \cdot \vec n$ vale $1$, $4$ e $9$. As áreas dessas faces são $6$, $3$ e $2$. O fluxo é</p>
+                    <p>$$ 1 \cdot 6 + 4 \cdot 3 + 9 \cdot 2 = 36. $$</p>
+                    <p>O divergente é $2x + 2y + 2z$. Cada parcela depende de uma só variável. A integração nas outras duas dá a área da seção perpendicular ao eixo correspondente, e a integral do divergente é</p>
+                    <p>$$ 6 \int_0^1 2x\,dx + 3 \int_0^2 2y\,dy + 2 \int_0^3 2z\,dz = 6 \cdot 1 + 3 \cdot 4 + 2 \cdot 9 = 36. $$</p>
+                </div>
+
+                <h2 id="uniao">União de sólidos</h2>
+                <p>Dois sólidos encostados têm em comum uma parte da fronteira. Nessa parte, a normal que aponta para fora de um deles aponta para dentro do outro (<a href="#fig-10-3-1">Figura 10.3.1</a>).</p>
+
+                <figure class="lecture-figure" id="fig-10-3-1">
+                    <svg viewBox="0 0 640 300" role="img" aria-label="Figura 10.3.1: paralelepípedos B₁ e B₂ com a face comum S sombreada e, no centro dela, as normais exteriores n₁ e n₂ em sentidos opostos">
+<defs><marker id="seta-10-3-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M326.1,207.8 L262.5,252.0 L262.5,131.6 L326.1,87.5 Z" class="fig-band" style="opacity: 0.55"/>
+<path d="M81.5,216.2 L262.5,252 L262.5,131.6 L81.5,95.8 Z" class="fig-curve"/>
+<path d="M81.5,95.8 L145,51.6 L326.1,87.5 L262.5,131.6" class="fig-curve"/>
+<path d="M145,172 L326.1,207.8" class="fig-guide"/>
+<path d="M262.5,252 L415,282.2 L415,161.8 L262.5,131.6 Z" class="fig-curve"/>
+<path d="M262.5,131.6 L326.1,87.5 L478.5,117.6 L415,161.8" class="fig-curve"/>
+<path d="M326.1,207.8 L478.5,238" class="fig-guide"/>
+<path d="M415,282.2 L478.5,238 L478.5,117.6" class="fig-curve"/>
+<path d="M81.5,216.2 L145,172 L145,51.6" class="fig-guide"/>
+<path d="M262.5,252 L326.1,207.8 L326.1,87.5" class="fig-guide"/>
+<line x1="294.3" y1="169.7" x2="353.4" y2="181.4" class="fig-curve" marker-end="url(#seta-10-3-1)"/>
+<line x1="294.3" y1="169.7" x2="235.2" y2="158" class="fig-curve" marker-end="url(#seta-10-3-1)"/>
+<circle cx="294.3" cy="169.7" r="3.5" class="fig-arrowhead"/>
+<text x="361.4" y="188.4" class="fig-label fig-it">n₁</text>
+<text x="227.2" y="161" text-anchor="end" class="fig-label fig-it">n₂</text>
+<text x="288.3" y="99.6" text-anchor="middle" class="fig-label fig-it">S</text>
+<text x="152.9" y="198.2" text-anchor="middle" class="fig-label fig-it">B₁</text>
+<text x="357.8" y="238.8" text-anchor="middle" class="fig-label fig-it">B₂</text>
+</svg>
+                    <figcaption><strong>Figura 10.3.1.</strong> Dois paralelepípedos encostados. Na parte comum $S$, sombreada, as normais exteriores $\vec n_1$, de $B_1$, e $\vec n_2$, de $B_2$, têm sentidos opostos, e os fluxos através de $S$ se cancelam.</figcaption>
+                </figure>
+
+                <div class="definition-box teorema" id="teo-10-3-3">
+                    <p><strong>Teorema 10.3.3 (União).</strong> Sejam $B_1$ e $B_2$ sólidos em que vale o teorema da divergência. Suponha que a interseção de $B_1$ e $B_2$ seja um pedaço de superfície $S$ contido na fronteira de cada um deles e que todo ponto de $S$ fora da borda seja interior à união $B = B_1 \cup B_2$. Então o teorema da divergência vale em $B$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Sejam $\vec n_1$ e $\vec n_2$ as normais exteriores a $B_1$ e a $B_2$. A menos de pontos da borda de $S$, que tem área nula, a fronteira de $B$ é formada pelo que resta das fronteiras de $B_1$ e de $B_2$ quando retiramos $S$. Logo</p>
+                <p>$$ \begin{aligned} &\iint_{\partial B_1} \vec F \cdot \vec n_1\,dS + \iint_{\partial B_2} \vec F \cdot \vec n_2\,dS \\ &\quad = \iint_{\partial B} \vec F \cdot \vec n\,dS + \iint_S \vec F \cdot \vec n_1\,dS + \iint_S \vec F \cdot \vec n_2\,dS. \end{aligned} $$</p>
+                <p>Em $S$, $\vec n_2 = -\vec n_1$, e as duas últimas integrais se cancelam. O primeiro membro é, por hipótese, a soma das integrais de $\operatorname{div}\vec F$ em $B_1$ e em $B_2$. Como $S$ tem volume nulo, essa soma é a integral em $B$. $\blacksquare$</p>
+
+                <p>Repetindo o argumento, obtemos o teorema para sólidos formados por um número finito de paralelepípedos ou de outros sólidos em que ele já foi demonstrado, reunidos um de cada vez nas condições do teorema.</p>
+
+                <div class="definition-box exemplo" id="ex-10-3-4">
+                    <p><strong>Exemplo 10.3.4 (Dois cubos com uma face comum).</strong> Sejam $B_1$ o cubo $0 \le x \le 1$, $0 \le y \le 1$, $0 \le z \le 1$ e $B_2$ o cubo $1 \le x \le 2$, $0 \le y \le 1$, $0 \le z \le 1$. Para $\vec F(x, y, z) = (xy, 0, z)$, calcule o fluxo para fora de cada cubo e para fora da união.</p>
+                    <p><em>Solução.</em> Como $\vec F \cdot \vec n = 0$ nas faces perpendiculares ao eixo $y$ e nas faces em $z = 0$, só precisamos das faces em $z = 1$ e das perpendiculares ao eixo $x$.</p>
+                    <p>No cubo $B_1$, o fluxo é $1$ na face $z = 1$ e zero na face $x = 0$. Na face $x = 1$, com normal $\vec i$, ele é $\int_0^1 \left[ \int_0^1 y\,dy \right] dz = \frac12$. O fluxo para fora de $B_1$ é $\frac32$.</p>
+                    <p>No cubo $B_2$, o fluxo é $1$ na face $z = 1$ e $\int_0^1 \left[ \int_0^1 2y\,dy \right] dz = 1$ na face $x = 2$. Na face $x = 1$, a normal exterior agora é $-\vec i$, e o fluxo é $-\frac12$. O fluxo para fora de $B_2$ também é $\frac32$.</p>
+                    <p>A soma é $3$, e as parcelas $\frac12$ e $-\frac12$ da face comum se cancelam. Para a união, que é o paralelepípedo $0 \le x \le 2$, $0 \le y \le 1$, $0 \le z \le 1$, o fluxo é $2$ na face $z = 1$ e $1$ na face $x = 2$, e o total também é $3$.</p>
+                </div>
+
+                <h2 id="entre-dois-graficos">Sólidos entre dois gráficos</h2>
+                <p>Na demonstração do Teorema 10.3.1, integramos $\frac{\partial R}{\partial z}$ entre as faces de baixo e de cima. O mesmo cálculo se faz quando essas faces são substituídas por gráficos de funções (<a href="#fig-10-3-2">Figura 10.3.2</a>).</p>
+
+                <div class="definition-box teorema" id="teo-10-3-5">
+                    <p><strong>Teorema 10.3.5.</strong> Seja $K$ um conjunto fechado e limitado do plano $xy$, com interior não vazio. Suponha que $K$ seja o fecho do seu interior e que a sua fronteira seja formada por um número finito de curvas regulares de classe $C^1$. Sejam $f_1$ e $f_2$ funções de classe $C^1$ num aberto que contém $K$, com $f_1 \lt f_2$ no interior de $K$. Seja $B$ o sólido dado por $(x, y) \in K$ e $f_1(x, y) \le z \le f_2(x, y)$. Então</p>
+                    <p>$$ \iint_{\partial B} (R\,\vec k) \cdot \vec n\,dS = \iiint_B \frac{\partial R}{\partial z}\,dx\,dy\,dz. \tag{10.3.2} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Todo ponto de $K$ é limite de pontos interiores, em que $f_1 \lt f_2$. Por continuidade, $f_1 \le f_2$ em $K$. A fronteira de $B$ é formada pelo gráfico de $f_2$, pelo gráfico de $f_1$ e por uma parte lateral, contida nas retas verticais que passam pela fronteira de $K$. Nos pontos em que $f_1 = f_2$, o segmento vertical se reduz a um ponto, e não há parte lateral. Nos pontos em que a parte lateral tem plano tangente, ele contém a direção vertical, e a normal é horizontal. Ali $(R\,\vec k) \cdot \vec n = 0$, e o fluxo é nulo.</p>
+                <p>No gráfico de $f_2$, a normal exterior aponta para cima. A fórmula <a href="[01] - Fluxo de um Campo Vetorial.html#graficos">(10.1.5)</a>, com $P = Q = 0$, dá o fluxo $\iint_K R(x, y, f_2(x, y))\,dx\,dy$. No gráfico de $f_1$, a normal exterior aponta para baixo, e o fluxo é $-\iint_K R(x, y, f_1(x, y))\,dx\,dy$. Pelo teorema fundamental do cálculo, com $x$ e $y$ fixos, a soma é</p>
+                <p>$$ \begin{aligned} &\iint_K \big[ R(x, y, f_2(x, y)) - R(x, y, f_1(x, y)) \big]\,dx\,dy \\ &\quad = \iint_K \left[ \int_{f_1(x, y)}^{f_2(x, y)} \frac{\partial R}{\partial z}(x, y, z)\,dz \right] dx\,dy, \end{aligned} $$</p>
+                <p>que é a integral tripla de (10.3.2). $\blacksquare$</p>
+
+                <figure class="lecture-figure" id="fig-10-3-2">
+                    <svg viewBox="0 0 640 320" role="img" aria-label="Figura 10.3.2: sólido B entre os gráficos de f₁ e f₂ sobre a região K do plano xy, com a normal exterior para cima em cima, para baixo embaixo e horizontal na lateral">
+<defs><marker id="seta-10-3-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="215" y1="212" x2="119.2" y2="278.6" class="fig-axis" marker-end="url(#seta-10-3-2)"/>
+<text x="105.2" y="282.6" class="fig-label fig-it">x</text>
+<line x1="215" y1="212" x2="450.1" y2="258.5" class="fig-axis" marker-end="url(#seta-10-3-2)"/>
+<text x="456.1" y="263.5" class="fig-label fig-it">y</text>
+<line x1="215" y1="212" x2="215" y2="33.3" class="fig-axis" marker-end="url(#seta-10-3-2)"/>
+<text x="199" y="41.3" class="fig-label fig-it">z</text>
+<path d="M204.5,267.3 L204.7,268.8 L205.0,270.3 L205.5,271.8 L206.2,273.3 L207.2,274.8 L208.3,276.2 L209.7,277.6 L211.3,279.0 L213.0,280.4 L215.0,281.7 L217.1,283.0 L219.4,284.2 L221.9,285.4 L224.5,286.6 L227.3,287.7 L230.3,288.7 L233.3,289.7 L236.6,290.6 L239.9,291.5 L243.4,292.3 L247.0,293.0 L250.6,293.6 L254.4,294.2 L258.2,294.7 L262.1,295.1 L266.1,295.5 L270.1,295.8 L274.1,296.0 L278.2,296.1 L282.2,296.1 L286.3,296.1 L290.4,296.0 L294.4,295.8 L298.4,295.5 L302.4,295.1 L306.3,294.7 L310.1,294.2 L313.9,293.6 L317.5,293.0 L321.1,292.3 L324.6,291.5 L327.9,290.6 L331.1,289.7 L334.2,288.7 L337.2,287.7 L340.0,286.6 L342.6,285.4 L345.1,284.2 L347.4,283.0 L349.5,281.7 L351.5,280.4 L353.2,279.0 L354.8,277.6 L356.1,276.2 L357.3,274.8 L358.2,273.3 L359.0,271.8 L359.5,270.3 L359.8,268.8 L359.9,267.3 L359.9,267.3 L359.8,265.8 L359.5,264.3 L359.0,262.8 L358.2,261.3 L357.3,259.8 L356.1,258.4 L354.8,257.0 L353.2,255.6 L351.5,254.2 L349.5,252.9 L347.4,251.6 L345.1,250.4 L342.6,249.2 L340.0,248.0 L337.2,246.9 L334.2,245.9 L331.1,244.9 L327.9,244.0 L324.6,243.1 L321.1,242.3 L317.5,241.6 L313.9,241.0 L310.1,240.4 L306.3,239.9 L302.4,239.5 L298.4,239.1 L294.4,238.8 L290.4,238.6 L286.3,238.5 L282.2,238.5 L278.2,238.5 L274.1,238.6 L270.1,238.8 L266.1,239.1 L262.1,239.5 L258.2,239.9 L254.4,240.4 L250.6,241.0 L247.0,241.6 L243.4,242.3 L239.9,243.1 L236.6,244.0 L233.3,244.9 L230.3,245.9 L227.3,246.9 L224.5,248.0 L221.9,249.2 L219.4,250.4 L217.1,251.6 L215.0,252.9 L213.0,254.2 L211.3,255.6 L209.7,257.0 L208.3,258.4 L207.2,259.8 L206.2,261.3 L205.5,262.8 L205.0,264.3 L204.7,265.8 L204.5,267.3 Z" class="fig-band" style="opacity: 0.4"/>
+<path d="M204.5,267.3 L204.7,268.8 L205,270.3 L205.5,271.8 L206.2,273.3 L207.2,274.8 L208.3,276.2 L209.7,277.6 L211.3,279 L213,280.4 L215,281.7 L217.1,283 L219.4,284.2 L221.9,285.4 L224.5,286.6 L227.3,287.7 L230.3,288.7 L233.3,289.7 L236.6,290.6 L239.9,291.5 L243.4,292.3 L247,293 L250.6,293.6 L254.4,294.2 L258.2,294.7 L262.1,295.1 L266.1,295.5 L270.1,295.8 L274.1,296 L278.2,296.1 L282.2,296.1 L286.3,296.1 L290.4,296 L294.4,295.8 L298.4,295.5 L302.4,295.1 L306.3,294.7 L310.1,294.2 L313.9,293.6 L317.5,293 L321.1,292.3 L324.6,291.5 L327.9,290.6 L331.1,289.7 L334.2,288.7 L337.2,287.7 L340,286.6 L342.6,285.4 L345.1,284.2 L347.4,283 L349.5,281.7 L351.5,280.4 L353.2,279 L354.8,277.6 L356.1,276.2 L357.3,274.8 L358.2,273.3 L359,271.8 L359.5,270.3 L359.8,268.8 L359.9,267.3 L359.9,267.3 L359.8,265.8 L359.5,264.3 L359,262.8 L358.2,261.3 L357.3,259.8 L356.1,258.4 L354.8,257 L353.2,255.6 L351.5,254.2 L349.5,252.9 L347.4,251.6 L345.1,250.4 L342.6,249.2 L340,248 L337.2,246.9 L334.2,245.9 L331.1,244.9 L327.9,244 L324.6,243.1 L321.1,242.3 L317.5,241.6 L313.9,241 L310.1,240.4 L306.3,239.9 L302.4,239.5 L298.4,239.1 L294.4,238.8 L290.4,238.6 L286.3,238.5 L282.2,238.5 L278.2,238.5 L274.1,238.6 L270.1,238.8 L266.1,239.1 L262.1,239.5 L258.2,239.9 L254.4,240.4 L250.6,241 L247,241.6 L243.4,242.3 L239.9,243.1 L236.6,244 L233.3,244.9 L230.3,245.9 L227.3,246.9 L224.5,248 L221.9,249.2 L219.4,250.4 L217.1,251.6 L215,252.9 L213,254.2 L211.3,255.6 L209.7,257 L208.3,258.4 L207.2,259.8 L206.2,261.3 L205.5,262.8 L205,264.3 L204.7,265.8 L204.5,267.3 Z" class="fig-axis"/>
+<path d="M204.5,181.4 L204.7,182.6 L205.0,183.8 L205.5,185.1 L206.2,186.4 L207.2,187.7 L208.3,189.0 L209.7,190.4 L211.3,191.7 L213.0,193.1 L215.0,194.5 L217.1,195.8 L219.4,197.2 L221.9,198.6 L224.5,199.9 L227.3,201.3 L230.3,202.6 L233.3,203.9 L236.6,205.1 L239.9,206.4 L243.4,207.6 L247.0,208.7 L250.6,209.9 L254.4,211.0 L258.2,212.0 L262.1,213.0 L266.1,213.9 L270.1,214.8 L274.1,215.7 L278.2,216.4 L282.2,217.1 L286.3,217.8 L290.4,218.4 L294.4,218.9 L298.4,219.4 L302.4,219.8 L306.3,220.1 L310.1,220.3 L313.9,220.5 L317.5,220.6 L321.1,220.6 L324.6,220.6 L327.9,220.5 L331.1,220.3 L334.2,220.1 L337.2,219.7 L340.0,219.4 L342.6,218.9 L345.1,218.4 L347.4,217.8 L349.5,217.1 L351.5,216.4 L353.2,215.6 L354.8,214.8 L356.1,213.9 L357.3,212.9 L358.2,211.9 L359.0,210.9 L359.5,209.8 L359.8,208.7 L359.9,207.5 L359.9,113.9 L359.8,112.6 L359.5,111.3 L359.0,110.0 L358.2,108.7 L357.3,107.5 L356.1,106.3 L354.8,105.2 L353.2,104.1 L351.5,103.0 L349.5,102.0 L347.4,101.1 L345.1,100.2 L342.6,99.3 L340.0,98.5 L337.2,97.8 L334.2,97.1 L331.1,96.5 L327.9,95.9 L324.6,95.5 L321.1,95.1 L317.5,94.7 L313.9,94.4 L310.1,94.2 L306.3,94.1 L302.4,94.0 L298.4,94.1 L294.4,94.1 L290.4,94.3 L286.3,94.5 L282.2,94.8 L278.2,95.2 L274.1,95.6 L270.1,96.1 L266.1,96.7 L262.1,97.3 L258.2,98.0 L254.4,98.8 L250.6,99.6 L247.0,100.5 L243.4,101.4 L239.9,102.4 L236.6,103.4 L233.3,104.5 L230.3,105.6 L227.3,106.8 L224.5,108.0 L221.9,109.2 L219.4,110.5 L217.1,111.7 L215.0,113.1 L213.0,114.4 L211.3,115.7 L209.7,117.1 L208.3,118.5 L207.2,119.8 L206.2,121.2 L205.5,122.6 L205.0,123.9 L204.7,125.3 L204.5,126.6 Z" class="fig-band" style="opacity: 0.4"/>
+<line x1="204.5" y1="267.3" x2="204.5" y2="181.4" class="fig-guide"/>
+<line x1="204.5" y1="181.4" x2="204.5" y2="126.6" class="fig-curve"/>
+<line x1="359.9" y1="267.3" x2="359.9" y2="207.5" class="fig-guide"/>
+<line x1="359.9" y1="207.5" x2="359.9" y2="113.9" class="fig-curve"/>
+<path d="M204.5,181.4 L204.7,182.6 L205,183.8 L205.5,185.1 L206.2,186.4 L207.2,187.7 L208.3,189 L209.7,190.4 L211.3,191.7 L213,193.1 L215,194.5 L217.1,195.8 L219.4,197.2 L221.9,198.6 L224.5,199.9 L227.3,201.3 L230.3,202.6 L233.3,203.9 L236.6,205.1 L239.9,206.4 L243.4,207.6 L247,208.7 L250.6,209.9 L254.4,211 L258.2,212 L262.1,213 L266.1,213.9 L270.1,214.8 L274.1,215.7 L278.2,216.4 L282.2,217.1 L286.3,217.8 L290.4,218.4 L294.4,218.9 L298.4,219.4 L302.4,219.8 L306.3,220.1 L310.1,220.3 L313.9,220.5 L317.5,220.6 L321.1,220.6 L324.6,220.6 L327.9,220.5 L331.1,220.3 L334.2,220.1 L337.2,219.7 L340,219.4 L342.6,218.9 L345.1,218.4 L347.4,217.8 L349.5,217.1 L351.5,216.4 L353.2,215.6 L354.8,214.8 L356.1,213.9 L357.3,212.9 L358.2,211.9 L359,210.9 L359.5,209.8 L359.8,208.7 L359.9,207.5" class="fig-curve"/>
+<path d="M359.9,207.5 L359.8,206.3 L359.5,205.1 L359,203.8 L358.2,202.5 L357.3,201.2 L356.1,199.9 L354.8,198.5 L353.2,197.1 L351.5,195.8 L349.5,194.4 L347.4,193 L345.1,191.7 L342.6,190.3 L340,189 L337.2,187.6 L334.2,186.3 L331.1,185 L327.9,183.8 L324.6,182.5 L321.1,181.3 L317.5,180.1 L313.9,179 L310.1,177.9 L306.3,176.9 L302.4,175.9 L298.4,174.9 L294.4,174.1 L290.4,173.2 L286.3,172.4 L282.2,171.7 L278.2,171.1 L274.1,170.5 L270.1,170 L266.1,169.5 L262.1,169.1 L258.2,168.8 L254.4,168.6 L250.6,168.4 L247,168.3 L243.4,168.2 L239.9,168.3 L236.6,168.4 L233.3,168.6 L230.3,168.8 L227.3,169.1 L224.5,169.5 L221.9,170 L219.4,170.5 L217.1,171.1 L215,171.8 L213,172.5 L211.3,173.3 L209.7,174.1 L208.3,175 L207.2,175.9 L206.2,176.9 L205.5,178 L205,179.1 L204.7,180.2 L204.5,181.4" class="fig-guide"/>
+<path d="M204.5,126.6 L204.7,127.9 L205,129.2 L205.5,130.5 L206.2,131.8 L207.2,133 L208.3,134.2 L209.7,135.3 L211.3,136.4 L213,137.5 L215,138.5 L217.1,139.4 L219.4,140.3 L221.9,141.2 L224.5,142 L227.3,142.7 L230.3,143.4 L233.3,144 L236.6,144.6 L239.9,145 L243.4,145.5 L247,145.8 L250.6,146.1 L254.4,146.3 L258.2,146.4 L262.1,146.5 L266.1,146.4 L270.1,146.4 L274.1,146.2 L278.2,146 L282.2,145.7 L286.3,145.3 L290.4,144.9 L294.4,144.4 L298.4,143.8 L302.4,143.2 L306.3,142.5 L310.1,141.7 L313.9,140.9 L317.5,140 L321.1,139.1 L324.6,138.1 L327.9,137.1 L331.1,136 L334.2,134.9 L337.2,133.7 L340,132.5 L342.6,131.3 L345.1,130 L347.4,128.8 L349.5,127.5 L351.5,126.1 L353.2,124.8 L354.8,123.4 L356.1,122.1 L357.3,120.7 L358.2,119.3 L359,117.9 L359.5,116.6 L359.8,115.2 L359.9,113.9" class="fig-curve"/>
+<path d="M359.9,113.9 L359.8,112.6 L359.5,111.3 L359,110 L358.2,108.7 L357.3,107.5 L356.1,106.3 L354.8,105.2 L353.2,104.1 L351.5,103 L349.5,102 L347.4,101.1 L345.1,100.2 L342.6,99.3 L340,98.5 L337.2,97.8 L334.2,97.1 L331.1,96.5 L327.9,95.9 L324.6,95.5 L321.1,95.1 L317.5,94.7 L313.9,94.4 L310.1,94.2 L306.3,94.1 L302.4,94 L298.4,94.1 L294.4,94.1 L290.4,94.3 L286.3,94.5 L282.2,94.8 L278.2,95.2 L274.1,95.6 L270.1,96.1 L266.1,96.7 L262.1,97.3 L258.2,98 L254.4,98.8 L250.6,99.6 L247,100.5 L243.4,101.4 L239.9,102.4 L236.6,103.4 L233.3,104.5 L230.3,105.6 L227.3,106.8 L224.5,108 L221.9,109.2 L219.4,110.5 L217.1,111.7 L215,113.1 L213,114.4 L211.3,115.7 L209.7,117.1 L208.3,118.5 L207.2,119.8 L206.2,121.2 L205.5,122.6 L205,123.9 L204.7,125.3 L204.5,126.6" class="fig-curve"/>
+<path d="M239.4,102.6 L241.4,102.4 L243.4,102.2 L245.4,102 L247.4,101.8 L249.4,101.7 L251.4,101.6 L253.4,101.5 L255.5,101.3 L257.5,101.3 L259.5,101.2 L261.5,101.1 L263.5,101 L265.5,101 L267.5,101 L269.5,101 L271.5,101 L273.5,101 L275.5,101 L277.6,101 L279.6,101.1 L281.6,101.1 L283.6,101.2 L285.6,101.3 L287.6,101.4 L289.6,101.5 L291.6,101.6 L293.6,101.8 L295.6,101.9 L297.7,102.1 L299.7,102.3 L301.7,102.5 L303.7,102.7 L305.7,102.9 L307.7,103.1 L309.7,103.4 L311.7,103.6 L313.7,103.9 L315.7,104.2 L317.7,104.5 L319.8,104.8 L321.8,105.1 L323.8,105.5 L325.8,105.8 L327.8,106.2 L329.8,106.5 L331.8,106.9 L333.8,107.3 L335.8,107.7 L337.8,108.2 L339.8,108.6 L341.9,109.1 L343.9,109.5 L345.9,110 L347.9,110.5 L349.9,111 L351.9,111.5 L353.9,112.1 L355.9,112.6 L357.9,113.2 L359.9,113.7" class="fig-guide"/>
+<path d="M281.8,94.9 L280.7,95.2 L279.6,95.6 L278.5,96 L277.5,96.4 L276.4,96.8 L275.3,97.2 L274.3,97.7 L273.2,98.1 L272.1,98.6 L271,99.1 L270,99.6 L268.9,100.1 L267.8,100.6 L266.7,101.1 L265.7,101.7 L264.6,102.2 L263.5,102.8 L262.5,103.4 L261.4,104 L260.3,104.6 L259.2,105.2 L258.2,105.8 L257.1,106.5 L256,107.1 L255,107.8 L253.9,108.5 L252.8,109.2 L251.7,109.9 L250.7,110.6 L249.6,111.4 L248.5,112.1 L247.5,112.9 L246.4,113.7 L245.3,114.5 L244.2,115.3 L243.2,116.1 L242.1,116.9 L241,117.8 L240,118.6 L238.9,119.5 L237.8,120.4 L236.7,121.3 L235.7,122.2 L234.6,123.1 L233.5,124 L232.5,125 L231.4,125.9 L230.3,126.9 L229.2,127.9 L228.2,128.9 L227.1,129.9 L226,130.9 L224.9,132 L223.9,133 L222.8,134.1 L221.7,135.2 L220.7,136.2 L219.6,137.3 L218.5,138.5 L217.4,139.6" class="fig-guide"/>
+<path d="M213.7,113.9 L216,113.6 L218.3,113.4 L220.5,113.1 L222.8,112.9 L225.1,112.6 L227.4,112.4 L229.7,112.3 L232,112.1 L234.3,111.9 L236.5,111.8 L238.8,111.7 L241.1,111.6 L243.4,111.5 L245.7,111.4 L248,111.4 L250.3,111.4 L252.5,111.4 L254.8,111.4 L257.1,111.4 L259.4,111.4 L261.7,111.5 L264,111.5 L266.2,111.6 L268.5,111.7 L270.8,111.8 L273.1,112 L275.4,112.1 L277.7,112.3 L280,112.5 L282.2,112.7 L284.5,112.9 L286.8,113.1 L289.1,113.4 L291.4,113.7 L293.7,113.9 L296,114.3 L298.2,114.6 L300.5,114.9 L302.8,115.3 L305.1,115.6 L307.4,116 L309.7,116.4 L312,116.9 L314.2,117.3 L316.5,117.7 L318.8,118.2 L321.1,118.7 L323.4,119.2 L325.7,119.7 L328,120.3 L330.2,120.8 L332.5,121.4 L334.8,122 L337.1,122.6 L339.4,123.2 L341.7,123.9 L343.9,124.5 L346.2,125.2 L348.5,125.9 L350.8,126.6" class="fig-guide"/>
+<path d="M318.8,94.8 L317.6,95.2 L316.4,95.5 L315.2,95.9 L313.9,96.3 L312.7,96.7 L311.5,97.2 L310.3,97.6 L309.1,98.1 L307.8,98.6 L306.6,99.1 L305.4,99.6 L304.2,100.1 L303,100.7 L301.7,101.3 L300.5,101.9 L299.3,102.5 L298.1,103.1 L296.9,103.7 L295.7,104.4 L294.4,105 L293.2,105.7 L292,106.4 L290.8,107.2 L289.6,107.9 L288.3,108.7 L287.1,109.4 L285.9,110.2 L284.7,111 L283.5,111.8 L282.2,112.7 L281,113.5 L279.8,114.4 L278.6,115.3 L277.4,116.2 L276.2,117.1 L274.9,118.1 L273.7,119 L272.5,120 L271.3,121 L270.1,122 L268.8,123 L267.6,124.1 L266.4,125.1 L265.2,126.2 L264,127.3 L262.7,128.4 L261.5,129.5 L260.3,130.7 L259.1,131.8 L257.9,133 L256.6,134.2 L255.4,135.4 L254.2,136.6 L253,137.9 L251.8,139.1 L250.6,140.4 L249.3,141.7 L248.1,143 L246.9,144.3 L245.7,145.7" class="fig-guide"/>
+<path d="M204.5,126.8 L206.6,126.6 L208.6,126.4 L210.6,126.2 L212.6,126.1 L214.6,125.9 L216.6,125.8 L218.6,125.7 L220.6,125.6 L222.6,125.5 L224.6,125.4 L226.7,125.3 L228.7,125.3 L230.7,125.2 L232.7,125.2 L234.7,125.2 L236.7,125.2 L238.7,125.2 L240.7,125.2 L242.7,125.2 L244.7,125.3 L246.7,125.4 L248.8,125.4 L250.8,125.5 L252.8,125.6 L254.8,125.7 L256.8,125.9 L258.8,126 L260.8,126.2 L262.8,126.3 L264.8,126.5 L266.8,126.7 L268.9,126.9 L270.9,127.1 L272.9,127.4 L274.9,127.6 L276.9,127.9 L278.9,128.1 L280.9,128.4 L282.9,128.7 L284.9,129 L286.9,129.3 L288.9,129.7 L291,130 L293,130.4 L295,130.8 L297,131.1 L299,131.5 L301,132 L303,132.4 L305,132.8 L307,133.3 L309,133.7 L311.1,134.2 L313.1,134.7 L315.1,135.2 L317.1,135.7 L319.1,136.3 L321.1,136.8 L323.1,137.4 L325.1,137.9" class="fig-guide"/>
+<path d="M347,100.9 L346,101.3 L344.9,101.7 L343.8,102 L342.8,102.4 L341.7,102.9 L340.6,103.3 L339.5,103.7 L338.5,104.2 L337.4,104.6 L336.3,105.1 L335.3,105.6 L334.2,106.1 L333.1,106.6 L332,107.2 L331,107.7 L329.9,108.3 L328.8,108.8 L327.8,109.4 L326.7,110 L325.6,110.6 L324.5,111.2 L323.5,111.9 L322.4,112.5 L321.3,113.2 L320.3,113.9 L319.2,114.5 L318.1,115.2 L317,116 L316,116.7 L314.9,117.4 L313.8,118.2 L312.7,118.9 L311.7,119.7 L310.6,120.5 L309.5,121.3 L308.5,122.1 L307.4,123 L306.3,123.8 L305.2,124.7 L304.2,125.5 L303.1,126.4 L302,127.3 L301,128.2 L299.9,129.1 L298.8,130.1 L297.7,131 L296.7,132 L295.6,132.9 L294.5,133.9 L293.5,134.9 L292.4,135.9 L291.3,137 L290.2,138 L289.2,139.1 L288.1,140.1 L287,141.2 L286,142.3 L284.9,143.4 L283.8,144.5 L282.7,145.6" class="fig-guide"/>
+<line x1="282.2" y1="112.7" x2="278.3" y2="53.5" class="fig-curve" marker-end="url(#seta-10-3-2)"/>
+<circle cx="282.2" cy="112.7" r="3" class="fig-arrowhead"/>
+<text x="287.3" y="61.5" class="fig-label fig-it">n</text>
+<line x1="349.6" y1="175.1" x2="404.2" y2="186.7" class="fig-curve" marker-end="url(#seta-10-3-2)"/>
+<circle cx="349.6" cy="175.1" r="3" class="fig-arrowhead"/>
+<text x="412.2" y="191.7" class="fig-label fig-it">n</text>
+<circle cx="282.2" cy="202" r="3" class="fig-arrowhead"/>
+<line x1="282.2" y1="202" x2="285.4" y2="220.6" class="fig-guide"/>
+<line x1="285.4" y1="220.6" x2="292.3" y2="260.7" class="fig-curve" marker-end="url(#seta-10-3-2)"/>
+<text x="301.3" y="262.7" class="fig-label fig-it">n</text>
+<text x="369.9" y="109.9" class="fig-label">z = f₂(x, y)</text>
+<text x="369.9" y="219.5" class="fig-label">z = f₁(x, y)</text>
+<text x="213.4" y="297.2" text-anchor="end" class="fig-label fig-it">K</text>
+<text x="241.6" y="181.9" text-anchor="middle" class="fig-label fig-it">B</text>
+</svg>
+                    <figcaption><strong>Figura 10.3.2.</strong> Sólido entre os gráficos de $f_1$ e $f_2$. A normal exterior aponta para cima no gráfico de $f_2$, para baixo no de $f_1$ e é horizontal na parte lateral.</figcaption>
+                </figure>
+
+                <p>Trocando os papéis das variáveis, obtemos enunciados análogos para $P\,\vec i$ em sólidos entre dois gráficos $x = h(y, z)$ e para $Q\,\vec j$ em sólidos entre dois gráficos $y = g(x, z)$.</p>
+
+                <div class="definition-box teorema" id="cor-10-3-6">
+                    <p><strong>Corolário 10.3.6 (Divergência para tetraedros).</strong> Se um sólido $B$ pode ser descrito como no Teorema 10.3.5 em cada uma das três direções, o teorema da divergência vale em $B$. Em particular, ele vale no tetraedro dado por $x \ge 0$, $y \ge 0$, $z \ge 0$ e $ax + by + cz \le d$, em que $a$, $b$, $c$ e $d$ são positivos.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Aplicamos (10.3.2) e as duas igualdades análogas aos campos $R\,\vec k$, $P\,\vec i$ e $Q\,\vec j$. Como a soma dos três campos é $\vec F$, a soma dos primeiros membros é o fluxo de $\vec F$ através da fronteira de $B$. A soma dos segundos membros é a integral de $\operatorname{div}\vec F$ em $B$.</p>
+                <p>O tetraedro é o sólido entre os gráficos de $f_1(x, y) = 0$ e $f_2(x, y) = \frac{d - ax - by}{c}$, com $(x, y)$ no triângulo $x \ge 0$, $y \ge 0$, $ax + by \le d$. Para obter as descrições nas direções de $x$ e de $y$, isolamos cada uma dessas variáveis em $ax + by + cz \le d$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-10-3-7">
+                    <p><strong>Exemplo 10.3.7 (Fluxo num tetraedro).</strong> Seja $B$ o tetraedro $x \ge 0$, $y \ge 0$, $z \ge 0$, $x + y + z \le 1$. Calcule o fluxo de $\vec F(x, y, z) = (y, z, x^2)$ através da fronteira de $B$ e confira o resultado nas quatro faces.</p>
+                    <p><em>Solução.</em> Nenhuma componente do campo depende da variável em relação à qual é derivada no divergente. Logo $\operatorname{div}\vec F = 0$, e o fluxo é zero.</p>
+                    <p>Para conferir, seja $K$ o triângulo $x \ge 0$, $y \ge 0$, $x + y \le 1$. Na face $z = 0$, a normal é $-\vec k$, e o fluxo é $-\iint_K x^2\,dx\,dy = -\int_0^1 x^2(1 - x)\,dx = -\frac{1}{12}$. Na face $x = 0$, com normal $-\vec i$, integramos $-y$ no triângulo do plano $yz$ e obtemos $-\frac16$. Na face $y = 0$, com normal $-\vec j$, integramos $-z$ no triângulo do plano $xz$ e obtemos também $-\frac16$.</p>
+                    <p>A quarta face é o gráfico de $1 - x - y$ em $K$, com a normal para cima. As duas derivadas parciais dessa função são $-1$, e por (10.1.5) o integrando é a soma das componentes do campo, com $z = 1 - x - y$:</p>
+                    <p>$$ \begin{aligned} &\iint_K \big[ y + (1 - x - y) + x^2 \big]\,dx\,dy \\ &\quad = \int_0^1 (1 - x + x^2)(1 - x)\,dx = \frac{5}{12}. \end{aligned} $$</p>
+                    <p>A soma dos quatro fluxos é $\frac{5}{12} - \frac{1}{12} - \frac16 - \frac16 = 0$.</p>
+                </div>
+
+                <h2 id="caso-geral">Bolas e sólidos mais gerais</h2>
+                <p>A bola $x^2 + y^2 + z^2 \le a^2$ também fica entre dois gráficos, os de $\pm\sqrt{a^2 - x^2 - y^2}$. Essas funções não são de classe $C^1$ num aberto que contém o disco $x^2 + y^2 \le a^2$, porque as derivadas não existem na borda. Podemos contornar a dificuldade com um limite.</p>
+
+                <div class="definition-box observacao" id="obs-10-3-8">
+                    <p><strong>Observação 10.3.8 (O teorema numa bola).</strong> Para $0 \lt s \lt a$, seja $B_s$ a parte da bola em que $x^2 + y^2 \le s^2$. O Teorema 10.3.5 se aplica a $B_s$, e a parte lateral, contida num cilindro vertical, não contribui para o fluxo de $R\,\vec k$. Seja $h = \sqrt{a^2 - s^2}$. Para $|z| \le h$, o corte horizontal, na altura $z$, da parte da bola que ficou de fora é uma coroa de área $\pi(a^2 - z^2) - \pi s^2 = \pi(h^2 - z^2)$, a mesma do corte de uma bola de raio $h$. O volume dessa parte é, portanto, $\frac43\pi h^3$. A parte correspondente da esfera é a faixa $-h \lt z \lt h$, de área $4\pi ah$. Quando $s \to a$, $h$ tende a zero, e o volume e a área também. Como $R$ e $\frac{\partial R}{\partial z}$ são limitadas na bola, as integrais em $B_s$ e nos dois gráficos tendem às integrais na bola e na esfera. Isso prova (10.3.2) para a bola. Pela simetria da bola, o mesmo argumento vale nas direções de $x$ e de $y$, e o teorema da divergência vale na bola.</p>
+                </div>
+
+                <p>Com esse argumento e a união de sólidos, tratamos muitos casos. O teorema vale, no entanto, numa classe mais ampla. O G3 chama de <strong>compacto de Gauss</strong> um conjunto fechado e limitado $B$ cuja fronteira se decompõe em duas partes, $F_0$ e $F_1$, com as seguintes propriedades:</p>
+                <ul>
+                    <li>$F_0$ é um conjunto fechado, contido na união de um número finito de curvas de classe $C^1$ definidas em intervalos fechados e limitados;</li>
+                    <li>perto de cada ponto de $F_1$, a fronteira é o gráfico de uma função de classe $C^1$ que dá uma das coordenadas em função das outras duas, e o interior de $B$ ocupa apenas um dos lados desse gráfico.</li>
+                </ul>
+                <p>A parte $F_0$ contém as arestas e os vértices, e em cada ponto de $F_1$ a fronteira tem plano tangente. Num cubo, por exemplo, $F_0$ é a união das arestas. Cilindros, cones, pirâmides e bolas são compactos de Gauss. Se retiramos de um compacto de Gauss uma bola aberta cujo fecho está no seu interior, como no <a href="[02] - Teorema da Divergência.html#ex-10-2-5">Exemplo 10.2.5</a>, o que sobra ainda é um compacto de Gauss.</p>
+                <p>O teorema da divergência vale em todo compacto de Gauss cuja fronteira seja formada por um número finito de pedaços de superfície como os do tópico 10.2. Essa condição garante que o fluxo seja uma soma de integrais como as da <a href="[01] - Fluxo de um Campo Vetorial.html#def-10-1-2">Definição 10.1.2</a>. A demonstração geral usa recursos que não desenvolvemos neste curso, e o G3 indica uma referência para ela no fim da seção 10.3.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 3. Seção 10.3.</li>
+                </ol>
+                <p>A seguir: <a href="../../Listas de Exercícios/[10] - 10ª Lista de Exercícios.html">10ª Lista de Exercícios</a>. Próximo tópico: <a href="../[10] - Teorema de Stokes/[01] - Teorema de Stokes no Espaço.html">11.1 Teorema de Stokes no Espaço</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Teorema da Divergência.html" class="page-nav__btn page-nav__btn--prev" title="10.2 Teorema da Divergência">
@@ -252,6 +414,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#divergencia-demonstracao">Teorema da Divergência, Demonstração e Casos</a></li>
+                    <li><a href="#paralelepipedos">Paralelepípedos</a></li>
+                    <li><a href="#uniao">União de sólidos</a></li>
+                    <li><a href="#entre-dois-graficos">Sólidos entre dois gráficos</a></li>
+                    <li><a href="#caso-geral">Bolas e sólidos mais gerais</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
