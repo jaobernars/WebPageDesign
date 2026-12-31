@@ -245,11 +245,213 @@
             <div class="prose">
 
                 <h1 id="comprimento-de-curva">5.3 Integral e Comprimento de Curva</h1>
-                <p class="lead">A integral de uma função vetorial e o comprimento de uma curva pelas poligonais inscritas.</p>
+                <p class="lead">A integral de uma função a valores em ℝⁿ, o comprimento de uma curva pelas poligonais inscritas e a distância percorrida num movimento.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No tópico <a href="[02] - Limite, Continuidade e Derivada.html">5.2</a> obtivemos a velocidade derivando a posição. Aqui definimos a integral de uma função a valores em $\mathbb{R}^n$ e, com ela, recuperamos a posição a partir da velocidade e da posição inicial.</p>
+                <p>Depois tratamos do comprimento de uma curva. Aproximamos a curva por poligonais com vértices sobre ela e tomamos o supremo dos comprimentos dessas poligonais. Para curvas de classe $C^1$, demonstramos que o resultado é a integral de $\|\gamma'(t)\|$.</p>
+
+                <h2 id="integral">Integral</h2>
+
+                <div class="definition-box" id="def-5-3-1">
+                    <p><strong>Definição 5.3.1 (Integral).</strong> Seja $\gamma = (\gamma_1, \ldots, \gamma_n)$ uma função de $[a, b]$ em $\mathbb{R}^n$. Se cada componente é <a href="../[0] - Funções Integráveis/[01] - Funções Integráveis e Não Integráveis.html#def-1-1-1">integrável</a> em $[a, b]$, dizemos que $\gamma$ é <em>integrável</em> em $[a, b]$ e definimos</p>
+                    <p>$$ \int_a^b \gamma(t)\,dt = \left( \int_a^b \gamma_1(t)\,dt,\ \ldots,\ \int_a^b \gamma_n(t)\,dt \right). \tag{5.3.1} $$</p>
+                </div>
+
+                <p>A integral é um vetor de $\mathbb{R}^n$. Podemos também defini-la como o limite das somas de Riemann $\sum \gamma(c_i)\,\Delta t_i$, que são vetores. As componentes dessas somas são somas de Riemann das funções $\gamma_i$. Com o argumento do <a href="[02] - Limite, Continuidade e Derivada.html#teo-5-2-2">Teorema 5.2.2</a>, baseado nas desigualdades <a href="[02] - Limite, Continuidade e Derivada.html#limite">(5.2.2)</a>, vemos que as somas vetoriais têm limite se, e somente se, as somas de cada componente têm limite. As duas definições são, portanto, equivalentes.</p>
+                <p>Toda função contínua em $[a, b]$ é integrável, porque as suas componentes são contínuas. Para essas funções, o teorema fundamental do cálculo se estende sem dificuldade.</p>
+
+                <div class="definition-box teorema" id="teo-5-3-2">
+                    <p><strong>Teorema 5.3.2.</strong> Seja $\gamma : [a, b] \to \mathbb{R}^n$ contínua.</p>
+                    <p>(a) A função $\Gamma(t) = \int_a^t \gamma(u)\,du$ é derivável em $[a, b]$, e $\Gamma'(t) = \gamma(t)$.</p>
+                    <p>(b) Se $G : [a, b] \to \mathbb{R}^n$ é tal que $G'(t) = \gamma(t)$ para todo $t \in [a, b]$, então</p>
+                    <p>$$ \int_a^b \gamma(t)\,dt = G(b) - G(a). \tag{5.3.2} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> (a) A componente de índice $i$ de $\Gamma$ é $\int_a^t \gamma_i(u)\,du$. Pelo <a href="../[1] - Função Dada por Integral/[03] - Teorema Fundamental e Existência de Primitivas.html#teo-2-3-1">teorema fundamental do cálculo</a>, a sua derivada é $\gamma_i(t)$, e o <a href="[02] - Limite, Continuidade e Derivada.html#teo-5-2-6">Teorema 5.2.6</a> dá $\Gamma'(t) = \gamma(t)$.</p>
+                <p>(b) Cada componente $G_i$ é uma primitiva de $\gamma_i$. Pelo <a href="../[1] - Função Dada por Integral/[03] - Teorema Fundamental e Existência de Primitivas.html#cor-2-3-4">Corolário 2.3.4</a>, a integral de $\gamma_i$ em $[a, b]$ é $G_i(b) - G_i(a)$, que é a componente de índice $i$ de $G(b) - G(a)$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-5-3-3">
+                    <p><strong>Exemplo 5.3.3 (Cálculo direto).</strong> Calcule $\displaystyle\int_0^\pi (\cos t, \operatorname{sen} t, t)\,dt$.</p>
+                    <p><em>Solução.</em> Uma função cuja derivada é $(\cos t, \operatorname{sen} t, t)$ é $G(t) = \left( \operatorname{sen} t, -\cos t, \frac{t^2}{2} \right)$. Por (5.3.2),</p>
+                    <p>$$ \int_0^\pi (\cos t, \operatorname{sen} t, t)\,dt = \left( 0, 1, \frac{\pi^2}{2} \right) - (0, -1, 0) = \left( 0, 2, \frac{\pi^2}{2} \right). $$</p>
+                </div>
+
+                <p>Se $\vec v(t)$ é a velocidade de um ponto, contínua em $[a, b]$, e $\gamma(t)$ é a sua posição, então $\gamma' = \vec v$. A igualdade (5.3.2), aplicada ao intervalo $[a, t]$, dá</p>
+                <p>$$ \gamma(t) = \gamma(a) + \int_a^t \vec v(u)\,du. \tag{5.3.3} $$</p>
+                <p>A integral da velocidade é o <em>deslocamento</em>, isto é, o vetor que vai da posição inicial à posição no instante $t$. A velocidade não basta para determinar o movimento. É preciso conhecer também a posição num instante, como o inicial.</p>
+
+                <div class="definition-box exemplo" id="ex-5-3-4">
+                    <p><strong>Exemplo 5.3.4 (Posição a partir da velocidade).</strong> Um ponto parte da origem em $t = 0$ com velocidade $\vec v(t) = (1, 2t, 3t^2)$. Determine a sua posição.</p>
+                    <p><em>Solução.</em> Por (5.3.3), com $\gamma(0) = (0, 0, 0)$,</p>
+                    <p>$$ \gamma(t) = \left( \int_0^t du,\ \int_0^t 2u\,du,\ \int_0^t 3u^2\,du \right) = (t, t^2, t^3). $$</p>
+                    <p>É a curva do <a href="[02] - Limite, Continuidade e Derivada.html#ex-5-2-12">Exemplo 5.2.12</a>. Se o ponto partisse de outra posição $P_0$, a trajetória seria a mesma curva deslocada pelo vetor $P_0$.</p>
+                </div>
+
+                <p>Para demonstrar a fórmula do comprimento, usaremos uma desigualdade entre a norma da integral e a integral da norma.</p>
+
+                <div class="definition-box teorema" id="teo-5-3-5">
+                    <p><strong>Teorema 5.3.5 (Norma da integral).</strong> Se $\gamma : [a, b] \to \mathbb{R}^n$ é contínua, então</p>
+                    <p>$$ \left\| \int_a^b \gamma(t)\,dt \right\| \le \int_a^b \|\gamma(t)\|\,dt. \tag{5.3.4} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> A função $\|\gamma(t)\|$ é contínua, por ser a raiz quadrada da soma dos quadrados das componentes. Portanto, a integral do segundo membro existe. Seja $\vec w = \int_a^b \gamma(t)\,dt$. Se $\vec w = \vec 0$, a desigualdade é imediata, porque o segundo membro não é negativo. Se $\vec w = (w_1, \ldots, w_n) \ne \vec 0$, levamos os números $w_i$ para dentro das integrais e usamos a <a href="../[3] - Os Espaços ℝⁿ/[02] - Norma, Conjuntos Abertos e Pontos de Acumulação.html#teo-4-2-3">desigualdade de Cauchy-Schwarz</a>:</p>
+                <p>$$ \begin{aligned} \|\vec w\|^2 &= \vec w \cdot \vec w = \sum_{i=1}^{n} w_i \int_a^b \gamma_i(t)\,dt \\
+                    &= \int_a^b \vec w \cdot \gamma(t)\,dt \le \int_a^b \|\vec w\|\,\|\gamma(t)\|\,dt \\
+                    &= \|\vec w\| \int_a^b \|\gamma(t)\|\,dt. \end{aligned} $$</p>
+                <p>Dividindo por $\|\vec w\|$, que é positivo, obtemos (5.3.4). $\blacksquare$</p>
+
+                <h2 id="comprimento">Comprimento de uma curva</h2>
+                <p>O comprimento de um segmento é a distância entre as extremidades, e o de uma poligonal é a soma dos comprimentos dos lados. Para uma curva contínua $\gamma : [a, b] \to \mathbb{R}^n$, dividimos $[a, b]$ por uma partição $P$, dada por $a = t_0 \lt t_1 \lt \cdots \lt t_m = b$, e unimos os pontos $\gamma(t_0), \gamma(t_1), \ldots, \gamma(t_m)$, nessa ordem, por segmentos. O comprimento da poligonal obtida é</p>
+                <p>$$ L(\gamma, P) = \sum_{i=1}^{m} \|\gamma(t_i) - \gamma(t_{i-1})\|. \tag{5.3.5} $$</p>
+
+                <figure class="lecture-figure" id="fig-5-3-1">
+                    <svg viewBox="0 0 640 250" role="img" aria-label="Figura 5.3.1: curva sinuosa com seis pontos marcados, P₀ a P₅, unidos em ordem por cinco segmentos">
+<path d="M95,128 L98.1,125.3 L101.1,122.7 L104.2,120 L107.3,117.3 L110.3,114.7 L113.4,112 L116.4,109.4 L119.5,106.8 L122.5,104.2 L125.5,101.7 L128.6,99.1 L131.6,96.7 L134.6,94.3 L137.6,91.9 L140.6,89.6 L143.5,87.3 L146.5,85.2 L149.4,83 L152.4,81 L155.3,79.1 L158.2,77.2 L161.1,75.4 L163.9,73.7 L166.8,72.1 L169.6,70.6 L172.5,69.2 L175.3,67.9 L178,66.7 L180.8,65.6 L183.5,64.7 L186.3,63.8 L189,63.1 L191.6,62.5 L194.3,62 L196.9,61.6 L199.5,61.3 L202.1,61.2 L204.7,61.2 L207.2,61.3 L209.7,61.6 L212.2,62 L214.7,62.5 L217.1,63.1 L219.5,63.8 L221.9,64.7 L224.3,65.7 L226.6,66.8 L228.9,68.1 L231.2,69.4 L233.5,70.9 L235.7,72.5 L237.9,74.2 L240.1,76 L242.3,77.9 L244.4,79.9 L246.5,82 L248.6,84.2 L250.7,86.5 L252.7,88.9 L254.7,91.4 L256.7,93.9 L258.7,96.5 L260.6,99.2 L262.5,102 L264.4,104.8 L266.3,107.7 L268.1,110.6 L270,113.5 L271.8,116.6 L273.5,119.6 L275.3,122.7 L277,125.7 L278.8,128.8 L280.5,132 L282.1,135.1 L283.8,138.2 L285.4,141.3 L287.1,144.4 L288.7,147.5 L290.3,150.6 L291.9,153.6 L293.4,156.6 L295,159.5 L296.5,162.4 L298.1,165.3 L299.6,168.1 L301.1,170.8 L302.6,173.4 L304.1,176 L305.5,178.5 L307,180.9 L308.5,183.3 L309.9,185.5 L311.4,187.6 L312.8,189.6 L314.3,191.6 L315.7,193.4 L317.1,195.1 L318.6,196.6 L320,198.1 L321.4,199.4 L322.9,200.6 L324.3,201.7 L325.7,202.6 L327.2,203.4 L328.6,204 L330.1,204.5 L331.5,204.9 L333,205.1 L334.5,205.2 L335.9,205.2 L337.4,205 L338.9,204.6 L340.4,204.1 L341.9,203.5 L343.5,202.7 L345,201.8 L346.6,200.7 L348.1,199.5 L349.7,198.1 L351.3,196.7 L352.9,195 L354.6,193.3 L356.2,191.4 L357.9,189.4 L359.5,187.3 L361.2,185 L363,182.7 L364.7,180.2 L366.5,177.6 L368.2,174.9 L370,172.2 L371.9,169.3 L373.7,166.3 L375.6,163.3 L377.5,160.2 L379.4,157 L381.3,153.7 L383.3,150.4 L385.3,147 L387.3,143.6 L389.3,140.2 L391.4,136.7 L393.5,133.2 L395.6,129.6 L397.7,126.1 L399.9,122.5 L402.1,118.9 L404.3,115.4 L406.5,111.8 L408.8,108.3 L411.1,104.8 L413.4,101.3 L415.7,97.8 L418.1,94.4 L420.5,91.1 L422.9,87.8 L425.3,84.6 L427.8,81.4 L430.3,78.4 L432.8,75.4 L435.3,72.5 L437.9,69.6 L440.5,66.9 L443.1,64.3 L445.7,61.8 L448.4,59.5 L451,57.2 L453.7,55.1 L456.5,53.1 L459.2,51.2 L462,49.5 L464.7,47.9 L467.5,46.4 L470.4,45.1 L473.2,44 L476.1,43 L478.9,42.1 L481.8,41.5 L484.7,40.9 L487.6,40.6 L490.6,40.4 L493.5,40.4 L496.5,40.5 L499.4,40.8 L502.4,41.2 L505.4,41.9 L508.4,42.7 L511.4,43.6 L514.5,44.7 L517.5,46 L520.5,47.4 L523.6,49 L526.6,50.7 L529.7,52.6 L532.7,54.7 L535.8,56.9 L538.9,59.2 L541.9,61.6 L545,64.2" class="fig-curve"/>
+<path d="M95,128 L204.7,61.2 L302.6,173.4 L349.7,198.1 L430.3,78.4 L545,64.2" class="fig-axis"/>
+<circle cx="95" cy="128" r="3.5" class="fig-arrowhead"/>
+<text x="85" y="133" text-anchor="end" class="fig-label fig-it">P₀</text>
+<circle cx="204.7" cy="61.2" r="3.5" class="fig-arrowhead"/>
+<text x="204.7" y="50.2" text-anchor="middle" class="fig-label fig-it">P₁</text>
+<circle cx="302.6" cy="173.4" r="3.5" class="fig-arrowhead"/>
+<text x="290.6" y="187.4" text-anchor="end" class="fig-label fig-it">P₂</text>
+<circle cx="349.7" cy="198.1" r="3.5" class="fig-arrowhead"/>
+<text x="361.7" y="216.1" class="fig-label fig-it">P₃</text>
+<circle cx="430.3" cy="78.4" r="3.5" class="fig-arrowhead"/>
+<text x="420.3" y="72.4" text-anchor="end" class="fig-label fig-it">P₄</text>
+<circle cx="545" cy="64.2" r="3.5" class="fig-arrowhead"/>
+<text x="555" y="69.2" class="fig-label fig-it">P₅</text>
+</svg>
+                    <figcaption><strong>Figura 5.3.1.</strong> Uma curva e a poligonal inscrita correspondente a uma partição do intervalo $[a, b]$ em cinco partes. Cada vértice $P_i$ da poligonal é o ponto $\gamma(t_i)$ da curva.</figcaption>
+                </figure>
+
+                <p>Se acrescentamos um ponto $s$ à partição, entre $t_{i-1}$ e $t_i$, um lado da poligonal é substituído por dois. Pela <a href="../[3] - Os Espaços ℝⁿ/[02] - Norma, Conjuntos Abertos e Pontos de Acumulação.html#teo-4-2-5">desigualdade triangular</a>,</p>
+                <p>$$ \|\gamma(t_i) - \gamma(t_{i-1})\| \le \|\gamma(t_i) - \gamma(s)\| + \|\gamma(s) - \gamma(t_{i-1})\|, $$</p>
+                <p>e o comprimento da poligonal não diminui. É natural exigir que o comprimento da curva seja maior ou igual ao de qualquer poligonal inscrita. Definimos, então, o comprimento da curva como o supremo dos comprimentos dessas poligonais.</p>
+
+                <div class="definition-box" id="def-5-3-6">
+                    <p><strong>Definição 5.3.6 (Comprimento de uma curva).</strong> Seja $\gamma : [a, b] \to \mathbb{R}^n$ uma curva contínua. Se o conjunto dos números $L(\gamma, P)$, em que $P$ percorre todas as partições de $[a, b]$, é limitado superiormente, dizemos que $\gamma$ é <em>retificável</em>. O seu supremo, indicado por $L(\gamma)$, é o <em>comprimento</em> de $\gamma$.</p>
+                </div>
+
+                <p>O Guidorizzi usa as poligonais para justificar a definição do comprimento de uma curva de classe $C^1$ pela integral de $\|\gamma'(t)\|$. Como partimos da definição pelo supremo, precisamos demonstrar que os dois números são iguais.</p>
+
+                <div class="definition-box teorema" id="teo-5-3-7">
+                    <p><strong>Teorema 5.3.7 (Comprimento de uma curva de classe $C^1$).</strong> Se $\gamma : [a, b] \to \mathbb{R}^n$ é de classe $C^1$, então $\gamma$ é retificável e</p>
+                    <p>$$ L(\gamma) = \int_a^b \|\gamma'(t)\|\,dt. \tag{5.3.6} $$</p>
+                </div>
+
+                <p>A ideia da demonstração é comparar cada lado da poligonal, $\|\gamma(t_i) - \gamma(t_{i-1})\|$, com a integral de $\|\gamma'(t)\|$ entre $t_{i-1}$ e $t_i$. O teorema do valor médio pode ser aplicado a cada componente, mas o ponto intermediário que ele fornece pode mudar de uma componente para outra. Pela continuidade uniforme de $\gamma'$, porém, os valores de cada $\gamma_j'$ num mesmo subintervalo diferem tão pouco quanto quisermos, desde que os subintervalos sejam suficientemente curtos.</p>
+
+                <details>
+                    <summary>Demonstração</summary>
+                    <p><em>Demonstração.</em> Seja $J = \int_a^b \|\gamma'(t)\|\,dt$, que existe porque $\|\gamma'(t)\|$ é contínua.</p>
+                    <p><strong>Passo 1.</strong> <em>Toda partição $P$ satisfaz $L(\gamma, P) \le J$.</em> Por (5.3.2) e (5.3.4), aplicadas a $\gamma'$ no intervalo $[t_{i-1}, t_i]$,</p>
+                    <p>$$ \|\gamma(t_i) - \gamma(t_{i-1})\| = \left\| \int_{t_{i-1}}^{t_i} \gamma'(t)\,dt \right\| \le \int_{t_{i-1}}^{t_i} \|\gamma'(t)\|\,dt. $$</p>
+                    <p>Somando essas desigualdades para $i = 1, \ldots, m$, obtemos $L(\gamma, P) \le J$. Logo $\gamma$ é retificável, e $L(\gamma) \le J$.</p>
+                    <p><strong>Passo 2.</strong> <em>Escolha da partição.</em> Seja $\varepsilon \gt 0$. As componentes $\gamma_1', \ldots, \gamma_n'$ são contínuas no intervalo fechado e limitado $[a, b]$ e, por isso, uniformemente contínuas. Tomando o menor dos $n$ números $\delta$ correspondentes a elas, obtemos $\delta \gt 0$ tal que, para todos $s$ e $t$ em $[a, b]$ com $|s - t| \lt \delta$ e para todo $j$,</p>
+                    <p>$$ |\gamma_j'(s) - \gamma_j'(t)| \lt \varepsilon. $$</p>
+                    <p>Tomamos uma partição $P$ em que todos os $\Delta t_i = t_i - t_{i-1}$ são menores que $\delta$.</p>
+                    <p><strong>Passo 3.</strong> <em>Comparação em cada subintervalo.</em> Pelo teorema do valor médio, aplicado a cada componente, existem pontos $c_{i1}, \ldots, c_{in}$ em $]t_{i-1}, t_i[$ tais que</p>
+                    <p>$$ \gamma_j(t_i) - \gamma_j(t_{i-1}) = \gamma_j'(c_{ij})\,\Delta t_i, \qquad j = 1, \ldots, n. $$</p>
+                    <p>Seja $\vec w_i = \big( \gamma_1'(c_{i1}), \ldots, \gamma_n'(c_{in}) \big)$. Então $\gamma(t_i) - \gamma(t_{i-1}) = \Delta t_i\,\vec w_i$. O vetor $\vec w_i$ pode não ser a derivada de $\gamma$ em nenhum ponto, porque os $c_{ij}$ podem ser diferentes. Mas, se $t$ é um ponto qualquer de $[t_{i-1}, t_i]$, a distância de $t$ a cada $c_{ij}$ é menor que $\delta$, e todas as coordenadas de $\gamma'(t) - \vec w_i$ têm módulo menor que $\varepsilon$. Pela segunda desigualdade de <a href="[02] - Limite, Continuidade e Derivada.html#limite">(5.2.2)</a>, $\|\gamma'(t) - \vec w_i\| \lt n\varepsilon$. A desigualdade triangular dá</p>
+                    <p>$$ \|\gamma'(t)\| \le \|\vec w_i\| + \|\gamma'(t) - \vec w_i\| \lt \|\vec w_i\| + n\varepsilon. $$</p>
+                    <p><strong>Passo 4.</strong> <em>Conclusão.</em> Integrando em $[t_{i-1}, t_i]$, obtemos</p>
+                    <p>$$ \begin{aligned} \int_{t_{i-1}}^{t_i} \|\gamma'(t)\|\,dt &\le \|\vec w_i\|\,\Delta t_i + n\varepsilon\,\Delta t_i \\
+                        &= \|\gamma(t_i) - \gamma(t_{i-1})\| + n\varepsilon\,\Delta t_i. \end{aligned} $$</p>
+                    <p>A soma para $i = 1, \ldots, m$ dá</p>
+                    <p>$$ J \le L(\gamma, P) + n\varepsilon(b - a) \le L(\gamma) + n\varepsilon(b - a). $$</p>
+                    <p>Essa desigualdade vale para todo $\varepsilon \gt 0$. Portanto $J \le L(\gamma)$ e, com o Passo 1, $L(\gamma) = J$. $\blacksquare$</p>
+                </details>
+
+                <p>A demonstração mostra também que, se todos os $\Delta t_i$ são menores que o $\delta$ do Passo 2, a diferença entre $L(\gamma)$ e $L(\gamma, P)$ é de no máximo $n\varepsilon(b - a)$. Como $\varepsilon$ é arbitrário, $L(\gamma, P)$ tende a $L(\gamma)$ quando o maior $\Delta t_i$ tende a zero.</p>
+
+                <div class="definition-box exemplo" id="ex-5-3-8">
+                    <p><strong>Exemplo 5.3.8 (Uma volta de hélice).</strong> Calcule o comprimento de $\gamma(t) = \left( \cos t, \operatorname{sen} t, \frac t2 \right)$, com $0 \le t \le 2\pi$.</p>
+                    <p><em>Solução.</em> Temos $\gamma'(t) = \left( -\operatorname{sen} t, \cos t, \frac12 \right)$ e</p>
+                    <p>$$ \|\gamma'(t)\| = \sqrt{\operatorname{sen}^2 t + \cos^2 t + \tfrac14} = \frac{\sqrt5}{2}. $$</p>
+                    <p>A norma é constante, e o comprimento é</p>
+                    <p>$$ L(\gamma) = \int_0^{2\pi} \frac{\sqrt5}{2}\,dt = \pi\sqrt5 \approx 7{,}02. $$</p>
+                    <p>Para conferir, podemos desenrolar o cilindro. A volta de hélice passa a ser a hipotenusa de um triângulo retângulo cujos catetos medem $2\pi$, o comprimento da circunferência, e $\pi$, a altura que o ponto sobe numa volta. O seu comprimento é $\sqrt{4\pi^2 + \pi^2} = \pi\sqrt5$.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-5-3-9">
+                    <p><strong>Exemplo 5.3.9 (Um arco da curva com bico).</strong> Calcule o comprimento de $\gamma(t) = (t^2, t^3)$, com $0 \le t \le 1$.</p>
+                    <p><em>Solução.</em> De $\gamma'(t) = (2t, 3t^2)$ obtemos</p>
+                    <p>$$ \|\gamma'(t)\| = \sqrt{4t^2 + 9t^4} = |t| \sqrt{4 + 9t^2} = t\sqrt{4 + 9t^2}, $$</p>
+                    <p>porque $t \ge 0$ no intervalo dado. Fazemos $u = 4 + 9t^2$, $du = 18t\,dt$. Quando $t$ vai de $0$ a $1$, $u$ vai de $4$ a $13$. Logo</p>
+                    <p>$$ \begin{aligned} L(\gamma) &= \int_0^1 t\sqrt{4 + 9t^2}\,dt = \frac{1}{18} \int_4^{13} \sqrt u\,du \\
+                        &= \frac{1}{27} \left[ u^{3/2} \right]_4^{13} = \frac{13\sqrt{13} - 8}{27} \approx 1{,}44. \end{aligned} $$</p>
+                    <p>O segmento de $(0, 0)$ a $(1, 1)$ tem comprimento $\sqrt2 \approx 1{,}41$, um pouco menor, como esperado. No intervalo $[-1, 1]$ seria preciso manter o módulo, $\|\gamma'(t)\| = |t| \sqrt{4 + 9t^2}$. Como essa função é par, o comprimento seria o dobro. Sem o módulo, integraríamos uma função ímpar e obteríamos zero.</p>
+                </div>
+
+                <p>O gráfico de uma função real $f$ de classe $C^1$ em $[a, b]$ é a imagem da curva $\gamma(t) = (t, f(t))$. Como $\gamma'(t) = (1, f'(t))$, o seu comprimento é $\int_a^b \sqrt{1 + f'(t)^2}\,dt$.</p>
+
+                <h2 id="mudanca-de-parametro">Mudança de parâmetro</h2>
+                <p>Uma mesma imagem pode ser percorrida por curvas diferentes. Se uma delas é obtida da outra por uma mudança de parâmetro crescente, os comprimentos são iguais.</p>
+
+                <div class="definition-box teorema" id="teo-5-3-10">
+                    <p><strong>Teorema 5.3.10 (Mudança de parâmetro).</strong> Sejam $\gamma : [a, b] \to \mathbb{R}^n$ de classe $C^1$ e $g : [c, d] \to [a, b]$ de classe $C^1$, com $g(c) = a$, $g(d) = b$ e $g'(u) \gt 0$ para $c \lt u \lt d$. Se $\delta(u) = \gamma(g(u))$, então $L(\delta) = L(\gamma)$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Pela regra da cadeia, <a href="[02] - Limite, Continuidade e Derivada.html#regras">(5.2.6)</a>, temos $\delta'(u) = g'(u)\,\gamma'(g(u))$. Essa função é contínua, e $\delta$ é de classe $C^1$. Além disso, como $g'$ é contínua em $[c, d]$ e positiva em $]c, d[$, temos $g'(u) \ge 0$ também nas extremidades. Portanto $\|\delta'(u)\| = g'(u)\,\|\gamma'(g(u))\|$. Com a substituição $t = g(u)$,</p>
+                <p>$$ L(\delta) = \int_c^d \|\gamma'(g(u))\|\,g'(u)\,du = \int_a^b \|\gamma'(t)\|\,dt = L(\gamma). \qquad \blacksquare $$</p>
+
+                <p>O resultado vale também para uma mudança decrescente, com $g(c) = b$, $g(d) = a$ e $g'(u) \lt 0$. Nesse caso, $\|\delta'(u)\| = -g'(u)\,\|\gamma'(g(u))\|$, e a troca dos limites de integração compensa o sinal. Percorrer a curva no sentido contrário não altera o comprimento.</p>
+                <p>Ter a mesma imagem não basta para que duas curvas tenham o mesmo comprimento. A curva $(\cos t, \operatorname{sen} t)$, com $0 \le t \le 4\pi$, percorre duas vezes a circunferência de raio $1$. A norma da derivada é $1$, e o comprimento é $4\pi$, o dobro do comprimento da circunferência. O comprimento de $\gamma$ conta cada trecho da imagem tantas vezes quantas ele é percorrido.</p>
+
+                <h2 id="distancia-percorrida">Distância percorrida</h2>
+                <p>Se $\gamma(t)$ é a posição de um ponto no instante $t$ e $\gamma$ é de classe $C^1$, a distância percorrida entre os instantes $a$ e $t$ é o comprimento da curva $\gamma$ restrita ao intervalo $[a, t]$:</p>
+                <p>$$ s(t) = \int_a^t \|\vec v(u)\|\,du. \tag{5.3.7} $$</p>
+                <p>Pelo teorema fundamental do cálculo, $s'(t) = \|\vec v(t)\|$. A velocidade escalar é, portanto, a taxa de variação da distância percorrida. A distância percorrida é um número, e o deslocamento é o vetor $\int_a^t \vec v(u)\,du$. Pela desigualdade (5.3.4), a norma do deslocamento nunca é maior que a distância percorrida.</p>
+
+                <div class="definition-box aplicacao" id="apl-5-3-11">
+                    <p><strong>Aplicação 5.3.11 (Distância percorrida e deslocamento).</strong> A velocidade de um ponto que se move no plano, em metros por segundo, é $\vec v(t) = (2t, t^2 - 1)$, com $t$ em segundos. Queremos a distância percorrida e o deslocamento entre $t = 0$ e $t = 3\ \text{s}$.</p>
+                    <p>A velocidade escalar é</p>
+                    <p>$$ \|\vec v(t)\| = \sqrt{4t^2 + (t^2 - 1)^2} = \sqrt{t^4 + 2t^2 + 1} = t^2 + 1. $$</p>
+                    <p>Integrando, obtemos a distância percorrida:</p>
+                    <p>$$ s = \int_0^3 (t^2 + 1)\,dt = 9 + 3 = 12\ \text{m}. $$</p>
+                    <p>O deslocamento é</p>
+                    <p>$$ \int_0^3 (2t, t^2 - 1)\,dt = \left[ \left( t^2, \tfrac{t^3}{3} - t \right) \right]_0^3 = (9, 6)\ \text{m}, $$</p>
+                    <p>cuja norma é $\sqrt{81 + 36} = \sqrt{117} \approx 10{,}8\ \text{m}$. Ela é menor que a distância percorrida, porque a trajetória não é retilínea (<a href="#fig-5-3-2">Figura 5.3.2</a>). Dividindo a distância percorrida e a norma do deslocamento por $3\ \text{s}$, obtemos a velocidade escalar média, $4\ \text{m/s}$, e o módulo da velocidade média, cerca de $3{,}6\ \text{m/s}$.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-5-3-2">
+                    <svg viewBox="0 0 640 360" role="img" aria-label="Figura 5.3.2: trajetória curva de (0, 0) a (9, 6), que passa abaixo do eixo x no início, e a seta reta do deslocamento, de (0, 0) a (9, 6)">
+<defs><marker id="seta-5-3-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="83.6" y1="300" x2="558.8" y2="300" class="fig-axis" marker-end="url(#seta-5-3-2)"/>
+<line x1="110" y1="352.8" x2="110" y2="9.6" class="fig-axis" marker-end="url(#seta-5-3-2)"/>
+<text x="552.8" y="318" class="fig-label fig-it">x</text>
+<text x="119" y="17.6" class="fig-label fig-it">y</text>
+<line x1="242" y1="296" x2="242" y2="304" class="fig-axis"/>
+<text x="242" y="318" text-anchor="middle" class="fig-label">3</text>
+<line x1="374" y1="296" x2="374" y2="304" class="fig-axis"/>
+<text x="374" y="318" text-anchor="middle" class="fig-label">6</text>
+<line x1="506" y1="296" x2="506" y2="304" class="fig-axis"/>
+<text x="506" y="318" text-anchor="middle" class="fig-label">9</text>
+<line x1="106" y1="212" x2="114" y2="212" class="fig-axis"/>
+<text x="101" y="217" text-anchor="end" class="fig-label">2</text>
+<line x1="106" y1="124" x2="114" y2="124" class="fig-axis"/>
+<text x="101" y="129" text-anchor="end" class="fig-label">4</text>
+<line x1="106" y1="36" x2="114" y2="36" class="fig-axis"/>
+<text x="101" y="41" text-anchor="end" class="fig-label">6</text>
+<path d="M110,300 L110,301.1 L110.1,302.2 L110.2,303.3 L110.4,304.4 L110.7,305.5 L111,306.6 L111.3,307.6 L111.8,308.7 L112.2,309.7 L112.8,310.8 L113.3,311.8 L114,312.8 L114.6,313.8 L115.4,314.8 L116.2,315.7 L117,316.7 L117.9,317.6 L118.9,318.5 L119.9,319.3 L121,320.2 L122.1,321 L123.3,321.8 L124.5,322.5 L125.8,323.2 L127.2,323.9 L128.6,324.6 L130,325.2 L131.6,325.8 L133.1,326.3 L134.8,326.8 L136.4,327.3 L138.2,327.7 L139.9,328.1 L141.8,328.4 L143.7,328.7 L145.6,328.9 L147.6,329.1 L149.7,329.2 L151.8,329.3 L154,329.3 L156.2,329.3 L158.5,329.2 L160.8,329.1 L163.2,328.9 L165.7,328.6 L168.2,328.3 L170.7,327.9 L173.4,327.5 L176,326.9 L178.8,326.4 L181.5,325.7 L184.4,325 L187.2,324.2 L190.2,323.3 L193.2,322.4 L196.2,321.4 L199.3,320.3 L202.5,319.1 L205.7,317.8 L209,316.5 L212.3,315.1 L215.7,313.6 L219.1,312 L222.6,310.3 L226.2,308.6 L229.8,306.7 L233.4,304.8 L237.2,302.7 L240.9,300.6 L244.8,298.4 L248.6,296.1 L252.6,293.7 L256.5,291.2 L260.6,288.5 L264.7,285.8 L268.8,283 L273,280.1 L277.3,277 L281.6,273.9 L286,270.7 L290.4,267.3 L294.9,263.8 L299.4,260.3 L304,256.6 L308.7,252.8 L313.4,248.8 L318.1,244.8 L323,240.6 L327.8,236.3 L332.8,231.9 L337.7,227.4 L342.8,222.8 L347.8,218 L353,213.1 L358.2,208 L363.4,202.8 L368.7,197.5 L374.1,192.1 L379.5,186.5 L385,180.8 L390.5,175 L396.1,169 L401.7,162.9 L407.4,156.6 L413.2,150.2 L419,143.7 L424.8,137 L430.8,130.1 L436.7,123.1 L442.8,116 L448.8,108.7 L455,101.2 L461.1,93.6 L467.4,85.9 L473.7,78 L480,69.9 L486.4,61.7 L492.9,53.3 L499.4,44.7 L506,36" class="fig-curve"/>
+<line x1="323" y1="240.6" x2="328.8" y2="235.5" class="fig-curve" marker-end="url(#seta-5-3-2)"/>
+<line x1="110" y1="300" x2="506" y2="36" class="fig-axis" marker-end="url(#seta-5-3-2)"/>
+<circle cx="110" cy="300" r="3.5" class="fig-arrowhead"/>
+<text x="516" y="40" class="fig-label">t = 3 s</text>
+<text x="101" y="318" text-anchor="end" class="fig-label">0</text>
+<text x="306.4" y="141.6" text-anchor="end" class="fig-label">deslocamento</text>
+<text x="378.4" y="229.6" class="fig-label">trajetória</text>
+</svg>
+                    <figcaption><strong>Figura 5.3.2.</strong> Trajetória da Aplicação 5.3.11, com a origem na posição inicial. O arco de curva tem comprimento $12\ \text{m}$. A seta reta é o deslocamento, de norma aproximadamente $10{,}8\ \text{m}$. As coordenadas estão em metros.</figcaption>
+                </figure>
+
+                <p>A integral de $\|\gamma'(t)\|$ volta a aparecer no Cálculo III. A <a href="../../../CALC300/Conteúdo/[5] - Integrais de Linha/[01] - Integral de Linha de um Campo Vetorial.html#def-6-1-1">integral de linha</a> de um campo vetorial usa o vetor $\gamma'(t)$, e a <a href="../../../CALC300/Conteúdo/[5] - Integrais de Linha/[03] - Integral em Relação ao Comprimento de Arco.html#def-6-3-1">integral em relação ao comprimento de arco</a> usa a sua norma.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 6. ed. Rio de Janeiro: LTC, 2019. v. 2. Seções 7.6 e 7.7.</li>
+                </ol>
+                <p>Próximo tópico: <a href="../../Listas de Exercícios/[05] - 5ª Lista de Exercícios.html">5ª Lista de Exercícios</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[02] - Limite, Continuidade e Derivada.html" class="page-nav__btn page-nav__btn--prev" title="5.2 Limite, Continuidade e Derivada">
@@ -267,6 +469,10 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#comprimento-de-curva">Integral e Comprimento de Curva</a></li>
+                    <li><a href="#integral">Integral</a></li>
+                    <li><a href="#comprimento">Comprimento de uma curva</a></li>
+                    <li><a href="#mudanca-de-parametro">Mudança de parâmetro</a></li>
+                    <li><a href="#distancia-percorrida">Distância percorrida</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

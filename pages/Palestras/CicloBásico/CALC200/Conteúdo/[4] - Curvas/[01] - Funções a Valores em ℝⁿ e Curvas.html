@@ -245,11 +245,179 @@
             <div class="prose">
 
                 <h1 id="curvas">5.1 Funções a Valores em ℝⁿ e Curvas</h1>
-                <p class="lead">Funções de uma variável real a valores no plano e no espaço, a curva como imagem e as operações.</p>
+                <p class="lead">Funções de uma variável real a valores no plano e no espaço, distinção entre curva e imagem e operações com essas funções.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>A posição de uma partícula que se move no plano é dada, em cada instante $t$, por um par de números $(x(t), y(t))$. O movimento é descrito, assim, por uma função que associa um ponto do plano a cada instante $t$. Neste capítulo estudamos funções desse tipo, com valores em $\mathbb{R}^2$, em $\mathbb{R}^3$ ou, em geral, em $\mathbb{R}^n$.</p>
+                <p>Neste tópico definimos essas funções, vemos como encontrar o conjunto dos pontos que elas percorrem e como operar com elas. Usamos as operações com vetores e o produto escalar do tópico <a href="../[3] - Os Espaços ℝⁿ/[01] - O Espaço ℝ² e o Produto Escalar.html">4.1</a>. No fim, aplicamos essas ideias ao movimento de um projétil. O limite, a derivada e o comprimento de uma curva ficam para os tópicos <a href="[02] - Limite, Continuidade e Derivada.html">5.2</a> e <a href="[03] - Integral e Comprimento de Curva.html">5.3</a>.</p>
+
+                <h2 id="definicao">Funções a valores em ℝⁿ</h2>
+
+                <div class="definition-box" id="def-5-1-1">
+                    <p><strong>Definição 5.1.1 (Função de uma variável real a valores em $\mathbb{R}^n$).</strong> Seja $A$ um subconjunto de $\mathbb{R}$. Uma função $\gamma : A \to \mathbb{R}^n$ associa a cada $t \in A$ um único vetor</p>
+                    <p>$$ \gamma(t) = \big( \gamma_1(t), \gamma_2(t), \ldots, \gamma_n(t) \big). \tag{5.1.1} $$</p>
+                    <p>As funções reais $\gamma_1, \ldots, \gamma_n$ são as <em>componentes</em> de $\gamma$. A <em>imagem</em> de $\gamma$ é o conjunto $\{ \gamma(t) \mid t \in A \}$, formado pelos pontos de $\mathbb{R}^n$ que são valores da função. Quando o domínio é um intervalo $I$, dizemos que $\gamma : I \to \mathbb{R}^n$ é uma <em>curva</em> em $\mathbb{R}^n$ e que $t$ é o <em>parâmetro</em>.</p>
+                </div>
+
+                <p>Em $\mathbb{R}^2$ costumamos escrever $\gamma(t) = (x(t), y(t))$ e, em $\mathbb{R}^3$, $\gamma(t) = (x(t), y(t), z(t))$. As igualdades $x = x(t)$ e $y = y(t)$, com $z = z(t)$ no caso do espaço, são as <em>equações paramétricas</em> da curva. A definição não exige que $\gamma$ seja contínua. A continuidade será estudada no tópico <a href="[02] - Limite, Continuidade e Derivada.html">5.2</a>.</p>
+                <p>Se $\gamma$ é dada só pelas fórmulas das componentes, o domínio é o conjunto dos valores de $t$ para os quais todas elas estão definidas. Para $\gamma(t) = \left( \sqrt{t + 1}, \frac1t \right)$, por exemplo, a primeira componente exige $t \ge -1$ e a segunda, $t \ne 0$. O domínio é $[-1, 0[\,\cup\,]0, +\infty[$. Como esse conjunto não é um intervalo, $\gamma$ é uma função a valores em $\mathbb{R}^2$, mas não uma curva no sentido da definição. A restrição de $\gamma$ a $]0, +\infty[$ é uma curva.</p>
+
+                <h2 id="curvas-no-plano">Curvas no plano</h2>
+                <p>Podemos esboçar a imagem de uma curva do plano marcando os pontos $\gamma(t)$ para alguns valores de $t$. Para saber exatamente qual é a imagem, procuramos uma relação entre $x$ e $y$ que não dependa de $t$. É preciso, então, verificar que todo ponto $\gamma(t)$ satisfaz a relação e, reciprocamente, que todo ponto que a satisfaz é igual a $\gamma(t)$ para algum $t$ do domínio.</p>
+
+                <div class="definition-box exemplo" id="ex-5-1-2">
+                    <p><strong>Exemplo 5.1.2 (Uma elipse).</strong> Determine a imagem da curva $\gamma(t) = (\cos t, 2\operatorname{sen} t)$, com $0 \le t \le 2\pi$.</p>
+                    <p><em>Solução.</em> Se $x = \cos t$ e $y = 2\operatorname{sen} t$, então $\frac y2 = \operatorname{sen} t$ e</p>
+                    <p>$$ x^2 + \frac{y^2}{4} = \cos^2 t + \operatorname{sen}^2 t = 1. $$</p>
+                    <p>Logo todos os pontos $\gamma(t)$ estão na elipse de equação $x^2 + \frac{y^2}{4} = 1$.</p>
+                    <p>Reciprocamente, seja $(x, y)$ um ponto dessa elipse. O ponto $\left( x, \frac y2 \right)$ satisfaz $x^2 + \left( \frac y2 \right)^2 = 1$ e está, portanto, na circunferência de centro na origem e raio $1$. Existe, então, um número $t$ em $[0, 2\pi]$ tal que $x = \cos t$ e $\frac y2 = \operatorname{sen} t$. Para esse valor, $\gamma(t) = (x, y)$. A imagem de $\gamma$ é toda a elipse.</p>
+                    <p>Quando $t$ varia de $0$ a $2\pi$, o ponto $\gamma(t)$ parte de $(1, 0)$, passa por $(0, 2)$, $(-1, 0)$ e $(0, -2)$ e volta a $(1, 0)$. A elipse é percorrida uma vez, no sentido anti-horário (<a href="#fig-5-1-1">Figura 5.1.1</a>).</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-5-1-1">
+                    <svg viewBox="0 0 640 360" role="img" aria-label="Figura 5.1.1: elipse com vértices (1, 0), (0, 2), (−1, 0) e (0, −2), percorrida no sentido anti-horário a partir de (1, 0), com os valores t = 0, π/4, π/2, π, 3π/2 e 2π marcados">
+<defs><marker id="seta-5-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="156.8" y1="186" x2="496.8" y2="186" class="fig-axis" marker-end="url(#seta-5-1-1)"/>
+<line x1="320" y1="349.2" x2="320" y2="5.8" class="fig-axis" marker-end="url(#seta-5-1-1)"/>
+<text x="490.8" y="204" class="fig-label fig-it">x</text>
+<text x="329" y="13.8" class="fig-label fig-it">y</text>
+<path d="M388,186 L387.9,180.7 L387.8,175.3 L387.5,170 L387.2,164.7 L386.7,159.5 L386.1,154.3 L385.4,149.1 L384.7,144 L383.8,138.9 L382.8,134 L381.8,129.1 L380.6,124.3 L379.3,119.5 L378,114.9 L376.5,110.4 L375,106.1 L373.4,101.8 L371.7,97.7 L369.9,93.7 L368.1,89.8 L366.2,86.1 L364.2,82.6 L362.1,79.2 L360,76 L357.8,72.9 L355.5,70 L353.2,67.3 L350.9,64.8 L348.5,62.5 L346,60.4 L343.5,58.4 L341,56.7 L338.5,55.1 L335.9,53.8 L333.3,52.6 L330.6,51.7 L328,50.9 L325.3,50.4 L322.7,50.1 L320,50 L317.3,50.1 L314.7,50.4 L312,50.9 L309.4,51.7 L306.7,52.6 L304.1,53.8 L301.5,55.1 L299,56.7 L296.5,58.4 L294,60.4 L291.5,62.5 L289.1,64.8 L286.8,67.3 L284.5,70 L282.2,72.9 L280,76 L277.9,79.2 L275.8,82.6 L273.8,86.1 L271.9,89.8 L270.1,93.7 L268.3,97.7 L266.6,101.8 L265,106.1 L263.5,110.4 L262,114.9 L260.7,119.5 L259.4,124.3 L258.2,129.1 L257.2,134 L256.2,138.9 L255.3,144 L254.6,149.1 L253.9,154.3 L253.3,159.5 L252.8,164.7 L252.5,170 L252.2,175.3 L252.1,180.7 L252,186 L252.1,191.3 L252.2,196.7 L252.5,202 L252.8,207.3 L253.3,212.5 L253.9,217.7 L254.6,222.9 L255.3,228 L256.2,233.1 L257.2,238 L258.2,242.9 L259.4,247.7 L260.7,252.5 L262,257.1 L263.5,261.6 L265,265.9 L266.6,270.2 L268.3,274.3 L270.1,278.3 L271.9,282.2 L273.8,285.9 L275.8,289.4 L277.9,292.8 L280,296 L282.2,299.1 L284.5,302 L286.8,304.7 L289.1,307.2 L291.5,309.5 L294,311.6 L296.5,313.6 L299,315.3 L301.5,316.9 L304.1,318.2 L306.7,319.4 L309.4,320.3 L312,321.1 L314.7,321.6 L317.3,321.9 L320,322 L322.7,321.9 L325.3,321.6 L328,321.1 L330.6,320.3 L333.3,319.4 L335.9,318.2 L338.5,316.9 L341,315.3 L343.5,313.6 L346,311.6 L348.5,309.5 L350.9,307.2 L353.2,304.7 L355.5,302 L357.8,299.1 L360,296 L362.1,292.8 L364.2,289.4 L366.2,285.9 L368.1,282.2 L369.9,278.3 L371.7,274.3 L373.4,270.2 L375,265.9 L376.5,261.6 L378,257.1 L379.3,252.5 L380.6,247.7 L381.8,242.9 L382.8,238 L383.8,233.1 L384.7,228 L385.4,222.9 L386.1,217.7 L386.7,212.5 L387.2,207.3 L387.5,202 L387.8,196.7 L387.9,191.3 Z" class="fig-curve"/>
+<line x1="381.2" y1="126.8" x2="379.3" y2="119.6" class="fig-curve" marker-end="url(#seta-5-1-1)"/>
+<line x1="268.9" y1="96.2" x2="266.3" y2="102.5" class="fig-curve" marker-end="url(#seta-5-1-1)"/>
+<line x1="258.8" y1="245.2" x2="260.7" y2="252.4" class="fig-curve" marker-end="url(#seta-5-1-1)"/>
+<line x1="371.1" y1="275.8" x2="373.7" y2="269.5" class="fig-curve" marker-end="url(#seta-5-1-1)"/>
+<circle cx="388" cy="186" r="3.5" class="fig-arrowhead"/>
+<text x="398" y="177" class="fig-label">t = 0 e t = 2π</text>
+<circle cx="368.1" cy="89.8" r="3.5" class="fig-arrowhead"/>
+<text x="378.1" y="85.8" class="fig-label">t = π/4</text>
+<circle cx="320" cy="50" r="3.5" class="fig-arrowhead"/>
+<text x="332" y="44" class="fig-label">t = π/2</text>
+<circle cx="252" cy="186" r="3.5" class="fig-arrowhead"/>
+<text x="242" y="177" text-anchor="end" class="fig-label">t = π</text>
+<circle cx="320" cy="322" r="3.5" class="fig-arrowhead"/>
+<text x="332" y="336" class="fig-label">t = 3π/2</text>
+<text x="397" y="204" class="fig-label">1</text>
+<text x="244" y="204" text-anchor="end" class="fig-label">−1</text>
+<text x="311" y="44" text-anchor="end" class="fig-label">2</text>
+<text x="311" y="338" text-anchor="end" class="fig-label">−2</text>
+<text x="311" y="204" text-anchor="end" class="fig-label">0</text>
+</svg>
+                    <figcaption><strong>Figura 5.1.1.</strong> Imagem da curva $\gamma(t) = (\cos t, 2\operatorname{sen} t)$, com $0 \le t \le 2\pi$. Os valores de $t$ estão escritos junto dos pontos correspondentes, e as setas sobre a elipse indicam o sentido de percurso.</figcaption>
+                </figure>
+
+                <div class="definition-box observacao" id="obs-5-1-3">
+                    <p><strong>Observação 5.1.3 (Curva e imagem).</strong> A curva é a função $\gamma$, e a sua imagem é um conjunto de pontos. Curvas diferentes podem ter a mesma imagem. A elipse do Exemplo 5.1.2 também é a imagem das curvas</p>
+                    <p>$$ \begin{aligned} \gamma_1(t) &= (\cos t, -2\operatorname{sen} t), & 0 \le t \le 2\pi, \\
+                        \gamma_2(t) &= (\cos 2t, 2\operatorname{sen} 2t), & 0 \le t \le \pi, \\
+                        \gamma_3(t) &= (\cos 2t, 2\operatorname{sen} 2t), & 0 \le t \le 2\pi. \end{aligned} $$</p>
+                    <p>A primeira percorre a elipse no sentido horário. A segunda dá uma volta no sentido anti-horário, como $\gamma$, mas num intervalo com a metade do comprimento. A terceira dá duas voltas. Só pela imagem não é possível distinguir essas curvas. Dizemos que $\gamma$, $\gamma_1$, $\gamma_2$ e $\gamma_3$ são <em>parametrizações</em> da elipse.</p>
+                </div>
+
+                <p>Muitas vezes o problema é o inverso, isto é, encontrar uma curva cuja imagem seja um conjunto dado. Para o segmento de extremidades $P$ e $Q$, partimos de $P$ e somamos uma fração $t$ do vetor $Q - P$:</p>
+                <p>$$ \gamma(t) = P + t\,(Q - P), \qquad 0 \le t \le 1. \tag{5.1.2} $$</p>
+                <p>Temos $\gamma(0) = P$ e $\gamma(1) = Q$. Para o gráfico de uma função $f$ definida num intervalo $I$, podemos usar a própria abscissa como parâmetro e tomar $\gamma(t) = (t, f(t))$, com $t \in I$.</p>
+
+                <div class="definition-box exemplo" id="ex-5-1-4">
+                    <p><strong>Exemplo 5.1.4 (Um segmento e uma parábola).</strong> (a) Parametrize o segmento que vai de $(1, 0)$ a $(3, 4)$. (b) Compare as imagens de $\gamma(t) = (t, t^2)$ e $\delta(t) = (e^t, e^{2t})$, com $t \in \mathbb{R}$.</p>
+                    <p><em>Solução.</em> (a) O vetor que vai do primeiro ponto ao segundo é $(3, 4) - (1, 0) = (2, 4)$. Por (5.1.2),</p>
+                    <p>$$ \gamma(t) = (1, 0) + t\,(2, 4) = (1 + 2t, 4t), \qquad 0 \le t \le 1. $$</p>
+                    <p>Para $t = \frac12$, por exemplo, obtemos o ponto médio, $(2, 2)$. Para percorrer o segmento no sentido contrário, trocamos $t$ por $1 - t$ e obtemos $(3 - 2t, 4 - 4t)$.</p>
+                    <p>(b) Nos dois casos, a segunda componente é o quadrado da primeira, e as duas imagens estão contidas na parábola $y = x^2$. A primeira componente de $\gamma$ é $t$, que assume todos os valores reais. A imagem de $\gamma$ é, portanto, a parábola inteira. A primeira componente de $\delta$ é $e^t$, que assume todos os valores positivos e só eles. A imagem de $\delta$ é a parte da parábola em que $x \gt 0$.</p>
+                    <p>A relação $y = x^2$, por si só, não determina a imagem de $\delta$. É preciso saber também quais valores $x$ assume.</p>
+                </div>
+
+                <h2 id="curvas-no-espaco">Curvas no espaço</h2>
+                <p>Para entender uma curva do espaço, ajuda observar a sua projeção num dos planos coordenados. A projeção de $\gamma(t) = (x(t), y(t), z(t))$ no plano $xy$ é $(x(t), y(t), 0)$, e $z(t)$ dá a altura do ponto em relação a esse plano. Se $z(t) \lt 0$, o ponto está abaixo dele.</p>
+
+                <div class="definition-box exemplo" id="ex-5-1-5">
+                    <p><strong>Exemplo 5.1.5 (Uma hélice).</strong> Descreva a imagem de $\gamma(t) = \left( \cos t, \operatorname{sen} t, \frac t2 \right)$, com $t \ge 0$.</p>
+                    <p><em>Solução.</em> As duas primeiras componentes satisfazem $x^2 + y^2 = \cos^2 t + \operatorname{sen}^2 t = 1$. Todos os pontos da imagem estão, portanto, na superfície do cilindro de raio $1$ cujo eixo é o eixo $z$. A projeção no plano $xy$ gira sobre a circunferência $x^2 + y^2 = 1$, no sentido anti-horário para quem olha de cima, enquanto a altura $z = \frac t2$ aumenta.</p>
+                    <p>A curva parte de $\gamma(0) = (1, 0, 0)$. A cada acréscimo de $2\pi$ em $t$, a projeção dá uma volta completa e a altura aumenta $\pi$. De fato,</p>
+                    <p>$$ \gamma(t + 2\pi) = \left( \cos t, \operatorname{sen} t, \frac t2 + \pi \right). $$</p>
+                    <p>A imagem é uma hélice que sobe em torno do eixo $z$. Dois pontos dela na mesma reta vertical, em voltas consecutivas, estão à distância $\pi$ um do outro (<a href="#fig-5-1-2">Figura 5.1.2</a>).</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-5-1-2">
+                    <svg viewBox="0 0 640 400" role="img" aria-label="Figura 5.1.2: hélice que dá duas voltas em torno do eixo z, a partir de γ(0) = (1, 0, 0), com γ(2π) e γ(4π) na mesma reta vertical; no plano xy, a circunferência tracejada é a projeção">
+<defs><marker id="seta-5-1-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="320" y1="312" x2="221.4" y2="386.2" class="fig-axis" marker-end="url(#seta-5-1-2)"/>
+<line x1="320" y1="312" x2="496.1" y2="349.5" class="fig-axis" marker-end="url(#seta-5-1-2)"/>
+<line x1="320" y1="312" x2="320" y2="9.6" class="fig-axis" marker-end="url(#seta-5-1-2)"/>
+<text x="213.4" y="383.2" text-anchor="end" class="fig-label fig-it">x</text>
+<text x="494.1" y="369.5" class="fig-label fig-it">y</text>
+<text x="329" y="17.6" class="fig-label fig-it">z</text>
+<path d="M270.7,349.1 L277.3,350.4 L284.1,351.5 L291.1,352.4 L298.2,353.1 L305.4,353.6 L312.7,353.9 L320,354 L327.3,353.9 L334.6,353.6 L341.8,353.1 L348.9,352.4 L355.9,351.5 L362.7,350.4 L369.3,349.1 L375.6,347.6 L381.7,346 L387.5,344.2 L392.9,342.2 L398,340.1 L402.7,337.9 L407,335.5 L410.9,333 L414.4,330.4 L417.4,327.7 L419.9,325 L421.9,322.2 L423.4,319.3 L424.4,316.4 L424.9,313.5 L424.9,310.5 L424.4,307.6 L423.4,304.7 L421.9,301.8 L419.9,299 L417.4,296.3 L414.4,293.6 L410.9,291 L407,288.5 L402.7,286.1 L398,283.9 L392.9,281.8 L387.5,279.8 L381.7,278 L375.6,276.4 L369.3,274.9 L362.7,273.6 L355.9,272.5 L348.9,271.6 L341.8,270.9 L334.6,270.4 L327.3,270.1 L320,270 L312.7,270.1 L305.4,270.4 L298.2,270.9 L291.1,271.6 L284.1,272.5 L277.3,273.6 L270.7,274.9 L264.4,276.4 L258.3,278 L252.5,279.8 L247.1,281.8 L242,283.9 L237.3,286.1 L233,288.5 L229.1,291 L225.6,293.6 L222.6,296.3 L220.1,299 L218.1,301.8 L216.6,304.7 L215.6,307.6 L215.1,310.5 L215.1,313.5 L215.6,316.4 L216.6,319.3 L218.1,322.2 L220.1,325 L222.6,327.7 L225.6,330.4 L229.1,333 L233,335.5 L237.3,337.9 L242,340.1 L247.1,342.2 L252.5,344.2 L258.3,346 L264.4,347.6 Z" class="fig-guide"/>
+<line x1="270.7" y1="349.1" x2="270.7" y2="85.2" class="fig-guide"/>
+<path d="M270.7,349.1 L275.6,349 L280.7,348.7 L285.8,348.4 L291.1,348 L296.4,347.4 L301.8,346.8 L307.2,346 L312.7,345.1 L318.2,344.1 L323.7,343 L329.2,341.7 L334.6,340.4 L340,338.9 L345.4,337.4 L350.7,335.7 L355.9,333.9 L361,332 L366,330 L370.9,327.8 L375.6,325.6 L380.2,323.3 L384.6,320.9 L388.9,318.4 L392.9,315.8 L396.8,313.2 L400.4,310.4 L403.9,307.6 L407,304.7 L410,301.7 L412.7,298.7 L415.2,295.7 L417.4,292.5 L419.3,289.4 L420.9,286.2 L422.3,283 L423.4,279.7 L424.2,276.4 L424.7,273.1 L425,269.9 L424.9,266.6 L424.6,263.3 L424,260 L423.1,256.7 L421.9,253.5 L420.4,250.2 L418.7,247.1 L416.7,243.9 L414.4,240.8 L411.8,237.8 L409,234.8 L406,231.8 L402.7,229 L399.2,226.2 L395.5,223.4 L391.6,220.8 L387.5,218.3 L383.2,215.8 L378.7,213.4 L374.1,211.1 L369.3,208.9 L364.4,206.9 L359.3,204.9 L354.2,203 L348.9,201.3 L343.6,199.6 L338.2,198.1 L332.8,196.6 L327.3,195.3 L321.8,194.1 L316.3,193.1 L310.8,192.1 L305.4,191.2 L300,190.5 L294.6,189.9 L289.3,189.4 L284.1,189 L279,188.7 L274,188.5 L269.1,188.4 L264.4,188.4 L259.8,188.5 L255.4,188.7 L251.1,189 L247.1,189.4 L243.2,189.9 L239.6,190.4 L236.1,191.1 L233,191.8 L230,192.5 L227.3,193.3 L224.8,194.2 L222.6,195.1 L220.7,196.1 L219.1,197.1 L217.7,198.1 L216.6,199.1 L215.8,200.2 L215.3,201.3 L215,202.4 L215.1,203.5 L215.4,204.6 L216,205.7 L216.9,206.8 L218.1,207.8 L219.6,208.8 L221.3,209.8 L223.3,210.8 L225.6,211.7 L228.2,212.5 L231,213.3 L234,214 L237.3,214.7 L240.8,215.3 L244.5,215.8 L248.4,216.3 L252.5,216.6 L256.8,216.9 L261.3,217.1 L265.9,217.2 L270.7,217.1 L275.6,217 L280.7,216.8 L285.8,216.5 L291.1,216 L296.4,215.5 L301.8,214.8 L307.2,214 L312.7,213.2 L318.2,212.2 L323.7,211 L329.2,209.8 L334.6,208.4 L340,207 L345.4,205.4 L350.7,203.7 L355.9,201.9 L361,200 L366,198 L370.9,195.9 L375.6,193.7 L380.2,191.4 L384.6,189 L388.9,186.5 L392.9,183.9 L396.8,181.2 L400.4,178.5 L403.9,175.6 L407,172.8 L410,169.8 L412.7,166.8 L415.2,163.7 L417.4,160.6 L419.3,157.4 L420.9,154.2 L422.3,151 L423.4,147.8 L424.2,144.5 L424.7,141.2 L425,137.9 L424.9,134.6 L424.6,131.3 L424,128 L423.1,124.8 L421.9,121.5 L420.4,118.3 L418.7,115.1 L416.7,112 L414.4,108.9 L411.8,105.8 L409,102.8 L406,99.9 L402.7,97 L399.2,94.2 L395.5,91.5 L391.6,88.9 L387.5,86.3 L383.2,83.8 L378.7,81.5 L374.1,79.2 L369.3,77 L364.4,74.9 L359.3,72.9 L354.2,71.1 L348.9,69.3 L343.6,67.7 L338.2,66.1 L332.8,64.7 L327.3,63.4 L321.8,62.2 L316.3,61.1 L310.8,60.1 L305.4,59.3 L300,58.6 L294.6,57.9 L289.3,57.4 L284.1,57 L279,56.7 L274,56.5 L269.1,56.5 L264.4,56.5 L259.8,56.6 L255.4,56.8 L251.1,57.1 L247.1,57.5 L243.2,57.9 L239.6,58.5 L236.1,59.1 L233,59.8 L230,60.6 L227.3,61.4 L224.8,62.2 L222.6,63.2 L220.7,64.1 L219.1,65.1 L217.7,66.1 L216.6,67.2 L215.8,68.3 L215.3,69.4 L215,70.5 L215.1,71.6 L215.4,72.7 L216,73.7 L216.9,74.8 L218.1,75.9 L219.6,76.9 L221.3,77.9 L223.3,78.8 L225.6,79.7 L228.2,80.6 L231,81.4 L234,82.1 L237.3,82.8 L240.8,83.4 L244.5,83.9 L248.4,84.3 L252.5,84.7 L256.8,84.9 L261.3,85.1 L265.9,85.2 L270.7,85.2" class="fig-curve"/>
+<circle cx="270.7" cy="349.1" r="3.5" class="fig-arrowhead"/>
+<text x="275.7" y="373.1" class="fig-label fig-it">γ(0)</text>
+<circle cx="270.7" cy="217.1" r="3.5" class="fig-arrowhead"/>
+<text x="275.7" y="236.1" class="fig-label fig-it">γ(2π)</text>
+<circle cx="270.7" cy="85.2" r="3.5" class="fig-arrowhead"/>
+<text x="275.7" y="104.2" class="fig-label fig-it">γ(4π)</text>
+<line x1="380.3" y1="323.3" x2="385.3" y2="320.5" class="fig-curve" marker-end="url(#seta-5-1-2)"/>
+<line x1="282.1" y1="188.8" x2="276.3" y2="188.6" class="fig-curve" marker-end="url(#seta-5-1-2)"/>
+<line x1="380.3" y1="191.3" x2="385.3" y2="188.6" class="fig-curve" marker-end="url(#seta-5-1-2)"/>
+<line x1="282.1" y1="56.9" x2="276.3" y2="56.6" class="fig-curve" marker-end="url(#seta-5-1-2)"/>
+</svg>
+                    <figcaption><strong>Figura 5.1.2.</strong> Duas voltas da hélice $\gamma(t) = \left( \cos t, \operatorname{sen} t, \frac t2 \right)$. A circunferência tracejada no plano $xy$ é a projeção da curva. Os pontos $\gamma(0)$, $\gamma(2\pi)$ e $\gamma(4\pi)$ estão na mesma reta vertical. A escala do eixo $z$ é menor que a dos outros eixos.</figcaption>
+                </figure>
+
+                <h2 id="operacoes">Operações</h2>
+                <p>Como os valores dessas funções são vetores, podemos somá-los, multiplicá-los por números e calcular os seus produtos escalares, para cada $t$. No espaço temos também o produto vetorial. Para $\vec u = (u_1, u_2, u_3)$ e $\vec v = (v_1, v_2, v_3)$, ele é o vetor</p>
+                <p>$$ \begin{aligned} \vec u \wedge \vec v &= \begin{vmatrix} \vec i & \vec j & \vec k \\ u_1 & u_2 & u_3 \\ v_1 & v_2 & v_3 \end{vmatrix} \\
+                    &= (u_2 v_3 - u_3 v_2,\ u_3 v_1 - u_1 v_3,\ u_1 v_2 - u_2 v_1). \end{aligned} \tag{5.1.3} $$</p>
+                <p>No <a href="../../Listas de Exercícios/[04] - 4ª Lista de Exercícios.html#prb-4-3">Problema 4.3</a> verificamos que $\vec u \wedge \vec v$ é ortogonal a $\vec u$ e a $\vec v$ e que muda de sinal quando a ordem dos fatores é trocada.</p>
+
+                <div class="definition-box" id="def-5-1-6">
+                    <p><strong>Definição 5.1.6 (Operações com funções a valores em $\mathbb{R}^n$).</strong> Sejam $\gamma$ e $\delta$ funções de $A$ em $\mathbb{R}^n$, com $A \subset \mathbb{R}$, e seja $f : A \to \mathbb{R}$. Para cada $t \in A$, definimos</p>
+                    <p>(a) a soma, $(\gamma + \delta)(t) = \gamma(t) + \delta(t)$;</p>
+                    <p>(b) o produto pela função real $f$, $(f\gamma)(t) = f(t)\,\gamma(t)$;</p>
+                    <p>(c) o produto escalar, $(\gamma \cdot \delta)(t) = \gamma(t) \cdot \delta(t)$;</p>
+                    <p>(d) se $n = 3$, o produto vetorial, $(\gamma \wedge \delta)(t) = \gamma(t) \wedge \delta(t)$.</p>
+                </div>
+
+                <p>A soma e o produto por $f$ são funções a valores em $\mathbb{R}^n$. O produto escalar é uma função real, e o produto vetorial é uma função a valores em $\mathbb{R}^3$. O produto por uma constante $k$ é o caso particular de (b) em que $f(t) = k$ para todo $t$. As propriedades das operações com vetores, como a comutatividade do produto escalar, valem para essas funções, porque valem para cada $t$.</p>
+
+                <div class="definition-box exemplo" id="ex-5-1-7">
+                    <p><strong>Exemplo 5.1.7 (Produtos de duas curvas).</strong> Sejam $\gamma(t) = (t, 1, t^2)$ e $\delta(t) = (2, -t, 3)$, com $t \in \mathbb{R}$. (a) Calcule $\gamma + 2\delta$. (b) Para quais valores de $t$ os vetores $\gamma(t)$ e $\delta(t)$ são ortogonais? (c) Calcule $\gamma \wedge \delta$.</p>
+                    <p><em>Solução.</em> (a) Somando as componentes de $\gamma(t)$ com o dobro das de $\delta(t)$, obtemos</p>
+                    <p>$$ (\gamma + 2\delta)(t) = (t + 4,\ 1 - 2t,\ t^2 + 6). $$</p>
+                    <p>(b) O produto escalar é</p>
+                    <p>$$ \gamma(t) \cdot \delta(t) = 2t - t + 3t^2 = t + 3t^2 = t(1 + 3t). $$</p>
+                    <p>Ele se anula em $t = 0$ e em $t = -\frac13$. Só nesses dois casos os vetores são ortogonais.</p>
+                    <p>(c) Por (5.1.3), as coordenadas do produto vetorial são</p>
+                    <p>$$ \begin{aligned} 1 \cdot 3 - t^2 \cdot (-t) &= 3 + t^3, \\ t^2 \cdot 2 - t \cdot 3 &= 2t^2 - 3t, \\ t \cdot (-t) - 1 \cdot 2 &= -t^2 - 2. \end{aligned} $$</p>
+                    <p>Logo $(\gamma \wedge \delta)(t) = (3 + t^3,\ 2t^2 - 3t,\ -t^2 - 2)$. Para conferir, verificamos que esse vetor é ortogonal a $\gamma(t)$:</p>
+                    <p>$$ \begin{aligned} t(3 + t^3) &+ (2t^2 - 3t) + t^2(-t^2 - 2) \\ &= 3t + t^4 + 2t^2 - 3t - t^4 - 2t^2 = 0. \end{aligned} $$</p>
+                </div>
+
+                <h2 id="projetil">Movimento de um projétil</h2>
+                <p>Quando a curva descreve um movimento, o parâmetro $t$ é o tempo e a imagem é a trajetória. As componentes dão o movimento em cada direção. No lançamento de um projétil sem resistência do ar, o movimento horizontal é uniforme, e o vertical tem aceleração constante, dirigida para baixo, de módulo $g$.</p>
+
+                <div class="definition-box aplicacao" id="apl-5-1-8">
+                    <p><strong>Aplicação 5.1.8 (Alcance e altura máxima).</strong> Um projétil é lançado do solo, que supomos plano e horizontal. A velocidade inicial tem módulo $v_0 \gt 0$ e forma com a horizontal um ângulo $\alpha$, com $0 \lt \alpha \lt \frac\pi2$. Desprezamos a resistência do ar e tomamos $g$ constante. Fixamos a origem no ponto de lançamento, com o eixo horizontal $x$ orientado no sentido do lançamento e o eixo vertical $y$ orientado para cima. A posição no instante $t$ é</p>
+                    <p>$$ \gamma(t) = \left( v_0 t \cos\alpha,\ v_0 t \operatorname{sen}\alpha - \frac{g t^2}{2} \right). \tag{5.1.4} $$</p>
+                    <p>A fórmula só vale até a volta ao solo. A segunda componente é $t \left( v_0 \operatorname{sen}\alpha - \frac{gt}{2} \right)$, que se anula em $t = 0$ e em $T = \frac{2v_0 \operatorname{sen}\alpha}{g}$ e é positiva entre esses dois instantes. O domínio de $\gamma$ é, portanto, $[0, T]$.</p>
+                    <p>O alcance $R$ é o valor de $x$ em $t = T$:</p>
+                    <p>$$ R = v_0 T \cos\alpha = \frac{2v_0^2 \operatorname{sen}\alpha \cos\alpha}{g} = \frac{v_0^2 \operatorname{sen} 2\alpha}{g}. $$</p>
+                    <p>Para achar a altura máxima $H$, completamos o quadrado na segunda componente:</p>
+                    <p>$$ y(t) = \frac{v_0^2 \operatorname{sen}^2\alpha}{2g} - \frac g2 \left( t - \frac{v_0 \operatorname{sen}\alpha}{g} \right)^2. $$</p>
+                    <p>O maior valor ocorre quando o quadrado se anula, em $t = \frac{v_0 \operatorname{sen}\alpha}{g} = \frac T2$. Logo $H = \frac{v_0^2 \operatorname{sen}^2\alpha}{2g}$.</p>
+                    <p>Para obter a trajetória, isolamos $t$ na primeira componente, o que é possível porque $\cos\alpha \ne 0$. Substituindo $t = \frac{x}{v_0 \cos\alpha}$ em $y$, obtemos</p>
+                    <p>$$ y = x \operatorname{tg}\alpha - \frac{g x^2}{2 v_0^2 \cos^2\alpha}, \qquad 0 \le x \le R. $$</p>
+                    <p>Quando $t$ percorre $[0, T]$, $x$ percorre todo o intervalo $[0, R]$. A trajetória é, assim, um arco de parábola com a concavidade para baixo.</p>
+                    <p>Para $v_0 = 14\ \text{m/s}$, $\alpha = 45°$ e $g = 9{,}8\ \text{m/s}^2$, obtemos</p>
+                    <p>$$ \begin{aligned} R &= \frac{14^2 \times 1}{9{,}8} = 20\ \text{m}, \\ H &= \frac{14^2 \times 0{,}5}{2 \times 9{,}8} = 5\ \text{m}, \\ T &= \frac{2 \times 14 \times \operatorname{sen} 45°}{9{,}8} \approx 2{,}02\ \text{s}. \end{aligned} $$</p>
+                    <p>Como $\operatorname{sen} 2\alpha \le 1$, com igualdade só em $\alpha = 45°$, esse é o ângulo de maior alcance para uma velocidade inicial de módulo fixo.</p>
+                </div>
+
+                <p>As equações (5.1.4) foram dadas como ponto de partida. No tópico <a href="[02] - Limite, Continuidade e Derivada.html">5.2</a> definimos a derivada de uma curva, que no caso de um movimento é o vetor velocidade.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 6. ed. Rio de Janeiro: LTC, 2019. v. 2. Seções 7.1, 7.2 e 7.3.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Limite, Continuidade e Derivada.html">5.2 Limite, Continuidade e Derivada</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[04] - 4ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="4ª Lista de Exercícios">
@@ -267,6 +435,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#curvas">Funções a Valores em ℝⁿ e Curvas</a></li>
+                    <li><a href="#definicao">Funções a valores em ℝⁿ</a></li>
+                    <li><a href="#curvas-no-plano">Curvas no plano</a></li>
+                    <li><a href="#curvas-no-espaco">Curvas no espaço</a></li>
+                    <li><a href="#operacoes">Operações</a></li>
+                    <li><a href="#projetil">Movimento de um projétil</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

@@ -245,11 +245,236 @@
             <div class="prose">
 
                 <h1 id="limite-continuidade-derivada-de-curvas">5.2 Limite, Continuidade e Derivada</h1>
-                <p class="lead">Limite, continuidade e derivada de uma curva componente a componente; o vetor tangente e a reta tangente.</p>
+                <p class="lead">Limite, continuidade e derivada de uma função a valores em ℝⁿ, vetor tangente, reta tangente, velocidade e aceleração.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No tópico <a href="[01] - Funções a Valores em ℝⁿ e Curvas.html">5.1</a> descrevemos movimentos por funções $\gamma$ de uma variável real a valores em $\mathbb{R}^n$. Para falar da velocidade de um ponto em movimento, precisamos derivar $\gamma$ e, antes disso, definir o seu limite. A definição é a do Cálculo I, com a <a href="../[3] - Os Espaços ℝⁿ/[02] - Norma, Conjuntos Abertos e Pontos de Acumulação.html#def-4-2-1">norma</a> no lugar do módulo.</p>
+                <p>Mostramos que o limite e a derivada podem ser calculados componente a componente, o que reduz as contas às do Cálculo I. Em seguida, usamos a derivada para definir a reta tangente a uma curva, demonstramos as regras de derivação dos produtos e estudamos a velocidade e a aceleração.</p>
+
+                <h2 id="limite">Limite</h2>
+                <p>Seja $\gamma$ uma função definida num subconjunto $A$ de $\mathbb{R}$. Dizer que $\gamma(t)$ tende ao vetor $\vec L$ quando $t$ tende a $t_0$ significa que a distância $\|\gamma(t) - \vec L\|$ fica tão pequena quanto quisermos, desde que $t$, em $A$, esteja suficientemente perto de $t_0$ e seja diferente de $t_0$. É preciso que existam pontos de $A$, diferentes de $t_0$, tão próximos de $t_0$ quanto quisermos, isto é, que $t_0$ seja <a href="../[3] - Os Espaços ℝⁿ/[02] - Norma, Conjuntos Abertos e Pontos de Acumulação.html#def-4-2-11">ponto de acumulação</a> de $A$.</p>
+
+                <div class="definition-box" id="def-5-2-1">
+                    <p><strong>Definição 5.2.1 (Limite).</strong> Sejam $\gamma : A \to \mathbb{R}^n$, com $A \subset \mathbb{R}$, $t_0$ um ponto de acumulação de $A$ e $\vec L \in \mathbb{R}^n$. Dizemos que $\gamma(t)$ <em>tende a</em> $\vec L$ quando $t$ tende a $t_0$, e escrevemos</p>
+                    <p>$$ \lim_{t \to t_0} \gamma(t) = \vec L, $$</p>
+                    <p>se para todo $\varepsilon \gt 0$ existe $\delta \gt 0$ tal que, para todo $t \in A$,</p>
+                    <p>$$ 0 \lt |t - t_0| \lt \delta \ \Rightarrow\ \|\gamma(t) - \vec L\| \lt \varepsilon. \tag{5.2.1} $$</p>
+                </div>
+
+                <p>O ponto $t_0$ pode não pertencer a $A$ e, quando pertence, o valor $\gamma(t_0)$ não interfere no limite. A desigualdade $\|\gamma(t) - \vec L\| \lt \varepsilon$ diz que $\gamma(t)$ está na bola aberta de centro $\vec L$ e raio $\varepsilon$. Ela equivale a dizer que o número $\|\gamma(t) - \vec L\|$ dista de zero menos que $\varepsilon$. Portanto, $\gamma(t)$ tende a $\vec L$ se, e somente se, a função real $\|\gamma(t) - \vec L\|$ tende a zero.</p>
+                <p>Para passar às componentes, comparamos a norma de um vetor $\vec u = (u_1, \ldots, u_n)$ com os módulos das suas coordenadas:</p>
+                <p>$$ |u_i| \le \|\vec u\| \le |u_1| + |u_2| + \cdots + |u_n|, \qquad i = 1, \ldots, n. \tag{5.2.2} $$</p>
+                <p>A primeira desigualdade vale porque $u_i^2 \le u_1^2 + \cdots + u_n^2 = \|\vec u\|^2$. Para a segunda, observamos que o quadrado da soma $|u_1| + \cdots + |u_n|$ é igual a $\|\vec u\|^2$ mais os produtos $2|u_i|\,|u_j|$, com $i \lt j$, que não são negativos.</p>
+
+                <div class="definition-box teorema" id="teo-5-2-2">
+                    <p><strong>Teorema 5.2.2 (Limite por componentes).</strong> Sejam $\gamma = (\gamma_1, \ldots, \gamma_n)$ uma função de $A$ em $\mathbb{R}^n$, $t_0$ um ponto de acumulação de $A$ e $\vec L = (L_1, \ldots, L_n)$. Então</p>
+                    <p>$$ \lim_{t \to t_0} \gamma(t) = \vec L \iff \lim_{t \to t_0} \gamma_i(t) = L_i \ \text{ para } i = 1, \ldots, n. $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Suponhamos que $\gamma(t)$ tende a $\vec L$. Dado $\varepsilon \gt 0$, seja $\delta$ como em (5.2.1). As coordenadas de $\gamma(t) - \vec L$ são $\gamma_i(t) - L_i$. Se $t \in A$ e $0 \lt |t - t_0| \lt \delta$, a primeira desigualdade de (5.2.2) dá</p>
+                <p>$$ |\gamma_i(t) - L_i| \le \|\gamma(t) - \vec L\| \lt \varepsilon. $$</p>
+                <p>Logo $\gamma_i(t)$ tende a $L_i$, para cada $i$.</p>
+                <p>Reciprocamente, suponhamos que cada $\gamma_i(t)$ tende a $L_i$. Dado $\varepsilon \gt 0$, existe para cada $i$ um número $\delta_i \gt 0$ tal que $|\gamma_i(t) - L_i| \lt \frac{\varepsilon}{n}$ para todo $t \in A$ com $0 \lt |t - t_0| \lt \delta_i$. Seja $\delta$ o menor dos números $\delta_1, \ldots, \delta_n$. Se $t \in A$ e $0 \lt |t - t_0| \lt \delta$, as $n$ desigualdades valem ao mesmo tempo e, pela segunda desigualdade de (5.2.2),</p>
+                <p>$$ \|\gamma(t) - \vec L\| \le \sum_{i=1}^{n} |\gamma_i(t) - L_i| \lt n \cdot \frac{\varepsilon}{n} = \varepsilon. \qquad \blacksquare $$</p>
+
+                <p>Assim, $\gamma$ tem limite em $t_0$ se, e somente se, todas as componentes têm limite em $t_0$, e as coordenadas do limite são os limites das componentes. Como o limite de uma função real é único, o de $\gamma$ também é.</p>
+                <p>Calculando componente a componente, podemos aplicar as propriedades dos limites do Cálculo I às operações do tópico 5.1. Sejam $\gamma$ e $\delta$ definidas no mesmo conjunto $A$. Se $\gamma(t)$ tende a $\vec L$ e $\delta(t)$ tende a $\vec M$ quando $t$ tende a $t_0$, então $\gamma(t) + \delta(t)$ tende a $\vec L + \vec M$ e $\gamma(t) \cdot \delta(t)$ tende a $\vec L \cdot \vec M$, porque o produto escalar é uma soma de produtos das componentes.</p>
+
+                <div class="definition-box exemplo" id="ex-5-2-3">
+                    <p><strong>Exemplo 5.2.3 (Um limite no espaço).</strong> Calcule o limite de $\gamma(t) = \left( \frac{\operatorname{sen} 2t}{t}, \frac{1 - \cos t}{t^2}, e^t \right)$ quando $t$ tende a $0$.</p>
+                    <p><em>Solução.</em> A função está definida para $t \ne 0$, e $0$ é ponto de acumulação do domínio. Calculamos o limite de cada componente. Na primeira,</p>
+                    <p>$$ \frac{\operatorname{sen} 2t}{t} = 2 \cdot \frac{\operatorname{sen} 2t}{2t} \longrightarrow 2. $$</p>
+                    <p>Na segunda, multiplicamos o numerador e o denominador por $1 + \cos t$, que é positivo para $t$ próximo de $0$:</p>
+                    <p>$$ \frac{1 - \cos t}{t^2} = \frac{1 - \cos^2 t}{t^2(1 + \cos t)} = \left( \frac{\operatorname{sen} t}{t} \right)^2 \frac{1}{1 + \cos t} \longrightarrow \frac12. $$</p>
+                    <p>A terceira tende a $e^0 = 1$. Pelo Teorema 5.2.2,</p>
+                    <p>$$ \lim_{t \to 0} \gamma(t) = \left( 2, \tfrac12, 1 \right). $$</p>
+                </div>
+
+                <h2 id="continuidade">Continuidade</h2>
+
+                <div class="definition-box" id="def-5-2-4">
+                    <p><strong>Definição 5.2.4 (Continuidade).</strong> Sejam $\gamma : A \to \mathbb{R}^n$, com $A \subset \mathbb{R}$, e $t_0 \in A$. A função $\gamma$ é <em>contínua em</em> $t_0$ se para todo $\varepsilon \gt 0$ existe $\delta \gt 0$ tal que, para todo $t \in A$,</p>
+                    <p>$$ |t - t_0| \lt \delta \ \Rightarrow\ \|\gamma(t) - \gamma(t_0)\| \lt \varepsilon. $$</p>
+                    <p>A função é <em>contínua</em> se é contínua em todos os pontos do domínio.</p>
+                </div>
+
+                <p>Se $t_0 \in A$ é ponto de acumulação de $A$, essa condição equivale a $\displaystyle\lim_{t \to t_0} \gamma(t) = \gamma(t_0)$. Se $A$ é um intervalo com mais de um ponto, a equivalência vale em todos os pontos de $A$. Se $t_0$ é ponto isolado de $A$, a função é sempre contínua em $t_0$, porque existe $\delta \gt 0$ para o qual o único $t \in A$ com $|t - t_0| \lt \delta$ é o próprio $t_0$. As desigualdades (5.2.2) mostram, como no Teorema 5.2.2, que $\gamma$ é contínua em $t_0$ se, e somente se, cada componente é contínua em $t_0$.</p>
+                <p>A função do Exemplo 5.2.3 não está definida em $0$. Nos outros pontos ela é contínua, porque as suas componentes são contínuas. Se pusermos $\gamma(0) = \left( 2, \frac12, 1 \right)$, obteremos uma função contínua em $\mathbb{R}$.</p>
+
+                <h2 id="derivada">Derivada</h2>
+                <p>O quociente $\frac{\gamma(t) - \gamma(t_0)}{t - t_0}$ indica o produto do vetor $\gamma(t) - \gamma(t_0)$ pelo número $\frac{1}{t - t_0}$. Ele é, portanto, um vetor de $\mathbb{R}^n$, e o seu limite tem sentido pela Definição 5.2.1.</p>
+
+                <div class="definition-box" id="def-5-2-5">
+                    <p><strong>Definição 5.2.5 (Derivada).</strong> Sejam $\gamma : A \to \mathbb{R}^n$, com $A \subset \mathbb{R}$, e $t_0 \in A$ um ponto de acumulação de $A$. A <em>derivada</em> de $\gamma$ em $t_0$ é o vetor</p>
+                    <p>$$ \gamma'(t_0) = \lim_{t \to t_0} \frac{\gamma(t) - \gamma(t_0)}{t - t_0}, \tag{5.2.3} $$</p>
+                    <p>se esse limite existe. Nesse caso, dizemos que $\gamma$ é <em>derivável</em> em $t_0$. Se $\gamma$ é derivável em todos os pontos de $A$, dizemos que $\gamma$ é derivável.</p>
+                </div>
+
+                <p>Também se escreve $\frac{d\gamma}{dt}(t_0)$. Se o domínio de $\gamma$ é um intervalo e $t_0$ é uma das suas extremidades, o limite é lateral, como no Cálculo I.</p>
+
+                <div class="definition-box teorema" id="teo-5-2-6">
+                    <p><strong>Teorema 5.2.6 (Derivada por componentes).</strong> A função $\gamma = (\gamma_1, \ldots, \gamma_n)$ é derivável em $t_0$ se, e somente se, cada componente é derivável em $t_0$. Nesse caso,</p>
+                    <p>$$ \gamma'(t_0) = \big( \gamma_1'(t_0), \gamma_2'(t_0), \ldots, \gamma_n'(t_0) \big). \tag{5.2.4} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Para $t \in A$ e $t \ne t_0$, a componente de índice $i$ do vetor $\frac{\gamma(t) - \gamma(t_0)}{t - t_0}$ é</p>
+                <p>$$ \frac{\gamma_i(t) - \gamma_i(t_0)}{t - t_0}. $$</p>
+                <p>Pelo Teorema 5.2.2, o vetor tem limite quando $t$ tende a $t_0$ se, e somente se, cada um desses $n$ quocientes tem limite. Os limites dos quocientes são, por definição, as derivadas $\gamma_i'(t_0)$, e elas são as coordenadas do limite do vetor. $\blacksquare$</p>
+
+                <p>Se $\gamma$ é derivável em $t_0$, as componentes são deriváveis e, portanto, contínuas em $t_0$. Logo $\gamma$ é contínua em $t_0$. Quando $\gamma'$ também é derivável, a sua derivada é a derivada segunda, $\gamma'' = (\gamma_1'', \ldots, \gamma_n'')$. Dizemos que $\gamma$ é de <em>classe</em> $C^1$ num intervalo se é derivável nesse intervalo e $\gamma'$ é contínua nele.</p>
+
+                <h2 id="reta-tangente">Vetor tangente e reta tangente</h2>
+                <p>Seja $\gamma : I \to \mathbb{R}^n$ uma curva. O vetor $\gamma(t) - \gamma(t_0)$ vai do ponto $\gamma(t_0)$ ao ponto $\gamma(t)$. Quando esses pontos são diferentes, o quociente em (5.2.3) é um vetor paralelo à reta secante que passa pelos dois. Se $\gamma'(t_0) \ne \vec 0$, o quociente, que tende a $\gamma'(t_0)$, também não é nulo para $t$ diferente de $t_0$ e suficientemente próximo dele. Portanto $\gamma(t) \ne \gamma(t_0)$, e a secante está definida. Dividindo o quociente pela sua norma, obtemos um vetor unitário que é paralelo à secante e tende a $\frac{\gamma'(t_0)}{\|\gamma'(t_0)\|}$. Assim, a direção das secantes tende à direção de $\gamma'(t_0)$, o que justifica a definição seguinte.</p>
+
+                <div class="definition-box" id="def-5-2-7">
+                    <p><strong>Definição 5.2.7 (Reta tangente).</strong> Seja $\gamma : I \to \mathbb{R}^n$ uma curva derivável em $t_0 \in I$, com $\gamma'(t_0) \ne \vec 0$. O vetor $\gamma'(t_0)$ é um <em>vetor tangente</em> a $\gamma$ em $\gamma(t_0)$, e a <em>reta tangente</em> a $\gamma$ nesse ponto é a reta</p>
+                    <p>$$ X = \gamma(t_0) + \lambda\,\gamma'(t_0), \qquad \lambda \in \mathbb{R}. \tag{5.2.5} $$</p>
+                </div>
+
+                <p>Uma curva pode passar mais de uma vez pelo mesmo ponto, com retas tangentes diferentes. Por isso, a reta tangente se refere ao valor $t_0$ do parâmetro. O parâmetro da reta é indicado por $\lambda$ para não ser confundido com o da curva.</p>
+
+                <div class="definition-box exemplo" id="ex-5-2-8">
+                    <p><strong>Exemplo 5.2.8 (Reta tangente a uma hélice).</strong> Determine a reta tangente à curva $\gamma(t) = \left( \cos t, \operatorname{sen} t, \frac t2 \right)$ em $t = \frac\pi2$.</p>
+                    <p><em>Solução.</em> O ponto de tangência é $\gamma\left( \frac\pi2 \right) = \left( 0, 1, \frac\pi4 \right)$. Derivando cada componente, obtemos</p>
+                    <p>$$ \gamma'(t) = \left( -\operatorname{sen} t, \cos t, \tfrac12 \right) \quad \text{e} \quad \gamma'\left( \tfrac\pi2 \right) = \left( -1, 0, \tfrac12 \right). $$</p>
+                    <p>Esse vetor não é nulo, e a reta tangente é</p>
+                    <p>$$ (x, y, z) = \left( 0, 1, \tfrac\pi4 \right) + \lambda \left( -1, 0, \tfrac12 \right), \qquad \lambda \in \mathbb{R}. $$</p>
+                    <p>Todos os seus pontos têm $y = 1$. Ela está, portanto, no plano $y = 1$, que toca o cilindro $x^2 + y^2 = 1$ ao longo da reta vertical que passa por $(0, 1, 0)$.</p>
+                </div>
+
+                <p>A exigência $\gamma'(t_0) \ne \vec 0$ é necessária para que (5.2.5) represente uma reta. No exemplo seguinte, a curva é derivável em todos os pontos, mas a derivada se anula em um deles.</p>
+
+                <div class="definition-box exemplo" id="ex-5-2-9">
+                    <p><strong>Exemplo 5.2.9 (Uma curva com um bico).</strong> Descreva a imagem de $\gamma(t) = (t^2, t^3)$, com $t \in \mathbb{R}$, e o comportamento da curva perto de $t = 0$.</p>
+                    <p><em>Solução.</em> Se $x = t^2$ e $y = t^3$, então $y^2 = t^6 = x^3$. Reciprocamente, se $y^2 = x^3$, tomamos $t = \sqrt[3]{y}$. Temos $t^3 = y$ e $t^6 = y^2 = x^3$, donde $t^2 = x$. A imagem é, portanto, o conjunto de equação $y^2 = x^3$, em que $x \ge 0$. Ela é formada pelos gráficos de $y = x^{3/2}$, para $t \ge 0$, e de $y = -x^{3/2}$, para $t \le 0$.</p>
+                    <p>A curva é derivável em todo $t$, com $\gamma'(t) = (2t, 3t^2)$. Em $t = 1$, por exemplo, o vetor $\gamma'(1) = (2, 3)$ é tangente à curva em $(1, 1)$. A derivada só se anula em $t = 0$, e nesse ponto a Definição 5.2.7 não se aplica.</p>
+                    <p>Para entender o que acontece na origem, observamos a direção de $\gamma'(t)$ para $t \ne 0$. Dividindo o vetor pela sua norma, que é $|t| \sqrt{4 + 9t^2}$, obtemos</p>
+                    <p>$$ \frac{\gamma'(t)}{\|\gamma'(t)\|} = \frac{t}{|t|} \cdot \frac{(2, 3t)}{\sqrt{4 + 9t^2}}. $$</p>
+                    <p>O fator $\frac{t}{|t|}$ vale $-1$ para $t \lt 0$ e $1$ para $t \gt 0$. Em $t = 0$, o limite do vetor unitário é $(-1, 0)$ pela esquerda e $(1, 0)$ pela direita. O ponto $\gamma(t)$ chega à origem pelo ramo de baixo, indo para a esquerda, e sai dela pelo ramo de cima, indo para a direita. Na origem, os dois ramos têm a direção do eixo $x$, e a inversão do sentido produz o bico que se vê na <a href="#fig-5-2-1">Figura 5.2.1</a>.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-5-2-1">
+                    <svg viewBox="0 0 640 366" role="img" aria-label="Figura 5.2.1: curva (t², t³), que chega à origem pela parte de baixo, forma um bico e sai pela parte de cima; em (1, 1), o vetor ½ γ′(1) = (1, 3/2), tangente à curva">
+<defs><marker id="seta-5-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="163.8" y1="186" x2="441" y2="186" class="fig-axis" marker-end="url(#seta-5-2-1)"/>
+<line x1="210" y1="354.3" x2="210" y2="11.1" class="fig-axis" marker-end="url(#seta-5-2-1)"/>
+<text x="435" y="204" class="fig-label fig-it">x</text>
+<text x="219" y="19.1" class="fig-label fig-it">y</text>
+<path d="M326.7,341.3 L323.8,335.5 L321,329.9 L318.2,324.5 L315.4,319.1 L312.6,313.9 L309.9,308.9 L307.2,304 L304.6,299.2 L302,294.5 L299.4,290 L296.8,285.6 L294.3,281.4 L291.9,277.2 L289.5,273.2 L287.1,269.3 L284.7,265.5 L282.4,261.8 L280.1,258.3 L277.9,254.8 L275.7,251.5 L273.5,248.3 L271.4,245.2 L269.3,242.2 L267.2,239.3 L265.2,236.5 L263.2,233.8 L261.2,231.1 L259.3,228.6 L257.4,226.2 L255.6,223.9 L253.8,221.7 L252,219.5 L250.3,217.5 L248.6,215.5 L246.9,213.6 L245.3,211.8 L243.7,210.1 L242.2,208.5 L240.7,206.9 L239.2,205.4 L237.7,204 L236.3,202.6 L235,201.4 L233.6,200.1 L232.3,199 L231.1,197.9 L229.9,196.9 L228.7,195.9 L227.5,195 L226.4,194.2 L225.3,193.4 L224.3,192.7 L223.3,192 L222.3,191.3 L221.4,190.7 L220.5,190.2 L219.6,189.7 L218.8,189.2 L218,188.8 L217.3,188.4 L216.6,188.1 L215.9,187.8 L215.3,187.5 L214.7,187.2 L214.1,187 L213.6,186.8 L213.1,186.7 L212.6,186.5 L212.2,186.4 L211.8,186.3 L211.5,186.2 L211.2,186.2 L210.9,186.1 L210.7,186.1 L210.5,186 L210.3,186 L210.2,186 L210.1,186 L210,186 L210,186 L210,186 L210.1,186 L210.2,186 L210.3,186 L210.5,186 L210.7,185.9 L210.9,185.9 L211.2,185.8 L211.5,185.8 L211.8,185.7 L212.2,185.6 L212.6,185.5 L213.1,185.3 L213.6,185.2 L214.1,185 L214.7,184.8 L215.3,184.5 L215.9,184.2 L216.6,183.9 L217.3,183.6 L218,183.2 L218.8,182.8 L219.6,182.3 L220.5,181.8 L221.4,181.3 L222.3,180.7 L223.3,180 L224.3,179.3 L225.3,178.6 L226.4,177.8 L227.5,177 L228.7,176.1 L229.9,175.1 L231.1,174.1 L232.3,173 L233.6,171.9 L235,170.6 L236.3,169.4 L237.7,168 L239.2,166.6 L240.7,165.1 L242.2,163.5 L243.7,161.9 L245.3,160.2 L246.9,158.4 L248.6,156.5 L250.3,154.5 L252,152.5 L253.8,150.3 L255.6,148.1 L257.4,145.8 L259.3,143.4 L261.2,140.9 L263.2,138.2 L265.2,135.5 L267.2,132.7 L269.3,129.8 L271.4,126.8 L273.5,123.7 L275.7,120.5 L277.9,117.2 L280.1,113.7 L282.4,110.2 L284.7,106.5 L287.1,102.7 L289.5,98.8 L291.9,94.8 L294.3,90.6 L296.8,86.4 L299.4,82 L302,77.5 L304.6,72.8 L307.2,68 L309.9,63.1 L312.6,58.1 L315.4,52.9 L318.2,47.5 L321,42.1 L323.8,36.5 L326.7,30.7" class="fig-curve"/>
+<line x1="292.8" y1="278.7" x2="288.4" y2="271.5" class="fig-curve" marker-end="url(#seta-5-2-1)"/>
+<line x1="244.2" y1="210.6" x2="241.4" y2="207.7" class="fig-curve" marker-end="url(#seta-5-2-1)"/>
+<line x1="244.2" y1="161.4" x2="247.1" y2="158.2" class="fig-curve" marker-end="url(#seta-5-2-1)"/>
+<line x1="276" y1="182" x2="276" y2="190" class="fig-axis"/>
+<text x="276" y="204" text-anchor="middle" class="fig-label">1</text>
+<line x1="342" y1="182" x2="342" y2="190" class="fig-axis"/>
+<text x="342" y="204" text-anchor="middle" class="fig-label">2</text>
+<line x1="206" y1="120" x2="214" y2="120" class="fig-axis"/>
+<text x="201" y="125" text-anchor="end" class="fig-label">1</text>
+<line x1="206" y1="252" x2="214" y2="252" class="fig-axis"/>
+<text x="201" y="257" text-anchor="end" class="fig-label">−1</text>
+<line x1="206" y1="54" x2="214" y2="54" class="fig-axis"/>
+<text x="201" y="59" text-anchor="end" class="fig-label">2</text>
+<line x1="206" y1="318" x2="214" y2="318" class="fig-axis"/>
+<text x="201" y="323" text-anchor="end" class="fig-label">−2</text>
+<line x1="276" y1="120" x2="342" y2="21" class="fig-curve" marker-end="url(#seta-5-2-1)"/>
+<circle cx="276" cy="120" r="3.5" class="fig-arrowhead"/>
+<text x="286" y="127" class="fig-label fig-it">γ(1)</text>
+<text x="350" y="29" class="fig-label fig-it">½ γ′(1)</text>
+<circle cx="210" cy="186" r="3.5" class="fig-arrowhead"/>
+<text x="201" y="204" text-anchor="end" class="fig-label">0</text>
+<text x="319" y="298" class="fig-label fig-it">t &lt; 0</text>
+</svg>
+                    <figcaption><strong>Figura 5.2.1.</strong> Imagem da curva $\gamma(t) = (t^2, t^3)$. As setas sobre a curva indicam o sentido em que $t$ aumenta. No ponto $\gamma(1) = (1, 1)$ está desenhado o vetor $\frac12 \gamma'(1)$. Na origem, onde $\gamma'(0) = \vec 0$, a curva forma um bico.</figcaption>
+                </figure>
+
+                <p>A derivada nula não obriga a curva a ter um bico. Para $\delta(t) = (t^3, t^3)$ também temos $\delta'(0) = \vec 0$, e a imagem de $\delta$ é a reta $y = x$, percorrida sempre no mesmo sentido. Por outro lado, se $\gamma'$ é contínua em $t_0$ e $\gamma'(t_0) \ne \vec 0$, o vetor unitário $\frac{\gamma'(t)}{\|\gamma'(t)\|}$ é contínuo em $t_0$, e uma inversão como a do exemplo não ocorre.</p>
+
+                <h2 id="regras">Regras de derivação</h2>
+
+                <div class="definition-box teorema" id="teo-5-2-10">
+                    <p><strong>Teorema 5.2.10 (Regras de derivação).</strong> Sejam $\gamma$ e $\delta$ curvas em $\mathbb{R}^n$ e $f$ uma função real, definidas no intervalo $I$ e deriváveis em $t \in I$. Então $\gamma + \delta$, $f\gamma$ e $\gamma \cdot \delta$ são deriváveis em $t$, e valem as igualdades seguintes, com todas as funções calculadas em $t$:</p>
+                    <p>(a) $(\gamma + \delta)' = \gamma' + \delta'$;</p>
+                    <p>(b) $(f\gamma)' = f'\gamma + f\gamma'$;</p>
+                    <p>(c) $(\gamma \cdot \delta)' = \gamma' \cdot \delta + \gamma \cdot \delta'$;</p>
+                    <p>(d) se $n = 3$, $\gamma \wedge \delta$ é derivável em $t$ e $(\gamma \wedge \delta)' = \gamma' \wedge \delta + \gamma \wedge \delta'$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Pelo Teorema 5.2.6, basta derivar as componentes. Em (a), a componente de índice $i$ é $\gamma_i + \delta_i$, cuja derivada é $\gamma_i' + \delta_i'$. Em (b), ela é $f\gamma_i$, e a regra do produto do Cálculo I dá $f'\gamma_i + f\gamma_i'$.</p>
+                <p>(c) O produto escalar é a função real $\gamma_1\delta_1 + \cdots + \gamma_n\delta_n$. Aplicamos a regra do produto a cada parcela e separamos os termos que contêm derivadas de $\gamma$ dos que contêm derivadas de $\delta$:</p>
+                <p>$$ \begin{aligned} (\gamma \cdot \delta)' &= \sum_{i=1}^{n} (\gamma_i' \delta_i + \gamma_i \delta_i') \\
+                    &= \sum_{i=1}^{n} \gamma_i' \delta_i + \sum_{i=1}^{n} \gamma_i \delta_i' = \gamma' \cdot \delta + \gamma \cdot \delta'. \end{aligned} $$</p>
+                <p>(d) A primeira componente de $\gamma \wedge \delta$ é $\gamma_2\delta_3 - \gamma_3\delta_2$. A sua derivada é</p>
+                <p>$$ (\gamma_2'\delta_3 - \gamma_3'\delta_2) + (\gamma_2\delta_3' - \gamma_3\delta_2'), $$</p>
+                <p>que é a soma das primeiras componentes de $\gamma' \wedge \delta$ e de $\gamma \wedge \delta'$. Com as outras duas componentes a conta é a mesma. $\blacksquare$</p>
+
+                <p>Em (d) a ordem dos fatores deve ser mantida, porque o produto vetorial muda de sinal quando ela é trocada. Para a composta de uma curva com uma função real, a regra da cadeia do Cálculo I também se aplica a cada componente. Se $g : J \to I$ é derivável em $u$ e $\gamma$ é derivável em $g(u)$, a função $\gamma(g(u))$ é derivável em $u$, e</p>
+                <p>$$ \frac{d}{du}\,\gamma(g(u)) = g'(u)\,\gamma'(g(u)). \tag{5.2.6} $$</p>
+                <p>Da regra do produto escalar obtemos uma propriedade das curvas cujos pontos estão todos à mesma distância da origem.</p>
+
+                <div class="definition-box teorema" id="teo-5-2-11">
+                    <p><strong>Teorema 5.2.11 (Curvas de norma constante).</strong> Seja $\gamma : I \to \mathbb{R}^n$ derivável no intervalo $I$. A função $\|\gamma(t)\|$ é constante em $I$ se, e somente se, $\gamma'(t) \cdot \gamma(t) = 0$ para todo $t \in I$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> Pela regra do produto escalar, com $\delta = \gamma$,</p>
+                <p>$$ \frac{d}{dt} \|\gamma(t)\|^2 = \frac{d}{dt} \big( \gamma(t) \cdot \gamma(t) \big) = 2\,\gamma'(t) \cdot \gamma(t). \tag{5.2.7} $$</p>
+                <p>Se $\|\gamma(t)\|$ é constante, o primeiro membro é zero e, portanto, $\gamma'(t) \cdot \gamma(t) = 0$. Reciprocamente, se esse produto é zero para todo $t$, a função real $\|\gamma(t)\|^2$ tem derivada nula no intervalo $I$. Logo ela é constante, e $\|\gamma(t)\|$ também é. $\blacksquare$</p>
+
+                <p>Se $\|\gamma(t)\| = r \gt 0$ para todo $t$, a curva está na circunferência de centro na origem e raio $r$, no plano, ou na esfera de mesmo centro e raio, no espaço. O teorema diz que a derivada é <a href="../[3] - Os Espaços ℝⁿ/[01] - O Espaço ℝ² e o Produto Escalar.html#def-4-1-6">perpendicular</a> ao raio $\gamma(t)$. Para $\gamma(t) = (\cos t, \operatorname{sen} t)$, por exemplo, temos $\gamma'(t) = (-\operatorname{sen} t, \cos t)$, e o produto escalar é $-\cos t \operatorname{sen} t + \operatorname{sen} t \cos t = 0$.</p>
+
+                <h2 id="velocidade">Velocidade e aceleração</h2>
+                <p>Se $\gamma(t)$ é a posição de um ponto no instante $t$, o quociente $\frac{\gamma(t) - \gamma(t_0)}{t - t_0}$ é a velocidade média entre $t_0$ e $t$. O seu limite, $\vec v(t_0) = \gamma'(t_0)$, é a <em>velocidade</em> no instante $t_0$. O número $\|\vec v(t)\|$ é a <em>velocidade escalar</em>. Se $\gamma$ é derivável até a segunda ordem, o vetor $\vec a(t) = \gamma''(t)$ é a <em>aceleração</em>.</p>
+
+                <div class="definition-box exemplo" id="ex-5-2-12">
+                    <p><strong>Exemplo 5.2.12 (Velocidade e aceleração).</strong> A posição de um ponto é $\gamma(t) = (t, t^2, t^3)$. Calcule a velocidade, a velocidade escalar e a aceleração em $t = 1$. Nesse instante, a velocidade escalar está aumentando ou diminuindo?</p>
+                    <p><em>Solução.</em> Derivando duas vezes, obtemos $\vec v(t) = (1, 2t, 3t^2)$ e $\vec a(t) = (0, 2, 6t)$. Em $t = 1$,</p>
+                    <p>$$ \vec v(1) = (1, 2, 3), \quad \|\vec v(1)\| = \sqrt{14} \approx 3{,}74, \quad \vec a(1) = (0, 2, 6). $$</p>
+                    <p>Para responder à pergunta, calculamos a derivada de $\|\vec v\|$. Por (5.2.7), aplicada a $\vec v$ no lugar de $\gamma$, a derivada de $\|\vec v\|^2$ é $2\,\vec v \cdot \vec a$. Quando $\vec v \ne \vec 0$, a função $\|\vec v\| = \sqrt{\|\vec v\|^2}$ é derivável e, pela regra da cadeia, a derivada de $\|\vec v\|^2$ é também $2\,\|\vec v\| \frac{d}{dt}\|\vec v\|$. Logo</p>
+                    <p>$$ \frac{d}{dt} \|\vec v\| = \frac{\vec v \cdot \vec a}{\|\vec v\|}. $$</p>
+                    <p>Em $t = 1$, $\vec v \cdot \vec a = 0 + 4 + 18 = 22$, e a derivada é $\frac{22}{\sqrt{14}} \approx 5{,}88$. Como ela é positiva, a velocidade escalar está aumentando.</p>
+                </div>
+
+                <p>A fórmula obtida no exemplo mostra que, quando $\vec v \ne \vec 0$, só a componente da aceleração na direção de $\vec v$ altera a velocidade escalar. Se $\vec a$ é perpendicular a $\vec v$ durante todo o movimento, a velocidade escalar é constante, pelo Teorema 5.2.11 aplicado a $\vec v$, e a aceleração só pode mudar a direção da velocidade. É o que ocorre no movimento circular uniforme.</p>
+
+                <div class="definition-box aplicacao" id="apl-5-2-13">
+                    <p><strong>Aplicação 5.2.13 (Movimento circular uniforme).</strong> Um ponto percorre uma circunferência de raio $R$, no sentido anti-horário, com velocidade angular constante $\omega \gt 0$, medida em radianos por segundo. Com a origem no centro da circunferência e o ponto em $(R, 0)$ no instante $t = 0$, a posição é</p>
+                    <p>$$ \gamma(t) = (R\cos\omega t, R\operatorname{sen}\omega t). $$</p>
+                    <p>Pela regra da cadeia, a velocidade e a aceleração são</p>
+                    <p>$$ \begin{aligned} \vec v(t) &= \omega R\,(-\operatorname{sen}\omega t, \cos\omega t), \\ \vec a(t) &= -\omega^2 R\,(\cos\omega t, \operatorname{sen}\omega t) = -\omega^2\,\gamma(t). \end{aligned} $$</p>
+                    <p>A velocidade escalar é $v = \omega R$, constante. A velocidade é perpendicular a $\gamma(t)$, e a aceleração é perpendicular à velocidade, de acordo com o Teorema 5.2.11 aplicado a $\gamma$ e a $\vec v$. Como $-\omega^2$ é negativo, a aceleração aponta para o centro (<a href="#fig-5-2-2">Figura 5.2.2</a>). Por isso, ela se chama aceleração centrípeta. O seu módulo é</p>
+                    <p>$$ \|\vec a(t)\| = \omega^2 R = \frac{v^2}{R}. $$</p>
+                    <p>Para um ponto a $R = 0{,}5\ \text{m}$ do eixo de uma roda que dá duas voltas por segundo, temos</p>
+                    <p>$$ \begin{aligned} \omega &= 2 \times 2\pi = 4\pi \approx 12{,}6\ \text{rad/s}, \\ v &= 4\pi \times 0{,}5 = 2\pi \approx 6{,}28\ \text{m/s}, \\ \|\vec a\| &= (4\pi)^2 \times 0{,}5 = 8\pi^2 \approx 79\ \text{m/s}^2. \end{aligned} $$</p>
+                    <p>A velocidade escalar não varia, mas a aceleração é cerca de oito vezes a da gravidade, porque a direção da velocidade muda rapidamente.</p>
+                </div>
+
+                <figure class="lecture-figure" id="fig-5-2-2">
+                    <svg viewBox="0 0 640 290" role="img" aria-label="Figura 5.2.2: circunferência percorrida no sentido anti-horário, com o ponto em duas posições; em cada uma, a velocidade v é tangente e a aceleração a aponta para o centro">
+<defs><marker id="seta-5-2-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<circle cx="320" cy="160" r="105" class="fig-guide"/>
+<circle cx="320" cy="160" r="3" class="fig-arrowhead"/>
+<text x="316" y="180" text-anchor="middle" class="fig-label">0</text>
+<line x1="320" y1="160" x2="418.7" y2="124.1" class="fig-guide"/>
+<line x1="418.7" y1="124.1" x2="392" y2="50.8" class="fig-curve" marker-end="url(#seta-5-2-2)"/>
+<line x1="418.7" y1="124.1" x2="369.8" y2="141.9" class="fig-curve" marker-end="url(#seta-5-2-2)"/>
+<circle cx="418.7" cy="124.1" r="3.5" class="fig-arrowhead"/>
+<text x="402" y="52.8" class="fig-label fig-it">v</text>
+<text x="363.8" y="161.9" class="fig-label fig-it">a</text>
+<line x1="320" y1="160" x2="259.8" y2="74" class="fig-guide"/>
+<line x1="259.8" y1="74" x2="195.9" y2="118.7" class="fig-curve" marker-end="url(#seta-5-2-2)"/>
+<line x1="259.8" y1="74" x2="289.6" y2="116.6" class="fig-curve" marker-end="url(#seta-5-2-2)"/>
+<circle cx="259.8" cy="74" r="3.5" class="fig-arrowhead"/>
+<text x="189.9" y="138.7" class="fig-label fig-it">v</text>
+<text x="302.6" y="118.6" class="fig-label fig-it">a</text>
+</svg>
+                    <figcaption><strong>Figura 5.2.2.</strong> Movimento circular uniforme em dois instantes. Em cada posição, a velocidade $\vec v$ é tangente à circunferência e a aceleração $\vec a$ aponta para o centro. Os vetores de mesmo nome têm o mesmo comprimento nas duas posições.</figcaption>
+                </figure>
+
+                <p>No tópico <a href="[03] - Integral e Comprimento de Curva.html">5.3</a> fazemos o caminho inverso. Obtemos a posição a partir da velocidade e da posição inicial, por meio da integral, e calculamos o comprimento de uma curva a partir de $\|\gamma'(t)\|$.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 6. ed. Rio de Janeiro: LTC, 2019. v. 2. Seções 7.4 e 7.5.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[03] - Integral e Comprimento de Curva.html">5.3 Integral e Comprimento de Curva</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Funções a Valores em ℝⁿ e Curvas.html" class="page-nav__btn page-nav__btn--prev" title="5.1 Funções a Valores em ℝⁿ e Curvas">
@@ -267,6 +492,12 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#limite-continuidade-derivada-de-curvas">Limite, Continuidade e Derivada</a></li>
+                    <li><a href="#limite">Limite</a></li>
+                    <li><a href="#continuidade">Continuidade</a></li>
+                    <li><a href="#derivada">Derivada</a></li>
+                    <li><a href="#reta-tangente">Vetor tangente e reta tangente</a></li>
+                    <li><a href="#regras">Regras de derivação</a></li>
+                    <li><a href="#velocidade">Velocidade e aceleração</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
