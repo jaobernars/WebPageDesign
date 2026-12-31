@@ -258,7 +258,212 @@
                 <h1 id="tipos-de-aprendizado">1.2 Tipos de Aprendizado e Aplicações</h1>
                 <p class="lead">Aprendizado supervisionado, não supervisionado e por reforço, exemplos reais de cada um e o mapa do curso.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Considere três situações. Um banco recebe um pedido de cartão de crédito e precisa decidir se aprova. Um serviço de filmes escolhe o que mostrar na tela inicial de cada assinante. Um modelo de linguagem recebe o começo de uma frase e escreve a próxima palavra. Nas três, o programa aprendeu com exemplos. Que informações havia em cada exemplo? E havia também uma resposta registrada?</p>
+
+                <p>Na <a href="[01] - Introdução.html">Introdução</a> vimos que o aprendizado de máquina inverte a programação clássica: em vez de receber regras e dados para produzir respostas, o sistema recebe dados e respostas e procura as regras. O banco se encaixa bem nessa descrição, porque tem o histórico de clientes antigos e sabe quais deles deixaram de pagar. O serviço de filmes só se encaixa em parte: ele conhece algumas notas, mas a maioria das pessoas nunca avaliou a maioria dos filmes, e são justamente as notas ausentes que interessam. Neste tópico separamos os problemas pelo tipo de resposta disponível e, no fim, mostramos onde cada um aparece no curso.</p>
+
+                <h2 id="supervisionado">Aprendizado supervisionado</h2>
+
+                <p>O banco guarda, para cada cliente antigo, o saldo da fatura, a renda e uma anotação: pagou ou não pagou. A anotação é a resposta que gostaríamos de prever para o próximo cliente. Quando cada exemplo vem acompanhado da sua resposta, o aprendizado é supervisionado (<em>supervised learning</em>).</p>
+
+                <div class="definition-box" id="def-1-2-1" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 1.2.1 (Aprendizado supervisionado).</strong> Temos $n$ exemplos, cada um formado por uma entrada $x_i$ e uma resposta conhecida $y_i$, com $i = 1, \dots, n$. O objetivo é usar os pares $(x_i, y_i)$ para construir uma regra que preveja a resposta de entradas novas.</p>
+                </div>
+
+                <p>A entrada $x_i$ costuma reunir várias medidas do mesmo exemplo: saldo e renda de um cliente, ou as intensidades de todos os pixels de uma foto. A palavra importante da definição é <em>novas</em>. Acertar as respostas que já conhecemos costuma ser fácil: se as entradas são todas distintas, basta decorá-las. O que interessa é o desempenho em casos que não estavam nos exemplos, e boa parte do curso trata de como medir isso com honestidade.</p>
+
+                <p>Os problemas supervisionados deste curso são de dois tipos, conforme a resposta:</p>
+
+                <ul>
+                    <li><strong>Regressão:</strong> a resposta é uma quantidade numérica, como o preço de uma casa, as vendas do próximo mês ou a temperatura de amanhã. Faz sentido dizer que uma previsão errou por muito ou por pouco.</li>
+                    <li><strong>Classificação:</strong> a resposta é uma categoria, como "paga" ou "não paga", ou um dígito de 0 a 9 escrito à mão. Confundir o dígito 3 com o 8 não é um erro de tamanho 5: é a troca de uma classe por outra.</li>
+                </ul>
+
+                <p>O tipo do problema vem do significado da resposta, e não do fato de ela ser escrita com algarismos. Os dígitos do exemplo acima são números no papel e classes no problema.</p>
+
+                <p id="ex-1-2-2"><strong>Exemplo 1.2.2 (Decisão de crédito).</strong> A entrada $x_i$ contém o saldo do cartão, a renda e a informação de que o cliente é ou não estudante. A resposta $y_i$ é "ficou inadimplente" ou "não ficou". É um problema de classificação com duas classes. A classe registrada para cada exemplo também é chamada de <strong>rótulo</strong>. Na prática, queremos prever mais do que o rótulo: queremos uma probabilidade de inadimplência, para que o banco escolha o nível de risco que aceita. É o que a regressão logística entrega, no tópico <a href="../[4] - Classificação/[01] - Regressão Logística.html">5.1</a>.</p>
+
+                <h2 id="nao-supervisionado">Aprendizado não supervisionado</h2>
+
+                <p>Agora imagine uma loja que conhece as compras de cada cliente e quer saber se existem tipos de cliente. Ninguém anotou a que tipo cada pessoa pertence, nem sabemos quantos tipos há. Só temos as entradas.</p>
+
+                <div class="definition-box" id="def-1-2-3" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 1.2.3 (Aprendizado não supervisionado).</strong> Temos apenas as entradas $x_1, \dots, x_n$, sem respostas. O objetivo é descobrir estrutura nos dados: grupos de exemplos parecidos, direções em que os dados mais variam ou padrões que aparecem juntos.</p>
+                </div>
+
+                <p>Duas tarefas são as mais comuns. No agrupamento (<em>clustering</em>), procuramos grupos, como os tipos de cliente da loja. Na redução de dimensão, procuramos descrever cada exemplo com menos números: fotos de rostos tiradas na mesma posição, com milhares de pixels cada uma, podem ser aproximadas por algumas dezenas de coordenadas, porque têm muito em comum.</p>
+
+                <p>Sem respostas, falta também um gabarito. Na decisão de crédito podemos contar quantas previsões falharam. No agrupamento de clientes, duas divisões diferentes podem ser igualmente defensáveis, e a escolha entre elas depende do uso que faremos dos grupos. Por isso o aprendizado não supervisionado costuma ser usado para explorar os dados, muitas vezes antes de um modelo supervisionado.</p>
+
+                <p id="ex-1-2-4"><strong>Exemplo 1.2.4 (Recomendação de filmes).</strong> Monte uma tabela com uma linha por usuário, uma coluna por filme e, em cada célula, a nota que o usuário deu ao filme. Quase todas as células estão vazias. Uma forma de recomendar é estimar as notas que faltam e sugerir os filmes com as maiores notas previstas. O que torna isso possível é a estrutura da tabela: pessoas com gostos parecidos dão notas parecidas, e um filme pode ser descrito por poucas características. No tópico <a href="../[13] - Aprendizado Não Supervisionado/[02] - Dados Faltantes e Recomendação.html">14.2</a> completamos uma tabela desse tipo.</p>
+
+                <h2 id="reforco">Aprendizado por reforço</h2>
+
+                <p>Há um terceiro tipo, em que o programa precisa agir. Um agente observa a situação, escolhe uma ação e recebe uma recompensa, que pode vir muito depois. Um programa que aprende xadrez jogando contra si mesmo só descobre no fim da partida se ganhou, e precisa avaliar quais das dezenas de lances contribuíram para o resultado. Ele aprende por tentativa e erro a escolher, em cada situação, as ações que tendem a trazer a maior recompensa acumulada.</p>
+
+                <p>A diferença em relação ao caso supervisionado é que ninguém informa qual era a ação certa em cada situação. Além disso, as ações do agente mudam os dados que ele verá em seguida. O aprendizado por reforço (<em>reinforcement learning</em>) exige ferramentas próprias e fica fora deste curso. A referência clássica é o livro <em>Reinforcement Learning: An Introduction</em>, de Sutton e Barto.</p>
+
+                <h2 id="exemplos">Onde isso aparece</h2>
+
+                <p>A mesma pergunta organiza aplicações muito diferentes: o que é a entrada e o que é a resposta?</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Aplicação</th><th>Entrada</th><th>Resposta</th><th>Tipo</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Decisão de crédito</td><td>saldo, renda, ocupação</td><td>inadimplente ou não</td><td>classificação</td></tr>
+                            <tr><td>Previsão de demanda</td><td>data, clima, preço</td><td>unidades vendidas</td><td>regressão</td></tr>
+                            <tr><td>Diagnóstico por imagem</td><td>pixels da radiografia</td><td>doença presente ou não</td><td>classificação</td></tr>
+                            <tr><td>Uso do solo por satélite</td><td>intensidade do pixel em várias faixas de luz</td><td>vegetação, rio, área urbana</td><td>classificação</td></tr>
+                            <tr><td>Tipos de cliente</td><td>histórico de compras</td><td>não há</td><td>não supervisionado</td></tr>
+                            <tr><td>Modelo de linguagem</td><td>começo de um texto</td><td>próximo pedaço do texto</td><td>classificação</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>O mapeamento por satélite é o exemplo que encerrou a Introdução. Ali, a segmentação semântica, que atribui uma classe a cada pixel, é feita por classificação supervisionada: alguém precisou marcar à mão, em algumas imagens, o que era floresta e o que era cidade. Esse trabalho de rotular pode consumir boa parte do orçamento de um projeto.</p>
+
+                <p>O modelo de linguagem tem uma característica que explica parte do seu sucesso. A resposta, a continuação da frase, já está no próprio texto, e um texto longo fornece milhares de pares sem que ninguém precise rotular nada. Por isso esse caso recebe o nome de aprendizado autossupervisionado (<em>self-supervised learning</em>). A conta é a mesma da classificação, com uma classe para cada <em>token</em> do vocabulário. Um token pode ser uma palavra, um pedaço de palavra ou um caractere. É assim que construiremos um pequeno GPT no capítulo 13.</p>
+
+                <h2 id="roteiro">Roteiro do curso</h2>
+
+                <p>O curso tem 15 capítulos, e a Figura 1.2.1 mostra como eles dependem uns dos outros.</p>
+
+                <figure class="lecture-figure" id="fig-1-2-1" style="overflow-x: auto; overflow-y: hidden;">
+                    <svg viewBox="0 0 640 476" role="img" style="min-width: 600px;" aria-label="Figura 1.2.1">
+<defs><marker id="arr-1-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<rect x="4" y="4" width="604" height="96" rx="6" class="fig-frame"/>
+<text x="14" y="21" class="fig-label fig-small fig-it">Ponto de partida</text>
+<rect x="14" y="30" width="128" height="60" rx="4" class="fig-shape"/>
+<text x="78" y="47" text-anchor="middle" class="fig-label">1</text>
+<text x="78" y="70" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Introdução</text>
+<line x1="144" y1="60" x2="164" y2="60" class="fig-axis" marker-end="url(#arr-1-2-1)"/>
+<rect x="166" y="30" width="128" height="60" rx="4" class="fig-shape"/>
+<text x="230" y="47" text-anchor="middle" class="fig-label">2</text>
+<text x="230" y="64" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Fundamentos</text>
+<text x="230" y="79" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Matemáticos</text>
+<rect x="4" y="128" width="604" height="96" rx="6" class="fig-frame"/>
+<text x="14" y="145" class="fig-label fig-small fig-it">Núcleo</text>
+<rect x="14" y="154" width="128" height="60" rx="4" class="fig-shape"/>
+<text x="78" y="171" text-anchor="middle" class="fig-label">3</text>
+<text x="78" y="188" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Noções de Aprendizado</text>
+<text x="78" y="203" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Estatístico</text>
+<line x1="144" y1="184" x2="164" y2="184" class="fig-axis" marker-end="url(#arr-1-2-1)"/>
+<rect x="166" y="154" width="128" height="60" rx="4" class="fig-shape"/>
+<text x="230" y="171" text-anchor="middle" class="fig-label">4</text>
+<text x="230" y="194" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Regressão Linear</text>
+<line x1="296" y1="184" x2="316" y2="184" class="fig-axis" marker-end="url(#arr-1-2-1)"/>
+<rect x="318" y="154" width="128" height="60" rx="4" class="fig-shape"/>
+<text x="382" y="171" text-anchor="middle" class="fig-label">5</text>
+<text x="382" y="194" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Classificação</text>
+<line x1="448" y1="184" x2="468" y2="184" class="fig-axis" marker-end="url(#arr-1-2-1)"/>
+<rect x="470" y="154" width="128" height="60" rx="4" class="fig-shape"/>
+<text x="534" y="171" text-anchor="middle" class="fig-label">6</text>
+<text x="534" y="188" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Métodos de</text>
+<text x="534" y="203" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Reamostragem</text>
+<rect x="4" y="252" width="604" height="96" rx="6" class="fig-frame"/>
+<text x="14" y="269" class="fig-label fig-small fig-it">Teoria e mais métodos</text>
+<rect x="14" y="278" width="108" height="60" rx="4" class="fig-shape"/>
+<text x="68" y="295" text-anchor="middle" class="fig-label">7</text>
+<text x="68" y="312" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Teoria da</text>
+<text x="68" y="327" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Generalização</text>
+<rect x="133" y="278" width="108" height="60" rx="4" class="fig-shape"/>
+<text x="187" y="295" text-anchor="middle" class="fig-label">8</text>
+<text x="187" y="312" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Seleção de Modelos</text>
+<text x="187" y="327" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">e Regularização</text>
+<rect x="252" y="278" width="108" height="60" rx="4" class="fig-shape"/>
+<text x="306" y="295" text-anchor="middle" class="fig-label">9</text>
+<text x="306" y="312" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Além da</text>
+<text x="306" y="327" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Linearidade</text>
+<rect x="371" y="278" width="108" height="60" rx="4" class="fig-shape"/>
+<text x="425" y="295" text-anchor="middle" class="fig-label">10</text>
+<text x="425" y="312" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Support Vector</text>
+<text x="425" y="327" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Machines</text>
+<rect x="490" y="278" width="108" height="60" rx="4" class="fig-shape"/>
+<text x="544" y="295" text-anchor="middle" class="fig-label">11</text>
+<text x="544" y="312" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Árvores e</text>
+<text x="544" y="327" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Ensembles</text>
+<rect x="4" y="376" width="604" height="96" rx="6" class="fig-frame"/>
+<text x="14" y="393" class="fig-label fig-small fig-it">Redes, dados sem rótulo e produção</text>
+<rect x="14" y="402" width="128" height="60" rx="4" class="fig-shape"/>
+<text x="78" y="419" text-anchor="middle" class="fig-label">12</text>
+<text x="78" y="442" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Deep Learning</text>
+<line x1="144" y1="432" x2="164" y2="432" class="fig-axis" marker-end="url(#arr-1-2-1)"/>
+<rect x="166" y="402" width="128" height="60" rx="4" class="fig-shape"/>
+<text x="230" y="419" text-anchor="middle" class="fig-label">13</text>
+<text x="230" y="442" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Um GPT do Zero</text>
+<rect x="318" y="402" width="128" height="60" rx="4" class="fig-shape"/>
+<text x="382" y="419" text-anchor="middle" class="fig-label">14</text>
+<text x="382" y="436" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Aprendizado Não</text>
+<text x="382" y="451" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Supervisionado</text>
+<rect x="470" y="402" width="128" height="60" rx="4" class="fig-shape"/>
+<text x="534" y="419" text-anchor="middle" class="fig-label">15</text>
+<text x="534" y="436" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">Machine Learning</text>
+<text x="534" y="451" text-anchor="middle" class="fig-label fig-small" style="font-size: 10px">em Produção</text>
+<line x1="306" y1="102" x2="306" y2="126" class="fig-axis" marker-end="url(#arr-1-2-1)"/>
+<line x1="306" y1="226" x2="306" y2="250" class="fig-axis" marker-end="url(#arr-1-2-1)"/>
+<path d="M608,176 H630 V424 H611" class="fig-axis" marker-end="url(#arr-1-2-1)"/>
+</svg>
+                    <figcaption><strong>Figura 1.2.1.</strong> Os 15 capítulos em quatro faixas. As setas entre faixas indicam que o núcleo (capítulos 3 a 6) sustenta tanto os demais métodos quanto as redes. As setas dentro de uma faixa indicam capítulos que devem ser lidos em ordem.</figcaption>
+                </figure>
+
+                <ol>
+                    <li><strong>Introdução:</strong> o que muda em relação à programação clássica e quais são os tipos de aprendizado.</li>
+                    <li><strong>Fundamentos Matemáticos:</strong> a álgebra linear, a probabilidade, a teoria da informação e a otimização que o curso usa.</li>
+                    <li><strong>Noções de Aprendizado Estatístico:</strong> o que significa estimar uma função a partir de dados e por que modelos muito flexíveis podem errar mais em dados novos.</li>
+                    <li><strong>Regressão Linear:</strong> prever uma resposta numérica com uma soma ponderada das variáveis e avaliar o ajuste.</li>
+                    <li><strong>Classificação:</strong> regressão logística, análise discriminante e como avaliar um classificador.</li>
+                    <li><strong>Métodos de Reamostragem:</strong> validação cruzada e bootstrap, para estimar o erro em dados novos.</li>
+                    <li><strong>Teoria da Generalização:</strong> quando um erro pequeno nos exemplos garante um erro pequeno no futuro.</li>
+                    <li><strong>Seleção de Modelos e Regularização:</strong> como controlar modelos com muitas variáveis.</li>
+                    <li><strong>Além da Linearidade:</strong> polinômios, splines e modelos aditivos.</li>
+                    <li><strong>Support Vector Machines:</strong> separar classes pela maior margem possível.</li>
+                    <li><strong>Árvores e Ensembles:</strong> regras simples de decisão e a combinação de muitas delas.</li>
+                    <li><strong>Deep Learning:</strong> redes neurais, das mais simples aos transformers.</li>
+                    <li><strong>Um GPT do Zero:</strong> um modelo de linguagem construído passo a passo.</li>
+                    <li><strong>Aprendizado Não Supervisionado:</strong> componentes principais, dados faltantes e agrupamento.</li>
+                    <li><strong>Machine Learning em Produção:</strong> o que acontece com um modelo depois que ele começa a ser usado.</li>
+                </ol>
+
+                <p>Os capítulos 3 a 6 são o núcleo e convém lê-los em ordem. O capítulo 2 pode ser lido de uma vez ou consultado quando um conceito aparecer. O capítulo 7 é o mais teórico, e quem estiver interessado primeiro nos métodos pode deixá-lo para depois. Os capítulos 8 a 11 são quase independentes entre si. O 14 usa principalmente a álgebra linear do capítulo 2, e o 15 pressupõe que o leitor já tenha ajustado e avaliado alguns modelos.</p>
+
+                <h2 id="quando-usar">Quando usar e onde falha</h2>
+
+                <p>A escolha do tipo de aprendizado começa por duas perguntas: o que queremos saber e que respostas temos?</p>
+
+                <ul>
+                    <li>Se há uma resposta bem definida a prever e exemplos rotulados em quantidade razoável, o problema é supervisionado. O resultado piora quando há rótulos errados ou quando os exemplos não representam os casos futuros. Um banco que só tem dados de clientes aprovados no passado não sabe como se comportariam os recusados.</li>
+                    <li>Se a pergunta é exploratória ("que tipos de cliente existem?"), o problema é não supervisionado. O risco é ver estrutura onde não há: muitos algoritmos de agrupamento devolvem grupos mesmo quando os dados não têm nenhum.</li>
+                    <li>Se o sistema toma decisões em sequência e recebe consequências, o reforço é o candidato. Ele é mais viável quando podemos errar muitas vezes sem prejuízo, por exemplo em um simulador.</li>
+                </ul>
+
+                <p>Muitos problemas reais misturam os tipos. Quando há poucos exemplos rotulados e muitos sem rótulo, podemos usar os dois conjuntos, o que se chama aprendizado semissupervisionado. E há problemas que não pedem aprendizado algum: se a regra é conhecida, como no cursor do mouse da Introdução, escrevê-la é mais simples e mais confiável.</p>
+
+                <h2 id="exercicios">Exercícios Resolvidos</h2>
+
+                <p id="exr-1-2-1"><strong>Exercício 1.2.1.</strong> Classifique cada situação como regressão, classificação ou aprendizado não supervisionado: (a) estimar o consumo de energia de uma casa a partir da área e do número de moradores; (b) decidir se um e-mail é <em>spam</em>, com milhares de e-mails já marcados; (c) agrupar notícias do dia por assunto, sem lista prévia de assuntos; (d) prever quantas estrelas, de 1 a 5, um cliente dará a um produto; (e) descrever cada música de um catálogo por poucos números que resumam suas medidas de áudio.</p>
+
+                <p><em>Solução.</em> (a) Regressão: a resposta é uma quantidade, em quilowatts-hora. (b) Classificação: há duas classes e exemplos rotulados. (c) Não supervisionado: só temos os textos, e os grupos devem surgir deles. (d) Podemos formular o problema das duas maneiras. Como as estrelas têm ordem e errar por uma é melhor do que errar por quatro, a regressão faz sentido. Também podemos usar a classificação em cinco classes, mas a versão comum ignora a ordem entre elas. (e) Não supervisionado: é uma redução de dimensão, pois não há uma resposta a prever.</p>
+
+                <p id="exr-1-2-2"><strong>Exercício 1.2.2.</strong> Suponha que a recomendação de filmes do Exemplo 1.2.4 seja tratada como um problema supervisionado, usando como entrada apenas os dados de cadastro do usuário e as características do filme. O que seriam $x_i$ e $y_i$? O que se perde em relação a olhar para a tabela inteira?</p>
+
+                <p><em>Solução.</em> Cada nota registrada vira um exemplo. A resposta $y_i$ é a nota, e a entrada $x_i$ reúne o que sabemos sobre o usuário (idade, país) e sobre o filme (gênero, ano, duração). É um problema de regressão. Com essas entradas, perdemos a informação contida no padrão das notas: dois usuários de mesma idade e mesmo país têm a mesma entrada para um dado filme e recebem a mesma previsão, ainda que um goste de terror e o outro não. A tabela inteira revela essa diferença, porque mostra como cada um avaliou os outros filmes. Em compensação, a versão supervisionada consegue dar um palpite para um usuário que acabou de se cadastrar e ainda não avaliou nada.</p>
+
+                <h2 id="o-que-construimos">O que construímos</h2>
+
+                <p>Temos agora um vocabulário para classificar problemas. Com respostas, o aprendizado é supervisionado, e a resposta pode ser numérica (regressão) ou categórica (classificação). Sem respostas, buscamos estrutura.</p>
+
+                <p>Falta a linguagem para transformar essas ideias em contas. Até aqui, um exemplo era "o saldo e a renda de um cliente". No próximo tópico, <a href="../[1] - Fundamentos Matemáticos/[01] - Vetores, Matrizes e Sistemas Lineares.html">Vetores, Matrizes e Sistemas Lineares</a>, uma tabela de exemplos vira uma matriz, e a busca pela melhor previsão vira um problema de geometria.</p>
+
+                <h2 id="leituras">Leituras</h2>
+
+                <ul>
+                    <li>James, Witten, Hastie, Tibshirani e Taylor, <em>An Introduction to Statistical Learning with Applications in Python</em>, cap. 2 (Statistical Learning), seções iniciais.</li>
+                    <li>Murphy, <em>Probabilistic Machine Learning: An Introduction</em>, cap. 1 (Introduction).</li>
+                    <li>Géron, <em>Hands-On Machine Learning with Scikit-Learn and PyTorch</em>, cap. 1, panorama do aprendizado de máquina.</li>
+                </ul>
 
             </div>
         </main>
@@ -268,6 +473,15 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#tipos-de-aprendizado">Tipos de Aprendizado e Aplicações</a></li>
+                    <li><a href="#supervisionado">Aprendizado supervisionado</a></li>
+                    <li><a href="#nao-supervisionado">Aprendizado não supervisionado</a></li>
+                    <li><a href="#reforco">Aprendizado por reforço</a></li>
+                    <li><a href="#exemplos">Onde isso aparece</a></li>
+                    <li><a href="#roteiro">Roteiro do curso</a></li>
+                    <li><a href="#quando-usar">Quando usar e onde falha</a></li>
+                    <li><a href="#exercicios">Exercícios Resolvidos</a></li>
+                    <li><a href="#o-que-construimos">O que construímos</a></li>
+                    <li><a href="#leituras">Leituras</a></li>
                 </ul>
             </div>
         </aside>
