@@ -245,11 +245,196 @@
             <div class="prose">
 
                 <h1 id="espaco-r2-produto-escalar">4.1 O Espaço ℝ² e o Produto Escalar</h1>
-                <p class="lead">Vetores do plano e do espaço como pares e ternas, as operações, o produto escalar e o perpendicularismo.</p>
+                <p class="lead">Operações com vetores do plano e do espaço, produto escalar e perpendicularismo.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Até aqui estudamos funções de uma variável real. No restante do curso vamos trabalhar com curvas no plano e no espaço e com funções definidas em conjuntos de pontos do plano ou do espaço. Um ponto do plano é dado por um par de números reais, e um ponto do espaço, por uma terna. Esses pares e ternas podem ser somados e multiplicados por números, como os vetores estudados no ensino médio.</p>
+                <p>Neste tópico definimos essas operações em coordenadas e introduzimos o produto escalar de dois vetores. Com ele calculamos ângulos, reconhecemos vetores perpendiculares, escrevemos equações de retas e planos e projetamos um vetor sobre outro. No fim, usamos o produto escalar para calcular o trabalho de uma força constante.</p>
+
+                <h2 id="vetores">Vetores do plano e do espaço</h2>
+                <p>Indicamos por $\mathbb{R}^2$ o conjunto de todos os pares ordenados $(x, y)$ de números reais. Fixado um sistema de coordenadas cartesianas no plano, com origem $O$, o par $(x, y)$ representa o ponto $P$ de coordenadas $x$ e $y$. O mesmo par representa o vetor $\overrightarrow{OP}$, desenhado como uma seta de $O$ até $P$. Do mesmo modo, $\mathbb{R}^3$ é o conjunto das ternas $(x, y, z)$, que representam os pontos e os vetores do espaço. Em geral, para cada natural $n \ge 1$, $\mathbb{R}^n$ é o conjunto das $n$-uplas $(x_1, x_2, \ldots, x_n)$ de números reais. Para $n \gt 3$ não temos um desenho, mas as definições em coordenadas são as mesmas.</p>
+
+                <div class="definition-box" id="def-4-1-1">
+                    <p><strong>Definição 4.1.1 (Operações em $\mathbb{R}^n$).</strong> Sejam $\vec u = (u_1, \ldots, u_n)$ e $\vec v = (v_1, \ldots, v_n)$ vetores de $\mathbb{R}^n$ e $\lambda$ um número real. A <em>soma</em> de $\vec u$ e $\vec v$ e o <em>produto de $\vec u$ pelo escalar $\lambda$</em> são os vetores</p>
+                    <p>$$ \begin{aligned} \vec u + \vec v &= (u_1 + v_1, \ldots, u_n + v_n), \\ \lambda \vec u &= (\lambda u_1, \ldots, \lambda u_n). \end{aligned} $$</p>
+                    <p>A <em>diferença</em> é $\vec u - \vec v = \vec u + (-1)\vec v$. O <em>vetor nulo</em> é $\vec 0 = (0, \ldots, 0)$.</p>
+                </div>
+
+                <p>Dois vetores são iguais quando têm as mesmas coordenadas, na mesma ordem. A soma é comutativa e associativa, e valem as distributivas $\lambda(\vec u + \vec v) = \lambda \vec u + \lambda \vec v$ e $(\lambda + \mu)\vec u = \lambda \vec u + \mu \vec u$. Todas essas propriedades decorrem das propriedades correspondentes dos números reais, aplicadas a cada coordenada.</p>
+                <p>Dois vetores não nulos $\vec u$ e $\vec v$ são <em>paralelos</em> quando $\vec u = \lambda \vec v$ para algum número $\lambda$. Se $\lambda \gt 0$, eles têm o mesmo sentido. Se $\lambda \lt 0$, têm sentidos contrários.</p>
+                <p>Em $\mathbb{R}^2$, escrevemos $\vec i = (1, 0)$ e $\vec j = (0, 1)$. Todo vetor do plano é uma combinação desses dois, pois $(x, y) = x\,\vec i + y\,\vec j$. Em $\mathbb{R}^3$, escrevemos $\vec i = (1, 0, 0)$, $\vec j = (0, 1, 0)$ e $\vec k = (0, 0, 1)$, e $(x, y, z) = x\,\vec i + y\,\vec j + z\,\vec k$.</p>
+                <p>Um vetor $\vec u$ pode ser desenhado a partir de qualquer ponto $A$, com a extremidade no ponto $A + \vec u$. Se $A$ e $B$ são pontos, $B - A$ é o vetor que vai de $A$ a $B$, porque $A + (B - A) = B$. Desenhando $\vec u$ e $\vec v$ a partir do mesmo ponto, vemos que $\vec u - \vec v$ é o vetor que vai da extremidade de $\vec v$ à extremidade de $\vec u$ (<a href="#fig-4-1-1">Figura 4.1.1</a>).</p>
+
+                <figure class="lecture-figure" id="fig-4-1-1">
+                    <svg viewBox="0 0 640 260" role="img" aria-label="Figura 4.1.1: triângulo formado pelos vetores u e v, com origem no ponto O e ângulo θ entre eles, e pelo vetor u − v, da extremidade de v à de u">
+<defs><marker id="seta-4-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="130" y1="215" x2="270" y2="45" class="fig-curve" marker-end="url(#seta-4-1-1)"/>
+<line x1="130" y1="215" x2="500" y2="165" class="fig-curve" marker-end="url(#seta-4-1-1)"/>
+<line x1="500" y1="165" x2="270" y2="45" class="fig-curve" marker-end="url(#seta-4-1-1)"/>
+<circle cx="130" cy="215" r="3.5" class="fig-arrowhead"/>
+<path d="M171.6,209.4 L171.5,208.3 L171.3,207.3 L171.1,206.3 L170.9,205.3 L170.6,204.2 L170.3,203.2 L170,202.2 L169.7,201.2 L169.3,200.3 L168.9,199.3 L168.5,198.3 L168.1,197.4 L167.7,196.4 L167.2,195.5 L166.7,194.6 L166.2,193.7 L165.6,192.8 L165.1,191.9 L164.5,191 L163.9,190.2 L163.2,189.3 L162.6,188.5 L161.9,187.7 L161.2,186.9 L160.5,186.1 L159.8,185.4 L159,184.7 L158.3,183.9 L157.5,183.3 L156.7,182.6" class="fig-axis"/>
+<text x="177.7" y="191.8" class="fig-label fig-it">θ</text>
+<text x="110" y="222" class="fig-label fig-it">O</text>
+<text x="178" y="122" class="fig-label fig-it">u</text>
+<line x1="177" y1="109" x2="187" y2="109" class="fig-axis" marker-end="url(#seta-4-1-1)"/>
+<text x="330" y="212" class="fig-label fig-it">v</text>
+<line x1="329" y1="199" x2="339" y2="199" class="fig-axis" marker-end="url(#seta-4-1-1)"/>
+<text x="398" y="90" class="fig-label fig-it">u</text>
+<line x1="397" y1="77" x2="407" y2="77" class="fig-axis" marker-end="url(#seta-4-1-1)"/>
+<text x="411" y="90" class="fig-label">−</text>
+<text x="425" y="90" class="fig-label fig-it">v</text>
+<line x1="424" y1="77" x2="434" y2="77" class="fig-axis" marker-end="url(#seta-4-1-1)"/>
+</svg>
+                    <figcaption><strong>Figura 4.1.1.</strong> Os vetores $\vec u$ e $\vec v$, desenhados a partir do mesmo ponto $O$, e a diferença $\vec u - \vec v$, que vai da extremidade de $\vec v$ à de $\vec u$. As três setas são os lados de um triângulo, e $\theta$ é o ângulo entre $\vec u$ e $\vec v$.</figcaption>
+                </figure>
+
+                <h2 id="produto-escalar">O produto escalar</h2>
+
+                <div class="definition-box" id="def-4-1-2">
+                    <p><strong>Definição 4.1.2 (Produto escalar).</strong> O <em>produto escalar</em> dos vetores $\vec u = (u_1, \ldots, u_n)$ e $\vec v = (v_1, \ldots, v_n)$ de $\mathbb{R}^n$ é o número real</p>
+                    <p>$$ \vec u \cdot \vec v = u_1 v_1 + u_2 v_2 + \cdots + u_n v_n. \tag{4.1.1} $$</p>
+                </div>
+
+                <p>Por exemplo, $(2, -1) \cdot (3, 4) = 6 - 4 = 2$. O resultado é um número, e não um vetor. As regras de cálculo são semelhantes às do produto de números reais.</p>
+
+                <div class="definition-box teorema" id="teo-4-1-3">
+                    <p><strong>Teorema 4.1.3 (Propriedades do produto escalar).</strong> Para quaisquer vetores $\vec u$, $\vec v$ e $\vec w$ de $\mathbb{R}^n$ e qualquer $\lambda$ real:</p>
+                    <p>(a) $\vec u \cdot \vec v = \vec v \cdot \vec u$;</p>
+                    <p>(b) $(\vec u + \vec v) \cdot \vec w = \vec u \cdot \vec w + \vec v \cdot \vec w$;</p>
+                    <p>(c) $(\lambda \vec u) \cdot \vec v = \lambda(\vec u \cdot \vec v) = \vec u \cdot (\lambda \vec v)$;</p>
+                    <p>(d) $\vec u \cdot \vec u \ge 0$, e $\vec u \cdot \vec u = 0$ se, e somente se, $\vec u = \vec 0$.</p>
+                </div>
+
+                <p><em>Demonstração.</em> (a) Para cada $i$, $u_i v_i = v_i u_i$. Somando essas igualdades de $i = 1$ até $n$, obtemos $\vec u \cdot \vec v = \vec v \cdot \vec u$.</p>
+                <p>(b) A coordenada de ordem $i$ de $\vec u + \vec v$ é $u_i + v_i$. Logo</p>
+                <p>$$ (\vec u + \vec v) \cdot \vec w = \sum_{i=1}^{n} (u_i + v_i)\,w_i = \sum_{i=1}^{n} u_i w_i + \sum_{i=1}^{n} v_i w_i = \vec u \cdot \vec w + \vec v \cdot \vec w. $$</p>
+                <p>(c) Para cada $i$, $(\lambda u_i)v_i = \lambda(u_i v_i) = u_i(\lambda v_i)$. Somando em $i$ e pondo $\lambda$ em evidência, obtemos as duas igualdades.</p>
+                <p>(d) Temos $\vec u \cdot \vec u = u_1^2 + \cdots + u_n^2$, que é uma soma de parcelas maiores ou iguais a zero. Ela só é zero quando todas as parcelas são nulas, isto é, quando $\vec u = \vec 0$. $\blacksquare$</p>
+
+                <h2 id="angulo">Comprimento e ângulo</h2>
+                <p>Pelo teorema de Pitágoras, o comprimento do vetor $\vec u = (u_1, u_2)$ do plano é $\sqrt{u_1^2 + u_2^2}$. No espaço, aplicando o teorema duas vezes, obtemos $\sqrt{u_1^2 + u_2^2 + u_3^2}$. Nos dois casos, o comprimento, que indicamos por $\|\vec u\|$, é a raiz quadrada de $\vec u \cdot \vec u$:</p>
+                <p>$$ \|\vec u\|^2 = \vec u \cdot \vec u. \tag{4.1.2} $$</p>
+                <p>Usamos a mesma notação, $\|\vec u\| = \sqrt{\vec u \cdot \vec u}$, para vetores de qualquer $\mathbb{R}^n$. Esse número chama-se <em>norma</em> de $\vec u$ e será estudado no tópico <a href="[02] - Norma, Conjuntos Abertos e Pontos de Acumulação.html">4.2</a>.</p>
+                <p>Um vetor de comprimento $1$ chama-se <em>unitário</em>. Para estudar o ângulo entre dois vetores, precisamos do comprimento da diferença entre eles. Pelas propriedades do Teorema 4.1.3,</p>
+                <p>$$ \begin{aligned} \|\vec u - \vec v\|^2 &= (\vec u - \vec v) \cdot (\vec u - \vec v) \\
+                    &= \vec u \cdot \vec u - \vec u \cdot \vec v - \vec v \cdot \vec u + \vec v \cdot \vec v \\
+                    &= \|\vec u\|^2 - 2\,\vec u \cdot \vec v + \|\vec v\|^2. \end{aligned} \tag{4.1.3} $$</p>
+                <p>O <em>ângulo</em> entre dois vetores não nulos do plano ou do espaço é o ângulo $\theta$, com $0 \le \theta \le \pi$, formado pelas duas setas quando desenhadas a partir do mesmo ponto. Se um dos vetores é nulo, ele não tem direção, e o ângulo não está definido.</p>
+
+                <div class="definition-box teorema" id="teo-4-1-4">
+                    <p><strong>Teorema 4.1.4 (Produto escalar e ângulo).</strong> Se $\vec u$ e $\vec v$ são vetores não nulos do plano ou do espaço e $\theta$ é o ângulo entre eles, então</p>
+                    <p>$$ \vec u \cdot \vec v = \|\vec u\|\,\|\vec v\| \cos\theta. \tag{4.1.4} $$</p>
+                </div>
+
+                <p><em>Demonstração.</em> Suponhamos primeiro que $\vec u$ e $\vec v$ não sejam paralelos. Desenhados a partir do mesmo ponto, eles são dois lados de um triângulo, e o terceiro lado tem comprimento $\|\vec u - \vec v\|$ (<a href="#fig-4-1-1">Figura 4.1.1</a>). O ângulo oposto a esse lado é $\theta$. Pela lei dos cossenos,</p>
+                <p>$$ \|\vec u - \vec v\|^2 = \|\vec u\|^2 + \|\vec v\|^2 - 2\,\|\vec u\|\,\|\vec v\| \cos\theta. $$</p>
+                <p>Comparando com (4.1.3), vemos que $-2\,\vec u \cdot \vec v = -2\,\|\vec u\|\,\|\vec v\| \cos\theta$. Dividindo por $-2$, obtemos (4.1.4). No espaço, o triângulo está contido num plano, e o argumento é o mesmo.</p>
+                <p>Se $\vec u$ e $\vec v$ são paralelos, não há triângulo, mas podemos fazer a conta diretamente. Seja $\vec u = \lambda \vec v$, com $\lambda \ne 0$. Então $\vec u \cdot \vec v = \lambda\,\|\vec v\|^2$. Além disso, $\|\vec u\|^2 = \lambda^2 \|\vec v\|^2$, e daí $\|\vec u\| = |\lambda|\,\|\vec v\|$. Se $\lambda \gt 0$, os vetores têm o mesmo sentido, $\cos\theta = \cos 0 = 1$ e $\|\vec u\|\,\|\vec v\| \cos\theta = \lambda\,\|\vec v\|^2$. Se $\lambda \lt 0$, os sentidos são contrários, $\cos\theta = \cos\pi = -1$ e $\|\vec u\|\,\|\vec v\| \cos\theta = -|\lambda|\,\|\vec v\|^2 = \lambda\,\|\vec v\|^2$. Nos dois casos vale (4.1.4). $\blacksquare$</p>
+
+                <p>Como $\|\vec u\|$ e $\|\vec v\|$ são positivos, o sinal de $\vec u \cdot \vec v$ é o de $\cos\theta$. O produto escalar é positivo quando $0 \le \theta \lt \frac\pi2$, zero quando $\theta = \frac\pi2$ e negativo quando $\frac\pi2 \lt \theta \le \pi$.</p>
+
+                <div class="definition-box exemplo" id="ex-4-1-5">
+                    <p><strong>Exemplo 4.1.5 (Ângulo entre dois vetores do espaço).</strong> Calcule o ângulo entre $\vec u = (1, 2, 2)$ e $\vec v = (2, -1, 2)$.</p>
+                    <p><em>Solução.</em> O produto escalar é $\vec u \cdot \vec v = 2 - 2 + 4 = 4$. Os comprimentos são $\|\vec u\| = \sqrt{1 + 4 + 4} = 3$ e $\|\vec v\| = \sqrt{4 + 1 + 4} = 3$. De (4.1.4),</p>
+                    <p>$$ \cos\theta = \frac{\vec u \cdot \vec v}{\|\vec u\|\,\|\vec v\|} = \frac49. $$</p>
+                    <p>Logo $\theta = \operatorname{arccos} \frac49 \approx 1{,}11\ \text{rad}$, cerca de $63{,}6°$.</p>
+                </div>
+
+                <p>Em $\mathbb{R}^n$, com $n \gt 3$, podemos definir o ângulo pela própria igualdade (4.1.4). Para isso, é preciso saber que o quociente $\frac{\vec u \cdot \vec v}{\|\vec u\|\,\|\vec v\|}$ está entre $-1$ e $1$ para quaisquer $\vec u$ e $\vec v$ não nulos. Essa é a desigualdade de Cauchy-Schwarz, que demonstraremos no tópico <a href="[02] - Norma, Conjuntos Abertos e Pontos de Acumulação.html">4.2</a>.</p>
+
+                <h2 id="perpendicularismo">Perpendicularismo</h2>
+                <p>Pelo Teorema 4.1.4, dois vetores não nulos do plano ou do espaço formam um ângulo reto se, e somente se, o seu produto escalar é zero. Tomamos essa condição como definição em qualquer $\mathbb{R}^n$.</p>
+
+                <div class="definition-box" id="def-4-1-6">
+                    <p><strong>Definição 4.1.6 (Vetores perpendiculares).</strong> Os vetores $\vec u$ e $\vec v$ de $\mathbb{R}^n$ são <em>perpendiculares</em>, ou <em>ortogonais</em>, se $\vec u \cdot \vec v = 0$. Nesse caso, escrevemos $\vec u \perp \vec v$.</p>
+                </div>
+
+                <p>De acordo com essa definição, o vetor nulo é perpendicular a todos os vetores. No plano, para obter um vetor perpendicular a $(a, b)$, basta trocar as coordenadas de lugar e mudar o sinal de uma delas, pois $(a, b) \cdot (-b, a) = -ab + ba = 0$.</p>
+
+                <div class="definition-box exemplo" id="ex-4-1-7">
+                    <p><strong>Exemplo 4.1.7 (Vetores unitários perpendiculares a um vetor dado).</strong> Determine todos os vetores unitários do plano perpendiculares a $\vec u = (1, 2)$.</p>
+                    <p><em>Solução.</em> O vetor $(x, y)$ é perpendicular a $\vec u$ se, e somente se, $x + 2y = 0$, isto é, $x = -2y$. Os vetores perpendiculares a $\vec u$ são, portanto, os da forma $(-2y, y) = y\,(-2, 1)$. O comprimento de um deles satisfaz</p>
+                    <p>$$ \|(-2y, y)\|^2 = 4y^2 + y^2 = 5y^2. $$</p>
+                    <p>O vetor é unitário quando $5y^2 = 1$, ou seja, $y = \pm\frac{1}{\sqrt5}$. Os dois vetores procurados têm sentidos contrários:</p>
+                    <p>$$ \left( -\frac{2}{\sqrt5}, \frac{1}{\sqrt5} \right) \quad \text{e} \quad \left( \frac{2}{\sqrt5}, -\frac{1}{\sqrt5} \right). $$</p>
+                </div>
+
+                <p>O produto escalar permite escrever a equação de uma reta do plano a partir de um dos seus pontos, $P_0 = (x_0, y_0)$, e de um vetor não nulo $\vec n = (a, b)$ perpendicular a ela. Um ponto $P = (x, y)$ está na reta se, e somente se, o vetor $P - P_0$ é perpendicular a $\vec n$. A equação é, portanto, $\vec n \cdot (P - P_0) = 0$, ou</p>
+                <p>$$ a(x - x_0) + b(y - y_0) = 0. \tag{4.1.5} $$</p>
+                <p>Efetuando os produtos, obtemos uma equação da forma $ax + by = c$, em que os coeficientes de $x$ e $y$ são as coordenadas de $\vec n$. Assim, $(a, b)$ é perpendicular à reta $ax + by = c$. No espaço, a mesma condição $\vec n \cdot (P - P_0) = 0$, com $\vec n = (a, b, c) \ne \vec 0$, é a equação do plano que passa por $P_0$ e é perpendicular a $\vec n$:</p>
+                <p>$$ a(x - x_0) + b(y - y_0) + c(z - z_0) = 0. \tag{4.1.6} $$</p>
+                <p>Também podemos descrever uma reta por um dos seus pontos, $P_0$, e por um vetor não nulo $\vec v$ paralelo a ela. Os pontos da reta são os da forma $P = P_0 + t\,\vec v$, com $t \in \mathbb{R}$. Essa é a <em>equação vetorial</em> da reta, válida no plano e no espaço.</p>
+
+                <div class="definition-box exemplo" id="ex-4-1-8">
+                    <p><strong>Exemplo 4.1.8 (Reta perpendicular a um vetor).</strong> Escreva a equação da reta do plano que passa pelo ponto $(1, 1)$ e é perpendicular a $\vec n = (2, -3)$. Escreva também a equação vetorial dessa reta.</p>
+                    <p><em>Solução.</em> Por (4.1.5), a equação é $2(x - 1) - 3(y - 1) = 0$, isto é,</p>
+                    <p>$$ 2x - 3y + 1 = 0. $$</p>
+                    <p>Para a equação vetorial, precisamos de um vetor paralelo à reta, ou seja, perpendicular a $\vec n$. Podemos tomar $\vec v = (3, 2)$, pois $(2, -3) \cdot (3, 2) = 6 - 6 = 0$. Logo</p>
+                    <p>$$ (x, y) = (1, 1) + t\,(3, 2), \qquad t \in \mathbb{R}. $$</p>
+                    <p>Para conferir, substituímos $x = 1 + 3t$ e $y = 1 + 2t$ na primeira equação e obtemos $2 + 6t - 3 - 6t + 1 = 0$ para todo $t$.</p>
+                </div>
+
+                <h2 id="projecao">Projeção de um vetor sobre outro</h2>
+                <p>Seja $\vec v$ um vetor não nulo. Queremos escrever um vetor $\vec u$ como a soma de um múltiplo de $\vec v$ e de um vetor perpendicular a $\vec v$. Procuramos, então, um número $c$ tal que $\vec u - c\,\vec v$ seja perpendicular a $\vec v$:</p>
+                <p>$$ (\vec u - c\,\vec v) \cdot \vec v = \vec u \cdot \vec v - c\,\|\vec v\|^2 = 0. $$</p>
+                <p>Como $\|\vec v\|^2 \ne 0$, a única solução é $c = \frac{\vec u \cdot \vec v}{\|\vec v\|^2}$.</p>
+
+                <div class="definition-box" id="def-4-1-9">
+                    <p><strong>Definição 4.1.9 (Projeção ortogonal).</strong> Sejam $\vec u$ e $\vec v$ vetores de $\mathbb{R}^n$, com $\vec v \ne \vec 0$. A <em>projeção ortogonal</em> de $\vec u$ sobre $\vec v$ é o vetor</p>
+                    <p>$$ \operatorname{proj}_{\vec v} \vec u = \frac{\vec u \cdot \vec v}{\|\vec v\|^2}\,\vec v. \tag{4.1.7} $$</p>
+                </div>
+
+                <p>No plano ou no espaço, se $\vec u \ne \vec 0$, podemos usar (4.1.4) para escrever a projeção como $\|\vec u\| \cos\theta\,\frac{\vec v}{\|\vec v\|}$. O vetor $\frac{\vec v}{\|\vec v\|}$ é unitário e tem o sentido de $\vec v$. O número $\|\vec u\| \cos\theta$ é a <em>componente</em> de $\vec u$ na direção de $\vec v$. Ela é positiva quando $\theta$ é agudo, como na <a href="#fig-4-1-2">Figura 4.1.2</a>, e negativa quando $\theta$ é obtuso.</p>
+
+                <figure class="lecture-figure" id="fig-4-1-2">
+                    <svg viewBox="0 0 640 260" role="img" aria-label="Figura 4.1.2: vetores u e v com origem em O e ângulo θ entre eles; a projeção p de u está sobre v, e um segmento tracejado perpendicular a v liga as extremidades de p e de u">
+<defs><marker id="seta-4-1-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="90" y1="225" x2="540" y2="165" class="fig-axis" marker-end="url(#seta-4-1-2)"/>
+<line x1="90" y1="225" x2="357.6" y2="189.3" class="fig-curve" marker-end="url(#seta-4-1-2)"/>
+<line x1="90" y1="225" x2="337.8" y2="40.6" class="fig-curve" marker-end="url(#seta-4-1-2)"/>
+<line x1="357.6" y1="189.3" x2="337.8" y2="40.6" class="fig-guide"/>
+<path d="M346.7,190.8 L345.3,179.9 L356.2,178.4" class="fig-axis"/>
+<circle cx="90" cy="225" r="3.5" class="fig-arrowhead"/>
+<path d="M141.5,218.1 L141.4,217.3 L141.3,216.4 L141.1,215.5 L141,214.7 L140.8,213.8 L140.6,212.9 L140.4,212.1 L140.1,211.2 L139.9,210.4 L139.7,209.6 L139.4,208.7 L139.1,207.9 L138.8,207.1 L138.5,206.2 L138.2,205.4 L137.8,204.6 L137.5,203.8 L137.1,203 L136.7,202.2 L136.3,201.4 L135.9,200.6 L135.5,199.9 L135.1,199.1 L134.6,198.3 L134.2,197.6 L133.7,196.9 L133.2,196.1 L132.7,195.4 L132.2,194.7 L131.7,194" class="fig-axis"/>
+<text x="148.1" y="205.1" class="fig-label fig-it">θ</text>
+<text x="70" y="232" class="fig-label fig-it">O</text>
+<text x="204.3" y="117.6" class="fig-label fig-it">u</text>
+<line x1="203.3" y1="104.6" x2="213.3" y2="104.6" class="fig-axis" marker-end="url(#seta-4-1-2)"/>
+<text x="528" y="192" class="fig-label fig-it">v</text>
+<line x1="527" y1="179" x2="537" y2="179" class="fig-axis" marker-end="url(#seta-4-1-2)"/>
+<text x="252" y="227.5" class="fig-label fig-it">p</text>
+<line x1="251" y1="214.5" x2="261" y2="214.5" class="fig-axis" marker-end="url(#seta-4-1-2)"/>
+</svg>
+                    <figcaption><strong>Figura 4.1.2.</strong> Os vetores $\vec u$ e $\vec v$, o ângulo $\theta$ entre eles e a projeção $\vec p = \operatorname{proj}_{\vec v} \vec u$, que está sobre $\vec v$. O segmento tracejado, que vai da extremidade de $\vec p$ à de $\vec u$, é perpendicular a $\vec v$.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-4-1-10">
+                    <p><strong>Exemplo 4.1.10 (Decomposição de um vetor).</strong> Escreva $\vec u = (3, 4)$ como a soma de um vetor paralelo a $\vec v = (1, 1)$ e de um vetor perpendicular a $\vec v$.</p>
+                    <p><em>Solução.</em> Temos $\vec u \cdot \vec v = 7$ e $\|\vec v\|^2 = 2$. O vetor paralelo é a projeção</p>
+                    <p>$$ \operatorname{proj}_{\vec v} \vec u = \frac72\,(1, 1) = \left( \frac72, \frac72 \right). $$</p>
+                    <p>O vetor perpendicular é a diferença $(3, 4) - \left( \frac72, \frac72 \right) = \left( -\frac12, \frac12 \right)$. De fato, o seu produto escalar por $(1, 1)$ é $-\frac12 + \frac12 = 0$. Assim,</p>
+                    <p>$$ (3, 4) = \left( \frac72, \frac72 \right) + \left( -\frac12, \frac12 \right). $$</p>
+                </div>
+
+                <h2 id="trabalho">Trabalho de uma força constante</h2>
+                <p>Quando uma força constante $\vec F$ atua num corpo que se desloca em linha reta do ponto $A$ ao ponto $B$, só a componente da força na direção do deslocamento realiza trabalho. O trabalho $W$ é o produto dessa componente pela distância de $A$ a $B$. Seja $\vec d = B - A$ o vetor deslocamento. Se $\vec F$ e $\vec d$ não são nulos e $\theta$ é o ângulo entre eles, então</p>
+                <p>$$ W = \|\vec F\| \cos\theta\,\|\vec d\| = \vec F \cdot \vec d. \tag{4.1.8} $$</p>
+
+                <div class="definition-box aplicacao" id="apl-4-1-11">
+                    <p><strong>Aplicação 4.1.11 (Uma caixa puxada numa rampa).</strong> Uma caixa de massa $5\ \text{kg}$ sobe uma rampa reta, puxada por uma corda que exerce a força constante $\vec F = (40, 30)$, em newtons. O eixo $x$ é horizontal, e o eixo $y$ é vertical, orientado para cima. O deslocamento da caixa é $\vec d = (6, 2)$, em metros. Tomamos $g = 9{,}8\ \text{m/s}^2$ e desprezamos o atrito.</p>
+                    <p>A corda faz uma força de intensidade $\sqrt{40^2 + 30^2} = 50\ \text{N}$, e o trabalho dessa força é</p>
+                    <p>$$ W_F = (40, 30) \cdot (6, 2) = 240 + 60 = 300\ \text{J}. $$</p>
+                    <p>O peso é $\vec P = (0, -5 \times 9{,}8) = (0, -49)$, em newtons, e o seu trabalho é</p>
+                    <p>$$ W_P = (0, -49) \cdot (6, 2) = -98\ \text{J}. $$</p>
+                    <p>O sinal negativo indica que o ângulo entre o peso e o deslocamento é obtuso. Como a força normal é perpendicular à rampa e, portanto, ao deslocamento, o seu trabalho é zero. O trabalho total das forças que atuam na caixa é $300 - 98 = 202\ \text{J}$.</p>
+                </div>
+
+                <p>A fórmula (4.1.8) supõe que a força seja constante. Se ela varia ao longo do caminho, o trabalho é dado por uma <a href="../../../CALC300/Conteúdo/[5] - Integrais de Linha/[01] - Integral de Linha de um Campo Vetorial.html#def-6-1-1">integral de linha</a>, estudada no Cálculo III. Com essa integral podemos mostrar que, para uma força constante, (4.1.8) vale mesmo quando o caminho de $A$ a $B$ é curvo. No tópico <a href="[02] - Norma, Conjuntos Abertos e Pontos de Acumulação.html">4.2</a> voltamos ao comprimento de um vetor, agora em $\mathbb{R}^n$, e o usamos para medir distâncias.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 6. ed. Rio de Janeiro: LTC, 2019. v. 2. Seções 6.1, 6.2 e 6.3.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Norma, Conjuntos Abertos e Pontos de Acumulação.html">4.2 Norma, Conjuntos Abertos e Pontos de Acumulação</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[03] - 3ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="3ª Lista de Exercícios">
@@ -267,6 +452,12 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#espaco-r2-produto-escalar">O Espaço ℝ² e o Produto Escalar</a></li>
+                    <li><a href="#vetores">Vetores do plano e do espaço</a></li>
+                    <li><a href="#produto-escalar">O produto escalar</a></li>
+                    <li><a href="#angulo">Comprimento e ângulo</a></li>
+                    <li><a href="#perpendicularismo">Perpendicularismo</a></li>
+                    <li><a href="#projecao">Projeção de um vetor sobre outro</a></li>
+                    <li><a href="#trabalho">Trabalho de uma força constante</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
