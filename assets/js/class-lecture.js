@@ -212,6 +212,73 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- Blocos de código: cores (Python) e botão de copiar ---
+    const PY_TOKEN = new RegExp([
+        /(?<com>#[^\n]*)/,
+        /(?<str>\b[rbfuRBFU]{1,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')/,
+        /(?<num>\b(?:0[xX][\da-fA-F_]+|\d[\d_]*(?:\.[\d_]*)?(?:[eE][+-]?\d+)?j?)|\B\.\d+(?:[eE][+-]?\d+)?)/,
+        /(?<ctl>\b(?:import|from|as|for|while|if|elif|else|return|yield|with|try|except|finally|raise|break|continue|pass|assert|del|await)\b)/,
+        /(?<kw>\b(?:def|class|lambda|in|is|not|and|or|None|True|False|global|nonlocal|async|self)\b)/,
+        /(?<dec>@[A-Za-z_][\w.]*(?=[ \t]*(?:\(|\n|$)))/,
+        /(?<fn>\b[A-Za-z_]\w*(?=\())/,
+        /(?<id>\b[A-Za-z_]\w*)/
+    ].map(r => r.source).join('|'), 'g');
+
+    const escapeHtml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const token = (tipo, html) => `<span class="tok-${tipo}">${html}</span>`;
+
+    function highlightPython(source) {
+        let html = '', last = 0;
+        for (const m of source.matchAll(PY_TOKEN)) {
+            html += escapeHtml(source.slice(last, m.index));
+            last = m.index + m[0].length;
+            const tipo = Object.keys(m.groups).find(k => m.groups[k] !== undefined);
+            if (tipo === 'str' && /^[rb]?f/i.test(m[0])) {
+                // f-string: o que está entre chaves é código
+                html += m[0].split(/(\{\{|\}\}|\{[^{}]*\})/).map(p =>
+                    /^\{[^{]/.test(p) ? token('kw', '{') + highlightPython(p.slice(1, -1)) + token('kw', '}')
+                        : p && token('str', escapeHtml(p))).join('');
+            } else {
+                html += tipo === 'id' ? escapeHtml(m[0]) : token(tipo, escapeHtml(m[0]));
+            }
+        }
+        return html + escapeHtml(source.slice(last));
+    }
+
+    const ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+    const ICON_COPY = ICON + '<rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"></path></svg>';
+    const ICON_DONE = ICON + '<path d="M20 6 9 17l-5-5"></path></svg>';
+
+    document.querySelectorAll('.code-block:not(.code-output)').forEach(block => {
+        const header = block.querySelector('.code-header');
+        const code = block.querySelector('pre code');
+        if (!header || !code) return;
+        const source = code.textContent;
+
+        if (header.textContent.trim() === 'Python') code.innerHTML = highlightPython(source);
+
+        const button = document.createElement('button');
+        const setState = (icon, label) => {
+            button.innerHTML = icon;
+            button.title = label;
+            button.setAttribute('aria-label', label);
+        };
+        button.type = 'button';
+        setState(ICON_COPY, 'Copiar código');
+        button.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(source);
+                setState(ICON_DONE, 'Código copiado');
+            } catch {
+                // Sem acesso à área de transferência: deixa o código selecionado para Ctrl+C
+                getSelection().selectAllChildren(code);
+                setState(ICON_COPY, 'Código selecionado: use Ctrl+C');
+            }
+            setTimeout(() => setState(ICON_COPY, 'Copiar código'), 2000);
+        });
+        header.appendChild(button);
+    });
+
     // Breadcrumbs dinâmicos
     const breadcrumbCategory = document.getElementById('breadcrumb-category');
     const breadcrumbCurrent = document.getElementById('breadcrumb-current');
