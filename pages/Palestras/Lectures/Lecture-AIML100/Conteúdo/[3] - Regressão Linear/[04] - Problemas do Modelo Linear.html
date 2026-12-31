@@ -256,9 +256,904 @@
             <div class="prose">
 
                 <h1 id="problemas-do-modelo-linear">4.4 Problemas do Modelo Linear</h1>
-                <p class="lead">Não linearidade, erros correlacionados, heterocedasticidade, outliers, alavancagem e colinearidade: como diagnosticar e o que fazer.</p>
+                <p class="lead">Como descobrir, pelos resíduos, que as hipóteses da regressão linear falharam, o que fazer em cada caso e quando preferir os vizinhos mais próximos.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>A reta do consumo em função da potência, no conjunto Auto, tem $R^2 = 0{,}606$ e um $p$-valor praticamente nulo. A tabela não traz nenhum aviso. Mas, se separarmos os carros em cinco grupos, do menor ao maior consumo previsto, os resíduos médios são $0{,}6$; $-2{,}3$; $-1{,}4$; $-0{,}2$ e $3{,}5$ mpg. Se o modelo estivesse certo, todos seriam próximos de zero. Em cada região, a reta tende a errar mais para um lado do que para o outro, e a tabela não mostra isso.</p>
+
+                <p>Nos tópicos anteriores supusemos que a relação é linear nos termos incluídos e que os erros são independentes e têm a mesma variância. Aqui aprendemos a conferir cada hipótese. Vemos também dois problemas que vêm dos preditores, os pontos de alavanca e a colinearidade. No fim comparamos a regressão linear com o kNN, que dispensa quase todas essas hipóteses e paga por isso quando há muitos preditores.</p>
+
+                <h2 id="nao-linearidade">Não linearidade</h2>
+
+                <p>Com um preditor, basta olhar o gráfico de $y$ contra $x$. Com vários isso não é possível, e usamos o <strong>gráfico de resíduos</strong>: no eixo horizontal, os valores ajustados $\hat y_i$, e no vertical, os resíduos $e_i = y_i - \hat y_i$. Se o modelo captou a relação, os pontos se espalham em torno de zero sem formar desenho.</p>
+
+                <figure class="lecture-figure" id="fig-4-4-1" style="overflow-x: auto; overflow-y: hidden;">
+                    <svg viewBox="0 0 640 306" role="img" style="min-width: 560px;" aria-label="Figura 4.4.1">
+<line x1="46" y1="246" x2="310" y2="246" class="fig-axis"/>
+<line x1="46" y1="20" x2="46" y2="246" class="fig-axis"/>
+<line x1="46" y1="132" x2="310" y2="132" class="fig-guide fig-dashed"/>
+<line x1="112" y1="246" x2="112" y2="250" class="fig-axis"/>
+<text x="112" y="262" text-anchor="middle" class="fig-label fig-small">10</text>
+<line x1="194.5" y1="246" x2="194.5" y2="250" class="fig-axis"/>
+<text x="194.5" y="262" text-anchor="middle" class="fig-label fig-small">20</text>
+<line x1="277" y1="246" x2="277" y2="250" class="fig-axis"/>
+<text x="277" y="262" text-anchor="middle" class="fig-label fig-small">30</text>
+<line x1="42" y1="222" x2="46" y2="222" class="fig-axis"/>
+<text x="39" y="226" text-anchor="end" class="fig-label fig-small">−15</text>
+<line x1="42" y1="192" x2="46" y2="192" class="fig-axis"/>
+<text x="39" y="196" text-anchor="end" class="fig-label fig-small">−10</text>
+<line x1="42" y1="162" x2="46" y2="162" class="fig-axis"/>
+<text x="39" y="166" text-anchor="end" class="fig-label fig-small">−5</text>
+<line x1="42" y1="132" x2="46" y2="132" class="fig-axis"/>
+<text x="39" y="136" text-anchor="end" class="fig-label fig-small">0</text>
+<line x1="42" y1="102" x2="46" y2="102" class="fig-axis"/>
+<text x="39" y="106" text-anchor="end" class="fig-label fig-small">5</text>
+<line x1="42" y1="72" x2="46" y2="72" class="fig-axis"/>
+<text x="39" y="76" text-anchor="end" class="fig-label fig-small">10</text>
+<line x1="42" y1="42" x2="46" y2="42" class="fig-axis"/>
+<text x="39" y="46" text-anchor="end" class="fig-label fig-small">15</text>
+<circle cx="232.7" cy="141.7" r="2" class="fig-shape"/>
+<circle cx="261.3" cy="126.6" r="2" class="fig-shape"/>
+<circle cx="261.3" cy="106.2" r="2" class="fig-shape"/>
+<circle cx="213.1" cy="151.5" r="2" class="fig-shape"/>
+<circle cx="271.7" cy="80.2" r="2" class="fig-shape"/>
+<circle cx="250.9" cy="92" r="2" class="fig-shape"/>
+<circle cx="269.1" cy="150.3" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="145.6" r="2" class="fig-shape"/>
+<circle cx="239.2" cy="116.5" r="2" class="fig-shape"/>
+<circle cx="265.2" cy="109" r="2" class="fig-shape"/>
+<circle cx="209.2" cy="133.7" r="2" class="fig-shape"/>
+<circle cx="260" cy="50.6" r="2" class="fig-shape"/>
+<circle cx="189.7" cy="146.5" r="2" class="fig-shape"/>
+<circle cx="267.8" cy="104.3" r="2" class="fig-shape"/>
+<circle cx="249.6" cy="118.1" r="2" class="fig-shape"/>
+<circle cx="176.7" cy="137" r="2" class="fig-shape"/>
+<circle cx="249.6" cy="76.1" r="2" class="fig-shape"/>
+<circle cx="296.5" cy="65.8" r="2" class="fig-shape"/>
+<circle cx="72.5" cy="79.3" r="2" class="fig-shape"/>
+<circle cx="228.7" cy="156.9" r="2" class="fig-shape"/>
+<circle cx="261.3" cy="144.6" r="2" class="fig-shape"/>
+<circle cx="215.7" cy="171.4" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="139.6" r="2" class="fig-shape"/>
+<circle cx="137.6" cy="117.6" r="2" class="fig-shape"/>
+<circle cx="101.1" cy="94.1" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="118.6" r="2" class="fig-shape"/>
+<circle cx="270.4" cy="118.2" r="2" class="fig-shape"/>
+<circle cx="228.7" cy="156.9" r="2" class="fig-shape"/>
+<circle cx="215.7" cy="141.4" r="2" class="fig-shape"/>
+<circle cx="249.6" cy="112.1" r="2" class="fig-shape"/>
+<circle cx="170.1" cy="119.1" r="2" class="fig-shape"/>
+<circle cx="244.4" cy="141.3" r="2" class="fig-shape"/>
+<circle cx="157.1" cy="146.8" r="2" class="fig-shape"/>
+<circle cx="213.1" cy="133.5" r="2" class="fig-shape"/>
+<circle cx="222.2" cy="149.2" r="2" class="fig-shape"/>
+<circle cx="176.7" cy="134" r="2" class="fig-shape"/>
+<circle cx="235.3" cy="173.6" r="2" class="fig-shape"/>
+<circle cx="222.2" cy="157" r="2" class="fig-shape"/>
+<circle cx="271.7" cy="80.2" r="2" class="fig-shape"/>
+<circle cx="244.4" cy="126.3" r="2" class="fig-shape"/>
+<circle cx="111.5" cy="98.7" r="2" class="fig-shape"/>
+<circle cx="131.1" cy="121.9" r="2" class="fig-shape"/>
+<circle cx="200.1" cy="136.1" r="2" class="fig-shape"/>
+<circle cx="228.7" cy="162.9" r="2" class="fig-shape"/>
+<circle cx="228.7" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="215.7" cy="177.4" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="163.6" r="2" class="fig-shape"/>
+<circle cx="270.4" cy="121.2" r="2" class="fig-shape"/>
+<circle cx="228.7" cy="144.9" r="2" class="fig-shape"/>
+<circle cx="79" cy="90" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="127.6" r="2" class="fig-shape"/>
+<circle cx="235.3" cy="158.6" r="2" class="fig-shape"/>
+<circle cx="241.8" cy="118.4" r="2" class="fig-shape"/>
+<circle cx="249.6" cy="100.1" r="2" class="fig-shape"/>
+<circle cx="278.2" cy="134.1" r="2" class="fig-shape"/>
+<circle cx="232.7" cy="171.7" r="2" class="fig-shape"/>
+<circle cx="209.2" cy="89.9" r="2" class="fig-shape"/>
+<circle cx="248.3" cy="165.1" r="2" class="fig-shape"/>
+<circle cx="241.8" cy="85.4" r="2" class="fig-shape"/>
+<circle cx="280.8" cy="98.2" r="2" class="fig-shape"/>
+<circle cx="248.3" cy="63.1" r="2" class="fig-shape"/>
+<circle cx="247" cy="122.2" r="2" class="fig-shape"/>
+<circle cx="274.3" cy="88.1" r="2" class="fig-shape"/>
+<circle cx="215.7" cy="148" r="2" class="fig-shape"/>
+<circle cx="241.8" cy="151.4" r="2" class="fig-shape"/>
+<circle cx="241.8" cy="172.4" r="2" class="fig-shape"/>
+<circle cx="244.4" cy="174.3" r="2" class="fig-shape"/>
+<circle cx="150.6" cy="136.1" r="2" class="fig-shape"/>
+<circle cx="266.5" cy="113" r="2" class="fig-shape"/>
+<circle cx="124.6" cy="129.1" r="2" class="fig-shape"/>
+<circle cx="239.2" cy="62.5" r="2" class="fig-shape"/>
+<circle cx="196.2" cy="138" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="151.6" r="2" class="fig-shape"/>
+<circle cx="257.4" cy="91.9" r="2" class="fig-shape"/>
+<circle cx="211.8" cy="108.6" r="2" class="fig-shape"/>
+<circle cx="254.8" cy="81.6" r="2" class="fig-shape"/>
+<circle cx="66" cy="74.5" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="151.6" r="2" class="fig-shape"/>
+<circle cx="144.1" cy="137.3" r="2" class="fig-shape"/>
+<circle cx="249.6" cy="128.9" r="2" class="fig-shape"/>
+<circle cx="215.7" cy="155.8" r="2" class="fig-shape"/>
+<circle cx="250.9" cy="119" r="2" class="fig-shape"/>
+<circle cx="274.3" cy="86.9" r="2" class="fig-shape"/>
+<circle cx="262.6" cy="103.5" r="2" class="fig-shape"/>
+<circle cx="131.1" cy="127.9" r="2" class="fig-shape"/>
+<circle cx="215.7" cy="133" r="2" class="fig-shape"/>
+<circle cx="271.7" cy="40.6" r="2" class="fig-shape"/>
+<circle cx="254.8" cy="131.4" r="2" class="fig-shape"/>
+<circle cx="271.7" cy="122.2" r="2" class="fig-shape"/>
+<circle cx="253.5" cy="150.9" r="2" class="fig-shape"/>
+<circle cx="254.8" cy="127.8" r="2" class="fig-shape"/>
+<circle cx="248.3" cy="185.5" r="2" class="fig-shape"/>
+<circle cx="189.7" cy="158.5" r="2" class="fig-shape"/>
+<circle cx="85.5" cy="106.7" r="2" class="fig-shape"/>
+<circle cx="101.1" cy="112.1" r="2" class="fig-shape"/>
+<circle cx="209.2" cy="101.9" r="2" class="fig-shape"/>
+<circle cx="176.7" cy="161" r="2" class="fig-shape"/>
+<circle cx="209.2" cy="133.1" r="2" class="fig-shape"/>
+<circle cx="248.3" cy="166.3" r="2" class="fig-shape"/>
+<circle cx="157.1" cy="123.4" r="2" class="fig-shape"/>
+<circle cx="244.4" cy="168.3" r="2" class="fig-shape"/>
+<circle cx="265.2" cy="144.4" r="2" class="fig-shape"/>
+<circle cx="228.7" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="261.3" cy="144.6" r="2" class="fig-shape"/>
+<circle cx="261.3" cy="156.6" r="2" class="fig-shape"/>
+<circle cx="270.4" cy="130.2" r="2" class="fig-shape"/>
+<circle cx="244.4" cy="167.1" r="2" class="fig-shape"/>
+<circle cx="291.3" cy="125.6" r="2" class="fig-shape"/>
+<circle cx="159.7" cy="142.7" r="2" class="fig-shape"/>
+<circle cx="222.2" cy="176.2" r="2" class="fig-shape"/>
+<circle cx="274.3" cy="119.3" r="2" class="fig-shape"/>
+<circle cx="260" cy="115.4" r="2" class="fig-shape"/>
+<circle cx="270.4" cy="102.6" r="2" class="fig-shape"/>
+<circle cx="241.8" cy="166.4" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="139.6" r="2" class="fig-shape"/>
+<circle cx="241.8" cy="116" r="2" class="fig-shape"/>
+<circle cx="215.7" cy="147.4" r="2" class="fig-shape"/>
+<circle cx="153.2" cy="144" r="2" class="fig-shape"/>
+<circle cx="244.4" cy="78.3" r="2" class="fig-shape"/>
+<circle cx="252.2" cy="108" r="2" class="fig-shape"/>
+<circle cx="291.3" cy="58.4" r="2" class="fig-shape"/>
+<circle cx="244.4" cy="126.3" r="2" class="fig-shape"/>
+<circle cx="196.2" cy="151.2" r="2" class="fig-shape"/>
+<circle cx="274.3" cy="105.5" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="145.6" r="2" class="fig-shape"/>
+<circle cx="288.7" cy="182.5" r="2" class="fig-shape"/>
+<circle cx="254.8" cy="127.2" r="2" class="fig-shape"/>
+<circle cx="161" cy="140.7" r="2" class="fig-shape"/>
+<circle cx="232.7" cy="135.7" r="2" class="fig-shape"/>
+<circle cx="274.3" cy="130.7" r="2" class="fig-shape"/>
+<circle cx="262.6" cy="85.5" r="2" class="fig-shape"/>
+<circle cx="241.8" cy="143" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="139.6" r="2" class="fig-shape"/>
+<circle cx="228.7" cy="180.9" r="2" class="fig-shape"/>
+<circle cx="235.3" cy="161.6" r="2" class="fig-shape"/>
+<circle cx="164.9" cy="134.5" r="2" class="fig-shape"/>
+<circle cx="235.3" cy="137.6" r="2" class="fig-shape"/>
+<circle cx="232.7" cy="136.3" r="2" class="fig-shape"/>
+<circle cx="124.6" cy="135.1" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="145.6" r="2" class="fig-shape"/>
+<circle cx="248.3" cy="177.1" r="2" class="fig-shape"/>
+<circle cx="260" cy="119.6" r="2" class="fig-shape"/>
+<circle cx="219.6" cy="144.3" r="2" class="fig-shape"/>
+<circle cx="111.5" cy="101.7" r="2" class="fig-shape"/>
+<circle cx="235.3" cy="143.6" r="2" class="fig-shape"/>
+<circle cx="232.7" cy="171.7" r="2" class="fig-shape"/>
+<circle cx="267.8" cy="131.3" r="2" class="fig-shape"/>
+<circle cx="189.7" cy="140.5" r="2" class="fig-shape"/>
+<circle cx="124.6" cy="129.1" r="2" class="fig-shape"/>
+<circle cx="290" cy="123.4" r="2" class="fig-shape"/>
+<circle cx="266.5" cy="127.4" r="2" class="fig-shape"/>
+<circle cx="232.7" cy="165.7" r="2" class="fig-shape"/>
+<circle cx="131.1" cy="121.9" r="2" class="fig-shape"/>
+<circle cx="235.3" cy="167.6" r="2" class="fig-shape"/>
+<circle cx="222.2" cy="112.6" r="2" class="fig-shape"/>
+<circle cx="261.3" cy="84.6" r="2" class="fig-shape"/>
+<circle cx="276.9" cy="83.9" r="2" class="fig-shape"/>
+<circle cx="261.3" cy="156.6" r="2" class="fig-shape"/>
+<circle cx="137.6" cy="132.6" r="2" class="fig-shape"/>
+<circle cx="124.6" cy="105.1" r="2" class="fig-shape"/>
+<circle cx="215.7" cy="162.4" r="2" class="fig-shape"/>
+<circle cx="218.3" cy="155.3" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="133.6" r="2" class="fig-shape"/>
+<circle cx="241.8" cy="124.4" r="2" class="fig-shape"/>
+<circle cx="179.3" cy="141.9" r="2" class="fig-shape"/>
+<circle cx="224.8" cy="152.3" r="2" class="fig-shape"/>
+<circle cx="232.7" cy="135.7" r="2" class="fig-shape"/>
+<circle cx="271.7" cy="128.2" r="2" class="fig-shape"/>
+<circle cx="235.3" cy="143.6" r="2" class="fig-shape"/>
+<circle cx="228.7" cy="174.9" r="2" class="fig-shape"/>
+<circle cx="241.8" cy="178.4" r="2" class="fig-shape"/>
+<circle cx="243.1" cy="134.3" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="151.6" r="2" class="fig-shape"/>
+<circle cx="239.2" cy="140.5" r="2" class="fig-shape"/>
+<circle cx="137.6" cy="114.6" r="2" class="fig-shape"/>
+<circle cx="299.1" cy="172.1" r="2" class="fig-shape"/>
+<circle cx="176.7" cy="122.6" r="2" class="fig-shape"/>
+<circle cx="215.7" cy="165.4" r="2" class="fig-shape"/>
+<circle cx="261.3" cy="115.2" r="2" class="fig-shape"/>
+<circle cx="215.7" cy="159.4" r="2" class="fig-shape"/>
+<circle cx="228.7" cy="134.7" r="2" class="fig-shape"/>
+<circle cx="228.7" cy="162.9" r="2" class="fig-shape"/>
+<circle cx="257.4" cy="114.7" r="2" class="fig-shape"/>
+<circle cx="265.2" cy="177.4" r="2" class="fig-shape"/>
+<circle cx="283.4" cy="82.1" r="2" class="fig-shape"/>
+<circle cx="234" cy="136.7" r="2" class="fig-shape"/>
+<circle cx="247" cy="158.2" r="2" class="fig-shape"/>
+<circle cx="267.8" cy="89.3" r="2" class="fig-shape"/>
+<circle cx="131.1" cy="127.9" r="2" class="fig-shape"/>
+<circle cx="66" cy="74.5" r="2" class="fig-shape"/>
+<circle cx="256.1" cy="128.8" r="2" class="fig-shape"/>
+<circle cx="244.4" cy="180.3" r="2" class="fig-shape"/>
+<circle cx="271.7" cy="114.4" r="2" class="fig-shape"/>
+<circle cx="296.5" cy="60.4" r="2" class="fig-shape"/>
+<circle cx="241.8" cy="171.8" r="2" class="fig-shape"/>
+<circle cx="107.6" cy="134.8" r="2" class="fig-shape"/>
+<circle cx="235.3" cy="131.6" r="2" class="fig-shape"/>
+<circle cx="267.8" cy="149.3" r="2" class="fig-shape"/>
+<circle cx="222.2" cy="148.6" r="2" class="fig-shape"/>
+<circle cx="228.7" cy="162.9" r="2" class="fig-shape"/>
+<circle cx="235.3" cy="155" r="2" class="fig-shape"/>
+<circle cx="247" cy="152.2" r="2" class="fig-shape"/>
+<circle cx="271.7" cy="89.8" r="2" class="fig-shape"/>
+<circle cx="271.7" cy="116.2" r="2" class="fig-shape"/>
+<circle cx="222.2" cy="176.2" r="2" class="fig-shape"/>
+<circle cx="144.1" cy="109.1" r="2" class="fig-shape"/>
+<circle cx="244.4" cy="174.3" r="2" class="fig-shape"/>
+<circle cx="280.8" cy="104.2" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="139.6" r="2" class="fig-shape"/>
+<circle cx="166.2" cy="147.4" r="2" class="fig-shape"/>
+<circle cx="254.8" cy="139.8" r="2" class="fig-shape"/>
+<circle cx="228.7" cy="162.9" r="2" class="fig-shape"/>
+<circle cx="170.1" cy="141.3" r="2" class="fig-shape"/>
+<circle cx="88.1" cy="108.6" r="2" class="fig-shape"/>
+<circle cx="267.8" cy="68.9" r="2" class="fig-shape"/>
+<circle cx="187.1" cy="50.4" r="2" class="fig-shape"/>
+<circle cx="185.8" cy="148.5" r="2" class="fig-shape"/>
+<circle cx="244.4" cy="72.3" r="2" class="fig-shape"/>
+<circle cx="234" cy="88.7" r="2" class="fig-shape"/>
+<circle cx="244.4" cy="84.3" r="2" class="fig-shape"/>
+<circle cx="265.2" cy="171.4" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="151.6" r="2" class="fig-shape"/>
+<circle cx="257.4" cy="159.7" r="2" class="fig-shape"/>
+<circle cx="296.5" cy="67.6" r="2" class="fig-shape"/>
+<circle cx="244.4" cy="180.3" r="2" class="fig-shape"/>
+<circle cx="241.8" cy="130.4" r="2" class="fig-shape"/>
+<circle cx="231.4" cy="146.8" r="2" class="fig-shape"/>
+<circle cx="170.1" cy="129.3" r="2" class="fig-shape"/>
+<circle cx="267.8" cy="100.1" r="2" class="fig-shape"/>
+<circle cx="163.6" cy="145.6" r="2" class="fig-shape"/>
+<circle cx="241.8" cy="142.4" r="2" class="fig-shape"/>
+<circle cx="299.1" cy="172.1" r="2" class="fig-shape"/>
+<circle cx="191" cy="171.4" r="2" class="fig-shape"/>
+<circle cx="111.5" cy="113.7" r="2" class="fig-shape"/>
+<circle cx="269.1" cy="96.3" r="2" class="fig-shape"/>
+<circle cx="215.7" cy="156.4" r="2" class="fig-shape"/>
+<circle cx="248.3" cy="148.3" r="2" class="fig-shape"/>
+<circle cx="176.7" cy="155" r="2" class="fig-shape"/>
+<circle cx="241.8" cy="160.4" r="2" class="fig-shape"/>
+<circle cx="248.3" cy="105.1" r="2" class="fig-shape"/>
+<circle cx="202.7" cy="165" r="2" class="fig-shape"/>
+<circle cx="250.9" cy="131" r="2" class="fig-shape"/>
+<circle cx="226.1" cy="155" r="2" class="fig-shape"/>
+<circle cx="176.7" cy="143" r="2" class="fig-shape"/>
+<circle cx="196.2" cy="115.2" r="2" class="fig-shape"/>
+<circle cx="295.2" cy="151.2" r="2" class="fig-shape"/>
+<circle cx="189.7" cy="170.5" r="2" class="fig-shape"/>
+<circle cx="207.9" cy="109.4" r="2" class="fig-shape"/>
+<circle cx="291.3" cy="136.4" r="2" class="fig-shape"/>
+<circle cx="270.4" cy="85.2" r="2" class="fig-shape"/>
+<path d="M115.6,114.2 L166.5,141.1 L203.8,140.3 L225.6,154.7 L234.1,145.8 L242.4,136.7 L250.1,133.8 L260.9,133.1 L269.4,112.4 L282.8,110" class="fig-curve"/>
+<text x="178" y="278" text-anchor="middle" class="fig-label fig-small">valor ajustado (mpg)</text>
+<text x="52" y="18" class="fig-label fig-small">resíduo</text>
+<text x="178" y="299" text-anchor="middle" class="fig-label">(a) reta</text>
+<line x1="356" y1="246" x2="620" y2="246" class="fig-axis"/>
+<line x1="356" y1="20" x2="356" y2="246" class="fig-axis"/>
+<line x1="356" y1="132" x2="620" y2="132" class="fig-guide fig-dashed"/>
+<line x1="392.4" y1="246" x2="392.4" y2="250" class="fig-axis"/>
+<text x="392.4" y="262" text-anchor="middle" class="fig-label fig-small">15</text>
+<line x1="437.9" y1="246" x2="437.9" y2="250" class="fig-axis"/>
+<text x="437.9" y="262" text-anchor="middle" class="fig-label fig-small">20</text>
+<line x1="483.4" y1="246" x2="483.4" y2="250" class="fig-axis"/>
+<text x="483.4" y="262" text-anchor="middle" class="fig-label fig-small">25</text>
+<line x1="529" y1="246" x2="529" y2="250" class="fig-axis"/>
+<text x="529" y="262" text-anchor="middle" class="fig-label fig-small">30</text>
+<line x1="574.5" y1="246" x2="574.5" y2="250" class="fig-axis"/>
+<text x="574.5" y="262" text-anchor="middle" class="fig-label fig-small">35</text>
+<line x1="352" y1="222" x2="356" y2="222" class="fig-axis"/>
+<text x="349" y="226" text-anchor="end" class="fig-label fig-small">−15</text>
+<line x1="352" y1="192" x2="356" y2="192" class="fig-axis"/>
+<text x="349" y="196" text-anchor="end" class="fig-label fig-small">−10</text>
+<line x1="352" y1="162" x2="356" y2="162" class="fig-axis"/>
+<text x="349" y="166" text-anchor="end" class="fig-label fig-small">−5</text>
+<line x1="352" y1="132" x2="356" y2="132" class="fig-axis"/>
+<text x="349" y="136" text-anchor="end" class="fig-label fig-small">0</text>
+<line x1="352" y1="102" x2="356" y2="102" class="fig-axis"/>
+<text x="349" y="106" text-anchor="end" class="fig-label fig-small">5</text>
+<line x1="352" y1="72" x2="356" y2="72" class="fig-axis"/>
+<text x="349" y="76" text-anchor="end" class="fig-label fig-small">10</text>
+<line x1="352" y1="42" x2="356" y2="42" class="fig-axis"/>
+<text x="349" y="46" text-anchor="end" class="fig-label fig-small">15</text>
+<circle cx="467.6" cy="133.5" r="2" class="fig-shape"/>
+<circle cx="518.6" cy="131.1" r="2" class="fig-shape"/>
+<circle cx="518.6" cy="110.7" r="2" class="fig-shape"/>
+<circle cx="439" cy="138.7" r="2" class="fig-shape"/>
+<circle cx="539.8" cy="91.1" r="2" class="fig-shape"/>
+<circle cx="498.8" cy="91.1" r="2" class="fig-shape"/>
+<circle cx="534.4" cy="159.5" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="136" r="2" class="fig-shape"/>
+<circle cx="478.2" cy="110.6" r="2" class="fig-shape"/>
+<circle cx="526.4" cy="115.9" r="2" class="fig-shape"/>
+<circle cx="433.9" cy="120.4" r="2" class="fig-shape"/>
+<circle cx="516" cy="54.5" r="2" class="fig-shape"/>
+<circle cx="411.5" cy="132.5" r="2" class="fig-shape"/>
+<circle cx="531.7" cy="112.8" r="2" class="fig-shape"/>
+<circle cx="496.4" cy="116.5" r="2" class="fig-shape"/>
+<circle cx="399.3" cy="124.5" r="2" class="fig-shape"/>
+<circle cx="496.4" cy="74.5" r="2" class="fig-shape"/>
+<circle cx="596" cy="95.7" r="2" class="fig-shape"/>
+<circle cx="382.4" cy="131.4" r="2" class="fig-shape"/>
+<circle cx="461.5" cy="147.5" r="2" class="fig-shape"/>
+<circle cx="518.6" cy="149.1" r="2" class="fig-shape"/>
+<circle cx="442.6" cy="159.1" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="130" r="2" class="fig-shape"/>
+<circle cx="376.1" cy="118.3" r="2" class="fig-shape"/>
+<circle cx="372.7" cy="119" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="109" r="2" class="fig-shape"/>
+<circle cx="537.1" cy="128.3" r="2" class="fig-shape"/>
+<circle cx="461.5" cy="147.5" r="2" class="fig-shape"/>
+<circle cx="442.6" cy="129.1" r="2" class="fig-shape"/>
+<circle cx="496.4" cy="110.5" r="2" class="fig-shape"/>
+<circle cx="394" cy="107.8" r="2" class="fig-shape"/>
+<circle cx="487.1" cy="137.4" r="2" class="fig-shape"/>
+<circle cx="385.2" cy="139.2" r="2" class="fig-shape"/>
+<circle cx="439" cy="120.7" r="2" class="fig-shape"/>
+<circle cx="451.7" cy="138.1" r="2" class="fig-shape"/>
+<circle cx="399.3" cy="121.5" r="2" class="fig-shape"/>
+<circle cx="471.8" cy="166.3" r="2" class="fig-shape"/>
+<circle cx="451.7" cy="145.9" r="2" class="fig-shape"/>
+<circle cx="539.8" cy="91.1" r="2" class="fig-shape"/>
+<circle cx="487.1" cy="122.4" r="2" class="fig-shape"/>
+<circle cx="371.9" cy="115.5" r="2" class="fig-shape"/>
+<circle cx="374.2" cy="126" r="2" class="fig-shape"/>
+<circle cx="422.8" cy="122" r="2" class="fig-shape"/>
+<circle cx="461.5" cy="153.5" r="2" class="fig-shape"/>
+<circle cx="461.5" cy="159.5" r="2" class="fig-shape"/>
+<circle cx="442.6" cy="165.1" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="154" r="2" class="fig-shape"/>
+<circle cx="537.1" cy="131.3" r="2" class="fig-shape"/>
+<circle cx="461.5" cy="135.5" r="2" class="fig-shape"/>
+<circle cx="379.2" cy="135.3" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="118" r="2" class="fig-shape"/>
+<circle cx="471.8" cy="151.3" r="2" class="fig-shape"/>
+<circle cx="482.6" cy="113.5" r="2" class="fig-shape"/>
+<circle cx="496.4" cy="98.5" r="2" class="fig-shape"/>
+<circle cx="553.8" cy="149.6" r="2" class="fig-shape"/>
+<circle cx="467.6" cy="163.5" r="2" class="fig-shape"/>
+<circle cx="433.9" cy="76.6" r="2" class="fig-shape"/>
+<circle cx="494.1" cy="163" r="2" class="fig-shape"/>
+<circle cx="482.6" cy="80.5" r="2" class="fig-shape"/>
+<circle cx="559.5" cy="115.6" r="2" class="fig-shape"/>
+<circle cx="494.1" cy="61" r="2" class="fig-shape"/>
+<circle cx="491.7" cy="119.5" r="2" class="fig-shape"/>
+<circle cx="545.3" cy="100.8" r="2" class="fig-shape"/>
+<circle cx="442.6" cy="135.7" r="2" class="fig-shape"/>
+<circle cx="482.6" cy="146.5" r="2" class="fig-shape"/>
+<circle cx="482.6" cy="167.5" r="2" class="fig-shape"/>
+<circle cx="487.1" cy="170.4" r="2" class="fig-shape"/>
+<circle cx="381.6" cy="130.9" r="2" class="fig-shape"/>
+<circle cx="529" cy="120.6" r="2" class="fig-shape"/>
+<circle cx="372.9" cy="137.1" r="2" class="fig-shape"/>
+<circle cx="478.2" cy="56.6" r="2" class="fig-shape"/>
+<circle cx="418.4" cy="123.9" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="142" r="2" class="fig-shape"/>
+<circle cx="511" cy="94.3" r="2" class="fig-shape"/>
+<circle cx="437.3" cy="95.6" r="2" class="fig-shape"/>
+<circle cx="506" cy="82.7" r="2" class="fig-shape"/>
+<circle cx="386.1" cy="133.8" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="142" r="2" class="fig-shape"/>
+<circle cx="378.6" cy="134.9" r="2" class="fig-shape"/>
+<circle cx="496.4" cy="127.3" r="2" class="fig-shape"/>
+<circle cx="442.6" cy="143.5" r="2" class="fig-shape"/>
+<circle cx="498.8" cy="118.1" r="2" class="fig-shape"/>
+<circle cx="545.3" cy="99.6" r="2" class="fig-shape"/>
+<circle cx="521.1" cy="108.8" r="2" class="fig-shape"/>
+<circle cx="374.2" cy="132" r="2" class="fig-shape"/>
+<circle cx="442.6" cy="120.7" r="2" class="fig-shape"/>
+<circle cx="539.8" cy="51.5" r="2" class="fig-shape"/>
+<circle cx="506" cy="132.5" r="2" class="fig-shape"/>
+<circle cx="539.8" cy="133.1" r="2" class="fig-shape"/>
+<circle cx="503.6" cy="151.3" r="2" class="fig-shape"/>
+<circle cx="506" cy="128.9" r="2" class="fig-shape"/>
+<circle cx="494.1" cy="183.4" r="2" class="fig-shape"/>
+<circle cx="411.5" cy="144.5" r="2" class="fig-shape"/>
+<circle cx="376.6" cy="145.6" r="2" class="fig-shape"/>
+<circle cx="372.7" cy="137" r="2" class="fig-shape"/>
+<circle cx="433.9" cy="88.6" r="2" class="fig-shape"/>
+<circle cx="399.3" cy="148.5" r="2" class="fig-shape"/>
+<circle cx="433.9" cy="119.8" r="2" class="fig-shape"/>
+<circle cx="494.1" cy="164.2" r="2" class="fig-shape"/>
+<circle cx="385.2" cy="115.8" r="2" class="fig-shape"/>
+<circle cx="487.1" cy="164.4" r="2" class="fig-shape"/>
+<circle cx="526.4" cy="151.3" r="2" class="fig-shape"/>
+<circle cx="461.5" cy="159.5" r="2" class="fig-shape"/>
+<circle cx="518.6" cy="149.1" r="2" class="fig-shape"/>
+<circle cx="518.6" cy="161.1" r="2" class="fig-shape"/>
+<circle cx="537.1" cy="140.3" r="2" class="fig-shape"/>
+<circle cx="487.1" cy="163.2" r="2" class="fig-shape"/>
+<circle cx="583.5" cy="151.1" r="2" class="fig-shape"/>
+<circle cx="386.8" cy="134.3" r="2" class="fig-shape"/>
+<circle cx="451.7" cy="165.1" r="2" class="fig-shape"/>
+<circle cx="545.3" cy="132" r="2" class="fig-shape"/>
+<circle cx="516" cy="119.3" r="2" class="fig-shape"/>
+<circle cx="537.1" cy="112.7" r="2" class="fig-shape"/>
+<circle cx="482.6" cy="161.5" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="130" r="2" class="fig-shape"/>
+<circle cx="482.6" cy="111.1" r="2" class="fig-shape"/>
+<circle cx="442.6" cy="135.1" r="2" class="fig-shape"/>
+<circle cx="383" cy="137.8" r="2" class="fig-shape"/>
+<circle cx="487.1" cy="74.4" r="2" class="fig-shape"/>
+<circle cx="501.2" cy="107.7" r="2" class="fig-shape"/>
+<circle cx="583.5" cy="83.9" r="2" class="fig-shape"/>
+<circle cx="487.1" cy="122.4" r="2" class="fig-shape"/>
+<circle cx="418.4" cy="137.1" r="2" class="fig-shape"/>
+<circle cx="545.3" cy="118.2" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="136" r="2" class="fig-shape"/>
+<circle cx="577.3" cy="205.9" r="2" class="fig-shape"/>
+<circle cx="506" cy="128.3" r="2" class="fig-shape"/>
+<circle cx="387.6" cy="131.8" r="2" class="fig-shape"/>
+<circle cx="467.6" cy="127.5" r="2" class="fig-shape"/>
+<circle cx="545.3" cy="143.4" r="2" class="fig-shape"/>
+<circle cx="521.1" cy="90.8" r="2" class="fig-shape"/>
+<circle cx="482.6" cy="138.1" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="130" r="2" class="fig-shape"/>
+<circle cx="461.5" cy="171.5" r="2" class="fig-shape"/>
+<circle cx="471.8" cy="154.3" r="2" class="fig-shape"/>
+<circle cx="390.2" cy="124.5" r="2" class="fig-shape"/>
+<circle cx="471.8" cy="130.3" r="2" class="fig-shape"/>
+<circle cx="467.6" cy="128.1" r="2" class="fig-shape"/>
+<circle cx="372.9" cy="143.1" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="136" r="2" class="fig-shape"/>
+<circle cx="494.1" cy="175" r="2" class="fig-shape"/>
+<circle cx="516" cy="123.5" r="2" class="fig-shape"/>
+<circle cx="448" cy="132.6" r="2" class="fig-shape"/>
+<circle cx="371.9" cy="118.5" r="2" class="fig-shape"/>
+<circle cx="471.8" cy="136.3" r="2" class="fig-shape"/>
+<circle cx="467.6" cy="163.5" r="2" class="fig-shape"/>
+<circle cx="531.7" cy="139.8" r="2" class="fig-shape"/>
+<circle cx="411.5" cy="126.5" r="2" class="fig-shape"/>
+<circle cx="372.9" cy="137.1" r="2" class="fig-shape"/>
+<circle cx="580.4" cy="147.9" r="2" class="fig-shape"/>
+<circle cx="529" cy="135" r="2" class="fig-shape"/>
+<circle cx="467.6" cy="157.5" r="2" class="fig-shape"/>
+<circle cx="374.2" cy="126" r="2" class="fig-shape"/>
+<circle cx="471.8" cy="160.3" r="2" class="fig-shape"/>
+<circle cx="451.7" cy="101.5" r="2" class="fig-shape"/>
+<circle cx="518.6" cy="89.1" r="2" class="fig-shape"/>
+<circle cx="550.9" cy="98.5" r="2" class="fig-shape"/>
+<circle cx="518.6" cy="161.1" r="2" class="fig-shape"/>
+<circle cx="376.1" cy="133.3" r="2" class="fig-shape"/>
+<circle cx="372.9" cy="113.1" r="2" class="fig-shape"/>
+<circle cx="442.6" cy="150.1" r="2" class="fig-shape"/>
+<circle cx="446.2" cy="143.4" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="124" r="2" class="fig-shape"/>
+<circle cx="482.6" cy="119.5" r="2" class="fig-shape"/>
+<circle cx="401.5" cy="129" r="2" class="fig-shape"/>
+<circle cx="455.6" cy="141.8" r="2" class="fig-shape"/>
+<circle cx="467.6" cy="127.5" r="2" class="fig-shape"/>
+<circle cx="539.8" cy="139.1" r="2" class="fig-shape"/>
+<circle cx="471.8" cy="136.3" r="2" class="fig-shape"/>
+<circle cx="461.5" cy="165.5" r="2" class="fig-shape"/>
+<circle cx="482.6" cy="173.5" r="2" class="fig-shape"/>
+<circle cx="484.9" cy="129.9" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="142" r="2" class="fig-shape"/>
+<circle cx="478.2" cy="134.6" r="2" class="fig-shape"/>
+<circle cx="376.1" cy="115.3" r="2" class="fig-shape"/>
+<circle cx="602.3" cy="204.4" r="2" class="fig-shape"/>
+<circle cx="399.3" cy="110.1" r="2" class="fig-shape"/>
+<circle cx="442.6" cy="153.1" r="2" class="fig-shape"/>
+<circle cx="518.6" cy="119.7" r="2" class="fig-shape"/>
+<circle cx="442.6" cy="147.1" r="2" class="fig-shape"/>
+<circle cx="461.5" cy="125.3" r="2" class="fig-shape"/>
+<circle cx="461.5" cy="153.5" r="2" class="fig-shape"/>
+<circle cx="511" cy="117.1" r="2" class="fig-shape"/>
+<circle cx="526.4" cy="184.3" r="2" class="fig-shape"/>
+<circle cx="565.4" cy="101.4" r="2" class="fig-shape"/>
+<circle cx="469.7" cy="128.9" r="2" class="fig-shape"/>
+<circle cx="491.7" cy="155.5" r="2" class="fig-shape"/>
+<circle cx="531.7" cy="97.8" r="2" class="fig-shape"/>
+<circle cx="374.2" cy="132" r="2" class="fig-shape"/>
+<circle cx="386.1" cy="133.8" r="2" class="fig-shape"/>
+<circle cx="508.5" cy="130.5" r="2" class="fig-shape"/>
+<circle cx="487.1" cy="176.4" r="2" class="fig-shape"/>
+<circle cx="539.8" cy="125.3" r="2" class="fig-shape"/>
+<circle cx="596" cy="90.3" r="2" class="fig-shape"/>
+<circle cx="482.6" cy="166.9" r="2" class="fig-shape"/>
+<circle cx="372" cy="154.6" r="2" class="fig-shape"/>
+<circle cx="471.8" cy="124.3" r="2" class="fig-shape"/>
+<circle cx="531.7" cy="157.8" r="2" class="fig-shape"/>
+<circle cx="451.7" cy="137.5" r="2" class="fig-shape"/>
+<circle cx="461.5" cy="153.5" r="2" class="fig-shape"/>
+<circle cx="471.8" cy="147.7" r="2" class="fig-shape"/>
+<circle cx="491.7" cy="149.5" r="2" class="fig-shape"/>
+<circle cx="539.8" cy="100.7" r="2" class="fig-shape"/>
+<circle cx="539.8" cy="127.1" r="2" class="fig-shape"/>
+<circle cx="451.7" cy="165.1" r="2" class="fig-shape"/>
+<circle cx="378.6" cy="106.7" r="2" class="fig-shape"/>
+<circle cx="487.1" cy="170.4" r="2" class="fig-shape"/>
+<circle cx="559.5" cy="121.6" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="130" r="2" class="fig-shape"/>
+<circle cx="391.1" cy="137.1" r="2" class="fig-shape"/>
+<circle cx="506" cy="140.9" r="2" class="fig-shape"/>
+<circle cx="461.5" cy="153.5" r="2" class="fig-shape"/>
+<circle cx="394" cy="130" r="2" class="fig-shape"/>
+<circle cx="375.8" cy="145" r="2" class="fig-shape"/>
+<circle cx="531.7" cy="77.4" r="2" class="fig-shape"/>
+<circle cx="408.8" cy="36.6" r="2" class="fig-shape"/>
+<circle cx="407.6" cy="134.8" r="2" class="fig-shape"/>
+<circle cx="487.1" cy="68.4" r="2" class="fig-shape"/>
+<circle cx="469.7" cy="80.9" r="2" class="fig-shape"/>
+<circle cx="487.1" cy="80.4" r="2" class="fig-shape"/>
+<circle cx="526.4" cy="178.3" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="142" r="2" class="fig-shape"/>
+<circle cx="511" cy="162.1" r="2" class="fig-shape"/>
+<circle cx="596" cy="97.5" r="2" class="fig-shape"/>
+<circle cx="487.1" cy="176.4" r="2" class="fig-shape"/>
+<circle cx="482.6" cy="125.5" r="2" class="fig-shape"/>
+<circle cx="465.5" cy="138.2" r="2" class="fig-shape"/>
+<circle cx="394" cy="118" r="2" class="fig-shape"/>
+<circle cx="531.7" cy="108.6" r="2" class="fig-shape"/>
+<circle cx="389.3" cy="136" r="2" class="fig-shape"/>
+<circle cx="482.6" cy="137.5" r="2" class="fig-shape"/>
+<circle cx="602.3" cy="204.4" r="2" class="fig-shape"/>
+<circle cx="412.8" cy="157.4" r="2" class="fig-shape"/>
+<circle cx="371.9" cy="130.5" r="2" class="fig-shape"/>
+<circle cx="534.4" cy="105.5" r="2" class="fig-shape"/>
+<circle cx="442.6" cy="144.1" r="2" class="fig-shape"/>
+<circle cx="494.1" cy="146.2" r="2" class="fig-shape"/>
+<circle cx="399.3" cy="142.5" r="2" class="fig-shape"/>
+<circle cx="482.6" cy="155.5" r="2" class="fig-shape"/>
+<circle cx="494.1" cy="103" r="2" class="fig-shape"/>
+<circle cx="425.9" cy="151.1" r="2" class="fig-shape"/>
+<circle cx="498.8" cy="130.1" r="2" class="fig-shape"/>
+<circle cx="457.5" cy="144.9" r="2" class="fig-shape"/>
+<circle cx="399.3" cy="130.5" r="2" class="fig-shape"/>
+<circle cx="418.4" cy="101.1" r="2" class="fig-shape"/>
+<circle cx="592.8" cy="180.1" r="2" class="fig-shape"/>
+<circle cx="411.5" cy="156.5" r="2" class="fig-shape"/>
+<circle cx="432.3" cy="95.9" r="2" class="fig-shape"/>
+<circle cx="583.5" cy="161.9" r="2" class="fig-shape"/>
+<circle cx="537.1" cy="95.3" r="2" class="fig-shape"/>
+<path d="M377.1,131.4 L391.8,130.9 L428.3,127.2 L456.8,144.5 L469.9,138 L483.7,132.1 L497.4,132.6 L517.8,137.4 L534.9,121.8 L564.4,129.1" class="fig-curve"/>
+<text x="488" y="278" text-anchor="middle" class="fig-label fig-small">valor ajustado (mpg)</text>
+<text x="362" y="18" class="fig-label fig-small">resíduo</text>
+<text x="488" y="299" text-anchor="middle" class="fig-label">(b) com o termo quadrático</text>
+</svg>
+                    <figcaption><strong>Figura 4.4.1.</strong> Resíduos contra valores ajustados no conjunto Auto (aparecem 250 dos 392 carros). A linha cheia liga as médias dos resíduos em dez faixas de valores ajustados. (a) Com a reta, a média dos resíduos descreve um U. (b) Com o termo quadrático, ela fica perto de zero, mas os pontos se abrem da esquerda para a direita.</figcaption>
+                </figure>
+
+                <p>No painel (a) da Figura 4.4.1 os resíduos são em geral positivos nas pontas e negativos no meio. Essa forma de U indica que falta curvatura no modelo. O remédio mais simples é acrescentar um termo não linear, como $x^2$, $\sqrt x$ ou $\log x$. Com o termo quadrático da Equação (4.3.4), o U quase desaparece, no painel (b).</p>
+
+                <h2 id="erros-correlacionados">Erros correlacionados</h2>
+
+                <p>Os erros padrão supõem que o erro de uma observação nada diz sobre o de outra. Isso costuma falhar em medidas feitas ao longo do tempo: se hoje as vendas ficaram acima do previsto, é provável que amanhã também fiquem. Falha ainda quando há grupos, como pessoas da mesma família ou alunos da mesma turma.</p>
+
+                <p>Um caso extremo mostra a consequência. Se copiarmos por engano cada linha do Advertising, teremos 400 observações no lugar de 200. O programa calcula os mesmos coeficientes, mas o erro padrão da TV cai de $0{,}0027$ para $0{,}0019$, quase dividido por $\sqrt2$, sem nenhuma informação nova. Com erros positivamente correlacionados acontece algo parecido: cada observação repete em parte a anterior, e os erros padrão costumam sair pequenos demais.</p>
+
+                <p>Em uma simulação com 100 medidas igualmente espaçadas no tempo e o tempo como preditor, os intervalos de 95% continham a inclinação verdadeira em 95% das vezes com erros independentes. Com correlação de $0{,}5$ entre erros vizinhos, essa proporção caiu para 75%. Com $0{,}9$, caiu para 33%.</p>
+
+                <p>Para diagnosticar, fazemos o gráfico dos resíduos na ordem em que os dados foram coletados. Resíduos vizinhos com o mesmo sinal, em sequências longas, indicam correlação positiva. O tratamento exige modelos próprios para séries temporais ou para dados em grupos, que ficam fora deste curso. Quando podemos planejar a coleta, vale mais evitar o problema.</p>
+
+                <h2 id="heterocedasticidade">Variância não constante</h2>
+
+                <p>O painel (b) da Figura 4.4.1 mostra outro defeito. Os resíduos se abrem como um funil: na faixa de menor consumo previsto, o desvio padrão deles é de $1{,}8$ mpg, e na de maior, de $5{,}3$. A variância dos erros não é constante, o que se chama <strong>heterocedasticidade</strong>. As vendas em função da TV, no <a href="[01] - Regressão Linear Simples.html">tópico 4.1</a>, têm o mesmo problema.</p>
+
+                <p>Se a forma do modelo está certa, as estimativas dos coeficientes continuam não viesadas, porque a conta da média no <a href="[02] - Regressão Linear Múltipla.html#res-4-2-3">Resultado 4.2.3</a> não usa a variância. A fórmula do erro padrão, porém, deixa de valer, e com ela os testes e intervalos. Há três saídas comuns.</p>
+
+                <ul>
+                    <li><strong>Transformar a resposta.</strong> Quando o desvio padrão cresce junto com a média, ajustar $\log Y$ costuma igualar as variâncias, porque o logaritmo comprime mais os valores grandes. No Auto, com $\log(\text{mpg})$ e os mesmos preditores, o desvio padrão dos resíduos fica entre $0{,}13$ e $0{,}21$ nas cinco faixas e já não cresce de uma ponta à outra. O modelo passa a descrever a média de $\log Y$. Um aumento de $b$ no valor previsto nessa escala corresponde, na escala original, a multiplicar a previsão por $e^b$, uma variação de aproximadamente $100b\%$ quando $b$ é pequeno.</li>
+                    <li><strong>Mínimos quadrados ponderados.</strong> Se conhecemos a variância $\sigma_i^2$ de cada erro, a menos de um fator comum, minimizamos $\sum_i w_i(y_i - \hat y_i)^2$ com pesos $w_i = 1/\sigma_i^2$. As observações mais precisas pesam mais. É o caso quando cada $y_i$ é a média de $n_i$ medidas independentes, todas com a mesma variância. A variância da média é proporcional a $1/n_i$, e o peso é $n_i$.</li>
+                    <li><strong>Erros padrão robustos.</strong> Mantemos os coeficientes e trocamos a fórmula do erro padrão por outra, que não supõe variância constante. No <code>statsmodels</code>, basta <code>fit(cov_type="HC3")</code>. Para a TV no tópico 4.1, o erro padrão passa de $0{,}00269$ para $0{,}00289$. As conclusões daquela tabela não mudam.</li>
+                </ul>
+
+                <h2 id="outliers-e-alavancagem">Outliers e pontos de alavanca</h2>
+
+                <p>Um <strong>outlier</strong> é uma observação cuja resposta está muito longe do valor previsto. Pode ser um erro de registro ou um caso que o modelo não descreve. Um <strong>ponto de alavanca</strong> é diferente: o que tem de incomum são os preditores. Em uma regressão simples, é um $x$ muito distante dos outros. A reta tende a passar perto dele, porque ali não há outros pontos que a segurem.</p>
+
+                <p>Para medir isso, escrevemos as previsões em função das respostas. Pela Equação (4.2.2),</p>
+
+                <p>$$ \hat{\mathbf y} = \mathbf X\hat\beta = H\mathbf y, \qquad H = \mathbf X(\mathbf X^T\mathbf X)^{-1}\mathbf X^T. \tag{4.4.1} $$</p>
+
+                <p>$H$ é a matriz de projeção do <a href="../[1] - Fundamentos Matemáticos/[01] - Vetores, Matrizes e Sistemas Lineares.html">tópico 2.1</a>, simétrica e com $H^2 = H$. A previsão $\hat y_i$ é uma soma ponderada de todas as respostas, e o peso da própria resposta $y_i$ é o elemento $h_{ii}$ da diagonal.</p>
+
+                <div class="definition-box" id="def-4-4-1" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 4.4.1 (Alavancagem).</strong> A <strong>alavancagem</strong> (<em>leverage</em>) da observação $i$ é o elemento $h_{ii}$ da diagonal de $H$: se $y_i$ aumenta uma unidade e as outras respostas não mudam, $\hat y_i$ aumenta $h_{ii}$.</p>
+                </div>
+
+                <p>Na regressão simples, a alavancagem tem uma fórmula explícita. A previsão é $\hat y_i = \bar y + \hat\beta_1(x_i - \bar x)$, com $\hat\beta_1 = \sum_k(x_k - \bar x)y_k/S_{xx}$. A resposta $y_i$ entra em $\bar y$ com peso $1/n$ e em $\hat\beta_1$ com peso $(x_i - \bar x)/S_{xx}$. Logo</p>
+
+                <p>$$ h_{ii} = \frac1n + \frac{(x_i - \bar x)^2}{S_{xx}}. \tag{4.4.2} $$</p>
+
+                <p>Ela só depende dos preditores e cresce com o quadrado da distância à média. Para saber se um valor é grande, precisamos de uma referência.</p>
+
+                <div class="definition-box" id="res-4-4-2">
+                    <p><strong>Resultado 4.4.2 (Soma das alavancagens).</strong> Em um modelo com intercepto e $p$ preditores, com as colunas de $\mathbf X$ linearmente independentes,</p>
+                    <p>$$ 0 \le h_{ii} \le 1 \qquad \text{e} \qquad \sum_{i=1}^{n} h_{ii} = p + 1. \tag{4.4.3} $$</p>
+                </div>
+
+                <p><em>De onde vem.</em> A soma dos elementos da diagonal de uma matriz quadrada é o seu <strong>traço</strong>, $\operatorname{tr}$. Vale $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ sempre que os dois produtos existem, porque ambos são a soma de todos os produtos $A_{ik}B_{ki}$. Tomando $A = \mathbf X$ e $B = (\mathbf X^T\mathbf X)^{-1}\mathbf X^T$,</p>
+
+                <p>$$ \sum_{i=1}^{n} h_{ii} = \operatorname{tr}\big(\mathbf X(\mathbf X^T\mathbf X)^{-1}\mathbf X^T\big) = \operatorname{tr}\big((\mathbf X^T\mathbf X)^{-1}\mathbf X^T\mathbf X\big) = \operatorname{tr}(I). $$</p>
+
+                <p>Essa identidade tem o tamanho de $\mathbf X^T\mathbf X$, que é $p + 1$, uma linha para cada preditor e uma para o intercepto. Para os limites, usamos $H = H^2$ e a simetria de $H$:</p>
+
+                <p>$$ h_{ii} = \sum_{k=1}^{n} h_{ik}h_{ki} = h_{ii}^2 + \sum_{k \ne i} h_{ik}^2 \ge h_{ii}^2. $$</p>
+
+                <p>Um número que é maior ou igual ao próprio quadrado está entre 0 e 1. $\blacksquare$</p>
+
+                <p>A alavancagem média é, portanto, $(p + 1)/n$. Valores duas ou três vezes maiores do que ela merecem atenção. O Resultado 4.4.2 volta no <a href="../[5] - Métodos de Reamostragem/[01] - Validação e Leave-One-Out.html">tópico 6.1</a>, em que os $h_{ii}$ permitem calcular um erro de validação sem refazer o ajuste.</p>
+
+                <p>A alavancagem também corrige a leitura dos resíduos. O vetor de resíduos é $\mathbf e = (I - H)\mathbf y = (I - H)\boldsymbol\varepsilon$, porque $H\mathbf X = \mathbf X$. Como $I - H$ é simétrica e igual ao seu quadrado, a conta do <a href="[02] - Regressão Linear Múltipla.html#res-4-2-3">Resultado 4.2.3</a> dá $\operatorname{Var}(\mathbf e) = \sigma^2(I - H)$, isto é, $\operatorname{Var}(e_i) = \sigma^2(1 - h_{ii})$. Mesmo que os erros tenham a mesma variância, os resíduos não têm: a variância deles é menor onde a alavancagem é maior. Para compará-los, dividimos cada um pelo seu erro padrão.</p>
+
+                <div class="definition-box" id="def-4-4-3" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 4.4.3 (Resíduo estudentizado).</strong> O <strong>resíduo estudentizado</strong> da observação $i$ é</p>
+                    <p>$$ r_i = \frac{e_i}{\hat\sigma\sqrt{1 - h_{ii}}}. \tag{4.4.4} $$</p>
+                </div>
+
+                <p>Se o modelo está certo e os erros são normais, valores de $|r_i|$ acima de 3 são raros, e os tratamos como possíveis outliers. Um outlier com alavancagem baixa costuma mexer menos nos coeficientes do que outro de resíduo semelhante e alavancagem alta, mas pode aumentar o RSE e, com ele, os erros padrão. O caso mais perigoso junta as duas coisas, alavancagem alta e resposta fora do padrão. Um único ponto assim pode mudar a inclinação da reta.</p>
+
+                <p>O que fazer com ele? Primeiro, conferir se houve erro de registro. Se o dado estiver correto, ajustamos o modelo com e sem o ponto e relatamos a diferença. Descartar uma observação só porque ela não obedece ao modelo é esconder uma falha dele.</p>
+
+                <h2 id="colinearidade">Colinearidade</h2>
+
+                <p>O conjunto Credit traz o limite do cartão e o <em>rating</em>, a nota de crédito da pessoa. As duas variáveis quase se repetem: a correlação entre elas é $0{,}997$. Há <strong>colinearidade</strong> quando um preditor é quase uma combinação linear dos outros. Veja o coeficiente do limite em dois modelos para o saldo devedor:</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Preditores</th><th>Coeficiente do limite</th><th>Erro padrão</th><th>$p$-valor</th><th>$R^2$</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>idade, limite</td><td>0,1734</td><td>0,0050</td><td>&lt; 0,0001</td><td>0,750</td></tr>
+                            <tr><td>rating, limite</td><td>0,0245</td><td>0,0638</td><td>0,70</td><td>0,746</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Com o rating no modelo, o erro padrão fica quase 13 vezes maior, e o limite deixa de ser significativo. O $R^2$ é praticamente o mesmo. Os dados não permitem separar os dois efeitos, porque quase não há pessoas com limites diferentes e o mesmo rating. A variância de cada coeficiente mostra o tamanho do estrago:</p>
+
+                <p>$$ \operatorname{Var}(\hat\beta_j) = \frac{\sigma^2}{\sum_i(x_{ij} - \bar x_j)^2}\cdot\frac{1}{1 - R_j^2}, \tag{4.4.5} $$</p>
+
+                <p>em que $R_j^2$ é o $R^2$ da regressão de $X_j$ contra os <em>outros preditores</em>, sem a resposta $Y$. O primeiro fator é a variância que o coeficiente teria em uma regressão simples com o mesmo $\sigma^2$, o quadrado da Equação (4.1.4). O segundo aparece porque só a parte de $X_j$ que os outros não explicam informa sobre $\beta_j$, e essa parte é uma fração $1 - R_j^2$ da variação total de $X_j$.</p>
+
+                <div class="definition-box" id="def-4-4-4" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 4.4.4 (Fator de inflação da variância).</strong> O <strong>fator de inflação da variância</strong> (<em>variance inflation factor</em>, VIF) do preditor $X_j$ é</p>
+                    <p>$$ \mathrm{VIF}_j = \frac{1}{1 - R_j^2}. \tag{4.4.6} $$</p>
+                </div>
+
+                <p>O menor valor possível é 1, quando $X_j$ não tem relação linear com os outros. Na prática, valores acima de 5 ou 10 são tratados como sinal de alerta. No modelo com rating e limite, o VIF dos dois é de cerca de $160$. Isso multiplica o erro padrão por $\sqrt{160} \approx 12{,}7$ em relação ao caso sem colinearidade com a mesma variância dos erros, um fator próximo do que observamos na tabela.</p>
+
+                <p>Olhar as correlações duas a duas nem sempre basta, porque um preditor pode ser quase a soma de três outros sem ter correlação muito alta com nenhum deles. O VIF detecta esse caso. As saídas usuais são retirar uma das variáveis redundantes, juntá-las em uma só ou estabilizar os coeficientes com a <a href="../[7] - Seleção de Modelos e Regularização/[02] - Ridge.html">ridge</a>. Se o objetivo é só prever, para casos parecidos com os do treino, a colinearidade costuma atrapalhar pouco: o que fica incerto é a divisão do efeito entre as variáveis, e não a soma.</p>
+
+                <h2 id="computacao">Questões computacionais</h2>
+
+                <p>A colinearidade também afeta a conta. A fórmula $\hat\beta = (\mathbf X^T\mathbf X)^{-1}\mathbf X^T\mathbf y$ é boa para demonstrações, mas os programas não invertem $\mathbf X^T\mathbf X$. Como vimos no <a href="../[1] - Fundamentos Matemáticos/[02] - Autovalores, Matrizes Positivas Definidas e Decomposições.html">tópico 2.2</a>, formar esse produto eleva ao quadrado o número de condição, e perdemos algarismos quando as colunas são quase dependentes. Com a decomposição $\mathbf X = QR$, resolvemos o sistema triangular $R\hat\beta = Q^T\mathbf y$.</p>
+
+                <p>Em um teste sem ruído, com coeficientes verdadeiros $1$, $2$ e $3$ e duas colunas que diferem na oitava casa decimal, a rota da inversa deu $1{,}06$; $2{,}83$ e $4{,}89$. A QR acertou os três até a sétima casa. As duas rotas custam da ordem de $n(p + 1)^2$ operações, e a QR gasta cerca do dobro quando $n$ é muito maior do que $p$.</p>
+
+                <p>A QR também dá as alavancagens. Substituindo $\mathbf X = QR$ na Equação (4.4.1), $H = QQ^T$, e $h_{ii}$ é a soma dos quadrados da linha $i$ de $Q$. Não precisamos formar $H$, que tem $n \times n$ elementos: com 100 mil observações, seriam 10 bilhões.</p>
+
+                <h2 id="linear-versus-knn">Regressão linear × kNN</h2>
+
+                <p>O kNN do <a href="../[2] - Noções de Aprendizado Estatístico/[01] - O Que É Estimar f.html">tópico 3.1</a> prevê com a média das respostas dos $K$ vizinhos mais próximos. Ele não supõe que a relação é linear. Quando ela é curva, por que não usá-lo sempre?</p>
+
+                <p>Fizemos uma simulação com 100 observações de treino e $Y = \operatorname{sen}(3X_1) + \varepsilon$, com $\varepsilon$ de desvio padrão $0{,}3$. A relação é claramente curva, e só o primeiro preditor importa. Acrescentamos preditores que não têm relação com $Y$ e medimos o erro de teste dos dois métodos.</p>
+
+                <figure class="lecture-figure" id="fig-4-4-2">
+                    <svg viewBox="0 0 640 304" role="img" aria-label="Figura 4.4.2">
+<line x1="90" y1="250" x2="570" y2="250" class="fig-axis"/>
+<line x1="90" y1="24" x2="90" y2="250" class="fig-axis"/>
+<text x="330" y="292" text-anchor="middle" class="fig-label">número de preditores</text>
+<text x="98" y="28" class="fig-label">MSE de teste</text>
+<line x1="113" y1="250" x2="113" y2="254" class="fig-axis"/>
+<text x="113" y="268" text-anchor="middle" class="fig-label fig-small">1</text>
+<line x1="136" y1="250" x2="136" y2="254" class="fig-axis"/>
+<text x="136" y="268" text-anchor="middle" class="fig-label fig-small">2</text>
+<line x1="205" y1="250" x2="205" y2="254" class="fig-axis"/>
+<text x="205" y="268" text-anchor="middle" class="fig-label fig-small">5</text>
+<line x1="320" y1="250" x2="320" y2="254" class="fig-axis"/>
+<text x="320" y="268" text-anchor="middle" class="fig-label fig-small">10</text>
+<line x1="550" y1="250" x2="550" y2="254" class="fig-axis"/>
+<text x="550" y="268" text-anchor="middle" class="fig-label fig-small">20</text>
+<line x1="86" y1="250" x2="90" y2="250" class="fig-axis"/>
+<text x="82" y="254" text-anchor="end" class="fig-label fig-small">0,0</text>
+<line x1="86" y1="207" x2="90" y2="207" class="fig-axis"/>
+<text x="82" y="211" text-anchor="end" class="fig-label fig-small">0,1</text>
+<line x1="86" y1="164" x2="90" y2="164" class="fig-axis"/>
+<text x="82" y="168" text-anchor="end" class="fig-label fig-small">0,2</text>
+<line x1="86" y1="121" x2="90" y2="121" class="fig-axis"/>
+<text x="82" y="125" text-anchor="end" class="fig-label fig-small">0,3</text>
+<line x1="86" y1="78" x2="90" y2="78" class="fig-axis"/>
+<text x="82" y="82" text-anchor="end" class="fig-label fig-small">0,4</text>
+<line x1="86" y1="35" x2="90" y2="35" class="fig-axis"/>
+<text x="82" y="39" text-anchor="end" class="fig-label fig-small">0,5</text>
+<line x1="90" y1="211.3" x2="570" y2="211.3" class="fig-guide fig-dashed"/>
+<path d="M113,137.8 L136,136.9 L205,132.2 L320,127 L550,112.4" class="fig-axis"/>
+<path d="M113,202.7 L136,190.2 L205,139.5 L320,87.9 L550,46.2" class="fig-curve"/>
+<circle cx="113" cy="137.8" r="3.5" class="fig-shape"/>
+<circle cx="113" cy="202.7" r="3.5" class="fig-arrowhead"/>
+<circle cx="136" cy="136.9" r="3.5" class="fig-shape"/>
+<circle cx="136" cy="190.2" r="3.5" class="fig-arrowhead"/>
+<circle cx="205" cy="132.2" r="3.5" class="fig-shape"/>
+<circle cx="205" cy="139.5" r="3.5" class="fig-arrowhead"/>
+<circle cx="320" cy="127" r="3.5" class="fig-shape"/>
+<circle cx="320" cy="87.9" r="3.5" class="fig-arrowhead"/>
+<circle cx="550" cy="112.4" r="3.5" class="fig-shape"/>
+<circle cx="550" cy="46.2" r="3.5" class="fig-arrowhead"/>
+<text x="435" y="54.3" text-anchor="middle" class="fig-label">kNN</text>
+<text x="435" y="137.9" text-anchor="middle" class="fig-label">regressão linear</text>
+<text x="560" y="205.3" text-anchor="end" class="fig-label fig-small">erro irredutível</text>
+</svg>
+                    <figcaption><strong>Figura 4.4.2.</strong> MSE de teste em função do número de preditores, dos quais só o primeiro é relevante (médias de 300 simulações, com 100 observações de treino e $K = 5$). A linha tracejada é o erro irredutível, $0{,}09$.</figcaption>
+                </figure>
+
+                <p>Com um preditor, o kNN ganha com folga: $0{,}11$ contra $0{,}26$. Na regressão linear, quase todo o erro que excede o irredutível vem do viés, porque a forma está errada. Com cinco preditores os dois quase empatam, e a partir de dez a regressão linear, com a forma errada, prevê melhor. O erro dela sobe pouco, porque cada preditor inútil custa apenas mais um coeficiente estimado. O do kNN passa de $0{,}11$, com um preditor, para $0{,}47$, com vinte.</p>
+
+                <p>O motivo é a <strong>maldição da dimensionalidade</strong>. O kNN mede distâncias com todos os preditores, e os irrelevantes contam tanto quanto o relevante. Além disso, em muitas dimensões os vizinhos ficam longe. Com dados uniformes em um cubo, um cubo menor que contenha em média 5 das 100 observações tem 5% do lado do original em uma dimensão e 74% em dez, pois $0{,}05^{1/10} \approx 0{,}74$. A média dos vizinhos deixa de ser uma média local.</p>
+
+                <p>A regra prática é que, com poucas observações por preditor, um modelo simples e aproximado tende a prever melhor do que um flexível. É o dilema viés-variância do <a href="../[2] - Noções de Aprendizado Estatístico/[02] - Acurácia e o Dilema Viés-Variância.html">tópico 3.2</a>. Mesmo com desempenhos parecidos, a regressão linear ainda oferece coeficientes, erros padrão e testes.</p>
+
+                <h2 id="na-pratica">Na prática</h2>
+
+                <p>O primeiro bloco calcula as alavancagens e os resíduos estudentizados do modelo quadrático do Auto pela QR, compara com o <code>statsmodels</code> e lista os casos extremos.</p>
+
+                <div class="code-block" id="cod-4-4-1">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+
+carros = pd.read_csv("../data/Auto.csv")
+m = smf.ols("mpg ~ horsepower + I(horsepower**2)", carros).fit()
+
+X, e = m.model.exog, m.resid
+Q, R = np.linalg.qr(X)
+h = (Q**2).sum(axis=1)  # diagonal de H, sem formar H
+r = e / np.sqrt(m.mse_resid * (1 - h))  # estudentizados
+
+diag = m.get_influence()
+print("iguais aos do statsmodels:",
+      np.allclose(h, diag.hat_matrix_diag),
+      np.allclose(r, diag.resid_studentized_internal))
+print(f"soma de h = {h.sum():.4f}   média = {h.mean():.4f}")
+
+t = carros[["name", "horsepower", "mpg"]].assign(h=h, r=r)
+print(t[abs(t.r) &gt; 3].round(3).to_string(index=False))
+print(t.nlargest(3, "h").round(3).to_string(index=False))</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>iguais aos do statsmodels: True True
+soma de h = 3.0000   média = 0.0077
+               name  horsepower  mpg     h      r
+    mercury monarch          72 15.0 0.005 -3.372
+      ford maverick          72 15.0 0.005 -3.372
+          mazda glc          65 46.6 0.008  3.397
+honda civic 1500 gl          67 44.6 0.007  3.076
+      datsun 280-zx         132 32.7 0.007  3.646
+                   name  horsepower  mpg     h      r
+     pontiac grand prix         230 16.0 0.094  0.295
+       pontiac catalina         225 14.0 0.078 -0.072
+buick estate wagon (sw)         225 14.0 0.078 -0.072</code></pre>
+                </div>
+
+                <p>A soma das alavancagens é 3, como manda o Resultado 4.4.2 com $p = 2$. Cinco carros têm $|r_i| \gt 3$, todos com alavancagem baixa. A maior alavancagem, de um carro de 230 hp, é 12 vezes a média, mas o resíduo dele é pequeno. Nenhum carro reúne as duas coisas. Como a variância cresce com o valor previsto, parte desses outliers vem do funil, e convém tratá-lo antes de julgar cada ponto.</p>
+
+                <p>O segundo bloco repete a comparação do Credit e calcula o VIF pela definição.</p>
+
+                <div class="code-block" id="cod-4-4-2">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import pandas as pd
+import statsmodels.formula.api as smf
+
+credito = pd.read_csv("../data/Credit.csv")
+for formula in ("Balance ~ Age + Limit", "Balance ~ Rating + Limit"):
+    m = smf.ols(formula, credito).fit()
+    print(f"{formula:27s} coef. de Limit = {m.params['Limit']:.4f}"
+          f"   SE = {m.bse['Limit']:.4f}")
+
+X = credito[["Age", "Rating", "Limit"]]
+for j in X:
+    outros = " + ".join(X.columns.drop(j))
+    r2 = smf.ols(f"{j} ~ {outros}", X).fit().rsquared
+    print(f"VIF de {j:7s} {1 / (1 - r2):7.2f}")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>Balance ~ Age + Limit       coef. de Limit = 0.1734   SE = 0.0050
+Balance ~ Rating + Limit    coef. de Limit = 0.0245   SE = 0.0638
+VIF de Age        1.01
+VIF de Rating   160.67
+VIF de Limit    160.59</code></pre>
+                </div>
+
+                <p>Com os três preditores juntos, a idade tem VIF próximo de 1, e o rating e o limite têm VIF acima de 160. O último bloco é a simulação da Figura 4.4.2.</p>
+
+                <div class="code-block" id="cod-4-4-3">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+
+rng = np.random.default_rng(0)
+n, repeticoes = 100, 300
+f = lambda x: np.sin(3 * x)  # só o primeiro preditor importa
+
+
+def erros(p, K=5):
+    X, X0 = rng.uniform(-1, 1, (2, n, p))  # treino e teste
+    y = f(X[:, 0]) + 0.3 * rng.standard_normal(n)
+    y0 = f(X0[:, 0]) + 0.3 * rng.standard_normal(n)
+    A, A0 = np.c_[np.ones(n), X], np.c_[np.ones(n), X0]
+    b = np.linalg.lstsq(A, y, rcond=None)[0]
+    d = np.linalg.norm(X0[:, None] - X[None], axis=2)
+    viz = np.argsort(d, axis=1)[:, :K]
+    return np.mean((y0 - A0 @ b)**2), np.mean((y0 - y[viz].mean(1))**2)
+
+
+print(" p   linear    kNN")
+for p in (1, 2, 5, 10, 20):
+    lin, knn = np.mean([erros(p) for _ in range(repeticoes)], axis=0)
+    print(f"{p:2d}   {lin:.3f}    {knn:.3f}")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code> p   linear    kNN
+ 1   0.261    0.110
+ 2   0.263    0.139
+ 5   0.274    0.257
+10   0.286    0.377
+20   0.320    0.474</code></pre>
+                </div>
+
+                <p>Troque o valor de <code>K</code> e a função <code>f</code> para ver o que muda. Com $K$ igual a 3, 10 ou 20, o erro do kNN continua crescendo com $p$ e supera o da regressão linear com dez e com vinte preditores. O ponto em que isso começa depende de $K$.</p>
+
+                <h2 id="quando-usar">Quando usar e onde falha</h2>
+
+                <ul>
+                    <li><strong>Os diagnósticos são heurísticos.</strong> Limites como $|r_i| \gt 3$ ou VIF acima de 10 são convenções. Com 1000 observações e um modelo correto com erros normais, esperamos dois ou três resíduos estudentizados acima de 3 em módulo.</li>
+                    <li><strong>Corrigir um problema pode criar outro.</strong> O logaritmo da resposta pode estabilizar a variância, mas também pode entortar uma relação que era linear. Depois de cada mudança, refazemos o gráfico de resíduos.</li>
+                    <li><strong>A ordem importa.</strong> Começamos pela forma da relação. Uma curvatura esquecida pode parecer variância não constante, correlação ou um grupo de outliers.</li>
+                    <li><strong>Nem tudo aparece nos resíduos.</strong> Uma variável importante que não foi medida pode distorcer os coeficientes sem deixar nenhum desenho no gráfico.</li>
+                    <li><strong>Às vezes a saída é mudar de modelo.</strong> Se as correções se acumulam, os modelos não lineares do capítulo 9 e as árvores do capítulo 11 podem servir melhor.</li>
+                </ul>
+
+                <h2 id="exercicios">Exercícios Resolvidos</h2>
+
+                <p id="exr-4-4-1"><strong>Exercício 4.4.1.</strong> Em um modelo linear para o preço de imóveis, a média dos resíduos é próxima de zero em todas as faixas. O desvio padrão deles é de 20 mil reais entre os imóveis com preço previsto em torno de 200 mil, de 40 mil em torno de 400 mil e de 80 mil em torno de 800 mil. Qual é o problema? Que correção você propõe, e por que ela deve funcionar?</p>
+
+                <p><em>Solução.</em> A forma da relação parece adequada, mas a variância não é constante: o gráfico de resíduos é um funil. O desvio padrão é sempre 10% do preço previsto, o que sugere ajustar o logaritmo do preço. De fato,</p>
+
+                <p>$$ \log y_i - \log\hat y_i = \log\left(1 + \frac{e_i}{\hat y_i}\right) \approx \frac{e_i}{\hat y_i}, $$</p>
+
+                <p>e o desvio padrão de $e_i/\hat y_i$ é $20/200 = 40/400 = 80/800 = 0{,}10$ nas três faixas. Na escala logarítmica, a dispersão fica aproximadamente constante. Como o logaritmo também muda a forma da relação, é preciso refazer o gráfico de resíduos. Talvez convenha usar o logaritmo da área entre os preditores.</p>
+
+                <p id="exr-4-4-2"><strong>Exercício 4.4.2.</strong> O $R^2$ da regressão de $X_1$ contra os demais preditores é $0{,}95$. Calcule o VIF de $X_1$ e interprete. Que tamanho de amostra compensaria essa perda de precisão?</p>
+
+                <p><em>Solução.</em> O VIF é $1/(1 - 0{,}95) = 20$. A variância de $\hat\beta_1$ é 20 vezes a que teríamos se $X_1$ não tivesse relação linear com os outros preditores, com o mesmo $\sigma^2$. O erro padrão é $\sqrt{20} \approx 4{,}5$ vezes maior, e o intervalo de confiança se alarga aproximadamente na mesma proporção. Na Equação (4.4.5), a soma $\sum_i(x_{i1} - \bar x_1)^2$ cresce proporcionalmente a $n$. Para compensar o fator 20, precisaríamos de cerca de 20 vezes mais observações do mesmo tipo.</p>
+
+                <p id="exr-4-4-3"><strong>Exercício 4.4.3.</strong> Em uma regressão simples, os valores do preditor são $1, 2, 3, 4$ e $10$. Calcule as alavancagens, confira a soma e diga o que acontece com a reta se a resposta do último ponto aumentar uma unidade.</p>
+
+                <p><em>Solução.</em> A média é $\bar x = 4$, e $S_{xx} = 9 + 4 + 1 + 0 + 36 = 50$. Pela Equação (4.4.2), $h_{ii} = 0{,}2 + (x_i - 4)^2/50$, o que dá $0{,}38$; $0{,}28$; $0{,}22$; $0{,}20$ e $0{,}92$. A soma é $2 = p + 1$. Se $y_5$ aumentar uma unidade, a previsão em $x = 10$ aumentará $0{,}92$: a reta acompanha quase todo o movimento do ponto. A inclinação aumenta $(10 - 4)/50 = 0{,}12$. O resíduo desse ponto tem variância de apenas $0{,}08\sigma^2$, e por isso um erro na sua resposta quase não aparece no gráfico de resíduos comuns.</p>
+
+                <h2 id="o-que-construimos">O que construímos</h2>
+
+                <p>Temos agora um roteiro para examinar um modelo linear: o gráfico de resíduos para a forma e a variância, a ordem de coleta para a correlação, a alavancagem e os resíduos estudentizados para os pontos incomuns e o VIF para a colinearidade. Mostramos que as alavancagens somam $p + 1$. Vimos ainda que um modelo linear com a forma errada pode prever melhor do que o kNN quando há muitos preditores.</p>
+
+                <p>Com isso termina o capítulo sobre regressão linear. Em todos os exemplos a resposta era um número. Quando ela é uma categoria, como "paga" ou "não paga" a dívida do cartão, uma reta pode prever probabilidades negativas ou maiores do que 1. O próximo passo é a <a href="../[4] - Classificação/[01] - Regressão Logística.html">Regressão Logística</a>.</p>
+
+                <h2 id="leituras">Leituras</h2>
+
+                <ul>
+                    <li>James et al., <em>An Introduction to Statistical Learning with Applications in Python</em> (ISLP), cap. 3 (Potential Problems; Comparison of Linear Regression with K-Nearest Neighbors).</li>
+                    <li>Hastie, Tibshirani e Friedman, <em>The Elements of Statistical Learning</em> (ESL), cap. 2 (maldição da dimensionalidade) e cap. 3 (regressão linear).</li>
+                </ul>
 
             </div>
         </main>
@@ -268,6 +1163,18 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#problemas-do-modelo-linear">Problemas do Modelo Linear</a></li>
+                    <li><a href="#nao-linearidade">Não linearidade</a></li>
+                    <li><a href="#erros-correlacionados">Erros correlacionados</a></li>
+                    <li><a href="#heterocedasticidade">Variância não constante</a></li>
+                    <li><a href="#outliers-e-alavancagem">Outliers e pontos de alavanca</a></li>
+                    <li><a href="#colinearidade">Colinearidade</a></li>
+                    <li><a href="#computacao">Questões computacionais</a></li>
+                    <li><a href="#linear-versus-knn">Regressão linear × kNN</a></li>
+                    <li><a href="#na-pratica">Na prática</a></li>
+                    <li><a href="#quando-usar">Quando usar e onde falha</a></li>
+                    <li><a href="#exercicios">Exercícios Resolvidos</a></li>
+                    <li><a href="#o-que-construimos">O que construímos</a></li>
+                    <li><a href="#leituras">Leituras</a></li>
                 </ul>
             </div>
         </aside>

@@ -255,10 +255,245 @@
         <main class="content-area">
             <div class="prose">
 
-                <h1 id="regressao-multipla">4.2 Regressão Linear Múltipla</h1>
-                <p class="lead">Equações normais, a geometria da projeção, o teorema de Gauss–Markov e a inferência sobre vários coeficientes.</p>
+                <h1 id="regressao-linear-multipla">4.2 Regressão Linear Múltipla</h1>
+                <p class="lead">Vários preditores ao mesmo tempo: equações normais, o teorema de Gauss–Markov, o teste F e o que significa manter os outros preditores fixos.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>A empresa das 200 cidades também anuncia em jornais. Se ajustarmos uma reta das vendas em função do gasto com jornal, o coeficiente é positivo e o $p$-valor é $0{,}001$: parece que o jornal vende. Se colocarmos TV, rádio e jornal no mesmo modelo, o coeficiente do jornal fica praticamente zero, e o $p$-valor passa a $0{,}86$. Os dados são os mesmos. Por que a conclusão mudou?</p>
+
+                <p>Neste tópico estendemos o modelo do <a href="[01] - Regressão Linear Simples.html">tópico anterior</a> para vários preditores e chegamos à explicação. A estimação reaproveita a projeção do <a href="../[1] - Fundamentos Matemáticos/[01] - Vetores, Matrizes e Sistemas Lineares.html">tópico 2.1</a>, e as contas ficam mais curtas com matrizes.</p>
+
+                <h2 id="estimacao">Estimação</h2>
+
+                <p>Com $p$ preditores, o modelo é</p>
+
+                <p>$$ Y = \beta_0 + \beta_1X_1 + \beta_2X_2 + \dots + \beta_pX_p + \varepsilon. \tag{4.2.1} $$</p>
+
+                <p>O coeficiente $\beta_j$ é a variação média de $Y$ quando $X_j$ aumenta uma unidade e <strong>os outros preditores ficam fixos</strong>. Essa última parte é a diferença em relação à regressão simples, e é ela que explica o caso do jornal.</p>
+
+                <p>Para as $n$ observações, juntamos tudo em matrizes. A matriz $\mathbf X$ tem uma linha por observação e $p + 1$ colunas: a primeira é a coluna de uns, que multiplica o intercepto, e as outras são os preditores. Com $\beta = (\beta_0, \dots, \beta_p)$, o modelo se escreve $\mathbf y = \mathbf X\beta + \boldsymbol\varepsilon$. A soma dos quadrados dos resíduos de um vetor de coeficientes $b$ é o quadrado de um comprimento:</p>
+
+                <p>$$ \mathrm{RSS}(b) = \sum_{i=1}^{n}\big(y_i - b_0 - b_1x_{i1} - \dots - b_px_{ip}\big)^2 = \lVert\mathbf y - \mathbf Xb\rVert^2. $$</p>
+
+                <div class="definition-box" id="res-4-2-1">
+                    <p><strong>Resultado 4.2.1 (Equações normais).</strong> Se as colunas de $\mathbf X$ são linearmente independentes, a RSS tem um único mínimo $\hat\beta$, solução das equações normais</p>
+                    <p>$$ \mathbf X^T\mathbf X\,\hat\beta = \mathbf X^T\mathbf y, \qquad \text{isto é,} \qquad \hat\beta = (\mathbf X^T\mathbf X)^{-1}\mathbf X^T\mathbf y. \tag{4.2.2} $$</p>
+                </div>
+
+                <p><em>De onde vem.</em> Pelo <a href="../[1] - Fundamentos Matemáticos/[06] - Otimização.html#res-2-6-3">Resultado 2.6.3</a>, a RSS é convexa e seu gradiente é $2\mathbf X^T(\mathbf Xb - \mathbf y)$. Igualando a zero, obtemos $\mathbf X^T\mathbf Xb = \mathbf X^T\mathbf y$. Se as colunas de $\mathbf X$ são independentes, $\mathbf X^T\mathbf X$ é invertível, como mostramos no <a href="../[1] - Fundamentos Matemáticos/[01] - Vetores, Matrizes e Sistemas Lineares.html#res-2-1-3">Resultado 2.1.3</a>, e a solução é única. Uma função convexa tem seu mínimo onde o gradiente se anula, e esse ponto é $\hat\beta$. $\blacksquare$</p>
+
+                <p>O mesmo resultado tem uma leitura geométrica, na Figura 4.2.1. As previsões possíveis, $\mathbf Xb$, formam o espaço coluna de $\mathbf X$. O vetor $\hat{\mathbf y} = \mathbf X\hat\beta$ é o ponto desse espaço mais próximo de $\mathbf y$, a sua projeção ortogonal. Escritas na forma $\mathbf X^T(\mathbf y - \hat{\mathbf y}) = 0$, as equações normais dizem que o vetor de resíduos é perpendicular a todas as colunas de $\mathbf X$. Daí o nome: "normal" quer dizer perpendicular.</p>
+
+                <figure class="lecture-figure" id="fig-4-2-1">
+                    <svg viewBox="0 0 640 330" role="img" aria-label="Figura 4.2.1">
+<defs><marker id="arr-4-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<path d="M73.5,250 L434.5,303.2 L581.8,171.4 L220.8,118.2 Z" class="fig-band"/>
+<path d="M73.5,250 L434.5,303.2 L581.8,171.4 L220.8,118.2 Z" class="fig-axis"/>
+<line x1="140" y1="240" x2="330" y2="268" class="fig-axis" marker-end="url(#arr-4-2-1)"/>
+<line x1="140" y1="240" x2="235" y2="155" class="fig-axis" marker-end="url(#arr-4-2-1)"/>
+<line x1="140" y1="240" x2="406" y2="200" class="fig-curve" marker-end="url(#arr-4-2-1)"/>
+<line x1="140" y1="240" x2="406" y2="50" class="fig-curve" marker-end="url(#arr-4-2-1)"/>
+<line x1="406" y1="200" x2="406" y2="50" class="fig-curve fig-dashed"/>
+<line x1="443.1" y1="250" x2="406" y2="50" class="fig-guide fig-dashed"/>
+<circle cx="443.1" cy="250" r="3.5" class="fig-shape"/>
+<path d="M417.9,201.8 L417.9,189.8 L406,188" class="fig-axis"/>
+<text x="332" y="285" class="fig-label fig-it">x₁</text>
+<text x="213" y="155" class="fig-label fig-it">x₂</text>
+<text x="398" y="42" class="fig-label fig-it">y</text>
+<text x="404" y="227" text-anchor="end" class="fig-label">ŷ (projeção)</text>
+<text x="398" y="125" text-anchor="end" class="fig-label">y − ŷ</text>
+<text x="434.1" y="264" text-anchor="end" class="fig-label">outro Xb</text>
+<text x="126" y="256" class="fig-label">0</text>
+<text x="394.5" y="323.2" text-anchor="middle" class="fig-label fig-small">espaço coluna de X</text>
+</svg>
+                    <figcaption><strong>Figura 4.2.1.</strong> A regressão como projeção, com duas colunas $\mathbf x_1$ e $\mathbf x_2$ de $\mathbf X$. O vetor de previsões $\hat{\mathbf y}$ é o pé da perpendicular baixada de $\mathbf y$. Qualquer outra combinação $\mathbf Xb$ fica mais longe.</figcaption>
+                </figure>
+
+                <p>Com um só preditor, a Equação (4.2.2) se reduz às fórmulas do <a href="[01] - Regressão Linear Simples.html#res-4-1-2">Resultado 4.1.2</a>. Se alguma coluna for combinação das outras, por exemplo o mesmo gasto em dólares e em reais, a inversa não existe, e há infinitas soluções com as mesmas previsões.</p>
+
+                <h2 id="gauss-markov">O teorema de Gauss–Markov</h2>
+
+                <p>Há outras maneiras de estimar $\beta$. Na regressão simples, por exemplo, poderíamos ordenar os pontos por $x$, dividi-los em três grupos e traçar a reta que passa pelos pontos médios do primeiro e do último. Por que preferir mínimos quadrados?</p>
+
+                <div class="definition-box" id="res-4-2-2">
+                    <p><strong>Resultado 4.2.2 (Gauss–Markov).</strong> Suponha que o modelo (4.2.1) está correto, que $\mathbf X$ é fixa e tem colunas linearmente independentes e que os erros têm média zero, a mesma variância $\sigma^2$ e correlação zero entre si. Entre todos os estimadores de $\beta$ que são lineares em $\mathbf y$ e não viesados, o de mínimos quadrados tem a menor variância em cada coeficiente e em cada combinação linear deles.</p>
+                </div>
+
+                <p><em>Por que funciona.</em> Todo estimador linear tem a forma $C\mathbf y$, com alguma matriz $C$. A de mínimos quadrados é $(\mathbf X^T\mathbf X)^{-1}\mathbf X^T$. Escreva a de um concorrente como essa matriz mais uma diferença $D$. Para que o concorrente também seja não viesado, seja qual for $\beta$, é preciso que $D\mathbf X = 0$. Então $D\mathbf y = D\boldsymbol\varepsilon$, e a covariância entre essa parte e $\hat\beta$ é $\sigma^2D\mathbf X(\mathbf X^T\mathbf X)^{-1} = 0$. As variâncias se somam: a de cada coeficiente do concorrente é a de $\hat\beta_j$ mais uma parcela que nunca é negativa. O concorrente carrega ruído a mais sem nenhuma informação em troca. Ver ESL, cap. 3.</p>
+
+                <p>O teorema não exige erros normais. Mas ele compara apenas estimadores <em>não viesados</em>, e o <a href="../[2] - Noções de Aprendizado Estatístico/[02] - Acurácia e o Dilema Viés-Variância.html#res-3-2-2">Resultado 3.2.2</a> mostrou que o que importa para a previsão é a soma da variância com o quadrado do viés. Um estimador com um pouco de viés e muito menos variância pode prever melhor. É o que fazem a ridge e o lasso, no capítulo 8.</p>
+
+                <h2 id="inferencia">Inferência</h2>
+
+                <p>Para os erros padrão, precisamos das variâncias e covariâncias dos coeficientes estimados. Elas cabem em uma matriz $(p + 1) \times (p + 1)$, $\operatorname{Var}(\hat\beta) = \mathbb E\big[(\hat\beta - \mathbb E\hat\beta)(\hat\beta - \mathbb E\hat\beta)^T\big]$, com as variâncias na diagonal.</p>
+
+                <div class="definition-box" id="res-4-2-3">
+                    <p><strong>Resultado 4.2.3 (Média e variância de $\hat\beta$).</strong> Nas hipóteses do Resultado 4.2.2,</p>
+                    <p>$$ \mathbb E[\hat\beta] = \beta, \qquad \operatorname{Var}(\hat\beta) = \sigma^2(\mathbf X^T\mathbf X)^{-1}. \tag{4.2.3} $$</p>
+                </div>
+
+                <p><em>De onde vem.</em> Seja $M = (\mathbf X^T\mathbf X)^{-1}\mathbf X^T$, de modo que $\hat\beta = M\mathbf y$ e $M\mathbf X = I$. Substituindo o modelo,</p>
+
+                <p>$$ \hat\beta = M(\mathbf X\beta + \boldsymbol\varepsilon) = \beta + M\boldsymbol\varepsilon. $$</p>
+
+                <p>Como $M$ é fixa e os erros têm média zero, $\mathbb E[\hat\beta] = \beta$. Para a variância, $\hat\beta - \beta = M\boldsymbol\varepsilon$, e</p>
+
+                <p>$$ \operatorname{Var}(\hat\beta) = \mathbb E\big[M\boldsymbol\varepsilon\boldsymbol\varepsilon^TM^T\big] = M\,\mathbb E[\boldsymbol\varepsilon\boldsymbol\varepsilon^T]\,M^T. $$</p>
+
+                <p>O elemento $(i, k)$ de $\mathbb E[\boldsymbol\varepsilon\boldsymbol\varepsilon^T]$ é $\mathbb E[\varepsilon_i\varepsilon_k]$, que vale $\sigma^2$ se $i = k$ e zero nos outros casos. A matriz é $\sigma^2I$, e sobra $\sigma^2MM^T$. Por fim,</p>
+
+                <p>$$ MM^T = (\mathbf X^T\mathbf X)^{-1}\,\mathbf X^T\mathbf X\,(\mathbf X^T\mathbf X)^{-1} = (\mathbf X^T\mathbf X)^{-1}, $$</p>
+
+                <p>em que usamos que $\mathbf X^T\mathbf X$ e a sua inversa são simétricas. $\blacksquare$</p>
+
+                <p>O erro padrão de $\hat\beta_j$ é a raiz do elemento correspondente da diagonal, com $\sigma^2$ estimada por</p>
+
+                <p>$$ \hat\sigma^2 = \frac{\mathrm{RSS}}{n - p - 1}. \tag{4.2.4} $$</p>
+
+                <p>O denominador é o número de observações menos o de coeficientes ajustados. Com ele, a estimativa é não viesada. Se os erros são normais e independentes, cada quociente $(\hat\beta_j - \beta_j)/\mathrm{SE}(\hat\beta_j)$ tem distribuição $t$ com $n - p - 1$ graus de liberdade, e os testes e intervalos do tópico anterior continuam valendo.</p>
+
+                <h3 id="teste-f">O teste F</h3>
+
+                <p>Com vários preditores aparece uma pergunta nova: pelo menos um deles ajuda a prever $Y$? Seria natural olhar os $p$-valores um a um. O problema é a quantidade. Com 100 preditores sem nenhuma relação com $Y$, cada teste tem 5% de chance de dar $p \lt 0{,}05$ por acaso. Se os testes fossem independentes, a chance de pelo menos um dar "significativo" seria $1 - 0{,}95^{100}$, mais de 99%. Precisamos de um único teste para todos.</p>
+
+                <div class="definition-box" id="res-4-2-4">
+                    <p><strong>Resultado 4.2.4 (Estatística $F$).</strong> Suponha as hipóteses do Resultado 4.2.2 e erros normais independentes. Se a hipótese nula $H_0: \beta_1 = \beta_2 = \dots = \beta_p = 0$ é verdadeira, a estatística</p>
+                    <p>$$ F = \frac{(\mathrm{TSS} - \mathrm{RSS})/p}{\mathrm{RSS}/(n - p - 1)} \tag{4.2.5} $$</p>
+                    <p>tem distribuição $F$ com $p$ e $n - p - 1$ graus de liberdade.</p>
+                </div>
+
+                <p><em>Por que funciona.</em> O denominador é $\hat\sigma^2$, com média $\sigma^2$ em qualquer caso. O numerador é a redução da soma de quadrados por preditor. Se nenhum preditor tem relação com $Y$, a redução vem só do ruído, e o numerador também tem média $\sigma^2$. Os dois estimam a mesma quantidade, e o quociente costuma ficar em torno de 1, com alguma variação de amostra para amostra. Se algum $\beta_j$ é diferente de zero, o numerador tende a ser maior. A distribuição $F$ diz quanto o quociente varia por acaso e leva em conta o número de preditores e o de observações. Ver ESL, cap. 3.</p>
+
+                <h2 id="exemplo-advertising">O caso do jornal</h2>
+
+                <p>Para o modelo com os três meios, $\mathrm{TSS} = 5417{,}1$ e $\mathrm{RSS} = 556{,}8$, com $n = 200$ e $p = 3$. A estatística é</p>
+
+                <p>$$ F = \frac{(5417{,}1 - 556{,}8)/3}{556{,}8/196} \approx 570. $$</p>
+
+                <p>Um valor acima de $2{,}65$ já teria $p$-valor menor do que $0{,}05$. A evidência de que pelo menos um dos meios está associado às vendas é muito forte. Agora comparamos o coeficiente do jornal nos dois modelos:</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Modelo</th><th>Coeficiente do jornal</th><th>Erro padrão</th><th>$t$</th><th>$p$-valor</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>só jornal</td><td>0,0547</td><td>0,0166</td><td>3,30</td><td>0,0011</td></tr>
+                            <tr><td>TV, rádio e jornal</td><td>−0,0010</td><td>0,0059</td><td>−0,18</td><td>0,86</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Os dois números respondem a perguntas diferentes. O primeiro compara cidades que gastam mais com jornal com cidades que gastam menos, sem olhar para mais nada. O segundo compara cidades com <em>o mesmo gasto em TV e rádio</em> e gastos diferentes em jornal. Nessa comparação, a diferença estimada nas vendas é quase zero, e os dados não dão evidência de associação entre o jornal e as vendas.</p>
+
+                <p>A razão está nas correlações. O gasto com jornal tem correlação $0{,}354$ com o gasto com rádio: a empresa tende a anunciar mais em jornal nas cidades em que anuncia mais no rádio. O rádio está associado às vendas mesmo quando os outros gastos ficam fixos. Na regressão simples, o coeficiente do jornal incorpora boa parte da associação das vendas com o rádio e, em menor grau, com a TV, que não estão no modelo. Quando eles entram, resta quase nada. O Exercício 4.2.1 mostra quanto vem de cada um.</p>
+
+                <p>Situações assim são comuns. Em uma cidade de praia, os dias com mais vendas de sorvete têm mais afogamentos. Ninguém proporia proibir o sorvete: nos dias quentes há mais gente comprando sorvete e mais gente no mar. Se a temperatura explica toda a associação, o coeficiente do sorvete fica próximo de zero quando ela entra no modelo.</p>
+
+                <h2 id="na-pratica">Na prática</h2>
+
+                <p>Ajustamos o modelo com os três meios e refazemos os coeficientes e os erros padrão pelas Equações (4.2.2) e (4.2.3).</p>
+
+                <div class="code-block" id="cod-4-2-1">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+
+dados = pd.read_csv("../data/Advertising.csv")
+nomes = ["TV", "radio", "newspaper"]
+
+X = sm.add_constant(dados[nomes])
+modelo = sm.OLS(dados["sales"], X).fit()
+print(modelo.summary2().tables[1].round(4))
+print(f"F = {modelo.fvalue:.1f}   p-valor = {modelo.f_pvalue:.1e}")
+
+A, y = X.to_numpy(), dados["sales"].to_numpy()
+beta = np.linalg.solve(A.T @ A, A.T @ y)  # equações normais
+rss = ((y - A @ beta)**2).sum()
+sigma2 = rss / (len(y) - 4)               # n - p - 1
+se = np.sqrt(sigma2 * np.diag(np.linalg.inv(A.T @ A)))
+print("beta:", *[f"{b:8.4f}" for b in beta])
+print("SE:  ", *[f"{s:8.4f}" for s in se])</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>            Coef.  Std.Err.        t   P&gt;|t|  [0.025  0.975]
+const      2.9389    0.3119   9.4223  0.0000  2.3238  3.5540
+TV         0.0458    0.0014  32.8086  0.0000  0.0430  0.0485
+radio      0.1885    0.0086  21.8935  0.0000  0.1715  0.2055
+newspaper -0.0010    0.0059  -0.1767  0.8599 -0.0126  0.0105
+F = 570.3   p-valor = 1.6e-96
+beta:   2.9389   0.0458   0.1885  -0.0010
+SE:     0.3119   0.0014   0.0086   0.0059</code></pre>
+                </div>
+
+                <p>As duas últimas linhas repetem as colunas <code>Coef.</code> e <code>Std.Err.</code> da tabela. Para um mesmo gasto com rádio e jornal, mil dólares a mais em TV estão associados a cerca de 46 unidades a mais. Para o rádio, com os outros fixos, são 189 unidades. O intervalo do jornal vai de $-0{,}013$ a $0{,}011$ e contém o zero.</p>
+
+                <p>O segundo código ajusta o modelo só com o jornal e calcula as correlações.</p>
+
+                <div class="code-block" id="cod-4-2-2">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import pandas as pd
+import statsmodels.formula.api as smf
+
+dados = pd.read_csv("../data/Advertising.csv")
+simples = smf.ols("sales ~ newspaper", dados).fit()
+print(simples.summary2().tables[1].round(4))
+print(dados[["TV", "radio", "newspaper", "sales"]].corr().round(3))</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>             Coef.  Std.Err.        t   P&gt;|t|  [0.025   0.975]
+Intercept  12.3514    0.6214  19.8761  0.0000  11.126  13.5769
+newspaper   0.0547    0.0166   3.2996  0.0011   0.022   0.0874
+              TV  radio  newspaper  sales
+TV         1.000  0.055      0.057  0.782
+radio      0.055  1.000      0.354  0.576
+newspaper  0.057  0.354      1.000  0.228
+sales      0.782  0.576      0.228  1.000</code></pre>
+                </div>
+
+                <p>A correlação do rádio com o jornal é a maior entre os três meios. A TV quase não se correlaciona com os outros dois, e por isso o seu coeficiente mal mudou entre a regressão simples ($0{,}0475$) e a múltipla ($0{,}0458$).</p>
+
+                <h2 id="quando-usar">Quando usar e onde falha</h2>
+
+                <ul>
+                    <li><strong>"Com os outros fixos" precisa fazer sentido.</strong> Em um modelo com área total e número de quartos, o coeficiente dos quartos compara casas de mesma área com mais e menos quartos. Faz sentido, mas é outra pergunta. Em um modelo com $x$ e $x^2$, não há como variar os dois de forma independente, porque $x$ determina $x^2$.</li>
+                    <li><strong>Colinearidade.</strong> Quando dois preditores são muito correlacionados, há pouca informação sobre um deles com o outro fixo. A matriz $\mathbf X^T\mathbf X$ fica perto de não ter inversa, e os erros padrão crescem. Voltamos a isso no <a href="[04] - Problemas do Modelo Linear.html">tópico 4.4</a>.</li>
+                    <li><strong>Variáveis fora do modelo.</strong> Se um preditor importante ficou de fora, os coeficientes dos que estão associados a ele, mesmo levando em conta os demais, podem mudar, como aconteceu com o jornal sem o rádio. Incluir as variáveis que temos não protege das que não temos.</li>
+                    <li><strong>Muitos preditores.</strong> Se $p + 1 \gt n$, as colunas de $\mathbf X$ não podem ser independentes, e as equações normais têm infinitas soluções. Mesmo com $p$ um pouco menor do que $n$, as estimativas dos coeficientes podem variar muito de uma amostra para outra. O capítulo 8 trata desse caso.</li>
+                </ul>
+
+                <h2 id="exercicios">Exercícios Resolvidos</h2>
+
+                <p id="exr-4-2-1"><strong>Exercício 4.2.1.</strong> A regressão do rádio em função do jornal tem inclinação $0{,}2414$, e a da TV em função do jornal, $0{,}2233$. Use esses números e os coeficientes do modelo múltiplo para obter o coeficiente do jornal na regressão simples, $0{,}0547$.</p>
+
+                <p><em>Solução.</em> Pelo modelo múltiplo, as vendas observadas são uma soma: intercepto, mais $0{,}0458$ vezes a TV, mais $0{,}1885$ vezes o rádio, menos $0{,}0010$ vezes o jornal, mais o resíduo. A inclinação da reta de $y$ em função do jornal, pela Equação (4.1.3), é linear em $y$. Podemos calculá-la em cada parcela e somar. O intercepto contribui com zero. O resíduo também, porque é perpendicular às colunas de uns e do jornal. Resta</p>
+
+                <p>$$ -0{,}0010 + 0{,}1885 \times 0{,}2414 + 0{,}0458 \times 0{,}2233 \approx 0{,}0547. $$</p>
+
+                <p>As parcelas são $-0{,}0010$ do próprio jornal, $0{,}0455$ do rádio e $0{,}0102$ da TV. Mais de 80% do coeficiente simples do jornal vem do rádio.</p>
+
+                <p id="exr-4-2-2"><strong>Exercício 4.2.2.</strong> Suponha que as colunas de $\mathbf X$ são ortogonais duas a duas, incluindo a coluna de uns. Mostre que cada $\hat\beta_j$ da regressão múltipla é igual ao da regressão simples de $y$ em $X_j$.</p>
+
+                <p><em>Solução.</em> O elemento $(j, k)$ de $\mathbf X^T\mathbf X$ é o produto interno $\mathbf x_j^T\mathbf x_k$. Com colunas ortogonais, ele é zero quando $j \ne k$, e a matriz é diagonal. As equações normais se separam em uma equação para cada coeficiente, e</p>
+
+                <p>$$ \hat\beta_j = \frac{\mathbf x_j^T\mathbf y}{\mathbf x_j^T\mathbf x_j}. $$</p>
+
+                <p>Ser ortogonal à coluna de uns quer dizer que $\sum_ix_{ij} = 0$, isto é, $\bar x_j = 0$. Nesse caso, a fórmula da regressão simples dá $\sum_ix_{ij}(y_i - \bar y)/\sum_ix_{ij}^2 = \sum_ix_{ij}y_i/\sum_ix_{ij}^2$, porque $\bar y\sum_ix_{ij} = 0$. As duas expressões são iguais. Quando os preditores não têm correlação entre si, acrescentar um deles ao modelo não muda os coeficientes dos outros. Em experimentos planejados, os valores dos preditores costumam ser escolhidos para que isso aconteça.</p>
+
+                <h2 id="o-que-construimos">O que construímos</h2>
+
+                <p>Generalizamos os mínimos quadrados para qualquer número de preditores, com uma fórmula para os coeficientes e outra para as suas variâncias. Vimos em que sentido a estimativa é a melhor possível, como testar todos os preditores de uma vez e por que o coeficiente de uma variável depende de quais outras estão no modelo.</p>
+
+                <p>Com o modelo ajustado, faltam as perguntas práticas: que variáveis manter, que incerteza têm as previsões e o que fazer quando um preditor é uma categoria ou quando a relação não é uma soma de retas. São os temas de <a href="[03] - Questões Fundamentais e Extensões.html">Questões Fundamentais e Extensões</a>.</p>
+
+                <h2 id="leituras">Leituras</h2>
+
+                <ul>
+                    <li>James et al., <em>An Introduction to Statistical Learning with Applications in Python</em> (ISLP), cap. 3 (Multiple Linear Regression).</li>
+                    <li>Hastie, Tibshirani e Friedman, <em>The Elements of Statistical Learning</em> (ESL), cap. 3 (geometria dos mínimos quadrados e teorema de Gauss–Markov).</li>
+                </ul>
 
             </div>
         </main>
@@ -267,7 +502,21 @@
             <div class="toc-container">
                 <h4>Nesta página</h4>
                 <ul>
-                    <li><a href="#regressao-multipla">Regressão Linear Múltipla</a></li>
+                    <li><a href="#regressao-linear-multipla">Regressão Linear Múltipla</a></li>
+                    <li><a href="#estimacao">Estimação</a></li>
+                    <li><a href="#gauss-markov">O teorema de Gauss–Markov</a></li>
+                    <li>
+                        <a href="#inferencia">Inferência</a>
+                        <ul>
+                            <li><a href="#teste-f">O teste F</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#exemplo-advertising">O caso do jornal</a></li>
+                    <li><a href="#na-pratica">Na prática</a></li>
+                    <li><a href="#quando-usar">Quando usar e onde falha</a></li>
+                    <li><a href="#exercicios">Exercícios Resolvidos</a></li>
+                    <li><a href="#o-que-construimos">O que construímos</a></li>
+                    <li><a href="#leituras">Leituras</a></li>
                 </ul>
             </div>
         </aside>

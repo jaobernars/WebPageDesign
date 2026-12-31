@@ -255,10 +255,375 @@
         <main class="content-area">
             <div class="prose">
 
-                <h1 id="regressao-simples">4.1 Regressão Linear Simples</h1>
-                <p class="lead">Mínimos quadrados com um preditor, a precisão dos coeficientes, intervalos de confiança, testes de hipótese e a qualidade do ajuste.</p>
+                <h1 id="regressao-linear-simples">4.1 Regressão Linear Simples</h1>
+                <p class="lead">Ajustar uma reta aos dados por mínimos quadrados, medir a precisão dos coeficientes e avaliar a qualidade do ajuste.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Voltamos à empresa do <a href="../[2] - Noções de Aprendizado Estatístico/[01] - O Que É Estimar f.html">tópico 3.1</a>, que vende o mesmo produto em 200 cidades. Para cada cidade temos o gasto com propaganda na TV, em milhares de dólares, e as vendas, em milhares de unidades. O diretor quer saber três coisas: se gastar mais com TV está associado a vender mais, quanto se vende a mais por dólar gasto e quanto se pode confiar nesse número.</p>
+
+                <p>Vamos responder supondo que a relação é uma reta. É um dos modelos mais simples para uma resposta numérica, e as perguntas que faremos aqui se repetem em quase todos os outros. O tópico usa a ideia de estimador, o erro padrão e o $p$-valor do <a href="../[1] - Fundamentos Matemáticos/[04] - Estimação e Inferência.html">tópico 2.4</a>. Os dados são do conjunto Advertising, que acompanha o livro ISLP e pode ser baixado na <a href="https://www.statlearning.com/s/Advertising.csv">página do livro</a>. Para rodar os códigos deste capítulo, troque <code>../data/</code> pela pasta em que você salvou os arquivos.</p>
+
+                <h2 id="minimos-quadrados">Estimando os coeficientes</h2>
+
+                <p>A <strong>regressão linear simples</strong> supõe que a função $f$ do tópico 3.1 é uma reta em um único preditor:</p>
+
+                <p>$$ Y = \beta_0 + \beta_1X + \varepsilon. \tag{4.1.1} $$</p>
+
+                <p>O número $\beta_0$ é o <strong>intercepto</strong>, o valor médio de $Y$ quando $X = 0$. O número $\beta_1$ é a <strong>inclinação</strong>, a variação média de $Y$ quando $X$ aumenta uma unidade. Os dois são os coeficientes do modelo, e não os conhecemos. O erro $\varepsilon$ é a diferença entre o valor de $Y$ e a sua média para aquele $X$. Com os dados $(x_1, y_1), \dots, (x_n, y_n)$, procuramos estimativas $\hat\beta_0$ e $\hat\beta_1$, e a previsão para a observação $i$ é $\hat y_i = \hat\beta_0 + \hat\beta_1x_i$.</p>
+
+                <p>A diferença $e_i = y_i - \hat y_i$ entre o que foi observado e o que a reta prevê é o <strong>resíduo</strong>. Na Figura 4.1.1, os resíduos são os segmentos verticais. Uma boa reta deixa os resíduos pequenos no conjunto, e a medida que usamos é a soma dos seus quadrados.</p>
+
+                <figure class="lecture-figure" id="fig-4-1-1">
+                    <svg viewBox="0 0 640 304" role="img" aria-label="Figura 4.1.1">
+<line x1="60" y1="262" x2="620" y2="262" class="fig-axis"/>
+<line x1="60" y1="262" x2="60" y2="17.8" class="fig-axis"/>
+<line x1="60" y1="262" x2="60" y2="266" class="fig-axis"/>
+<text x="60" y="279" text-anchor="middle" class="fig-label fig-small">0</text>
+<line x1="243" y1="262" x2="243" y2="266" class="fig-axis"/>
+<text x="243" y="279" text-anchor="middle" class="fig-label fig-small">100</text>
+<line x1="426" y1="262" x2="426" y2="266" class="fig-axis"/>
+<text x="426" y="279" text-anchor="middle" class="fig-label fig-small">200</text>
+<line x1="609" y1="262" x2="609" y2="266" class="fig-axis"/>
+<text x="609" y="279" text-anchor="middle" class="fig-label fig-small">300</text>
+<line x1="56" y1="262" x2="60" y2="262" class="fig-axis"/>
+<text x="52" y="266" text-anchor="end" class="fig-label fig-small">0</text>
+<line x1="56" y1="176" x2="60" y2="176" class="fig-axis"/>
+<text x="52" y="180" text-anchor="end" class="fig-label fig-small">10</text>
+<line x1="56" y1="90" x2="60" y2="90" class="fig-axis"/>
+<text x="52" y="94" text-anchor="end" class="fig-label fig-small">20</text>
+<line x1="445.8" y1="57.3" x2="445.8" y2="115.3" class="fig-axis" style="opacity: 0.55"/>
+<line x1="430.6" y1="119.2" x2="430.6" y2="118.7" class="fig-axis" style="opacity: 0.55"/>
+<line x1="235.1" y1="180.3" x2="235.1" y2="162.4" class="fig-axis" style="opacity: 0.55"/>
+<line x1="572.8" y1="134.7" x2="572.8" y2="87" class="fig-axis" style="opacity: 0.55"/>
+<line x1="524.5" y1="110.6" x2="524.5" y2="97.8" class="fig-axis" style="opacity: 0.55"/>
+<line x1="579" y1="42.7" x2="579" y2="85.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="358.8" y1="116.7" x2="358.8" y2="134.8" class="fig-axis" style="opacity: 0.55"/>
+<line x1="390.9" y1="151.1" x2="390.9" y2="127.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="189.2" y1="171.7" x2="189.2" y2="172.7" class="fig-axis" style="opacity: 0.55"/>
+<line x1="454.2" y1="114.9" x2="454.2" y2="113.5" class="fig-axis" style="opacity: 0.55"/>
+<line x1="361" y1="137.3" x2="361" y2="134.3" class="fig-axis" style="opacity: 0.55"/>
+<line x1="186.6" y1="164.8" x2="186.6" y2="173.2" class="fig-axis" style="opacity: 0.55"/>
+<line x1="452.9" y1="112.4" x2="452.9" y2="113.7" class="fig-axis" style="opacity: 0.55"/>
+<line x1="260.9" y1="118.4" x2="260.9" y2="156.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="473.2" y1="146.8" x2="473.2" y2="109.2" class="fig-axis" style="opacity: 0.55"/>
+<line x1="290" y1="125.3" x2="290" y2="150.1" class="fig-axis" style="opacity: 0.55"/>
+<line x1="301" y1="151.1" x2="301" y2="147.7" class="fig-axis" style="opacity: 0.55"/>
+<line x1="592" y1="151.9" x2="592" y2="82.7" class="fig-axis" style="opacity: 0.55"/>
+<line x1="106.8" y1="180.3" x2="106.8" y2="191.1" class="fig-axis" style="opacity: 0.55"/>
+<line x1="445.6" y1="103.8" x2="445.6" y2="115.4" class="fig-axis" style="opacity: 0.55"/>
+<line x1="243.7" y1="170" x2="243.7" y2="160.5" class="fig-axis" style="opacity: 0.55"/>
+<line x1="184.1" y1="154.5" x2="184.1" y2="173.8" class="fig-axis" style="opacity: 0.55"/>
+<line x1="105.9" y1="188.9" x2="105.9" y2="191.3" class="fig-axis" style="opacity: 0.55"/>
+<line x1="256.5" y1="163.1" x2="256.5" y2="157.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="266.6" y1="159.7" x2="266.6" y2="155.4" class="fig-axis" style="opacity: 0.55"/>
+<line x1="404.8" y1="133.9" x2="404.8" y2="124.5" class="fig-axis" style="opacity: 0.55"/>
+<line x1="138.9" y1="175.1" x2="138.9" y2="183.9" class="fig-axis" style="opacity: 0.55"/>
+<line x1="515.3" y1="99.5" x2="515.3" y2="99.8" class="fig-axis" style="opacity: 0.55"/>
+<line x1="365.2" y1="93.4" x2="365.2" y2="133.3" class="fig-axis" style="opacity: 0.55"/>
+<line x1="499.4" y1="125.3" x2="499.4" y2="103.4" class="fig-axis" style="opacity: 0.55"/>
+<line x1="499" y1="62.5" x2="499" y2="103.4" class="fig-axis" style="opacity: 0.55"/>
+<line x1="489.1" y1="159.7" x2="489.1" y2="105.7" class="fig-axis" style="opacity: 0.55"/>
+<line x1="334" y1="113.2" x2="334" y2="140.3" class="fig-axis" style="opacity: 0.55"/>
+<line x1="371.5" y1="161.4" x2="371.5" y2="131.9" class="fig-axis" style="opacity: 0.55"/>
+<line x1="514.6" y1="88.3" x2="514.6" y2="100" class="fig-axis" style="opacity: 0.55"/>
+<line x1="398.4" y1="128.7" x2="398.4" y2="125.9" class="fig-axis" style="opacity: 0.55"/>
+<line x1="467" y1="163.1" x2="467" y2="110.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="296.8" y1="167.4" x2="296.8" y2="148.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="456.7" y1="70.2" x2="456.7" y2="112.9" class="fig-axis" style="opacity: 0.55"/>
+<line x1="95.9" y1="196.6" x2="95.9" y2="193.5" class="fig-axis" style="opacity: 0.55"/>
+<line x1="84" y1="216.4" x2="84" y2="196.2" class="fig-axis" style="opacity: 0.55"/>
+<line x1="225.4" y1="187.2" x2="225.4" y2="164.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="94.2" y1="204.4" x2="94.2" y2="193.9" class="fig-axis" style="opacity: 0.55"/>
+<line x1="433.5" y1="98.6" x2="433.5" y2="118.1" class="fig-axis" style="opacity: 0.55"/>
+<line x1="73.4" y1="214.7" x2="73.4" y2="198.5" class="fig-axis" style="opacity: 0.55"/>
+<line x1="329.6" y1="136.4" x2="329.6" y2="141.3" class="fig-axis" style="opacity: 0.55"/>
+<line x1="203.1" y1="136.4" x2="203.1" y2="169.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="477.2" y1="77.1" x2="477.2" y2="108.3" class="fig-axis" style="opacity: 0.55"/>
+<line x1="435.2" y1="67.6" x2="435.2" y2="117.7" class="fig-axis" style="opacity: 0.55"/>
+<line x1="480" y1="92.6" x2="480" y2="107.7" class="fig-axis" style="opacity: 0.55"/>
+<line x1="590.2" y1="43.6" x2="590.2" y2="83.1" class="fig-axis" style="opacity: 0.55"/>
+<line x1="285.3" y1="131.3" x2="285.3" y2="151.2" class="fig-axis" style="opacity: 0.55"/>
+<line x1="95.5" y1="205.2" x2="95.5" y2="193.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="394.2" y1="79.7" x2="394.2" y2="126.9" class="fig-axis" style="opacity: 0.55"/>
+<line x1="546" y1="112.4" x2="546" y2="92.9" class="fig-axis" style="opacity: 0.55"/>
+<line x1="363" y1="153.6" x2="363" y2="133.8" class="fig-axis" style="opacity: 0.55"/>
+<line x1="459.9" y1="157.1" x2="459.9" y2="112.2" class="fig-axis" style="opacity: 0.55"/>
+<line x1="105.8" y1="200.1" x2="105.8" y2="191.3" class="fig-axis" style="opacity: 0.55"/>
+<line x1="484.7" y1="146.8" x2="484.7" y2="106.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="138.7" y1="179.4" x2="138.7" y2="183.9" class="fig-axis" style="opacity: 0.55"/>
+<line x1="314.7" y1="157.1" x2="314.7" y2="144.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="314.9" y1="146.8" x2="314.9" y2="144.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="69.9" y1="216.4" x2="69.9" y2="199.3" class="fig-axis" style="opacity: 0.55"/>
+<line x1="597.3" y1="84" x2="597.3" y2="81.5" class="fig-axis" style="opacity: 0.55"/>
+<line x1="575" y1="52.2" x2="575" y2="86.5" class="fig-axis" style="opacity: 0.55"/>
+<line x1="75.9" y1="200.1" x2="75.9" y2="198" class="fig-axis" style="opacity: 0.55"/>
+<line x1="206.8" y1="186.3" x2="206.8" y2="168.7" class="fig-axis" style="opacity: 0.55"/>
+<line x1="312.4" y1="96.9" x2="312.4" y2="145.1" class="fig-axis" style="opacity: 0.55"/>
+<line x1="475.8" y1="134.7" x2="475.8" y2="108.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="117.6" y1="180.3" x2="117.6" y2="188.6" class="fig-axis" style="opacity: 0.55"/>
+<line x1="60" y1="201.5" x2="609" y2="78.9" class="fig-curve"/>
+<circle cx="445.8" cy="57.3" r="2.8" class="fig-arrowhead"/>
+<circle cx="430.6" cy="119.2" r="2.8" class="fig-arrowhead"/>
+<circle cx="235.1" cy="180.3" r="2.8" class="fig-arrowhead"/>
+<circle cx="572.8" cy="134.7" r="2.8" class="fig-arrowhead"/>
+<circle cx="524.5" cy="110.6" r="2.8" class="fig-arrowhead"/>
+<circle cx="579" cy="42.7" r="2.8" class="fig-arrowhead"/>
+<circle cx="358.8" cy="116.7" r="2.8" class="fig-arrowhead"/>
+<circle cx="390.9" cy="151.1" r="2.8" class="fig-arrowhead"/>
+<circle cx="189.2" cy="171.7" r="2.8" class="fig-arrowhead"/>
+<circle cx="454.2" cy="114.9" r="2.8" class="fig-arrowhead"/>
+<circle cx="361" cy="137.3" r="2.8" class="fig-arrowhead"/>
+<circle cx="186.6" cy="164.8" r="2.8" class="fig-arrowhead"/>
+<circle cx="452.9" cy="112.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="260.9" cy="118.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="473.2" cy="146.8" r="2.8" class="fig-arrowhead"/>
+<circle cx="290" cy="125.3" r="2.8" class="fig-arrowhead"/>
+<circle cx="301" cy="151.1" r="2.8" class="fig-arrowhead"/>
+<circle cx="592" cy="151.9" r="2.8" class="fig-arrowhead"/>
+<circle cx="106.8" cy="180.3" r="2.8" class="fig-arrowhead"/>
+<circle cx="445.6" cy="103.8" r="2.8" class="fig-arrowhead"/>
+<circle cx="243.7" cy="170" r="2.8" class="fig-arrowhead"/>
+<circle cx="184.1" cy="154.5" r="2.8" class="fig-arrowhead"/>
+<circle cx="105.9" cy="188.9" r="2.8" class="fig-arrowhead"/>
+<circle cx="256.5" cy="163.1" r="2.8" class="fig-arrowhead"/>
+<circle cx="266.6" cy="159.7" r="2.8" class="fig-arrowhead"/>
+<circle cx="404.8" cy="133.9" r="2.8" class="fig-arrowhead"/>
+<circle cx="138.9" cy="175.1" r="2.8" class="fig-arrowhead"/>
+<circle cx="515.3" cy="99.5" r="2.8" class="fig-arrowhead"/>
+<circle cx="365.2" cy="93.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="499.4" cy="125.3" r="2.8" class="fig-arrowhead"/>
+<circle cx="499" cy="62.5" r="2.8" class="fig-arrowhead"/>
+<circle cx="489.1" cy="159.7" r="2.8" class="fig-arrowhead"/>
+<circle cx="334" cy="113.2" r="2.8" class="fig-arrowhead"/>
+<circle cx="371.5" cy="161.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="514.6" cy="88.3" r="2.8" class="fig-arrowhead"/>
+<circle cx="398.4" cy="128.7" r="2.8" class="fig-arrowhead"/>
+<circle cx="467" cy="163.1" r="2.8" class="fig-arrowhead"/>
+<circle cx="296.8" cy="167.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="456.7" cy="70.2" r="2.8" class="fig-arrowhead"/>
+<circle cx="95.9" cy="196.6" r="2.8" class="fig-arrowhead"/>
+<circle cx="84" cy="216.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="225.4" cy="187.2" r="2.8" class="fig-arrowhead"/>
+<circle cx="94.2" cy="204.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="433.5" cy="98.6" r="2.8" class="fig-arrowhead"/>
+<circle cx="73.4" cy="214.7" r="2.8" class="fig-arrowhead"/>
+<circle cx="329.6" cy="136.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="203.1" cy="136.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="477.2" cy="77.1" r="2.8" class="fig-arrowhead"/>
+<circle cx="435.2" cy="67.6" r="2.8" class="fig-arrowhead"/>
+<circle cx="480" cy="92.6" r="2.8" class="fig-arrowhead"/>
+<circle cx="590.2" cy="43.6" r="2.8" class="fig-arrowhead"/>
+<circle cx="285.3" cy="131.3" r="2.8" class="fig-arrowhead"/>
+<circle cx="95.5" cy="205.2" r="2.8" class="fig-arrowhead"/>
+<circle cx="394.2" cy="79.7" r="2.8" class="fig-arrowhead"/>
+<circle cx="546" cy="112.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="363" cy="153.6" r="2.8" class="fig-arrowhead"/>
+<circle cx="459.9" cy="157.1" r="2.8" class="fig-arrowhead"/>
+<circle cx="105.8" cy="200.1" r="2.8" class="fig-arrowhead"/>
+<circle cx="484.7" cy="146.8" r="2.8" class="fig-arrowhead"/>
+<circle cx="138.7" cy="179.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="314.7" cy="157.1" r="2.8" class="fig-arrowhead"/>
+<circle cx="314.9" cy="146.8" r="2.8" class="fig-arrowhead"/>
+<circle cx="69.9" cy="216.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="597.3" cy="84" r="2.8" class="fig-arrowhead"/>
+<circle cx="575" cy="52.2" r="2.8" class="fig-arrowhead"/>
+<circle cx="75.9" cy="200.1" r="2.8" class="fig-arrowhead"/>
+<circle cx="206.8" cy="186.3" r="2.8" class="fig-arrowhead"/>
+<circle cx="312.4" cy="96.9" r="2.8" class="fig-arrowhead"/>
+<circle cx="475.8" cy="134.7" r="2.8" class="fig-arrowhead"/>
+<circle cx="117.6" cy="180.3" r="2.8" class="fig-arrowhead"/>
+<text x="335" y="296" text-anchor="middle" class="fig-label">gasto com TV (milhares de dólares)</text>
+<text x="68" y="18" class="fig-label">vendas (milhares de unidades)</text>
+</svg>
+                    <figcaption><strong>Figura 4.1.1.</strong> Vendas em função do gasto com TV e a reta de mínimos quadrados, ajustada às 200 cidades. Para não carregar o desenho, aparecem só 70 delas. Os segmentos verticais são os resíduos.</figcaption>
+                </figure>
+
+                <div class="definition-box" id="def-4-1-1" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 4.1.1 (Mínimos quadrados).</strong> A soma dos quadrados dos resíduos (<em>residual sum of squares</em>, RSS) de uma reta com coeficientes $b_0$ e $b_1$ é</p>
+                    <p>$$ \mathrm{RSS}(b_0, b_1) = \sum_{i=1}^{n}(y_i - b_0 - b_1x_i)^2. \tag{4.1.2} $$</p>
+                    <p>As estimativas de mínimos quadrados $\hat\beta_0$ e $\hat\beta_1$ são os valores que tornam a RSS mínima.</p>
+                </div>
+
+                <p>O quadrado impede que resíduos positivos e negativos se cancelem e penaliza mais os erros grandes. Se os erros $\varepsilon_i$ são independentes e normais com a mesma variância, essas estimativas são também as de máxima verossimilhança: a log-verossimilhança da normal contém a soma dos quadrados com sinal negativo.</p>
+
+                <div class="definition-box" id="res-4-1-2">
+                    <p><strong>Resultado 4.1.2 (Coeficientes de mínimos quadrados).</strong> Se os $x_i$ não são todos iguais, a RSS tem um único mínimo, em</p>
+                    <p>$$ \hat\beta_1 = \frac{\sum_{i}(x_i - \bar x)(y_i - \bar y)}{\sum_{i}(x_i - \bar x)^2}, \qquad \hat\beta_0 = \bar y - \hat\beta_1\bar x. \tag{4.1.3} $$</p>
+                </div>
+
+                <p><em>De onde vem.</em> A RSS é uma função convexa de $(b_0, b_1)$, pelo <a href="../[1] - Fundamentos Matemáticos/[06] - Otimização.html#res-2-6-3">Resultado 2.6.3</a>, e um ponto em que as duas derivadas se anulam é um mínimo global. A derivada em relação a $b_0$ dá</p>
+
+                <p>$$ -2\sum_i(y_i - b_0 - b_1x_i) = 0 \quad\Longrightarrow\quad n\bar y - nb_0 - nb_1\bar x = 0, $$</p>
+
+                <p>isto é, $b_0 = \bar y - b_1\bar x$. A derivada em relação a $b_1$ dá $\sum_i x_i(y_i - b_0 - b_1x_i) = 0$. Substituindo $b_0$,</p>
+
+                <p>$$ \sum_i x_i\big[(y_i - \bar y) - b_1(x_i - \bar x)\big] = 0. $$</p>
+
+                <p>A soma dos colchetes é zero, porque os desvios em relação à média somam zero. Podemos então trocar $x_i$ por $x_i - \bar x$ sem alterar o resultado:</p>
+
+                <p>$$ \sum_i(x_i - \bar x)(y_i - \bar y) = b_1\sum_i(x_i - \bar x)^2. $$</p>
+
+                <p>Como os $x_i$ não são todos iguais, a soma da direita é positiva, e podemos dividir por ela. Obtemos um único $b_1$ e, com ele, um único $b_0$. $\blacksquare$</p>
+
+                <p>A inclinação é a covariância amostral entre $x$ e $y$ dividida pela variância amostral de $x$. E a segunda fórmula diz que a reta passa pelo ponto médio $(\bar x, \bar y)$.</p>
+
+                <p>Para as 200 cidades, as contas dão $\hat\beta_0 = 7{,}03$ e $\hat\beta_1 = 0{,}0475$. As unidades importam. As vendas estão em milhares, e mil dólares a mais em TV estão associados, em média, a $0{,}0475 \times 1000 = 47{,}5$ unidades a mais, cerca de 48. Uma cidade sem propaganda na TV teria vendas previstas de 7030 unidades.</p>
+
+                <h2 id="precisao">Precisão dos coeficientes</h2>
+
+                <p>Com outras 200 cidades, os números seriam outros. Quanto poderiam mudar? Para responder, precisamos do erro padrão, o desvio padrão do estimador. Tratamos os $x_i$ como fixos e supomos que os erros são independentes, têm média zero e a mesma variância $\sigma^2$.</p>
+
+                <p>Seja $S_{xx} = \sum_i(x_i - \bar x)^2$. Como $\sum_i(x_i - \bar x)\bar y = 0$, a Equação (4.1.3) pode ser escrita como $\hat\beta_1 = \sum_i(x_i - \bar x)y_i/S_{xx}$. Trocando $y_i$ por $\beta_0 + \beta_1x_i + \varepsilon_i$, a parte com $\beta_0$ se anula, a parte com $\beta_1$ dá exatamente $\beta_1$, e resta</p>
+
+                <p>$$ \hat\beta_1 = \beta_1 + \frac{\sum_i(x_i - \bar x)\,\varepsilon_i}{S_{xx}}. $$</p>
+
+                <p>A média do segundo termo é zero, e $\hat\beta_1$ é, portanto, não viesado. A variância de uma soma de termos independentes é a soma das variâncias, o que dá $\sigma^2S_{xx}/S_{xx}^2$. Assim,</p>
+
+                <p>$$ \mathrm{SE}(\hat\beta_1) = \frac{\sigma}{\sqrt{S_{xx}}}, \qquad \mathrm{SE}(\hat\beta_0) = \sigma\sqrt{\frac1n + \frac{\bar x^2}{S_{xx}}}. \tag{4.1.4} $$</p>
+
+                <p>A segunda fórmula segue do mesmo tipo de conta e é um caso particular da Equação (4.2.3) do próximo tópico. A primeira tem uma leitura útil: a inclinação é mais precisa quando o ruído é pequeno, quando há muitos pontos e quando os $x_i$ estão espalhados. Se todas as cidades gastassem quase o mesmo, seria difícil dizer qual é a inclinação.</p>
+
+                <p>Falta $\sigma$, que não conhecemos. Ele é estimado pelo <strong>erro padrão dos resíduos</strong> (<em>residual standard error</em>, RSE):</p>
+
+                <p>$$ \hat\sigma = \mathrm{RSE} = \sqrt{\frac{\mathrm{RSS}}{n - 2}}. \tag{4.1.5} $$</p>
+
+                <p>Dividimos por $n - 2$ porque dois coeficientes foram ajustados aos dados, o que deixa os resíduos um pouco menores do que os erros. É a mesma razão do $n - 1$ na variância amostral, em que só a média foi ajustada.</p>
+
+                <div class="definition-box" id="res-4-1-3">
+                    <p><strong>Resultado 4.1.3 (Distribuição $t$).</strong> Se, além disso, os erros têm distribuição normal, então, com $\sigma$ substituído por $\hat\sigma$ no erro padrão,</p>
+                    <p>$$ \frac{\hat\beta_1 - \beta_1}{\mathrm{SE}(\hat\beta_1)} \tag{4.1.6} $$</p>
+                    <p>tem distribuição $t$ de Student com $n - 2$ graus de liberdade. O mesmo vale para $\hat\beta_0$.</p>
+                </div>
+
+                <p><em>Por que funciona.</em> Uma soma ponderada de normais independentes é normal, de modo que $\hat\beta_1$ é normal com média $\beta_1$. Se dividíssemos $\hat\beta_1 - \beta_1$ pelo erro padrão exato, teríamos uma normal padrão. Mas dividimos por uma estimativa, que varia de amostra para amostra e às vezes sai pequena demais. Isso torna valores extremos um pouco mais prováveis do que na normal, e a curva $t$ tem caudas mais pesadas por essa razão. Com muitos graus de liberdade, $\hat\sigma$ quase não varia, e a $t$ fica muito próxima da normal. Com 198, o valor que deixa 95% da área no centro é $1{,}972$, em vez de $1{,}96$. Ver <em>The Elements of Statistical Learning</em> (ESL), cap. 3.</p>
+
+                <p>Esse resultado dá as duas ferramentas de que precisamos. O <strong>intervalo de confiança</strong> de 95% para a inclinação é $\hat\beta_1 \pm 1{,}972\;\mathrm{SE}(\hat\beta_1)$. E, para testar a hipótese nula $H_0: \beta_1 = 0$, de que não há relação linear entre $X$ e $Y$, usamos a <strong>estatística $t$</strong>,</p>
+
+                <p>$$ t = \frac{\hat\beta_1}{\mathrm{SE}(\hat\beta_1)}, $$</p>
+
+                <p>que mede a quantos erros padrão do zero está a estimativa. O $p$-valor é a probabilidade de obter $|t|$ tão grande ou maior se $H_0$ for verdadeira.</p>
+
+                <p>Os programas reúnem tudo em uma tabela. Para as vendas em função da TV, ela é:</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th></th><th>Coeficiente</th><th>Erro padrão</th><th>$t$</th><th>$p$-valor</th><th>IC de 95%</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Intercepto</td><td>7,0326</td><td>0,4578</td><td>15,36</td><td>&lt; 0,0001</td><td>[6,13; 7,94]</td></tr>
+                            <tr><td>TV</td><td>0,0475</td><td>0,0027</td><td>17,67</td><td>&lt; 0,0001</td><td>[0,0422; 0,0528]</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Lemos a linha da TV da esquerda para a direita. A estimativa é $0{,}0475$, com erro padrão $0{,}0027$. Ela está a mais de 17 erros padrão do zero, e um valor assim seria praticamente impossível se a TV não tivesse relação com as vendas. O intervalo diz que mil dólares a mais estão associados a algo entre 42 e 53 unidades a mais.</p>
+
+                <p>Na linha do intercepto, o $p$-valor testa se as vendas médias sem TV seriam zero. É raro que essa pergunta interesse. O que se aproveita da linha é o intervalo de confiança para a venda média das cidades sem propaganda na TV, de 6130 a 7940 unidades.</p>
+
+                <h2 id="qualidade-do-ajuste">Qualidade do ajuste</h2>
+
+                <p>A tabela diz que existe relação, mas não diz quão bem a reta descreve os dados. Há duas medidas usuais. A primeira é o RSE, que estima o desvio padrão dos pontos em torno da reta. Aqui ele vale $3{,}26$. Mesmo que conhecêssemos os coeficientes exatos, as previsões errariam tipicamente cerca de 3260 unidades, 23% da venda média, que é de 14 022.</p>
+
+                <p>O RSE tem a unidade da resposta, e só quem conhece o problema sabe se $3{,}26$ é muito ou pouco. A segunda medida não tem unidade.</p>
+
+                <div class="definition-box" id="def-4-1-4" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 4.1.4 (Coeficiente $R^2$).</strong> Seja $\mathrm{TSS} = \sum_i(y_i - \bar y)^2$ a soma total de quadrados (<em>total sum of squares</em>). Então</p>
+                    <p>$$ R^2 = 1 - \frac{\mathrm{RSS}}{\mathrm{TSS}}. \tag{4.1.7} $$</p>
+                </div>
+
+                <p>A TSS é a RSS de quem ignora $X$ e prevê sempre a média $\bar y$. O quociente é a fração da variação que sobra depois de usar a reta, e $R^2$ é a fração que a reta explica. No ajuste por mínimos quadrados com intercepto, avaliado nos próprios dados de treino, ele fica entre 0 e 1. Para as vendas em função da TV, $R^2 = 0{,}612$: a TV explica 61% da variação das vendas entre as cidades.</p>
+
+                <div class="definition-box" id="res-4-1-5">
+                    <p><strong>Resultado 4.1.5 ($R^2$ e correlação).</strong> Na regressão linear simples, $R^2 = r^2$, em que $r$ é a correlação amostral entre $x$ e $y$.</p>
+                </div>
+
+                <p><em>De onde vem.</em> Escreva $S_{xy} = \sum_i(x_i - \bar x)(y_i - \bar y)$ e $S_{yy} = \mathrm{TSS}$. Como $\hat\beta_0 = \bar y - \hat\beta_1\bar x$, o resíduo é $(y_i - \bar y) - \hat\beta_1(x_i - \bar x)$. Elevando ao quadrado e somando,</p>
+
+                <p>$$ \mathrm{RSS} = S_{yy} - 2\hat\beta_1S_{xy} + \hat\beta_1^2S_{xx} = S_{yy} - \frac{S_{xy}^2}{S_{xx}}, $$</p>
+
+                <p>em que usamos $\hat\beta_1 = S_{xy}/S_{xx}$. Logo $R^2 = 1 - \mathrm{RSS}/S_{yy} = S_{xy}^2/(S_{xx}S_{yy})$, que é o quadrado de $r = S_{xy}/\sqrt{S_{xx}S_{yy}}$. $\blacksquare$</p>
+
+                <p>No exemplo, $r = 0{,}782$ e $r^2 = 0{,}612$. Com vários preditores, o $R^2$ em geral não é o quadrado da correlação da resposta com nenhum deles, mas a Equação (4.1.7) continua valendo.</p>
+
+                <h2 id="na-pratica">Na prática</h2>
+
+                <p>Calculamos os coeficientes pela fórmula e depois com a biblioteca <code>statsmodels</code>, que produz a tabela completa.</p>
+
+                <div class="code-block" id="cod-4-1-1">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+
+dados = pd.read_csv("../data/Advertising.csv")
+x, y = dados["TV"].to_numpy(), dados["sales"].to_numpy()
+
+# fórmulas do Resultado 4.1.2
+b1 = ((x - x.mean()) * (y - y.mean())).sum() / ((x - x.mean())**2).sum()
+b0 = y.mean() - b1 * x.mean()
+print(f"fórmula: b0 = {b0:.4f}, b1 = {b1:.4f}")
+
+X = sm.add_constant(dados[["TV"]])        # acrescenta a coluna de uns
+modelo = sm.OLS(dados["sales"], X).fit()
+print(modelo.summary2().tables[1].round(4))
+
+rss = ((y - b0 - b1 * x)**2).sum()
+rse = np.sqrt(rss / (len(y) - 2))
+r2 = 1 - rss / ((y - y.mean())**2).sum()
+r = np.corrcoef(x, y)[0, 1]
+print(f"RSE = {rse:.3f}   R2 = {r2:.4f}   r² = {r**2:.4f}")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>fórmula: b0 = 7.0326, b1 = 0.0475
+        Coef.  Std.Err.        t  P&gt;|t|  [0.025  0.975]
+const  7.0326    0.4578  15.3603    0.0  6.1297  7.9355
+TV     0.0475    0.0027  17.6676    0.0  0.0422  0.0528
+RSE = 3.259   R2 = 0.6119   r² = 0.6119</code></pre>
+                </div>
+
+                <p>As duas rotas dão os mesmos coeficientes. Nas colunas da tabela, <code>Std.Err.</code> é o erro padrão, <code>P&gt;|t|</code> é o $p$-valor e <code>[0.025</code> e <code>0.975]</code> são os extremos do intervalo de confiança. O $p$-valor aparece como <code>0.0</code> por causa do arredondamento em quatro casas. O da TV é da ordem de $10^{-42}$. A última linha confirma que $R^2 = r^2$.</p>
+
+                <h2 id="quando-usar">Quando usar e onde falha</h2>
+
+                <ul>
+                    <li><strong>Relação aproximadamente linear.</strong> A reta resume bem uma tendência sem curvatura forte. Antes de confiar na tabela, olhe o gráfico: conjuntos de dados muito diferentes podem ter a mesma reta e o mesmo $R^2$.</li>
+                    <li><strong>Variância constante.</strong> Na Figura 4.1.1, os pontos se afastam mais da reta à direita. Nas cidades que gastam menos de 100 mil dólares, o desvio padrão dos resíduos é $1{,}8$. Nas que gastam mais de 200 mil, é $4{,}4$. Isso contraria a hipótese que usamos no erro padrão, e a tabela deve ser lida com alguma reserva. O <a href="[04] - Problemas do Modelo Linear.html">tópico 4.4</a> trata do problema.</li>
+                    <li><strong>Extrapolação.</strong> Os gastos observados vão de $0{,}7$ a 296 mil dólares. Nada nos dados diz o que acontece com 1 milhão. As vendas podem crescer cada vez menos, e a reta prevê sempre o mesmo acréscimo.</li>
+                    <li><strong>$R^2$ baixo não significa ausência de relação.</strong> Um efeito pequeno pode ser real e bem estimado em meio a muito ruído. Também pode haver uma relação forte que não é linear: se $y = x^2$, com os $x_i$ simétricos em torno de zero, a reta é horizontal e $R^2 = 0$.</li>
+                    <li><strong>Associação não é causa.</strong> A tabela não garante que aumentar o gasto em uma cidade aumente as vendas dela.</li>
+                </ul>
+
+                <h2 id="exercicios">Exercícios Resolvidos</h2>
+
+                <p id="exr-4-1-1"><strong>Exercício 4.1.1.</strong> Use os coeficientes da saída para prever as vendas de uma cidade que gasta 100 mil dólares com TV. Explique em uma frase o que significa $\hat\beta_1$.</p>
+
+                <p><em>Solução.</em> O gasto está em milhares de dólares, de modo que $x_0 = 100$. A previsão é $7{,}0326 + 0{,}0475 \times 100 \approx 11{,}8$, ou seja, cerca de 11 800 unidades. O coeficiente diz que, comparando cidades cujo gasto com TV difere em mil dólares, a que gasta mais vende, em média, cerca de 48 unidades a mais.</p>
+
+                <p id="exr-4-1-2"><strong>Exercício 4.1.2.</strong> Ajuste a reta de mínimos quadrados aos pontos $(1, 2)$, $(2, 3)$, $(3, 5)$ e $(4, 6)$. Calcule os resíduos e o $R^2$.</p>
+
+                <p><em>Solução.</em> As médias são $\bar x = 2{,}5$ e $\bar y = 4$. Os desvios de $x$ são $-1{,}5$, $-0{,}5$, $0{,}5$ e $1{,}5$, e os de $y$ são $-2$, $-1$, $1$ e $2$. Então</p>
+
+                <p>$$ S_{xy} = 3 + 0{,}5 + 0{,}5 + 3 = 7, \qquad S_{xx} = 2{,}25 + 0{,}25 + 0{,}25 + 2{,}25 = 5. $$</p>
+
+                <p>Logo $\hat\beta_1 = 7/5 = 1{,}4$ e $\hat\beta_0 = 4 - 1{,}4 \times 2{,}5 = 0{,}5$. As previsões são $1{,}9$; $3{,}3$; $4{,}7$ e $6{,}1$, e os resíduos são $0{,}1$; $-0{,}3$; $0{,}3$ e $-0{,}1$. Eles somam zero, como devem. A RSS é $0{,}01 + 0{,}09 + 0{,}09 + 0{,}01 = 0{,}2$, a TSS é $4 + 1 + 1 + 4 = 10$, e $R^2 = 1 - 0{,}2/10 = 0{,}98$.</p>
+
+                <p id="exr-4-1-3"><strong>Exercício 4.1.3.</strong> O $p$-valor da TV é minúsculo, e o $R^2$ é só $0{,}61$. Um colega diz que os dois números se contradizem. Ele tem razão?</p>
+
+                <p><em>Solução.</em> Não. Eles respondem a perguntas diferentes. O $p$-valor pergunta se os dados são compatíveis com uma inclinação igual a zero, e a resposta é não. O $R^2$ pergunta quanto da variação das vendas a reta explica. Podemos ter evidência muito forte de que a TV está relacionada às vendas e, ainda assim, errar bastante ao prever uma cidade, porque as vendas dependem também de outras coisas. O tamanho da amostra acentua a diferença: com mais cidades da mesma população, o erro padrão e o $p$-valor tendem a diminuir, enquanto o $R^2$ tende a se estabilizar.</p>
+
+                <h2 id="o-que-construimos">O que construímos</h2>
+
+                <p>Ajustamos uma reta por mínimos quadrados, medimos a incerteza dos coeficientes com o erro padrão, o intervalo de confiança e o teste $t$, e avaliamos o ajuste com o RSE e o $R^2$. A tabela de coeficientes que lemos aqui é a mesma nos próximos tópicos, com mais linhas.</p>
+
+                <p>A TV deixa sem explicação quase 40% da variação das vendas. A empresa também anuncia no rádio e no jornal, e ajustar uma reta para cada meio, separadamente, leva a uma conclusão errada sobre um deles. Precisamos dos três ao mesmo tempo, em <a href="[02] - Regressão Linear Múltipla.html">Regressão Linear Múltipla</a>.</p>
+
+                <h2 id="leituras">Leituras</h2>
+
+                <ul>
+                    <li>James et al., <em>An Introduction to Statistical Learning with Applications in Python</em> (ISLP), cap. 3 (Simple Linear Regression).</li>
+                    <li>Hastie, Tibshirani e Friedman, <em>The Elements of Statistical Learning</em> (ESL), cap. 3.</li>
+                </ul>
 
             </div>
         </main>
@@ -267,7 +632,15 @@
             <div class="toc-container">
                 <h4>Nesta página</h4>
                 <ul>
-                    <li><a href="#regressao-simples">Regressão Linear Simples</a></li>
+                    <li><a href="#regressao-linear-simples">Regressão Linear Simples</a></li>
+                    <li><a href="#minimos-quadrados">Estimando os coeficientes</a></li>
+                    <li><a href="#precisao">Precisão dos coeficientes</a></li>
+                    <li><a href="#qualidade-do-ajuste">Qualidade do ajuste</a></li>
+                    <li><a href="#na-pratica">Na prática</a></li>
+                    <li><a href="#quando-usar">Quando usar e onde falha</a></li>
+                    <li><a href="#exercicios">Exercícios Resolvidos</a></li>
+                    <li><a href="#o-que-construimos">O que construímos</a></li>
+                    <li><a href="#leituras">Leituras</a></li>
                 </ul>
             </div>
         </aside>

@@ -256,9 +256,506 @@
             <div class="prose">
 
                 <h1 id="questoes-e-extensoes">4.3 Questões Fundamentais e Extensões</h1>
-                <p class="lead">As quatro perguntas que se fazem a um modelo linear, preditores qualitativos, interações e termos não lineares.</p>
+                <p class="lead">As quatro perguntas que se fazem a um modelo linear ajustado, e como incluir categorias, interações e curvas sem sair da regressão linear.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Um gerente vai gastar 100 mil dólares com TV e 20 mil com rádio em uma cidade nova e pergunta quanto vai vender. O modelo ajustado responde: $11{,}26$ mil unidades. Ele pergunta então qual é a margem de erro. A resposta depende do que ele quer saber. Se for a venda média de todas as cidades com esses gastos, a margem é de cerca de 270 unidades. Se for a venda daquela cidade em particular, é de cerca de 3300.</p>
+
+                <p>Este tópico começa pelas perguntas que um modelo ajustado precisa responder, e essa é uma delas. Depois estendemos o modelo do <a href="[02] - Regressão Linear Múltipla.html">tópico anterior</a> em três direções, sem mudar a maneira de estimá-lo: preditores que são categorias, preditores cujo efeito depende de outro e relações curvas.</p>
+
+                <h2 id="quatro-perguntas">Quatro perguntas</h2>
+
+                <h3 id="ha-relacao">1. Há relação entre os preditores e a resposta?</h3>
+
+                <p>É o teste $F$ do <a href="[02] - Regressão Linear Múltipla.html#res-4-2-4">Resultado 4.2.4</a>. Para vendas em função de TV, rádio e jornal, $F = 570$, com $p$-valor da ordem de $10^{-96}$. A resposta é sim.</p>
+
+                <h3 id="quais-variaveis">2. Quais variáveis importam?</h3>
+
+                <p>Os $p$-valores individuais indicam TV e rádio e deixam o jornal de fora. Com três preditores, podemos conferir ajustando todos os modelos possíveis: cada variável entra ou não, e são $2^3 = 8$. Com 30 preditores seriam $2^{30}$, mais de um bilhão. Precisamos de procedimentos que explorem só uma parte dos modelos e de um critério para compará-los. É o assunto do capítulo 8.</p>
+
+                <p>Escolher variáveis olhando os dados tem um custo. Os $p$-valores da tabela final supõem que o modelo foi fixado antes. Se testamos muitos modelos e ficamos com o melhor, eles saem otimistas.</p>
+
+                <h3 id="quao-bom">3. Quão bom é o ajuste?</h3>
+
+                <p>Usamos o $R^2$ e o RSE, que com $p$ preditores é $\sqrt{\mathrm{RSS}/(n - p - 1)}$. A tabela mostra os dois para três modelos das vendas:</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Preditores</th><th>$R^2$</th><th>RSE</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>TV</td><td>0,6119</td><td>3,259</td></tr>
+                            <tr><td>TV, rádio</td><td>0,8972</td><td>1,681</td></tr>
+                            <tr><td>TV, rádio, jornal</td><td>0,8972</td><td>1,686</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>O rádio melhora muito o ajuste. O jornal não muda as quatro primeiras casas do $R^2$. Quando acrescentamos um preditor, o $R^2$ nunca diminui, pela mesma razão pela qual o MSE de treino do <a href="../[2] - Noções de Aprendizado Estatístico/[02] - Acurácia e o Dilema Viés-Variância.html">tópico 3.2</a> nunca aumenta: o modelo maior contém o menor. Por isso o $R^2$ de treino não serve para decidir se uma variável deve entrar. O RSE pode aumentar, e aqui aumentou, porque a queda minúscula da RSS não compensou a perda de um grau de liberdade no denominador.</p>
+
+                <h3 id="que-previsao">4. Que previsão, e com que incerteza?</h3>
+
+                <p>A previsão em um ponto novo é $\hat y_0 = \hat\beta_0 + \hat\beta_1x_{01} + \dots + \hat\beta_px_{0p}$. Com $x_0 = (1, x_{01}, \dots, x_{0p})$, isso é $x_0^T\hat\beta$. Ela tem duas fontes de incerteza: os coeficientes são estimados, e a resposta de um caso individual tem o seu próprio erro $\varepsilon_0$.</p>
+
+                <div class="definition-box" id="def-4-3-1" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 4.3.1 (Intervalos para a média e para um caso).</strong> O <strong>intervalo de confiança</strong> em $x_0$ é um intervalo para a resposta média $f(x_0) = x_0^T\beta$. O <strong>intervalo de previsão</strong> é um intervalo para uma resposta individual $y_0 = f(x_0) + \varepsilon_0$.</p>
+                </div>
+
+                <p>As variâncias mostram a diferença. Pelo <a href="[02] - Regressão Linear Múltipla.html#res-4-2-3">Resultado 4.2.3</a>, a da média estimada é</p>
+
+                <p>$$ \operatorname{Var}(x_0^T\hat\beta) = x_0^T\operatorname{Var}(\hat\beta)\,x_0 = \sigma^2\,x_0^T(\mathbf X^T\mathbf X)^{-1}x_0. \tag{4.3.1} $$</p>
+
+                <p>No caso individual, o erro da previsão é $y_0 - x_0^T\hat\beta$. Como $\varepsilon_0$ é independente dos dados de treino, as variâncias se somam:</p>
+
+                <p>$$ \operatorname{Var}(y_0 - x_0^T\hat\beta) = \sigma^2 + \sigma^2\,x_0^T(\mathbf X^T\mathbf X)^{-1}x_0. \tag{4.3.2} $$</p>
+
+                <p>Cada intervalo é a previsão mais ou menos um múltiplo da raiz da variância correspondente, com $\sigma^2$ estimada e o múltiplo tirado da distribuição $t$. Com muitos dados, a variância (4.3.1) tende a zero, e a largura do intervalo de confiança também. O de previsão encolhe só até certo ponto, porque resta sempre o termo $\sigma^2$, que é o erro irredutível do tópico 3.1. Para a cidade do gerente, com TV e rádio no modelo, os intervalos de 95% são</p>
+
+                <ul>
+                    <li>para a venda média das cidades com esses gastos, de $10{,}99$ a $11{,}53$ mil unidades;</li>
+                    <li>para a venda dessa cidade, de $7{,}93$ a $14{,}58$ mil unidades, doze vezes mais largo.</li>
+                </ul>
+
+                <p>Quem planeja o estoque de uma cidade precisa do segundo. Usar o primeiro no lugar dele é um erro comum, e leva a prometer uma precisão que o modelo não tem.</p>
+
+                <h2 id="qualitativos">Preditores qualitativos</h2>
+
+                <p>Muitos preditores são categorias: estudante ou não, região do país, tipo de combustível. Para usá-los em uma soma ponderada, precisamos transformá-los em números.</p>
+
+                <p>Com duas categorias, criamos uma <strong>variável indicadora</strong> (<em>dummy variable</em>), que vale 1 em uma delas e 0 na outra.</p>
+
+                <p id="ex-4-3-2"><strong>Exemplo 4.3.2 (Estudantes e cartão de crédito).</strong> O conjunto Credit tem o saldo devedor médio do cartão, em dólares, de 400 pessoas. Seja $x_i = 1$ se a pessoa $i$ é estudante e $x_i = 0$ se não é. O modelo $y_i = \beta_0 + \beta_1x_i + \varepsilon_i$ dá duas médias: $\beta_0$ para quem não é estudante e $\beta_0 + \beta_1$ para quem é. O ajuste dá $\hat\beta_0 = 480{,}37$ e $\hat\beta_1 = 396{,}46$. Os não estudantes devem em média $480{,}37$ dólares, e os estudantes, $396{,}46$ a mais, um total de $876{,}83$. O $p$-valor de $\hat\beta_1$, da ordem de $10^{-7}$, testa se as duas médias são iguais.</p>
+
+                <p>Com três ou mais categorias, um único número não basta. Codificar três regiões como 1, 2 e 3 obrigaria a diferença entre a primeira e a segunda a ser igual à diferença entre a segunda e a terceira, o que não tem justificativa. Criamos uma indicadora para cada categoria, <em>menos uma</em>. A que fica sem indicadora é o <strong>nível de referência</strong>.</p>
+
+                <p id="ex-4-3-3"><strong>Exemplo 4.3.3 (Consumo e origem do carro).</strong> O conjunto Auto tem o consumo de 392 carros vendidos nos Estados Unidos entre 1970 e 1982, em milhas por galão (mpg, quanto maior, mais econômico), e a região de origem: Estados Unidos, Europa ou Japão. Com os Estados Unidos como referência, usamos duas indicadoras:</p>
+
+                <p>$$ y_i = \beta_0 + \beta_1\,\mathbf 1(\text{Europa}) + \beta_2\,\mathbf 1(\text{Japão}) + \varepsilon_i. $$</p>
+
+                <p>O intercepto é a média dos carros americanos, $20{,}03$ mpg. Os outros coeficientes são diferenças em relação a ela: os europeus fazem $7{,}57$ mpg a mais, e os japoneses, $10{,}42$ a mais. Somando, as médias são $27{,}60$ e $30{,}45$.</p>
+
+                <p>Por que não usar três indicadoras? Porque a soma delas é sempre 1, igual à coluna de uns. As colunas de $\mathbf X$ seriam dependentes, e as equações normais teriam infinitas soluções. A escolha da referência não altera as previsões. Com o Japão como referência, o intercepto seria $30{,}45$, e os coeficientes dos outros dois seriam negativos. O que muda é a pergunta que cada coeficiente responde, e com ela o seu $p$-valor. Para testar se a origem importa, usamos o teste $F$, que não depende da codificação.</p>
+
+                <h2 id="interacoes">Interações</h2>
+
+                <p>O modelo com TV e rádio é <strong>aditivo</strong>: mil dólares a mais em TV têm o mesmo efeito, haja muito ou pouco rádio. Pode não ser assim. Quem ouviu o anúncio no rádio talvez preste mais atenção ao da TV. Para permitir isso, acrescentamos o produto dos dois preditores, o termo de <strong>interação</strong>:</p>
+
+                <p>$$ Y = \beta_0 + \beta_1X_1 + \beta_2X_2 + \beta_3X_1X_2 + \varepsilon. \tag{4.3.3} $$</p>
+
+                <p>Reunindo os termos com $X_1$, vemos o efeito: $Y = \beta_0 + (\beta_1 + \beta_3X_2)X_1 + \beta_2X_2 + \varepsilon$. A inclinação em relação a $X_1$ é $\beta_1 + \beta_3X_2$, e muda com $X_2$. Para $\beta_3 = 0$, voltamos ao modelo aditivo.</p>
+
+                <p>No Advertising, a interação é muito clara. O $R^2$ passa de $0{,}897$ para $0{,}968$, isto é, a interação explica 69% da variação que o modelo aditivo deixava sem explicar. O RSE cai de $1{,}681$ para $0{,}944$.</p>
+
+                <p>Se incluímos uma interação, mantemos também os dois termos separados, mesmo que os seus $p$-valores sejam altos. Essa regra se chama <strong>princípio hierárquico</strong>. Só com o produto, o modelo obrigaria o efeito de cada preditor a ser zero quando o outro é zero, e em geral não há motivo para impor isso.</p>
+
+                <p>A interação entre uma variável numérica e uma indicadora tem uma leitura geométrica. Sem interação, o modelo do saldo em função da renda e da condição de estudante dá duas retas paralelas, uma para cada grupo: os estudantes têm um intercepto diferente e a mesma inclinação. Com interação, cada grupo tem a sua reta, com intercepto e inclinação próprios.</p>
+
+                <h2 id="nao-linearidades">Termos não lineares</h2>
+
+                <p>A Figura 4.3.1 mostra o consumo e a potência dos 392 carros. A relação é curva: o consumo piora depressa entre os carros fracos e quase não muda entre os muito potentes. A reta erra nas duas pontas. Podemos usar um polinômio:</p>
+
+                <p>$$ \text{mpg} = \beta_0 + \beta_1\,\text{hp} + \beta_2\,\text{hp}^2 + \varepsilon. \tag{4.3.4} $$</p>
+
+                <p>Isso ainda é regressão linear? Sim. O modelo é linear nos <em>coeficientes</em>, que são as incógnitas. Basta criar uma coluna com os quadrados da potência e tratá-la como um segundo preditor. Os coeficientes, os erros padrão e os testes se calculam da mesma maneira. O mesmo truque serve para $\log x$, $\sqrt x$ ou qualquer outra função fixa dos preditores.</p>
+
+                <figure class="lecture-figure" id="fig-4-3-1">
+                    <svg viewBox="0 0 640 304" role="img" aria-label="Figura 4.3.1">
+<line x1="60" y1="262" x2="618.6" y2="262" class="fig-axis"/>
+<line x1="60" y1="262" x2="60" y2="16" class="fig-axis"/>
+<line x1="88.5" y1="262" x2="88.5" y2="266" class="fig-axis"/>
+<text x="88.5" y="279" text-anchor="middle" class="fig-label fig-small">50</text>
+<line x1="231" y1="262" x2="231" y2="266" class="fig-axis"/>
+<text x="231" y="279" text-anchor="middle" class="fig-label fig-small">100</text>
+<line x1="373.5" y1="262" x2="373.5" y2="266" class="fig-axis"/>
+<text x="373.5" y="279" text-anchor="middle" class="fig-label fig-small">150</text>
+<line x1="516" y1="262" x2="516" y2="266" class="fig-axis"/>
+<text x="516" y="279" text-anchor="middle" class="fig-label fig-small">200</text>
+<line x1="56" y1="262" x2="60" y2="262" class="fig-axis"/>
+<text x="52" y="266" text-anchor="end" class="fig-label fig-small">0</text>
+<line x1="56" y1="213" x2="60" y2="213" class="fig-axis"/>
+<text x="52" y="217" text-anchor="end" class="fig-label fig-small">10</text>
+<line x1="56" y1="164" x2="60" y2="164" class="fig-axis"/>
+<text x="52" y="168" text-anchor="end" class="fig-label fig-small">20</text>
+<line x1="56" y1="115" x2="60" y2="115" class="fig-axis"/>
+<text x="52" y="119" text-anchor="end" class="fig-label fig-small">30</text>
+<line x1="56" y1="66" x2="60" y2="66" class="fig-axis"/>
+<text x="52" y="70" text-anchor="end" class="fig-label fig-small">40</text>
+<circle cx="222.5" cy="149.3" r="2" class="fig-shape"/>
+<circle cx="159.8" cy="119.9" r="2" class="fig-shape"/>
+<circle cx="159.8" cy="103.2" r="2" class="fig-shape"/>
+<circle cx="265.2" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="136.9" cy="75.8" r="2" class="fig-shape"/>
+<circle cx="182.6" cy="97.8" r="2" class="fig-shape"/>
+<circle cx="142.7" cy="134.6" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="193.4" r="2" class="fig-shape"/>
+<circle cx="208.2" cy="124.8" r="2" class="fig-shape"/>
+<circle cx="151.2" cy="103.2" r="2" class="fig-shape"/>
+<circle cx="273.8" cy="156.6" r="2" class="fig-shape"/>
+<circle cx="162.6" cy="58.6" r="2" class="fig-shape"/>
+<circle cx="316.5" cy="178.7" r="2" class="fig-shape"/>
+<circle cx="145.5" cy="97.8" r="2" class="fig-shape"/>
+<circle cx="185.4" cy="119.9" r="2" class="fig-shape"/>
+<circle cx="345" cy="178.7" r="2" class="fig-shape"/>
+<circle cx="185.4" cy="85.6" r="2" class="fig-shape"/>
+<circle cx="82.8" cy="49.3" r="2" class="fig-shape"/>
+<circle cx="573" cy="193.4" r="2" class="fig-shape"/>
+<circle cx="231" cy="164" r="2" class="fig-shape"/>
+<circle cx="159.8" cy="134.6" r="2" class="fig-shape"/>
+<circle cx="259.5" cy="183.6" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="188.5" r="2" class="fig-shape"/>
+<circle cx="430.5" cy="186.1" r="2" class="fig-shape"/>
+<circle cx="510.3" cy="188.5" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="171.3" r="2" class="fig-shape"/>
+<circle cx="139.8" cy="107.6" r="2" class="fig-shape"/>
+<circle cx="231" cy="164" r="2" class="fig-shape"/>
+<circle cx="259.5" cy="159.1" r="2" class="fig-shape"/>
+<circle cx="185.4" cy="115" r="2" class="fig-shape"/>
+<circle cx="359.2" cy="167.9" r="2" class="fig-shape"/>
+<circle cx="196.8" cy="141.9" r="2" class="fig-shape"/>
+<circle cx="387.8" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="265.2" cy="154.2" r="2" class="fig-shape"/>
+<circle cx="245.2" cy="161.6" r="2" class="fig-shape"/>
+<circle cx="345" cy="176.2" r="2" class="fig-shape"/>
+<circle cx="216.8" cy="173.8" r="2" class="fig-shape"/>
+<circle cx="245.2" cy="167.9" r="2" class="fig-shape"/>
+<circle cx="136.9" cy="75.8" r="2" class="fig-shape"/>
+<circle cx="196.8" cy="129.7" r="2" class="fig-shape"/>
+<circle cx="487.5" cy="186.1" r="2" class="fig-shape"/>
+<circle cx="444.8" cy="193.4" r="2" class="fig-shape"/>
+<circle cx="293.7" cy="164" r="2" class="fig-shape"/>
+<circle cx="231" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="231" cy="173.8" r="2" class="fig-shape"/>
+<circle cx="259.5" cy="188.5" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="208.1" r="2" class="fig-shape"/>
+<circle cx="139.8" cy="110.1" r="2" class="fig-shape"/>
+<circle cx="231" cy="154.2" r="2" class="fig-shape"/>
+<circle cx="558.8" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="178.7" r="2" class="fig-shape"/>
+<circle cx="216.8" cy="161.6" r="2" class="fig-shape"/>
+<circle cx="202.5" cy="124.8" r="2" class="fig-shape"/>
+<circle cx="185.4" cy="105.2" r="2" class="fig-shape"/>
+<circle cx="122.7" cy="116" r="2" class="fig-shape"/>
+<circle cx="222.5" cy="173.8" r="2" class="fig-shape"/>
+<circle cx="273.8" cy="120.9" r="2" class="fig-shape"/>
+<circle cx="188.2" cy="159.1" r="2" class="fig-shape"/>
+<circle cx="202.5" cy="97.8" r="2" class="fig-shape"/>
+<circle cx="117" cy="85.1" r="2" class="fig-shape"/>
+<circle cx="188.2" cy="75.8" r="2" class="fig-shape"/>
+<circle cx="191.1" cy="124.8" r="2" class="fig-shape"/>
+<circle cx="131.2" cy="80.7" r="2" class="fig-shape"/>
+<circle cx="259.5" cy="164.5" r="2" class="fig-shape"/>
+<circle cx="202.5" cy="151.8" r="2" class="fig-shape"/>
+<circle cx="202.5" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="196.8" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="402" cy="193.4" r="2" class="fig-shape"/>
+<circle cx="148.4" cy="105.7" r="2" class="fig-shape"/>
+<circle cx="459" cy="203.2" r="2" class="fig-shape"/>
+<circle cx="208.2" cy="80.7" r="2" class="fig-shape"/>
+<circle cx="302.2" cy="167.9" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="168.3" cy="93.9" r="2" class="fig-shape"/>
+<circle cx="268.1" cy="134.6" r="2" class="fig-shape"/>
+<circle cx="174" cy="87.1" r="2" class="fig-shape"/>
+<circle cx="587.2" cy="193.4" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="416.2" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="185.4" cy="128.7" r="2" class="fig-shape"/>
+<circle cx="259.5" cy="170.9" r="2" class="fig-shape"/>
+<circle cx="182.6" cy="119.9" r="2" class="fig-shape"/>
+<circle cx="131.2" cy="79.7" r="2" class="fig-shape"/>
+<circle cx="156.9" cy="100.3" r="2" class="fig-shape"/>
+<circle cx="444.8" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="259.5" cy="152.2" r="2" class="fig-shape"/>
+<circle cx="136.9" cy="43.5" r="2" class="fig-shape"/>
+<circle cx="174" cy="127.7" r="2" class="fig-shape"/>
+<circle cx="136.9" cy="110.1" r="2" class="fig-shape"/>
+<circle cx="176.9" cy="144.4" r="2" class="fig-shape"/>
+<circle cx="174" cy="124.8" r="2" class="fig-shape"/>
+<circle cx="188.2" cy="175.8" r="2" class="fig-shape"/>
+<circle cx="316.5" cy="188.5" r="2" class="fig-shape"/>
+<circle cx="544.5" cy="208.1" r="2" class="fig-shape"/>
+<circle cx="510.3" cy="203.2" r="2" class="fig-shape"/>
+<circle cx="273.8" cy="130.7" r="2" class="fig-shape"/>
+<circle cx="345" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="273.8" cy="156.2" r="2" class="fig-shape"/>
+<circle cx="188.2" cy="160.1" r="2" class="fig-shape"/>
+<circle cx="387.8" cy="179.2" r="2" class="fig-shape"/>
+<circle cx="196.8" cy="164" r="2" class="fig-shape"/>
+<circle cx="151.2" cy="132.1" r="2" class="fig-shape"/>
+<circle cx="231" cy="173.8" r="2" class="fig-shape"/>
+<circle cx="159.8" cy="134.6" r="2" class="fig-shape"/>
+<circle cx="159.8" cy="144.4" r="2" class="fig-shape"/>
+<circle cx="139.8" cy="117.4" r="2" class="fig-shape"/>
+<circle cx="196.8" cy="163" r="2" class="fig-shape"/>
+<circle cx="94.2" cy="101.3" r="2" class="fig-shape"/>
+<circle cx="382.1" cy="193.4" r="2" class="fig-shape"/>
+<circle cx="245.2" cy="183.6" r="2" class="fig-shape"/>
+<circle cx="131.2" cy="106.2" r="2" class="fig-shape"/>
+<circle cx="162.6" cy="111.6" r="2" class="fig-shape"/>
+<circle cx="139.8" cy="94.9" r="2" class="fig-shape"/>
+<circle cx="202.5" cy="164" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="188.5" r="2" class="fig-shape"/>
+<circle cx="202.5" cy="122.8" r="2" class="fig-shape"/>
+<circle cx="259.5" cy="164" r="2" class="fig-shape"/>
+<circle cx="396.3" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="196.8" cy="90.5" r="2" class="fig-shape"/>
+<circle cx="179.7" cy="110.1" r="2" class="fig-shape"/>
+<circle cx="94.2" cy="46.4" r="2" class="fig-shape"/>
+<circle cx="196.8" cy="129.7" r="2" class="fig-shape"/>
+<circle cx="302.2" cy="178.7" r="2" class="fig-shape"/>
+<circle cx="131.2" cy="94.9" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="193.4" r="2" class="fig-shape"/>
+<circle cx="99.9" cy="149.3" r="2" class="fig-shape"/>
+<circle cx="174" cy="124.3" r="2" class="fig-shape"/>
+<circle cx="379.2" cy="190.9" r="2" class="fig-shape"/>
+<circle cx="222.5" cy="144.4" r="2" class="fig-shape"/>
+<circle cx="131.2" cy="115.5" r="2" class="fig-shape"/>
+<circle cx="156.9" cy="85.6" r="2" class="fig-shape"/>
+<circle cx="202.5" cy="144.9" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="188.5" r="2" class="fig-shape"/>
+<circle cx="231" cy="183.6" r="2" class="fig-shape"/>
+<circle cx="216.8" cy="164" r="2" class="fig-shape"/>
+<circle cx="370.7" cy="183.6" r="2" class="fig-shape"/>
+<circle cx="216.8" cy="144.4" r="2" class="fig-shape"/>
+<circle cx="222.5" cy="144.9" r="2" class="fig-shape"/>
+<circle cx="459" cy="208.1" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="193.4" r="2" class="fig-shape"/>
+<circle cx="188.2" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="162.6" cy="115" r="2" class="fig-shape"/>
+<circle cx="251" cy="159.1" r="2" class="fig-shape"/>
+<circle cx="487.5" cy="188.5" r="2" class="fig-shape"/>
+<circle cx="216.8" cy="149.3" r="2" class="fig-shape"/>
+<circle cx="222.5" cy="173.8" r="2" class="fig-shape"/>
+<circle cx="145.5" cy="119.9" r="2" class="fig-shape"/>
+<circle cx="316.5" cy="173.8" r="2" class="fig-shape"/>
+<circle cx="459" cy="203.2" r="2" class="fig-shape"/>
+<circle cx="97.1" cy="100.3" r="2" class="fig-shape"/>
+<circle cx="148.4" cy="117.4" r="2" class="fig-shape"/>
+<circle cx="222.5" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="444.8" cy="193.4" r="2" class="fig-shape"/>
+<circle cx="216.8" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="245.2" cy="131.7" r="2" class="fig-shape"/>
+<circle cx="159.8" cy="85.6" r="2" class="fig-shape"/>
+<circle cx="125.5" cy="75.8" r="2" class="fig-shape"/>
+<circle cx="159.8" cy="144.4" r="2" class="fig-shape"/>
+<circle cx="430.5" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="459" cy="183.6" r="2" class="fig-shape"/>
+<circle cx="259.5" cy="176.2" r="2" class="fig-shape"/>
+<circle cx="253.8" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="183.6" r="2" class="fig-shape"/>
+<circle cx="202.5" cy="129.7" r="2" class="fig-shape"/>
+<circle cx="339.3" cy="181.1" r="2" class="fig-shape"/>
+<circle cx="239.6" cy="162.5" r="2" class="fig-shape"/>
+<circle cx="222.5" cy="144.4" r="2" class="fig-shape"/>
+<circle cx="136.9" cy="115" r="2" class="fig-shape"/>
+<circle cx="216.8" cy="149.3" r="2" class="fig-shape"/>
+<circle cx="231" cy="178.7" r="2" class="fig-shape"/>
+<circle cx="202.5" cy="173.8" r="2" class="fig-shape"/>
+<circle cx="199.7" cy="137.1" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="208.2" cy="144.4" r="2" class="fig-shape"/>
+<circle cx="430.5" cy="183.6" r="2" class="fig-shape"/>
+<circle cx="77.1" cy="134.6" r="2" class="fig-shape"/>
+<circle cx="345" cy="166.9" r="2" class="fig-shape"/>
+<circle cx="259.5" cy="178.7" r="2" class="fig-shape"/>
+<circle cx="159.8" cy="110.6" r="2" class="fig-shape"/>
+<circle cx="259.5" cy="173.8" r="2" class="fig-shape"/>
+<circle cx="231" cy="145.9" r="2" class="fig-shape"/>
+<circle cx="231" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="168.3" cy="112.5" r="2" class="fig-shape"/>
+<circle cx="151.2" cy="159.1" r="2" class="fig-shape"/>
+<circle cx="111.3" cy="70.4" r="2" class="fig-shape"/>
+<circle cx="219.6" cy="144.4" r="2" class="fig-shape"/>
+<circle cx="191.1" cy="154.2" r="2" class="fig-shape"/>
+<circle cx="145.5" cy="85.6" r="2" class="fig-shape"/>
+<circle cx="444.8" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="587.2" cy="193.4" r="2" class="fig-shape"/>
+<circle cx="171.2" cy="124.8" r="2" class="fig-shape"/>
+<circle cx="196.8" cy="173.8" r="2" class="fig-shape"/>
+<circle cx="136.9" cy="103.7" r="2" class="fig-shape"/>
+<circle cx="82.8" cy="44.9" r="2" class="fig-shape"/>
+<circle cx="202.5" cy="168.4" r="2" class="fig-shape"/>
+<circle cx="496.1" cy="217.9" r="2" class="fig-shape"/>
+<circle cx="216.8" cy="139.5" r="2" class="fig-shape"/>
+<circle cx="145.5" cy="134.6" r="2" class="fig-shape"/>
+<circle cx="245.2" cy="161.1" r="2" class="fig-shape"/>
+<circle cx="231" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="216.8" cy="158.6" r="2" class="fig-shape"/>
+<circle cx="191.1" cy="149.3" r="2" class="fig-shape"/>
+<circle cx="136.9" cy="83.6" r="2" class="fig-shape"/>
+<circle cx="136.9" cy="105.2" r="2" class="fig-shape"/>
+<circle cx="245.2" cy="183.6" r="2" class="fig-shape"/>
+<circle cx="416.2" cy="175.3" r="2" class="fig-shape"/>
+<circle cx="196.8" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="117" cy="90" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="188.5" r="2" class="fig-shape"/>
+<circle cx="367.8" cy="193.4" r="2" class="fig-shape"/>
+<circle cx="174" cy="134.6" r="2" class="fig-shape"/>
+<circle cx="231" cy="168.9" r="2" class="fig-shape"/>
+<circle cx="359.2" cy="186.1" r="2" class="fig-shape"/>
+<circle cx="538.8" cy="208.1" r="2" class="fig-shape"/>
+<circle cx="145.5" cy="68.9" r="2" class="fig-shape"/>
+<circle cx="322.2" cy="101.8" r="2" class="fig-shape"/>
+<circle cx="325.1" cy="182.6" r="2" class="fig-shape"/>
+<circle cx="196.8" cy="85.6" r="2" class="fig-shape"/>
+<circle cx="219.6" cy="105.2" r="2" class="fig-shape"/>
+<circle cx="196.8" cy="95.4" r="2" class="fig-shape"/>
+<circle cx="151.2" cy="154.2" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="168.3" cy="149.3" r="2" class="fig-shape"/>
+<circle cx="82.8" cy="50.8" r="2" class="fig-shape"/>
+<circle cx="196.8" cy="173.8" r="2" class="fig-shape"/>
+<circle cx="202.5" cy="134.6" r="2" class="fig-shape"/>
+<circle cx="225.3" cy="154.2" r="2" class="fig-shape"/>
+<circle cx="359.2" cy="176.2" r="2" class="fig-shape"/>
+<circle cx="145.5" cy="94.4" r="2" class="fig-shape"/>
+<circle cx="373.5" cy="193.4" r="2" class="fig-shape"/>
+<circle cx="202.5" cy="144.4" r="2" class="fig-shape"/>
+<circle cx="77.1" cy="134.6" r="2" class="fig-shape"/>
+<circle cx="313.6" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="487.5" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="142.7" cy="90.5" r="2" class="fig-shape"/>
+<circle cx="259.5" cy="171.3" r="2" class="fig-shape"/>
+<circle cx="188.2" cy="145.4" r="2" class="fig-shape"/>
+<circle cx="345" cy="193.4" r="2" class="fig-shape"/>
+<circle cx="202.5" cy="159.1" r="2" class="fig-shape"/>
+<circle cx="188.2" cy="110.1" r="2" class="fig-shape"/>
+<circle cx="288" cy="186.1" r="2" class="fig-shape"/>
+<circle cx="182.6" cy="129.7" r="2" class="fig-shape"/>
+<circle cx="236.7" cy="164" r="2" class="fig-shape"/>
+<circle cx="345" cy="183.6" r="2" class="fig-shape"/>
+<circle cx="302.2" cy="149.3" r="2" class="fig-shape"/>
+<circle cx="85.7" cy="119.9" r="2" class="fig-shape"/>
+<circle cx="316.5" cy="198.3" r="2" class="fig-shape"/>
+<circle cx="276.6" cy="137.5" r="2" class="fig-shape"/>
+<circle cx="94.2" cy="110.1" r="2" class="fig-shape"/>
+<circle cx="139.8" cy="80.7" r="2" class="fig-shape"/>
+<path d="M77.1,101.9 L81.5,103.1 L85.9,104.3 L90.3,105.5 L94.7,106.7 L99.1,107.9 L103.5,109.1 L107.9,110.3 L112.4,111.5 L116.8,112.7 L121.2,113.9 L125.6,115 L130,116.2 L134.4,117.4 L138.8,118.6 L143.2,119.8 L147.6,121 L152,122.2 L156.4,123.4 L160.8,124.6 L165.2,125.8 L169.6,127 L174,128.2 L178.5,129.4 L182.9,130.6 L187.3,131.8 L191.7,133 L196.1,134.2 L200.5,135.4 L204.9,136.6 L209.3,137.8 L213.7,139 L218.1,140.2 L222.5,141.4 L226.9,142.6 L231.3,143.7 L235.7,144.9 L240.1,146.1 L244.6,147.3 L249,148.5 L253.4,149.7 L257.8,150.9 L262.2,152.1 L266.6,153.3 L271,154.5 L275.4,155.7 L279.8,156.9 L284.2,158.1 L288.6,159.3 L293,160.5 L297.4,161.7 L301.8,162.9 L306.2,164.1 L310.7,165.3 L315.1,166.5 L319.5,167.7 L323.9,168.9 L328.3,170.1 L332.7,171.3 L337.1,172.5 L341.5,173.6 L345.9,174.8 L350.3,176 L354.7,177.2 L359.1,178.4 L363.5,179.6 L367.9,180.8 L372.4,182 L376.8,183.2 L381.2,184.4 L385.6,185.6 L390,186.8 L394.4,188 L398.8,189.2 L403.2,190.4 L407.6,191.6 L412,192.8 L416.4,194 L420.8,195.2 L425.2,196.4 L429.6,197.6 L434,198.8 L438.5,200 L442.9,201.2 L447.3,202.3 L451.7,203.5 L456.1,204.7 L460.5,205.9 L464.9,207.1 L469.3,208.3 L473.7,209.5 L478.1,210.7 L482.5,211.9 L486.9,213.1 L491.3,214.3 L495.7,215.5 L500.1,216.7 L504.6,217.9 L509,219.1 L513.4,220.3 L517.8,221.5 L522.2,222.7 L526.6,223.9 L531,225.1 L535.4,226.3 L539.8,227.5 L544.2,228.7 L548.6,229.9 L553,231.1 L557.4,232.2 L561.8,233.4 L566.2,234.6 L570.7,235.8 L575.1,237 L579.5,238.2 L583.9,239.4 L588.3,240.6 L592.7,241.8 L597.1,243 L601.5,244.2" class="fig-axis"/>
+<path d="M77.1,75.5 L81.5,78.2 L85.9,80.8 L90.3,83.4 L94.7,86 L99.1,88.5 L103.5,91 L107.9,93.5 L112.4,96 L116.8,98.4 L121.2,100.8 L125.6,103.2 L130,105.5 L134.4,107.8 L138.8,110.1 L143.2,112.4 L147.6,114.6 L152,116.8 L156.4,119 L160.8,121.1 L165.2,123.2 L169.6,125.3 L174,127.4 L178.5,129.4 L182.9,131.4 L187.3,133.4 L191.7,135.3 L196.1,137.2 L200.5,139.1 L204.9,140.9 L209.3,142.8 L213.7,144.6 L218.1,146.3 L222.5,148.1 L226.9,149.8 L231.3,151.5 L235.7,153.1 L240.1,154.7 L244.6,156.3 L249,157.9 L253.4,159.4 L257.8,160.9 L262.2,162.4 L266.6,163.9 L271,165.3 L275.4,166.7 L279.8,168 L284.2,169.4 L288.6,170.7 L293,171.9 L297.4,173.2 L301.8,174.4 L306.2,175.6 L310.7,176.8 L315.1,177.9 L319.5,179 L323.9,180.1 L328.3,181.1 L332.7,182.1 L337.1,183.1 L341.5,184.1 L345.9,185 L350.3,185.9 L354.7,186.8 L359.1,187.6 L363.5,188.4 L367.9,189.2 L372.4,190 L376.8,190.7 L381.2,191.4 L385.6,192.1 L390,192.7 L394.4,193.3 L398.8,193.9 L403.2,194.5 L407.6,195 L412,195.5 L416.4,196 L420.8,196.4 L425.2,196.8 L429.6,197.2 L434,197.6 L438.5,197.9 L442.9,198.2 L447.3,198.4 L451.7,198.7 L456.1,198.9 L460.5,199.1 L464.9,199.2 L469.3,199.3 L473.7,199.4 L478.1,199.5 L482.5,199.5 L486.9,199.5 L491.3,199.5 L495.7,199.5 L500.1,199.4 L504.6,199.3 L509,199.1 L513.4,199 L517.8,198.8 L522.2,198.6 L526.6,198.3 L531,198 L535.4,197.7 L539.8,197.4 L544.2,197 L548.6,196.6 L553,196.2 L557.4,195.7 L561.8,195.3 L566.2,194.7 L570.7,194.2 L575.1,193.6 L579.5,193 L583.9,192.4 L588.3,191.8 L592.7,191.1 L597.1,190.4 L601.5,189.6" class="fig-curve"/>
+<path d="M77.1,90.3 L81.5,89.8 L85.9,89.7 L90.3,89.9 L94.7,90.4 L99.1,91.2 L103.5,92.2 L107.9,93.4 L112.4,94.8 L116.8,96.4 L121.2,98.1 L125.6,100 L130,102 L134.4,104.1 L138.8,106.3 L143.2,108.6 L147.6,110.9 L152,113.3 L156.4,115.8 L160.8,118.2 L165.2,120.7 L169.6,123.2 L174,125.7 L178.5,128.2 L182.9,130.7 L187.3,133.2 L191.7,135.6 L196.1,138 L200.5,140.3 L204.9,142.6 L209.3,144.8 L213.7,147 L218.1,149.2 L222.5,151.2 L226.9,153.2 L231.3,155.1 L235.7,157 L240.1,158.8 L244.6,160.5 L249,162.2 L253.4,163.7 L257.8,165.3 L262.2,166.7 L266.6,168.1 L271,169.3 L275.4,170.6 L279.8,171.7 L284.2,172.8 L288.6,173.9 L293,174.9 L297.4,175.8 L301.8,176.6 L306.2,177.5 L310.7,178.2 L315.1,179 L319.5,179.6 L323.9,180.3 L328.3,180.9 L332.7,181.5 L337.1,182 L341.5,182.5 L345.9,183 L350.3,183.5 L354.7,184 L359.1,184.5 L363.5,184.9 L367.9,185.3 L372.4,185.8 L376.8,186.2 L381.2,186.7 L385.6,187.2 L390,187.6 L394.4,188.1 L398.8,188.6 L403.2,189.1 L407.6,189.6 L412,190.2 L416.4,190.7 L420.8,191.3 L425.2,191.9 L429.6,192.6 L434,193.2 L438.5,193.9 L442.9,194.6 L447.3,195.3 L451.7,196 L456.1,196.7 L460.5,197.5 L464.9,198.2 L469.3,199 L473.7,199.8 L478.1,200.5 L482.5,201.3 L486.9,202 L491.3,202.7 L495.7,203.4 L500.1,204.1 L504.6,204.7 L509,205.2 L513.4,205.7 L517.8,206.1 L522.2,206.5 L526.6,206.7 L531,206.9 L535.4,206.9 L539.8,206.8 L544.2,206.5 L548.6,206.1 L553,205.5 L557.4,204.7 L561.8,203.6 L566.2,202.4 L570.7,200.9 L575.1,199.1 L579.5,197 L583.9,194.6 L588.3,191.9 L592.7,188.8 L597.1,185.3 L601.5,181.4" class="fig-curve fig-dashed"/>
+<line x1="470" y1="40" x2="502" y2="40" class="fig-axis"/>
+<text x="510" y="44" class="fig-label">grau 1</text>
+<line x1="470" y1="60" x2="502" y2="60" class="fig-curve"/>
+<text x="510" y="64" class="fig-label">grau 2</text>
+<line x1="470" y1="80" x2="502" y2="80" class="fig-curve fig-dashed"/>
+<text x="510" y="84" class="fig-label">grau 5</text>
+<text x="335" y="296" text-anchor="middle" class="fig-label">potência (hp)</text>
+<text x="68" y="18" class="fig-label">mpg</text>
+</svg>
+                    <figcaption><strong>Figura 4.3.1.</strong> Consumo e potência no conjunto Auto (aparecem 250 dos 392 carros), com ajustes de grau 1, 2 e 5. O de grau 2 corrige o erro da reta nas pontas. O de grau 5 acrescenta oscilações com pouco ganho.</figcaption>
+                </figure>
+
+                <p>O $R^2$ passa de $0{,}606$, com a reta, para $0{,}688$, com o termo quadrático, e só para $0{,}697$ com grau 5. As ondulações do grau 5 nas pontas, onde há poucos carros, são um sinal de sobreajuste.</p>
+
+                <h2 id="na-pratica">Na prática</h2>
+
+                <p>O <code>statsmodels</code> aceita fórmulas. Em <code>sales ~ TV * radio</code>, o asterisco inclui os dois preditores e o produto, que aparece na tabela como <code>TV:radio</code>. O método <code>get_prediction</code> dá os dois intervalos.</p>
+
+                <div class="code-block" id="cod-4-3-1">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import pandas as pd
+import statsmodels.formula.api as smf
+
+vendas = pd.read_csv("../data/Advertising.csv")
+aditivo = smf.ols("sales ~ TV + radio", vendas).fit()
+inter = smf.ols("sales ~ TV * radio", vendas).fit()  # inclui TV:radio
+print(inter.summary2().tables[1].round(4))
+modelos = {"aditivo": aditivo, "interação": inter}
+for nome, m in modelos.items():
+    rse = m.mse_resid**0.5
+    print(f"{nome:10s} R2 = {m.rsquared:.4f}   RSE = {rse:.3f}")
+
+novo = pd.DataFrame({"TV": [100], "radio": [20]})
+for nome, m in modelos.items():
+    p = m.get_prediction(novo).summary_frame(alpha=0.05).iloc[0]
+    print(f"{nome:10s} previsão {p['mean']:.2f}  "
+          f"média [{p.mean_ci_lower:.2f}, {p.mean_ci_upper:.2f}]  "
+          f"uma cidade [{p.obs_ci_lower:.2f}, {p.obs_ci_upper:.2f}]")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>            Coef.  Std.Err.        t   P&gt;|t|  [0.025  0.975]
+Intercept  6.7502    0.2479  27.2328  0.0000  6.2614  7.2391
+TV         0.0191    0.0015  12.6990  0.0000  0.0161  0.0221
+radio      0.0289    0.0089   3.2408  0.0014  0.0113  0.0464
+TV:radio   0.0011    0.0001  20.7266  0.0000  0.0010  0.0012
+aditivo    R2 = 0.8972   RSE = 1.681
+interação  R2 = 0.9678   RSE = 0.944
+aditivo    previsão 11.26  média [10.99, 11.53]  uma cidade [7.93, 14.58]
+interação  previsão 11.41  média [11.26, 11.56]  uma cidade [9.54, 13.28]</code></pre>
+                </div>
+
+                <p>Os coeficientes da TV, do rádio e da interação entre eles são significativos. Compare os intervalos: em cada modelo, o da média é muito mais estreito do que o de uma cidade. A interação deixou os dois menores, porque reduziu a estimativa de $\sigma$.</p>
+
+                <p>No Auto, <code>I(horsepower**2)</code> pede o quadrado da coluna, e uma coluna de texto vira automaticamente um conjunto de indicadoras.</p>
+
+                <div class="code-block" id="cod-4-3-2">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import pandas as pd
+import statsmodels.formula.api as smf
+
+carros = pd.read_csv("../data/Auto.csv")
+linear = smf.ols("mpg ~ horsepower", carros).fit()
+quad = smf.ols("mpg ~ horsepower + I(horsepower**2)", carros).fit()
+print(quad.summary2().tables[1].round(4))
+print(f"R2: linear {linear.rsquared:.3f}, quadrático {quad.rsquared:.3f}")
+
+regioes = {1: "EUA", 2: "Europa", 3: "Japão"}
+carros["origem"] = carros["origin"].map(regioes)
+origem = smf.ols("mpg ~ origem", carros).fit()
+print(origem.params.round(2))</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>                      Coef.  Std.Err.        t  P&gt;|t|   [0.025   0.975]
+Intercept           56.9001    1.8004  31.6037    0.0  53.3603  60.4399
+horsepower          -0.4662    0.0311 -14.9782    0.0  -0.5274  -0.4050
+I(horsepower ** 2)   0.0012    0.0001  10.0801    0.0   0.0010   0.0015
+R2: linear 0.606, quadrático 0.688
+Intercept           20.03
+origem[T.Europa]     7.57
+origem[T.Japão]     10.42
+dtype: float64</code></pre>
+                </div>
+
+                <p>O termo quadrático tem estatística $t$ de cerca de $10{,}1$, uma evidência forte de curvatura. Na segunda parte, <code>origem[T.Europa]</code> e <code>origem[T.Japão]</code> são as diferenças em relação aos Estados Unidos, escolhidos como referência porque o programa usa a primeira categoria em ordem alfabética.</p>
+
+                <h2 id="quando-usar">Quando usar e onde falha</h2>
+
+                <ul>
+                    <li><strong>O número de colunas cresce depressa.</strong> Com 20 preditores numéricos há 190 interações de pares. Uma variável com 50 categorias traz 49 indicadoras. Mais colunas costumam trazer mais variância às previsões. Quando são muitas, selecionamos uma parte delas ou limitamos o tamanho dos coeficientes, o que se chama regularização (capítulo 8).</li>
+                    <li><strong>Polinômios de grau alto</strong> oscilam nas pontas e fora da faixa dos dados. O próprio ajuste quadrático mostra o risco: a parábola tem o mínimo em 189 hp e depois sobe, como se carros mais potentes fossem mais econômicos. Só 17 dos 392 carros têm potência maior do que essa. O capítulo 9 traz curvas mais bem-comportadas.</li>
+                    <li><strong>Coeficientes que não se leem sozinhos.</strong> Com um termo quadrático ou uma interação, $\beta_1$ deixa de ser "o efeito de $X_1$". Na Equação (4.3.3), ele é a inclinação em $X_1$ quando $X_2 = 0$, um valor que pode nem ocorrer nos dados.</li>
+                    <li><strong>Os intervalos dependem das hipóteses.</strong> O de previsão usa a normalidade dos erros e a variância constante de maneira direta, e mais dados não corrigem a violação delas. O <a href="[04] - Problemas do Modelo Linear.html">tópico 4.4</a> mostra como verificá-las.</li>
+                </ul>
+
+                <h2 id="exercicios">Exercícios Resolvidos</h2>
+
+                <p id="exr-4-3-1"><strong>Exercício 4.3.1.</strong> No modelo com interação, os coeficientes são, aproximadamente, $0{,}0191$ para a TV e $0{,}001086$ para TV × rádio (a tabela mostra $0{,}0011$). Qual é o aumento médio das vendas associado a mil dólares a mais em TV quando o gasto com rádio é zero, 20 mil e 40 mil dólares?</p>
+
+                <p><em>Solução.</em> A inclinação em relação à TV é $0{,}0191 + 0{,}001086 \times \text{rádio}$. Os valores são $0{,}0191$; $0{,}0191 + 0{,}0217 = 0{,}0408$; e $0{,}0191 + 0{,}0435 = 0{,}0626$. Em unidades vendidas: 19, 41 e 63. O mesmo dinheiro em TV está associado a um aumento três vezes maior quando há 40 mil dólares em rádio. Segundo o modelo, quanto maior o gasto com rádio, maior o aumento das vendas associado à TV.</p>
+
+                <p id="exr-4-3-2"><strong>Exercício 4.3.2.</strong> Queremos prever o preço de uma casa com a área, em metros quadrados, e a região, que pode ser norte, centro ou sul. Escreva o modelo sem interação, com o centro como referência. Quantos coeficientes ele tem, e o que cada um significa? O que muda se incluirmos a interação entre área e região?</p>
+
+                <p><em>Solução.</em> São necessárias duas indicadoras:</p>
+
+                <p>$$ \text{preço} = \beta_0 + \beta_1\,\text{área} + \beta_2\,\mathbf 1(\text{norte}) + \beta_3\,\mathbf 1(\text{sul}) + \varepsilon. $$</p>
+
+                <p>São quatro coeficientes. O intercepto $\beta_0$ é o preço médio que a reta atribui a uma casa de área zero no centro, um valor sem interpretação prática. $\beta_1$ é o aumento médio por metro quadrado, igual nas três regiões. $\beta_2$ e $\beta_3$ são as diferenças médias de preço do norte e do sul em relação ao centro, para casas de mesma área. O gráfico são três retas paralelas.</p>
+
+                <p>A interação acrescenta os produtos da área com cada indicadora, e o modelo passa a ter seis coeficientes. Cada região tem a sua reta, com intercepto e preço por metro quadrado próprios. Os dois coeficientes novos dizem quanto o metro quadrado do norte e o do sul custam a mais, ou a menos, do que o do centro.</p>
+
+                <h2 id="o-que-construimos">O que construímos</h2>
+
+                <p>Respondemos às quatro perguntas práticas sobre um modelo linear e distinguimos a incerteza sobre a média da incerteza sobre um caso. Com indicadoras, produtos e potências, a regressão linear passou a cobrir categorias, efeitos que dependem uns dos outros e relações curvas, sempre com as mesmas equações normais.</p>
+
+                <p>Tudo isso se apoia em hipóteses: relação linear nos termos incluídos, erros independentes, variância constante. A Figura 4.1.1 já sugeria que a última falha no Advertising. Em <a href="[04] - Problemas do Modelo Linear.html">Problemas do Modelo Linear</a> vemos como diagnosticar cada falha e o que fazer.</p>
+
+                <h2 id="leituras">Leituras</h2>
+
+                <ul>
+                    <li>James et al., <em>An Introduction to Statistical Learning with Applications in Python</em> (ISLP), cap. 3 (Some Important Questions; Other Considerations in the Regression Model).</li>
+                </ul>
 
             </div>
         </main>
@@ -268,6 +765,23 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#questoes-e-extensoes">Questões Fundamentais e Extensões</a></li>
+                    <li>
+                        <a href="#quatro-perguntas">Quatro perguntas</a>
+                        <ul>
+                            <li><a href="#ha-relacao">1. Há relação entre os preditores e a resposta?</a></li>
+                            <li><a href="#quais-variaveis">2. Quais variáveis importam?</a></li>
+                            <li><a href="#quao-bom">3. Quão bom é o ajuste?</a></li>
+                            <li><a href="#que-previsao">4. Que previsão, e com que incerteza?</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#qualitativos">Preditores qualitativos</a></li>
+                    <li><a href="#interacoes">Interações</a></li>
+                    <li><a href="#nao-linearidades">Termos não lineares</a></li>
+                    <li><a href="#na-pratica">Na prática</a></li>
+                    <li><a href="#quando-usar">Quando usar e onde falha</a></li>
+                    <li><a href="#exercicios">Exercícios Resolvidos</a></li>
+                    <li><a href="#o-que-construimos">O que construímos</a></li>
+                    <li><a href="#leituras">Leituras</a></li>
                 </ul>
             </div>
         </aside>
