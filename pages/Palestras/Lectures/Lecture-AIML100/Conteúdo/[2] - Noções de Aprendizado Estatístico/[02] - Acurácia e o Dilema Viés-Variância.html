@@ -255,10 +255,299 @@
         <main class="content-area">
             <div class="prose">
 
-                <h1 id="vies-variancia">3.2 Acurácia e o Dilema Viés-Variância</h1>
-                <p class="lead">Erro de treino e erro de teste, sobreajuste e a decomposição do erro esperado em variância, viés ao quadrado e ruído irredutível.</p>
+                <h1 id="acuracia-e-vies-variancia">3.2 Acurácia e o Dilema Viés-Variância</h1>
+                <p class="lead">Por que o erro de treino engana, como o erro de teste muda com a flexibilidade e a decomposição do erro em viés, variância e ruído.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Temos 16 medidas de uma grandeza $y$ em 16 valores de $x$ e queremos uma curva que as descreva. Um polinômio de grau 15 tem 16 coeficientes, exatamente o necessário para passar por todos os pontos. O erro nos dados é zero. Um polinômio de grau 3, com 4 coeficientes, passa perto de alguns pontos e longe de outros. Qual dos dois você usaria para prever a próxima medida?</p>
+
+                <p>A Figura 3.2.1(a) mostra o que acontece. O polinômio de grau 15 acerta os 16 pontos e, entre eles, perto das pontas, faz oscilações enormes. Em pontos novos, o seu erro médio é cerca de cem vezes maior do que o do grau 3. Acertar tudo no treino foi um mau sinal: a curva aprendeu também o ruído das medidas, que não se repete.</p>
+
+                <p>No <a href="[01] - O Que É Estimar f.html">tópico anterior</a> separamos o erro redutível do irredutível e deixamos uma pergunta: por que o método mais flexível nem sempre é o melhor? Neste tópico medimos o erro da maneira correta e depois abrimos o erro redutível em duas partes, que explicam a resposta.</p>
+
+                <h2 id="mse">Erro de treino e erro de teste</h2>
+
+                <p>Para problemas de regressão, a medida mais usada é o <strong>erro quadrático médio</strong> (<em>mean squared error</em>, MSE), a média dos quadrados das diferenças entre a resposta e a previsão. O que importa é em quais dados ele é calculado.</p>
+
+                <div class="definition-box" id="def-3-2-1" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 3.2.1 (MSE de treino e de teste).</strong> Seja $\hat f$ ajustada com os dados de treino $(x_1, y_1), \dots, (x_n, y_n)$. O MSE de treino é</p>
+                    <p>$$ \mathrm{MSE}_{\text{treino}} = \frac1n\sum_{i=1}^{n}\big(y_i - \hat f(x_i)\big)^2. \tag{3.2.1} $$</p>
+                    <p>O MSE de teste é a mesma média calculada em observações $(x_0, y_0)$ que não foram usadas no ajuste.</p>
+                </div>
+
+                <p>O MSE de teste é o que nos interessa. As vendas das 200 cidades já são conhecidas, e o modelo serve para as próximas. O problema é que o MSE de treino é o mais fácil de calcular, e muitos métodos, como os mínimos quadrados, escolhem $\hat f$ justamente para torná-lo pequeno. Usá-lo como avaliação é como aplicar uma prova com as mesmas questões que o aluno recebeu resolvidas.</p>
+
+                <p>Compare agora métodos de flexibilidade crescente, como polinômios de grau $1, 2, 3, \dots$ ajustados aos mesmos dados. Quando o ajuste é por mínimos quadrados, o MSE de treino nunca aumenta com o grau. A razão é simples: um polinômio de grau 3 está também entre os de grau até 4, com o coeficiente de $x^4$ igual a zero. Ao procurar no conjunto maior, o ajuste encontra algo pelo menos tão bom.</p>
+
+                <p>O MSE de teste se comporta de outro modo. Ele costuma cair no início, quando a flexibilidade adicional captura a forma de $f$, e depois volta a subir. O gráfico lembra a letra U, como na Figura 3.2.1(b).</p>
+
+                <ul>
+                    <li>À esquerda, o modelo é rígido demais para a forma de $f$, e os dois erros são altos. É o <strong>subajuste</strong> (<em>underfitting</em>).</li>
+                    <li>À direita, o erro de treino continua a cair e o de teste cresce. O modelo usa a flexibilidade extra para seguir o ruído do treino. É o <strong>sobreajuste</strong> (<em>overfitting</em>).</li>
+                </ul>
+
+                <figure class="lecture-figure" id="fig-3-2-1" style="overflow-x: auto; overflow-y: hidden;">
+                    <svg viewBox="0 0 640 304" role="img" style="min-width: 560px;" aria-label="Figura 3.2.1">
+<line x1="28" y1="240" x2="300" y2="240" class="fig-axis"/>
+<line x1="28" y1="20" x2="28" y2="240" class="fig-axis"/>
+<text x="164" y="258" text-anchor="middle" class="fig-it">x</text>
+<text x="36" y="24" class="fig-it">y</text>
+<path d="M34,79 L34.4,79.2 L34.9,79.4 L35.3,79.6 L35.7,79.8 L36.2,80 L36.6,80.1 L37,80.3 L37.5,80.5 L37.9,80.7 L38.3,80.9 L38.8,81.1 L39.2,81.3 L39.6,81.4 L40.1,81.6 L40.5,81.8 L40.9,82 L41.4,82.2 L41.8,82.4 L42.2,82.5 L42.7,82.7 L43.1,82.9 L43.5,83.1 L44,83.3 L44.4,83.5 L44.8,83.7 L45.3,83.8 L45.7,84 L46.1,84.2 L46.6,84.4 L47,84.6 L47.4,84.8 L47.9,84.9 L48.3,85.1 L48.7,85.3 L49.2,85.5 L49.6,85.7 L50,85.9 L50.5,86.1 L50.9,86.2 L51.3,86.4 L51.8,86.6 L52.2,86.8 L52.6,87 L53.1,87.2 L53.5,87.3 L53.9,87.5 L54.4,87.7 L54.8,87.9 L55.2,88.1 L55.7,88.3 L56.1,88.4 L56.5,88.6 L57,88.8 L57.4,89 L57.8,89.2 L58.3,89.4 L58.7,89.6 L59.1,89.7 L59.6,89.9 L60,90.1 L60.4,90.3 L60.9,90.5 L61.3,90.7 L61.7,90.8 L62.2,91 L62.6,91.2 L63,91.4 L63.5,91.6 L63.9,91.8 L64.3,92 L64.8,92.1 L65.2,92.3 L65.6,92.5 L66.1,92.7 L66.5,92.9 L66.9,93.1 L67.4,93.2 L67.8,93.4 L68.2,93.6 L68.7,93.8 L69.1,94 L69.5,94.2 L70,94.4 L70.4,94.5 L70.8,94.7 L71.3,94.9 L71.7,95.1 L72.1,95.3 L72.6,95.5 L73,95.6 L73.4,95.8 L73.9,96 L74.3,96.2 L74.7,96.4 L75.2,96.6 L75.6,96.8 L76,96.9 L76.5,97.1 L76.9,97.3 L77.3,97.5 L77.8,97.7 L78.2,97.9 L78.6,98 L79.1,98.2 L79.5,98.4 L79.9,98.6 L80.4,98.8 L80.8,99 L81.2,99.2 L81.7,99.3 L82.1,99.5 L82.5,99.7 L83,99.9 L83.4,100.1 L83.8,100.3 L84.3,100.4 L84.7,100.6 L85.1,100.8 L85.6,101 L86,101.2 L86.4,101.4 L86.9,101.5 L87.3,101.7 L87.7,101.9 L88.2,102.1 L88.6,102.3 L89,102.5 L89.5,102.7 L89.9,102.8 L90.3,103 L90.8,103.2 L91.2,103.4 L91.6,103.6 L92.1,103.8 L92.5,103.9 L92.9,104.1 L93.4,104.3 L93.8,104.5 L94.2,104.7 L94.7,104.9 L95.1,105.1 L95.5,105.2 L96,105.4 L96.4,105.6 L96.8,105.8 L97.3,106 L97.7,106.2 L98.1,106.3 L98.6,106.5 L99,106.7 L99.4,106.9 L99.9,107.1 L100.3,107.3 L100.7,107.5 L101.2,107.6 L101.6,107.8 L102,108 L102.5,108.2 L102.9,108.4 L103.3,108.6 L103.8,108.7 L104.2,108.9 L104.6,109.1 L105.1,109.3 L105.5,109.5 L105.9,109.7 L106.4,109.9 L106.8,110 L107.2,110.2 L107.7,110.4 L108.1,110.6 L108.5,110.8 L109,111 L109.4,111.1 L109.8,111.3 L110.3,111.5 L110.7,111.7 L111.1,111.9 L111.6,112.1 L112,112.3 L112.4,112.4 L112.9,112.6 L113.3,112.8 L113.7,113 L114.2,113.2 L114.6,113.4 L115,113.5 L115.5,113.7 L115.9,113.9 L116.3,114.1 L116.8,114.3 L117.2,114.5 L117.6,114.6 L118.1,114.8 L118.5,115 L118.9,115.2 L119.4,115.4 L119.8,115.6 L120.2,115.8 L120.7,115.9 L121.1,116.1 L121.5,116.3 L122,116.5 L122.4,116.7 L122.8,116.9 L123.3,117 L123.7,117.2 L124.1,117.4 L124.6,117.6 L125,117.8 L125.4,118 L125.9,118.2 L126.3,118.3 L126.7,118.5 L127.2,118.7 L127.6,118.9 L128,119.1 L128.5,119.3 L128.9,119.4 L129.3,119.6 L129.8,119.8 L130.2,120 L130.6,120.2 L131.1,120.4 L131.5,120.6 L131.9,120.7 L132.4,120.9 L132.8,121.1 L133.2,121.3 L133.7,121.5 L134.1,121.7 L134.5,121.8 L135,122 L135.4,122.2 L135.8,122.4 L136.3,122.6 L136.7,122.8 L137.1,123 L137.6,123.1 L138,123.3 L138.4,123.5 L138.9,123.7 L139.3,123.9 L139.7,124.1 L140.2,124.2 L140.6,124.4 L141,124.6 L141.5,124.8 L141.9,125 L142.3,125.2 L142.8,125.3 L143.2,125.5 L143.6,125.7 L144.1,125.9 L144.5,126.1 L144.9,126.3 L145.4,126.5 L145.8,126.6 L146.2,126.8 L146.7,127 L147.1,127.2 L147.5,127.4 L148,127.6 L148.4,127.7 L148.8,127.9 L149.3,128.1 L149.7,128.3 L150.1,128.5 L150.6,128.7 L151,128.9 L151.4,129 L151.9,129.2 L152.3,129.4 L152.7,129.6 L153.2,129.8 L153.6,130 L154,130.1 L154.5,130.3 L154.9,130.5 L155.3,130.7 L155.8,130.9 L156.2,131.1 L156.6,131.3 L157.1,131.4 L157.5,131.6 L157.9,131.8 L158.4,132 L158.8,132.2 L159.2,132.4 L159.7,132.5 L160.1,132.7 L160.5,132.9 L161,133.1 L161.4,133.3 L161.8,133.5 L162.3,133.7 L162.7,133.8 L163.1,134 L163.6,134.2 L164,134.4 L164.4,134.6 L164.9,134.8 L165.3,134.9 L165.7,135.1 L166.2,135.3 L166.6,135.5 L167,135.7 L167.5,135.9 L167.9,136.1 L168.3,136.2 L168.8,136.4 L169.2,136.6 L169.6,136.8 L170.1,137 L170.5,137.2 L170.9,137.3 L171.4,137.5 L171.8,137.7 L172.2,137.9 L172.7,138.1 L173.1,138.3 L173.5,138.4 L174,138.6 L174.4,138.8 L174.8,139 L175.3,139.2 L175.7,139.4 L176.1,139.6 L176.6,139.7 L177,139.9 L177.4,140.1 L177.9,140.3 L178.3,140.5 L178.7,140.7 L179.2,140.8 L179.6,141 L180,141.2 L180.5,141.4 L180.9,141.6 L181.3,141.8 L181.8,142 L182.2,142.1 L182.6,142.3 L183.1,142.5 L183.5,142.7 L183.9,142.9 L184.4,143.1 L184.8,143.2 L185.2,143.4 L185.7,143.6 L186.1,143.8 L186.5,144 L187,144.2 L187.4,144.4 L187.8,144.5 L188.3,144.7 L188.7,144.9 L189.1,145.1 L189.6,145.3 L190,145.5 L190.4,145.6 L190.9,145.8 L191.3,146 L191.7,146.2 L192.2,146.4 L192.6,146.6 L193,146.8 L193.5,146.9 L193.9,147.1 L194.3,147.3 L194.8,147.5 L195.2,147.7 L195.6,147.9 L196.1,148 L196.5,148.2 L196.9,148.4 L197.4,148.6 L197.8,148.8 L198.2,149 L198.7,149.2 L199.1,149.3 L199.5,149.5 L200,149.7 L200.4,149.9 L200.8,150.1 L201.3,150.3 L201.7,150.4 L202.1,150.6 L202.6,150.8 L203,151 L203.4,151.2 L203.9,151.4 L204.3,151.5 L204.7,151.7 L205.2,151.9 L205.6,152.1 L206,152.3 L206.5,152.5 L206.9,152.7 L207.3,152.8 L207.8,153 L208.2,153.2 L208.6,153.4 L209.1,153.6 L209.5,153.8 L209.9,153.9 L210.4,154.1 L210.8,154.3 L211.2,154.5 L211.7,154.7 L212.1,154.9 L212.5,155.1 L213,155.2 L213.4,155.4 L213.8,155.6 L214.3,155.8 L214.7,156 L215.1,156.2 L215.6,156.3 L216,156.5 L216.4,156.7 L216.9,156.9 L217.3,157.1 L217.7,157.3 L218.2,157.5 L218.6,157.6 L219,157.8 L219.5,158 L219.9,158.2 L220.3,158.4 L220.8,158.6 L221.2,158.7 L221.6,158.9 L222.1,159.1 L222.5,159.3 L222.9,159.5 L223.4,159.7 L223.8,159.9 L224.2,160 L224.7,160.2 L225.1,160.4 L225.5,160.6 L226,160.8 L226.4,161 L226.8,161.1 L227.3,161.3 L227.7,161.5 L228.1,161.7 L228.6,161.9 L229,162.1 L229.4,162.2 L229.9,162.4 L230.3,162.6 L230.7,162.8 L231.2,163 L231.6,163.2 L232,163.4 L232.5,163.5 L232.9,163.7 L233.3,163.9 L233.8,164.1 L234.2,164.3 L234.6,164.5 L235.1,164.6 L235.5,164.8 L235.9,165 L236.4,165.2 L236.8,165.4 L237.2,165.6 L237.7,165.8 L238.1,165.9 L238.5,166.1 L239,166.3 L239.4,166.5 L239.8,166.7 L240.3,166.9 L240.7,167 L241.1,167.2 L241.6,167.4 L242,167.6 L242.4,167.8 L242.9,168 L243.3,168.2 L243.7,168.3 L244.2,168.5 L244.6,168.7 L245,168.9 L245.5,169.1 L245.9,169.3 L246.3,169.4 L246.8,169.6 L247.2,169.8 L247.6,170 L248.1,170.2 L248.5,170.4 L248.9,170.6 L249.4,170.7 L249.8,170.9 L250.2,171.1 L250.7,171.3 L251.1,171.5 L251.5,171.7 L252,171.8 L252.4,172 L252.8,172.2 L253.3,172.4 L253.7,172.6 L254.1,172.8 L254.6,173 L255,173.1 L255.4,173.3 L255.9,173.5 L256.3,173.7 L256.7,173.9 L257.2,174.1 L257.6,174.2 L258,174.4 L258.5,174.6 L258.9,174.8 L259.3,175 L259.8,175.2 L260.2,175.3 L260.6,175.5 L261.1,175.7 L261.5,175.9 L261.9,176.1 L262.4,176.3 L262.8,176.5 L263.2,176.6 L263.7,176.8 L264.1,177 L264.5,177.2 L265,177.4 L265.4,177.6 L265.8,177.7 L266.3,177.9 L266.7,178.1 L267.1,178.3 L267.6,178.5 L268,178.7 L268.4,178.9 L268.9,179 L269.3,179.2 L269.7,179.4 L270.2,179.6 L270.6,179.8 L271,180 L271.5,180.1 L271.9,180.3 L272.3,180.5 L272.8,180.7 L273.2,180.9 L273.6,181.1 L274.1,181.3 L274.5,181.4 L274.9,181.6 L275.4,181.8 L275.8,182 L276.2,182.2 L276.7,182.4 L277.1,182.5 L277.5,182.7 L278,182.9 L278.4,183.1 L278.8,183.3 L279.3,183.5 L279.7,183.7 L280.1,183.8 L280.6,184 L281,184.2 L281.4,184.4 L281.9,184.6 L282.3,184.8 L282.7,184.9 L283.2,185.1 L283.6,185.3 L284,185.5 L284.5,185.7 L284.9,185.9 L285.3,186.1 L285.8,186.2 L286.2,186.4 L286.6,186.6 L287.1,186.8 L287.5,187 L287.9,187.2 L288.4,187.3 L288.8,187.5 L289.2,187.7 L289.7,187.9 L290.1,188.1 L290.5,188.3 L291,188.4 L291.4,188.6 L291.8,188.8 L292.3,189 L292.7,189.2 L293.1,189.4 L293.6,189.6 L294,189.7" class="fig-axis"/>
+<path d="M34,138.4 L34.4,137.2 L34.9,136 L35.3,134.9 L35.7,133.7 L36.2,132.6 L36.6,131.5 L37,130.4 L37.5,129.3 L37.9,128.2 L38.3,127.1 L38.8,126.1 L39.2,125 L39.6,124 L40.1,123 L40.5,121.9 L40.9,120.9 L41.4,119.9 L41.8,119 L42.2,118 L42.7,117 L43.1,116.1 L43.5,115.1 L44,114.2 L44.4,113.3 L44.8,112.4 L45.3,111.5 L45.7,110.6 L46.1,109.7 L46.6,108.8 L47,108 L47.4,107.1 L47.9,106.3 L48.3,105.5 L48.7,104.7 L49.2,103.8 L49.6,103.1 L50,102.3 L50.5,101.5 L50.9,100.7 L51.3,100 L51.8,99.2 L52.2,98.5 L52.6,97.8 L53.1,97 L53.5,96.3 L53.9,95.6 L54.4,95 L54.8,94.3 L55.2,93.6 L55.7,93 L56.1,92.3 L56.5,91.7 L57,91 L57.4,90.4 L57.8,89.8 L58.3,89.2 L58.7,88.6 L59.1,88.1 L59.6,87.5 L60,86.9 L60.4,86.4 L60.9,85.8 L61.3,85.3 L61.7,84.8 L62.2,84.2 L62.6,83.7 L63,83.2 L63.5,82.7 L63.9,82.3 L64.3,81.8 L64.8,81.3 L65.2,80.9 L65.6,80.4 L66.1,80 L66.5,79.6 L66.9,79.1 L67.4,78.7 L67.8,78.3 L68.2,77.9 L68.7,77.6 L69.1,77.2 L69.5,76.8 L70,76.5 L70.4,76.1 L70.8,75.8 L71.3,75.4 L71.7,75.1 L72.1,74.8 L72.6,74.5 L73,74.2 L73.4,73.9 L73.9,73.6 L74.3,73.3 L74.7,73 L75.2,72.8 L75.6,72.5 L76,72.3 L76.5,72 L76.9,71.8 L77.3,71.6 L77.8,71.4 L78.2,71.2 L78.6,71 L79.1,70.8 L79.5,70.6 L79.9,70.4 L80.4,70.2 L80.8,70.1 L81.2,69.9 L81.7,69.8 L82.1,69.6 L82.5,69.5 L83,69.4 L83.4,69.3 L83.8,69.2 L84.3,69.1 L84.7,69 L85.1,68.9 L85.6,68.8 L86,68.7 L86.4,68.6 L86.9,68.6 L87.3,68.5 L87.7,68.5 L88.2,68.4 L88.6,68.4 L89,68.4 L89.5,68.4 L89.9,68.3 L90.3,68.3 L90.8,68.3 L91.2,68.3 L91.6,68.4 L92.1,68.4 L92.5,68.4 L92.9,68.4 L93.4,68.5 L93.8,68.5 L94.2,68.6 L94.7,68.6 L95.1,68.7 L95.5,68.7 L96,68.8 L96.4,68.9 L96.8,69 L97.3,69.1 L97.7,69.2 L98.1,69.3 L98.6,69.4 L99,69.5 L99.4,69.6 L99.9,69.8 L100.3,69.9 L100.7,70 L101.2,70.2 L101.6,70.3 L102,70.5 L102.5,70.7 L102.9,70.8 L103.3,71 L103.8,71.2 L104.2,71.4 L104.6,71.6 L105.1,71.8 L105.5,72 L105.9,72.2 L106.4,72.4 L106.8,72.6 L107.2,72.8 L107.7,73 L108.1,73.3 L108.5,73.5 L109,73.8 L109.4,74 L109.8,74.2 L110.3,74.5 L110.7,74.8 L111.1,75 L111.6,75.3 L112,75.6 L112.4,75.9 L112.9,76.1 L113.3,76.4 L113.7,76.7 L114.2,77 L114.6,77.3 L115,77.6 L115.5,78 L115.9,78.3 L116.3,78.6 L116.8,78.9 L117.2,79.2 L117.6,79.6 L118.1,79.9 L118.5,80.3 L118.9,80.6 L119.4,81 L119.8,81.3 L120.2,81.7 L120.7,82 L121.1,82.4 L121.5,82.8 L122,83.1 L122.4,83.5 L122.8,83.9 L123.3,84.3 L123.7,84.7 L124.1,85.1 L124.6,85.5 L125,85.9 L125.4,86.3 L125.9,86.7 L126.3,87.1 L126.7,87.5 L127.2,87.9 L127.6,88.3 L128,88.8 L128.5,89.2 L128.9,89.6 L129.3,90.1 L129.8,90.5 L130.2,90.9 L130.6,91.4 L131.1,91.8 L131.5,92.3 L131.9,92.7 L132.4,93.2 L132.8,93.6 L133.2,94.1 L133.7,94.6 L134.1,95 L134.5,95.5 L135,96 L135.4,96.4 L135.8,96.9 L136.3,97.4 L136.7,97.9 L137.1,98.4 L137.6,98.9 L138,99.3 L138.4,99.8 L138.9,100.3 L139.3,100.8 L139.7,101.3 L140.2,101.8 L140.6,102.3 L141,102.8 L141.5,103.4 L141.9,103.9 L142.3,104.4 L142.8,104.9 L143.2,105.4 L143.6,105.9 L144.1,106.4 L144.5,107 L144.9,107.5 L145.4,108 L145.8,108.6 L146.2,109.1 L146.7,109.6 L147.1,110.1 L147.5,110.7 L148,111.2 L148.4,111.8 L148.8,112.3 L149.3,112.8 L149.7,113.4 L150.1,113.9 L150.6,114.5 L151,115 L151.4,115.6 L151.9,116.1 L152.3,116.7 L152.7,117.2 L153.2,117.8 L153.6,118.3 L154,118.9 L154.5,119.4 L154.9,120 L155.3,120.5 L155.8,121.1 L156.2,121.7 L156.6,122.2 L157.1,122.8 L157.5,123.3 L157.9,123.9 L158.4,124.5 L158.8,125 L159.2,125.6 L159.7,126.2 L160.1,126.7 L160.5,127.3 L161,127.9 L161.4,128.4 L161.8,129 L162.3,129.6 L162.7,130.1 L163.1,130.7 L163.6,131.3 L164,131.8 L164.4,132.4 L164.9,133 L165.3,133.5 L165.7,134.1 L166.2,134.7 L166.6,135.2 L167,135.8 L167.5,136.4 L167.9,137 L168.3,137.5 L168.8,138.1 L169.2,138.7 L169.6,139.2 L170.1,139.8 L170.5,140.4 L170.9,140.9 L171.4,141.5 L171.8,142.1 L172.2,142.6 L172.7,143.2 L173.1,143.8 L173.5,144.3 L174,144.9 L174.4,145.4 L174.8,146 L175.3,146.6 L175.7,147.1 L176.1,147.7 L176.6,148.2 L177,148.8 L177.4,149.3 L177.9,149.9 L178.3,150.5 L178.7,151 L179.2,151.6 L179.6,152.1 L180,152.7 L180.5,153.2 L180.9,153.8 L181.3,154.3 L181.8,154.8 L182.2,155.4 L182.6,155.9 L183.1,156.5 L183.5,157 L183.9,157.5 L184.4,158.1 L184.8,158.6 L185.2,159.1 L185.7,159.7 L186.1,160.2 L186.5,160.7 L187,161.2 L187.4,161.8 L187.8,162.3 L188.3,162.8 L188.7,163.3 L189.1,163.8 L189.6,164.4 L190,164.9 L190.4,165.4 L190.9,165.9 L191.3,166.4 L191.7,166.9 L192.2,167.4 L192.6,167.9 L193,168.4 L193.5,168.9 L193.9,169.4 L194.3,169.8 L194.8,170.3 L195.2,170.8 L195.6,171.3 L196.1,171.8 L196.5,172.2 L196.9,172.7 L197.4,173.2 L197.8,173.7 L198.2,174.1 L198.7,174.6 L199.1,175 L199.5,175.5 L200,175.9 L200.4,176.4 L200.8,176.8 L201.3,177.3 L201.7,177.7 L202.1,178.2 L202.6,178.6 L203,179 L203.4,179.5 L203.9,179.9 L204.3,180.3 L204.7,180.7 L205.2,181.1 L205.6,181.5 L206,181.9 L206.5,182.3 L206.9,182.7 L207.3,183.1 L207.8,183.5 L208.2,183.9 L208.6,184.3 L209.1,184.7 L209.5,185.1 L209.9,185.4 L210.4,185.8 L210.8,186.2 L211.2,186.5 L211.7,186.9 L212.1,187.3 L212.5,187.6 L213,188 L213.4,188.3 L213.8,188.6 L214.3,189 L214.7,189.3 L215.1,189.6 L215.6,189.9 L216,190.3 L216.4,190.6 L216.9,190.9 L217.3,191.2 L217.7,191.5 L218.2,191.8 L218.6,192.1 L219,192.3 L219.5,192.6 L219.9,192.9 L220.3,193.2 L220.8,193.4 L221.2,193.7 L221.6,194 L222.1,194.2 L222.5,194.5 L222.9,194.7 L223.4,194.9 L223.8,195.2 L224.2,195.4 L224.7,195.6 L225.1,195.8 L225.5,196 L226,196.2 L226.4,196.4 L226.8,196.6 L227.3,196.8 L227.7,197 L228.1,197.2 L228.6,197.4 L229,197.5 L229.4,197.7 L229.9,197.9 L230.3,198 L230.7,198.1 L231.2,198.3 L231.6,198.4 L232,198.6 L232.5,198.7 L232.9,198.8 L233.3,198.9 L233.8,199 L234.2,199.1 L234.6,199.2 L235.1,199.3 L235.5,199.4 L235.9,199.4 L236.4,199.5 L236.8,199.6 L237.2,199.6 L237.7,199.7 L238.1,199.7 L238.5,199.8 L239,199.8 L239.4,199.8 L239.8,199.8 L240.3,199.8 L240.7,199.9 L241.1,199.9 L241.6,199.8 L242,199.8 L242.4,199.8 L242.9,199.8 L243.3,199.7 L243.7,199.7 L244.2,199.7 L244.6,199.6 L245,199.5 L245.5,199.5 L245.9,199.4 L246.3,199.3 L246.8,199.2 L247.2,199.1 L247.6,199 L248.1,198.9 L248.5,198.8 L248.9,198.7 L249.4,198.5 L249.8,198.4 L250.2,198.2 L250.7,198.1 L251.1,197.9 L251.5,197.8 L252,197.6 L252.4,197.4 L252.8,197.2 L253.3,197 L253.7,196.8 L254.1,196.6 L254.6,196.4 L255,196.1 L255.4,195.9 L255.9,195.6 L256.3,195.4 L256.7,195.1 L257.2,194.9 L257.6,194.6 L258,194.3 L258.5,194 L258.9,193.7 L259.3,193.4 L259.8,193.1 L260.2,192.7 L260.6,192.4 L261.1,192.1 L261.5,191.7 L261.9,191.4 L262.4,191 L262.8,190.6 L263.2,190.2 L263.7,189.8 L264.1,189.4 L264.5,189 L265,188.6 L265.4,188.2 L265.8,187.7 L266.3,187.3 L266.7,186.8 L267.1,186.4 L267.6,185.9 L268,185.4 L268.4,184.9 L268.9,184.4 L269.3,183.9 L269.7,183.4 L270.2,182.9 L270.6,182.3 L271,181.8 L271.5,181.2 L271.9,180.7 L272.3,180.1 L272.8,179.5 L273.2,178.9 L273.6,178.3 L274.1,177.7 L274.5,177.1 L274.9,176.5 L275.4,175.8 L275.8,175.2 L276.2,174.5 L276.7,173.9 L277.1,173.2 L277.5,172.5 L278,171.8 L278.4,171.1 L278.8,170.4 L279.3,169.7 L279.7,168.9 L280.1,168.2 L280.6,167.4 L281,166.6 L281.4,165.9 L281.9,165.1 L282.3,164.3 L282.7,163.5 L283.2,162.7 L283.6,161.8 L284,161 L284.5,160.2 L284.9,159.3 L285.3,158.4 L285.8,157.6 L286.2,156.7 L286.6,155.8 L287.1,154.9 L287.5,153.9 L287.9,153 L288.4,152.1 L288.8,151.1 L289.2,150.1 L289.7,149.2 L290.1,148.2 L290.5,147.2 L291,146.2 L291.4,145.2 L291.8,144.1 L292.3,143.1 L292.7,142 L293.1,141 L293.6,139.9 L294,138.8" class="fig-curve fig-dashed"/>
+<path d="M48.7,36.9 L49.2,51.9 L49.6,65.7 L50,78.4 L50.5,89.9 L50.9,100.4 L51.3,109.8 L51.8,118.2 L52.2,125.6 L52.6,132 L53.1,137.5 L53.5,142.2 L53.9,146 L54.4,149.1 L54.8,151.4 L55.2,153.1 L55.7,154.1 L56.1,154.5 L56.5,154.5 L57,153.9 L57.4,152.8 L57.8,151.4 L58.3,149.6 L58.7,147.5 L59.1,145.1 L59.6,142.5 L60,139.6 L60.4,136.6 L60.9,133.5 L61.3,130.2 L61.7,126.9 L62.2,123.5 L62.6,120.1 L63,116.6 L63.5,113.2 L63.9,109.8 L64.3,106.5 L64.8,103.2 L65.2,100 L65.6,96.9 L66.1,93.9 L66.5,91 L66.9,88.3 L67.4,85.6 L67.8,83.1 L68.2,80.8 L68.7,78.6 L69.1,76.5 L69.5,74.6 L70,72.8 L70.4,71.2 L70.8,69.7 L71.3,68.4 L71.7,67.2 L72.1,66.1 L72.6,65.2 L73,64.4 L73.4,63.8 L73.9,63.2 L74.3,62.8 L74.7,62.5 L75.2,62.3 L75.6,62.2 L76,62.2 L76.5,62.3 L76.9,62.5 L77.3,62.8 L77.8,63.1 L78.2,63.5 L78.6,63.9 L79.1,64.5 L79.5,65 L79.9,65.6 L80.4,66.3 L80.8,66.9 L81.2,67.7 L81.7,68.4 L82.1,69.1 L82.5,69.9 L83,70.6 L83.4,71.4 L83.8,72.2 L84.3,73 L84.7,73.7 L85.1,74.5 L85.6,75.2 L86,76 L86.4,76.7 L86.9,77.4 L87.3,78 L87.7,78.7 L88.2,79.3 L88.6,79.9 L89,80.5 L89.5,81 L89.9,81.5 L90.3,82 L90.8,82.5 L91.2,82.9 L91.6,83.3 L92.1,83.6 L92.5,84 L92.9,84.3 L93.4,84.5 L93.8,84.8 L94.2,85 L94.7,85.2 L95.1,85.3 L95.5,85.4 L96,85.5 L96.4,85.6 L96.8,85.6 L97.3,85.7 L97.7,85.7 L98.1,85.6 L98.6,85.6 L99,85.5 L99.4,85.5 L99.9,85.4 L100.3,85.3 L100.7,85.1 L101.2,85 L101.6,84.8 L102,84.7 L102.5,84.5 L102.9,84.3 L103.3,84.1 L103.8,83.9 L104.2,83.7 L104.6,83.5 L105.1,83.3 L105.5,83.1 L105.9,82.9 L106.4,82.6 L106.8,82.4 L107.2,82.2 L107.7,82 L108.1,81.7 L108.5,81.5 L109,81.3 L109.4,81.1 L109.8,80.8 L110.3,80.6 L110.7,80.4 L111.1,80.2 L111.6,80 L112,79.8 L112.4,79.6 L112.9,79.4 L113.3,79.2 L113.7,79 L114.2,78.8 L114.6,78.6 L115,78.4 L115.5,78.2 L115.9,78.1 L116.3,77.9 L116.8,77.7 L117.2,77.6 L117.6,77.4 L118.1,77.3 L118.5,77.1 L118.9,77 L119.4,76.8 L119.8,76.7 L120.2,76.5 L120.7,76.4 L121.1,76.3 L121.5,76.1 L122,76 L122.4,75.9 L122.8,75.8 L123.3,75.7 L123.7,75.6 L124.1,75.5 L124.6,75.4 L125,75.3 L125.4,75.2 L125.9,75.1 L126.3,75 L126.7,75 L127.2,74.9 L127.6,74.8 L128,74.8 L128.5,74.7 L128.9,74.7 L129.3,74.6 L129.8,74.6 L130.2,74.6 L130.6,74.6 L131.1,74.6 L131.5,74.6 L131.9,74.6 L132.4,74.6 L132.8,74.7 L133.2,74.7 L133.7,74.8 L134.1,74.8 L134.5,74.9 L135,75 L135.4,75.1 L135.8,75.3 L136.3,75.4 L136.7,75.6 L137.1,75.8 L137.6,75.9 L138,76.2 L138.4,76.4 L138.9,76.6 L139.3,76.9 L139.7,77.2 L140.2,77.5 L140.6,77.8 L141,78.2 L141.5,78.5 L141.9,78.9 L142.3,79.4 L142.8,79.8 L143.2,80.3 L143.6,80.7 L144.1,81.2 L144.5,81.8 L144.9,82.3 L145.4,82.9 L145.8,83.5 L146.2,84.2 L146.7,84.8 L147.1,85.5 L147.5,86.2 L148,86.9 L148.4,87.7 L148.8,88.5 L149.3,89.3 L149.7,90.1 L150.1,90.9 L150.6,91.8 L151,92.7 L151.4,93.6 L151.9,94.6 L152.3,95.6 L152.7,96.6 L153.2,97.6 L153.6,98.6 L154,99.7 L154.5,100.7 L154.9,101.8 L155.3,102.9 L155.8,104.1 L156.2,105.2 L156.6,106.4 L157.1,107.6 L157.5,108.8 L157.9,110 L158.4,111.2 L158.8,112.4 L159.2,113.7 L159.7,114.9 L160.1,116.2 L160.5,117.5 L161,118.8 L161.4,120.1 L161.8,121.4 L162.3,122.7 L162.7,124 L163.1,125.3 L163.6,126.6 L164,127.9 L164.4,129.2 L164.9,130.5 L165.3,131.8 L165.7,133.2 L166.2,134.5 L166.6,135.8 L167,137.1 L167.5,138.4 L167.9,139.6 L168.3,140.9 L168.8,142.2 L169.2,143.4 L169.6,144.7 L170.1,145.9 L170.5,147.1 L170.9,148.3 L171.4,149.5 L171.8,150.7 L172.2,151.9 L172.7,153 L173.1,154.2 L173.5,155.3 L174,156.4 L174.4,157.5 L174.8,158.6 L175.3,159.6 L175.7,160.6 L176.1,161.6 L176.6,162.6 L177,163.6 L177.4,164.5 L177.9,165.5 L178.3,166.4 L178.7,167.3 L179.2,168.1 L179.6,169 L180,169.8 L180.5,170.6 L180.9,171.4 L181.3,172.2 L181.8,172.9 L182.2,173.6 L182.6,174.3 L183.1,175 L183.5,175.7 L183.9,176.3 L184.4,176.9 L184.8,177.5 L185.2,178.1 L185.7,178.6 L186.1,179.2 L186.5,179.7 L187,180.2 L187.4,180.7 L187.8,181.1 L188.3,181.6 L188.7,182 L189.1,182.4 L189.6,182.8 L190,183.2 L190.4,183.6 L190.9,183.9 L191.3,184.2 L191.7,184.6 L192.2,184.9 L192.6,185.1 L193,185.4 L193.5,185.7 L193.9,185.9 L194.3,186.2 L194.8,186.4 L195.2,186.6 L195.6,186.8 L196.1,186.9 L196.5,187.1 L196.9,187.3 L197.4,187.4 L197.8,187.5 L198.2,187.7 L198.7,187.8 L199.1,187.9 L199.5,188 L200,188.1 L200.4,188.1 L200.8,188.2 L201.3,188.2 L201.7,188.3 L202.1,188.3 L202.6,188.3 L203,188.3 L203.4,188.3 L203.9,188.3 L204.3,188.3 L204.7,188.3 L205.2,188.2 L205.6,188.2 L206,188.1 L206.5,188.1 L206.9,188 L207.3,187.9 L207.8,187.8 L208.2,187.7 L208.6,187.6 L209.1,187.5 L209.5,187.4 L209.9,187.3 L210.4,187.1 L210.8,187 L211.2,186.9 L211.7,186.7 L212.1,186.6 L212.5,186.4 L213,186.3 L213.4,186.1 L213.8,185.9 L214.3,185.8 L214.7,185.6 L215.1,185.4 L215.6,185.3 L216,185.1 L216.4,184.9 L216.9,184.8 L217.3,184.6 L217.7,184.5 L218.2,184.3 L218.6,184.2 L219,184.1 L219.5,184 L219.9,183.9 L220.3,183.8 L220.8,183.7 L221.2,183.7 L221.6,183.6 L222.1,183.6 L222.5,183.6 L222.9,183.7 L223.4,183.7 L223.8,183.8 L224.2,183.9 L224.7,184 L225.1,184.2 L225.5,184.4 L226,184.6 L226.4,184.9 L226.8,185.2 L227.3,185.5 L227.7,185.9 L228.1,186.3 L228.6,186.7 L229,187.2 L229.4,187.8 L229.9,188.3 L230.3,189 L230.7,189.6 L231.2,190.4 L231.6,191.1 L232,191.9 L232.5,192.8 L232.9,193.7 L233.3,194.6 L233.8,195.6 L234.2,196.7 L234.6,197.8 L235.1,198.9 L235.5,200.1 L235.9,201.3 L236.4,202.5 L236.8,203.8 L237.2,205.1 L237.7,206.5 L238.1,207.8 L238.5,209.2 L239,210.6 L239.4,212.1 L239.8,213.5 L240.3,214.9 L240.7,216.4 L241.1,217.8 L241.6,219.3 L242,220.7 L242.4,222.1 L242.9,223.4 L243.3,224.8 L243.7,226 L244.2,227.3 L244.6,228.5 L245,229.6 L245.5,230.6 L245.9,231.5 L246.3,232.4 L246.8,233.2 L247.2,233.8 L247.6,234.3 L248.1,234.7 L248.5,235 L248.9,235.1 L249.4,235.1 L249.8,234.9 L250.2,234.5 L250.7,233.9 L251.1,233.2 L251.5,232.2 L252,231.1 L252.4,229.7 L252.8,228.1 L253.3,226.2 L253.7,224.2 L254.1,221.8 L254.6,219.3 L255,216.5 L255.4,213.4 L255.9,210.1 L256.3,206.5 L256.7,202.7 L257.2,198.6 L257.6,194.2 L258,189.7 L258.5,184.8 L258.9,179.8 L259.3,174.5 L259.8,169 L260.2,163.3 L260.6,157.4 L261.1,151.4 L261.5,145.2 L261.9,138.9 L262.4,132.4 L262.8,125.9 L263.2,119.4 L263.7,112.8 L264.1,106.3 L264.5,99.8 L265,93.5 L265.4,87.2 L265.8,81.2 L266.3,75.4 L266.7,69.8 L267.1,64.6 L267.6,59.8 L268,55.5 L268.4,51.7 L268.9,48.5 L269.3,45.9 L269.7,44 L270.2,42.9 L270.6,42.7 L271,43.5 L271.5,45.2 L271.9,48 L272.3,52.1 L272.8,57.3 L273.2,63.9 L273.6,71.9 L274.1,81.3 L274.5,92.3 L274.9,105 L275.4,119.3 L275.8,135.3 L276.2,153.2 L276.7,172.9 L277.1,194.6 L277.5,218.1" class="fig-curve"/>
+<circle cx="34" cy="127.9" r="3" class="fig-arrowhead"/>
+<circle cx="51.3" cy="109.8" r="3" class="fig-arrowhead"/>
+<circle cx="68.7" cy="78.6" r="3" class="fig-arrowhead"/>
+<circle cx="86" cy="76" r="3" class="fig-arrowhead"/>
+<circle cx="103.3" cy="84.1" r="3" class="fig-arrowhead"/>
+<circle cx="120.7" cy="76.4" r="3" class="fig-arrowhead"/>
+<circle cx="138" cy="76.2" r="3" class="fig-arrowhead"/>
+<circle cx="155.3" cy="102.9" r="3" class="fig-arrowhead"/>
+<circle cx="172.7" cy="153" r="3" class="fig-arrowhead"/>
+<circle cx="190" cy="183.2" r="3" class="fig-arrowhead"/>
+<circle cx="207.3" cy="187.9" r="3" class="fig-arrowhead"/>
+<circle cx="224.7" cy="184" r="3" class="fig-arrowhead"/>
+<circle cx="242" cy="220.7" r="3" class="fig-arrowhead"/>
+<circle cx="259.3" cy="174.5" r="3" class="fig-arrowhead"/>
+<circle cx="276.7" cy="172.9" r="3" class="fig-arrowhead"/>
+<circle cx="294" cy="142.1" r="3" class="fig-arrowhead"/>
+<line x1="48" y1="194" x2="76" y2="194" class="fig-axis"/>
+<text x="82" y="198" class="fig-small">grau 1</text>
+<line x1="48" y1="211" x2="76" y2="211" class="fig-curve fig-dashed"/>
+<text x="82" y="215" class="fig-small">grau 3</text>
+<line x1="48" y1="228" x2="76" y2="228" class="fig-curve"/>
+<text x="82" y="232" class="fig-small">grau 15</text>
+<text x="164" y="296" text-anchor="middle" class="fig-label">(a) três ajustes</text>
+<line x1="356" y1="240" x2="624" y2="240" class="fig-axis"/>
+<line x1="356" y1="20" x2="356" y2="240" class="fig-axis"/>
+<text x="490" y="270" text-anchor="middle" class="fig-small">grau do polinômio</text>
+<text x="364" y="24" class="fig-small">MSE</text>
+<line x1="366" y1="240" x2="366" y2="244" class="fig-axis"/>
+<text x="366" y="256" text-anchor="middle" class="fig-small">1</text>
+<line x1="401" y1="240" x2="401" y2="244" class="fig-axis"/>
+<text x="401" y="256" text-anchor="middle" class="fig-small">3</text>
+<line x1="436" y1="240" x2="436" y2="244" class="fig-axis"/>
+<text x="436" y="256" text-anchor="middle" class="fig-small">5</text>
+<line x1="523.5" y1="240" x2="523.5" y2="244" class="fig-axis"/>
+<text x="523.5" y="256" text-anchor="middle" class="fig-small">10</text>
+<line x1="611" y1="240" x2="611" y2="244" class="fig-axis"/>
+<text x="611" y="256" text-anchor="middle" class="fig-small">15</text>
+<line x1="352" y1="240" x2="356" y2="240" class="fig-axis"/>
+<text x="349" y="244" text-anchor="end" class="fig-small">0,0</text>
+<line x1="352" y1="176" x2="356" y2="176" class="fig-axis"/>
+<text x="349" y="180" text-anchor="end" class="fig-small">0,1</text>
+<line x1="352" y1="112" x2="356" y2="112" class="fig-axis"/>
+<text x="349" y="116" text-anchor="end" class="fig-small">0,2</text>
+<line x1="352" y1="48" x2="356" y2="48" class="fig-axis"/>
+<text x="349" y="52" text-anchor="end" class="fig-small">0,3</text>
+<line x1="356" y1="182.4" x2="624" y2="182.4" class="fig-guide fig-dashed"/>
+<path d="M366,46.1 L383.5,46.1 L401,179.6 L418.5,178.6 L436,181.4 L453.5,181.3 L471,180.4 L488.5,179.1 L506,175.7 L523.5,173.5 L541,173.5 L558.5,168.3 L576,168.6 L593.5,156.8 L611,154.5" class="fig-curve"/>
+<path d="M366,45.3 L383.5,45.5 L401,179 L418.5,180.1 L436,183.6 L453.5,183.7 L471,184.4 L488.5,185.7 L506,188.7 L523.5,190.3 L541,190.3 L558.5,194.4 L576,194.6 L593.5,203.9 L611,205.2" class="fig-axis"/>
+<circle cx="366" cy="46.1" r="2.8" class="fig-arrowhead"/>
+<circle cx="383.5" cy="46.1" r="2.8" class="fig-arrowhead"/>
+<circle cx="401" cy="179.6" r="2.8" class="fig-arrowhead"/>
+<circle cx="418.5" cy="178.6" r="2.8" class="fig-arrowhead"/>
+<circle cx="436" cy="181.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="453.5" cy="181.3" r="2.8" class="fig-arrowhead"/>
+<circle cx="471" cy="180.4" r="2.8" class="fig-arrowhead"/>
+<circle cx="488.5" cy="179.1" r="2.8" class="fig-arrowhead"/>
+<circle cx="506" cy="175.7" r="2.8" class="fig-arrowhead"/>
+<circle cx="523.5" cy="173.5" r="2.8" class="fig-arrowhead"/>
+<circle cx="541" cy="173.5" r="2.8" class="fig-arrowhead"/>
+<circle cx="558.5" cy="168.3" r="2.8" class="fig-arrowhead"/>
+<circle cx="576" cy="168.6" r="2.8" class="fig-arrowhead"/>
+<circle cx="593.5" cy="156.8" r="2.8" class="fig-arrowhead"/>
+<circle cx="611" cy="154.5" r="2.8" class="fig-arrowhead"/>
+<circle cx="366" cy="45.3" r="2.8" class="fig-shape"/>
+<circle cx="383.5" cy="45.5" r="2.8" class="fig-shape"/>
+<circle cx="401" cy="179" r="2.8" class="fig-shape"/>
+<circle cx="418.5" cy="180.1" r="2.8" class="fig-shape"/>
+<circle cx="436" cy="183.6" r="2.8" class="fig-shape"/>
+<circle cx="453.5" cy="183.7" r="2.8" class="fig-shape"/>
+<circle cx="471" cy="184.4" r="2.8" class="fig-shape"/>
+<circle cx="488.5" cy="185.7" r="2.8" class="fig-shape"/>
+<circle cx="506" cy="188.7" r="2.8" class="fig-shape"/>
+<circle cx="523.5" cy="190.3" r="2.8" class="fig-shape"/>
+<circle cx="541" cy="190.3" r="2.8" class="fig-shape"/>
+<circle cx="558.5" cy="194.4" r="2.8" class="fig-shape"/>
+<circle cx="576" cy="194.6" r="2.8" class="fig-shape"/>
+<circle cx="593.5" cy="203.9" r="2.8" class="fig-shape"/>
+<circle cx="611" cy="205.2" r="2.8" class="fig-shape"/>
+<circle cx="480" cy="60" r="2.8" class="fig-arrowhead"/>
+<text x="490" y="64" class="fig-small">teste</text>
+<circle cx="480" cy="78" r="2.8" class="fig-shape"/>
+<text x="490" y="82" class="fig-small">treino</text>
+<line x1="470" y1="96" x2="486" y2="96" class="fig-guide fig-dashed"/>
+<text x="490" y="100" class="fig-small">erro irredutível</text>
+<text x="490" y="296" text-anchor="middle" class="fig-label">(b) erro × flexibilidade</text>
+</svg>
+                    <figcaption><strong>Figura 3.2.1.</strong> (a) Polinômios de grau 1, 3 e 15 ajustados a 16 pontos com ruído. O de grau 15 passa por todos, e as partes que saem do quadro foram cortadas. (b) MSE de treino e de teste em função do grau, para os 50 pontos de treino da seção Na prática. A linha tracejada é o erro irredutível, $\sigma^2 = 0{,}09$.</figcaption>
+                </figure>
+
+                <p>Na Figura 3.2.1(b), o erro de treino fica abaixo da linha do erro irredutível a partir do grau 5. Isso não contradiz o <a href="[01] - O Que É Estimar f.html#res-3-1-2">Resultado 3.1.2</a>, que vale para respostas novas. Ao se ajustar também ao ruído do treino, o modelo pode ter ali um erro menor do que $\sigma^2$. Com dados reais, em geral não conhecemos $\sigma^2$, e não dá para traçar essa linha.</p>
+
+                <h2 id="vies-variancia">A decomposição viés-variância</h2>
+
+                <p>Por que a curva tem forma de U? No tópico anterior, $\hat f$ estava fixa. Mas ela foi obtida de um conjunto de treino, e com outro conjunto teríamos outra $\hat f$. Imagine então que o experimento se repete muitas vezes: em cada repetição, sorteamos um novo conjunto de treino, ajustamos $\hat f$ e prevemos a resposta no mesmo ponto $x_0$. A previsão $\hat f(x_0)$ é agora uma variável aleatória, com uma média e uma variância, como os estimadores do <a href="../[1] - Fundamentos Matemáticos/[04] - Estimação e Inferência.html">tópico 2.4</a>.</p>
+
+                <div class="definition-box" id="res-3-2-2">
+                    <p><strong>Resultado 3.2.2 (Decomposição viés-variância).</strong> Fixe $x_0$ e seja $y_0 = f(x_0) + \varepsilon$ uma resposta nova, com $\mathbb E[\varepsilon] = 0$ e $\varepsilon$ independente do conjunto de treino. Se $\hat f(x_0)$ tem variância finita, então</p>
+                    <p>$$ \begin{aligned} \mathbb E\big[(y_0 - \hat f(x_0))^2\big] &= \operatorname{Var}(\hat f(x_0)) + \big[\operatorname{Viés}(\hat f(x_0))\big]^2\\ &\quad + \operatorname{Var}(\varepsilon), \end{aligned} \tag{3.2.2} $$</p>
+                    <p>em que $\operatorname{Viés}(\hat f(x_0)) = \mathbb E[\hat f(x_0)] - f(x_0)$. As esperanças são tomadas sobre os conjuntos de treino e, no lado esquerdo, também sobre $\varepsilon$.</p>
+                </div>
+
+                <p><em>De onde vem.</em> Para encurtar, escrevemos $f$ e $\hat f$ no lugar de $f(x_0)$ e $\hat f(x_0)$, e $m = \mathbb E[\hat f]$. Os números $f$ e $m$ são fixos. São aleatórios $\varepsilon$ e $\hat f$, independentes entre si.</p>
+
+                <p><strong>Passo 1: separar o ruído.</strong> Como $y_0 - \hat f = \varepsilon + (f - \hat f)$,</p>
+
+                <p>$$ \mathbb E[(y_0 - \hat f)^2] = \mathbb E[\varepsilon^2] + 2\,\mathbb E[\varepsilon\,(f - \hat f)] + \mathbb E[(f - \hat f)^2]. $$</p>
+
+                <p>O primeiro termo é $\operatorname{Var}(\varepsilon)$, porque $\varepsilon$ tem média zero. No segundo, a independência permite separar o produto: $\mathbb E[\varepsilon\,(f - \hat f)] = \mathbb E[\varepsilon]\;\mathbb E[f - \hat f] = 0$.</p>
+
+                <p><strong>Passo 2: abrir o terceiro termo.</strong> Somamos e subtraímos $m$: $f - \hat f = (f - m) + (m - \hat f)$. Então</p>
+
+                <p>$$ \begin{aligned} \mathbb E[(f - \hat f)^2] &= (f - m)^2 + 2(f - m)\,\mathbb E[m - \hat f]\\ &\quad + \mathbb E[(m - \hat f)^2]. \end{aligned} $$</p>
+
+                <p>O fator $f - m$ saiu da esperança porque é um número. O termo do meio é zero, pois $\mathbb E[m - \hat f] = m - m = 0$. O primeiro é o quadrado do viés, e o último é, por definição, $\operatorname{Var}(\hat f)$. Juntando os dois passos, obtemos a Equação (3.2.2). $\blacksquare$</p>
+
+                <p>O segundo passo é a conta do <a href="../[1] - Fundamentos Matemáticos/[04] - Estimação e Inferência.html#res-2-4-2">Resultado 2.4.2</a>, com $f(x_0)$ no papel do parâmetro. Em palavras, os três termos são:</p>
+
+                <ul>
+                    <li><strong>Viés ao quadrado.</strong> O viés é a diferença entre a média das previsões, sobre todos os conjuntos de treino, e o valor verdadeiro $f(x_0)$. Pode ser positivo ou negativo e, como a perda é quadrática, entra ao quadrado na decomposição. Aparece quando o método não consegue reproduzir a forma de $f$, como uma reta ajustada a uma curva.</li>
+                    <li><strong>Variância.</strong> Quanto a previsão muda quando trocamos o conjunto de treino. É grande quando poucos pontos bastam para deslocar o ajuste.</li>
+                    <li><strong>Variância do erro.</strong> O erro irredutível, que não depende do método.</li>
+                </ul>
+
+                <p>Os três são maiores ou iguais a zero. O erro esperado nunca fica abaixo de $\operatorname{Var}(\varepsilon)$, e para diminuí-lo precisamos reduzir a soma dos outros dois.</p>
+
+                <h2 id="intuicao">Intuição</h2>
+
+                <p>Dois casos extremos mostram a troca entre os dois. Um método que ignora os dados e prevê sempre 5 tem variância zero, porque nenhum conjunto de treino muda a previsão. O viés, porém, pode ser enorme. No outro extremo, o polinômio que passa por todos os pontos reproduz qualquer ruído que esteja neles, e a previsão muda muito de um conjunto para outro.</p>
+
+                <p>Em geral, quando a flexibilidade aumenta, o quadrado do viés diminui e a variância aumenta. No começo o quadrado do viés cai depressa e a variância cresce pouco, de modo que a soma diminui. Depois o viés já é pequeno, não há mais o que ganhar com ele, e o crescimento da variância domina. O mínimo do erro de teste fica entre os dois regimes. Encontrar esse ponto é o <strong>dilema viés-variância</strong> (<em>bias-variance trade-off</em>).</p>
+
+                <p>O ponto de equilíbrio depende do problema. Se $f$ é quase uma reta, o modelo linear tem pouco viés, e o pouco que se ganha com mais flexibilidade pode não compensar o aumento da variância. Se $f$ é muito curva e há muitos dados, o equilíbrio se desloca para modelos mais flexíveis, porque a variância diminui quando $n$ cresce.</p>
+
+                <p>Com dados reais não conhecemos $f$ e não podemos calcular o viés nem a variância separadamente. O que podemos estimar, com dados que o ajuste não usou, é o erro total, que inclui também o irredutível. A decomposição serve para entender o que está acontecendo e decidir em que direção mudar o modelo.</p>
+
+                <h2 id="na-pratica">Na prática</h2>
+
+                <p>Tomamos $f(x) = \operatorname{sen}(2\pi x)$, com $x$ sorteado uniformemente entre 0 e 1 e um ruído normal com $\sigma = 0{,}3$, isto é, $\sigma^2 = 0{,}09$. Ajustamos polinômios de vários graus a 50 pontos de treino e medimos o erro em 10 mil pontos de teste.</p>
+
+                <div class="code-block" id="cod-3-2-1">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+from numpy.polynomial import Polynomial
+
+rng = np.random.default_rng(0)
+sigma = 0.3
+
+def f(x):
+    return np.sin(2 * np.pi * x)
+
+def amostra(n):
+    x = rng.uniform(0, 1, n)
+    return x, f(x) + rng.normal(0, sigma, n)
+
+x, y = amostra(50)
+x_teste, y_teste = amostra(10_000)
+print("grau   treino    teste")
+for grau in (1, 2, 3, 5, 7, 9, 12, 15):
+    f_hat = Polynomial.fit(x, y, grau)
+    treino = ((y - f_hat(x))**2).mean()
+    teste = ((y_teste - f_hat(x_teste))**2).mean()
+    print(f"{grau:4d}   {treino:.4f}   {teste:.4f}")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>grau   treino    teste
+   1   0.3042   0.3030
+   2   0.3039   0.3029
+   3   0.0952   0.0943
+   5   0.0881   0.0916
+   7   0.0869   0.0931
+   9   0.0802   0.1005
+  12   0.0712   0.1121
+  15   0.0543   0.1336</code></pre>
+                </div>
+
+                <p>O erro de treino cai em todas as linhas. O de teste despenca do grau 2 para o grau 3, porque um seno completo sobe, desce e volta a subir, e uma parábola não faz isso. O menor erro de teste é $0{,}0916$, no grau 5, muito perto do erro irredutível de $0{,}09$. Daí em diante ele cresce, e no grau 15 está 46% acima do mínimo, embora o erro de treino seja o menor de todos.</p>
+
+                <p>O segundo código verifica a decomposição. Para cada grau, sorteamos 2000 conjuntos de treino com 50 pontos e guardamos as 2000 previsões em $x_0 = 0{,}9$. A média delas menos $f(x_0)$ estima o viés, e a variância delas estima $\operatorname{Var}(\hat f(x_0))$. A última coluna é calculada por outro caminho: a média dos erros ao quadrado contra 2000 respostas novas.</p>
+
+                <div class="code-block" id="cod-3-2-2">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+from numpy.polynomial import Polynomial
+
+rng = np.random.default_rng(0)
+sigma, n, x0 = 0.3, 50, 0.9
+
+def f(x):
+    return np.sin(2 * np.pi * x)
+
+print("grau   viés²    var    soma   erro direto")
+for grau in (1, 3, 5, 7):
+    previsoes = []
+    for _ in range(2000):                 # 2000 conjuntos de treino
+        x = rng.uniform(0, 1, n)
+        y = f(x) + rng.normal(0, sigma, n)
+        previsoes.append(Polynomial.fit(x, y, grau)(x0))
+    previsoes = np.array(previsoes)
+    y0 = f(x0) + rng.normal(0, sigma, 2000)
+    vies2 = (previsoes.mean() - f(x0))**2
+    var = previsoes.var()
+    direto = ((y0 - previsoes)**2).mean()
+    soma = vies2 + var + sigma**2
+    print(f"{grau:4d}  {vies2:.4f} {var:.4f} {soma:.4f}    {direto:.4f}")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>grau   viés²    var    soma   erro direto
+   1  0.0370 0.0186 0.1456    0.1400
+   3  0.0066 0.0087 0.1052    0.1027
+   5  0.0001 0.0139 0.1040    0.1085
+   7  0.0000 0.0219 0.1119    0.1119</code></pre>
+                </div>
+
+                <p>O viés ao quadrado cai de $0{,}037$ para praticamente zero, e a variância quase não para de crescer a partir do grau 3. A soma é mínima no grau 5, com $0{,}1040$, quase empatado com o grau 3, com $0{,}1052$. A coluna da soma e a do erro direto diferem em no máximo $0{,}006$. A Equação (3.2.2) é exata, e a diferença vem de usarmos 2000 repetições em vez de infinitas.</p>
+
+                <p>Um detalhe da tabela merece atenção: do grau 1 para o grau 3, a variância diminuiu, de $0{,}0186$ para $0{,}0087$. A tendência de a variância crescer com a flexibilidade é uma regra geral, e não um teorema. A reta não acompanha a curva, e a posição em que ela passa por $x_0$ depende muito de onde caíram os pontos sorteados.</p>
+
+                <h2 id="quando-usar">Quando usar e onde falha</h2>
+
+                <ul>
+                    <li><strong>Perda quadrática.</strong> A Equação (3.2.2) é exata para o erro quadrático. Para a classificação, a ideia de equilibrar rigidez e flexibilidade continua valendo, mas a decomposição não tem essa forma simples.</li>
+                    <li><strong>O teste é para avaliar, não para escolher.</strong> Na primeira tabela da seção anterior, seria tentador escolher o grau 5 porque ele teve o menor erro de teste e depois anunciar esse erro como a qualidade do modelo. O valor estaria otimista, porque o teste participou da escolha. No capítulo 6 vemos como escolher a flexibilidade usando apenas os dados de treino.</li>
+                    <li><strong>Diagnóstico.</strong> Erro alto no treino e no teste sugere viés: vale tentar um modelo mais flexível ou outros preditores. Erro baixo no treino e alto no teste sugere variância: mais dados, um modelo mais simples ou a regularização do capítulo 8 podem ajudar.</li>
+                    <li><strong>A curva em U não é a história toda.</strong> Em redes neurais muito grandes, o erro de teste às vezes volta a cair depois de subir, quando o número de parâmetros passa bastante do número de dados. O fenômeno se chama dupla descida (<em>double descent</em>) e aparece no <a href="../[11] - Deep Learning/[03] - Treinando Redes na Prática.html">tópico 12.3</a>. A decomposição continua correta nesse caso. O que muda é a suposição de que mais parâmetros sempre trazem mais variância.</li>
+                </ul>
+
+                <h2 id="exercicios">Exercícios Resolvidos</h2>
+
+                <p id="exr-3-2-1"><strong>Exercício 3.2.1.</strong> Em $x_0$, um método tem viés $0{,}3$ e variância $0{,}2$, e a variância do erro é $\sigma^2 = 1$. Qual é o erro quadrático esperado? Que termo um método mais flexível tende a reduzir, e quanto se pode ganhar com isso?</p>
+
+                <p><em>Solução.</em> O viés entra ao quadrado: $0{,}3^2 = 0{,}09$. O erro esperado é $0{,}2 + 0{,}09 + 1 = 1{,}29$. Um método mais flexível tende a reduzir o viés, e o ganho máximo por esse lado é $0{,}09$. Ele só compensa se a variância aumentar menos do que o viés ao quadrado diminuir. Como a variância atual, $0{,}2$, é maior do que $0{,}09$, há mais a ganhar tentando reduzi-la, por exemplo com mais dados.</p>
+
+                <p id="exr-3-2-2"><strong>Exercício 3.2.2.</strong> Na primeira tabela da seção Na prática, em que graus há subajuste e em que graus há sobreajuste? Alguém que só visse a coluna do treino escolheria qual grau?</p>
+
+                <p><em>Solução.</em> Nos graus 1 e 2, os dois erros são cerca de $0{,}30$, mais de três vezes o erro irredutível: há subajuste. Nos graus 3 a 7 o erro de teste fica entre $0{,}092$ e $0{,}094$, e as diferenças são pequenas demais para eleger um vencedor com um único conjunto de treino. A partir do grau 9, o erro de treino continua a cair e o de teste sobe com clareza: há sobreajuste. Quem só visse o treino escolheria o grau 15, o pior dos polinômios de grau 3 ou maior.</p>
+
+                <p id="exr-3-2-3"><strong>Exercício 3.2.3.</strong> O que acontece com o viés, a variância e o erro irredutível da regressão linear, em um problema em que $f$ é curva, quando o número $n$ de pontos de treino cresce muito?</p>
+
+                <p><em>Solução.</em> A variância tende a zero, porque os coeficientes estimados mudam cada vez menos de uma amostra para outra. O viés não some: a reta se aproxima da melhor reta possível, que continua diferente de $f$. O erro irredutível não muda. Foi o que vimos no tópico 3.1, em que o erro da reta parou perto de $7{,}8$ com $\sigma^2 = 4$. Quando o viés domina, mais dados ajudam pouco.</p>
+
+                <h2 id="o-que-construimos">O que construímos</h2>
+
+                <p>Vimos que o erro de treino não serve para avaliar um modelo, que o erro de teste costuma ter um mínimo em uma flexibilidade intermediária e que a razão está na soma de dois termos que se movem em sentidos opostos. Essa decomposição volta em quase todos os capítulos, sempre que houver um parâmetro que controla a flexibilidade.</p>
+
+                <p>Tudo isso foi feito para respostas numéricas. No caso de classes, precisamos de outra medida de erro e podemos descrever qual seria o melhor classificador possível. É o que fazemos em <a href="[03] - Classificador de Bayes e kNN.html">Classificador de Bayes e kNN</a>.</p>
+
+                <h2 id="leituras">Leituras</h2>
+
+                <ul>
+                    <li>James et al., <em>An Introduction to Statistical Learning with Applications in Python</em> (ISLP), cap. 2 (Assessing Model Accuracy).</li>
+                    <li>Hastie, Tibshirani e Friedman, <em>The Elements of Statistical Learning</em>, cap. 7 (Model Assessment and Selection).</li>
+                </ul>
 
             </div>
         </main>
@@ -267,7 +556,15 @@
             <div class="toc-container">
                 <h4>Nesta página</h4>
                 <ul>
-                    <li><a href="#vies-variancia">Acurácia e o Dilema Viés-Variância</a></li>
+                    <li><a href="#acuracia-e-vies-variancia">Acurácia e o Dilema Viés-Variância</a></li>
+                    <li><a href="#mse">Erro de treino e erro de teste</a></li>
+                    <li><a href="#vies-variancia">A decomposição viés-variância</a></li>
+                    <li><a href="#intuicao">Intuição</a></li>
+                    <li><a href="#na-pratica">Na prática</a></li>
+                    <li><a href="#quando-usar">Quando usar e onde falha</a></li>
+                    <li><a href="#exercicios">Exercícios Resolvidos</a></li>
+                    <li><a href="#o-que-construimos">O que construímos</a></li>
+                    <li><a href="#leituras">Leituras</a></li>
                 </ul>
             </div>
         </aside>

@@ -255,10 +255,806 @@
         <main class="content-area">
             <div class="prose">
 
-                <h1 id="bayes-e-knn">3.3 Classificador de Bayes e kNN</h1>
-                <p class="lead">A taxa de erro, o classificador de Bayes como o melhor possível, o erro de Bayes e o método dos k vizinhos mais próximos.</p>
+                <h1 id="classificador-de-bayes-e-knn">3.3 Classificador de Bayes e kNN</h1>
+                <p class="lead">A taxa de erro, o melhor classificador possível, os vizinhos mais próximos como aproximação prática e a formalização com perda e risco.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Um exame mede duas grandezas em cada paciente, e cada paciente é um ponto em um plano. Marcamos os saudáveis com pontos cheios e os doentes com pontos vazios. As duas nuvens se misturam: na região central há dos dois tipos, e nenhuma linha separa um do outro sem falhas. Chega um paciente novo. Como classificá-lo?</p>
+
+                <p>Se soubéssemos que, entre os pacientes com aquelas medidas, 70% são saudáveis, a resposta seria simples: dizemos "saudável" e aceitamos errar 30% das vezes. O difícil é que não conhecemos essas porcentagens. Só temos os pontos já marcados. Uma ideia é olhar para os vizinhos: se, dos 15 pontos mais próximos, 11 são cheios, estimamos a chance de ser saudável em $11/15$.</p>
+
+                <p>Este tópico desenvolve as duas ideias. A primeira dá o melhor classificador possível, que serve de referência. A segunda dá um método que podemos usar. No caminho, levamos para a classificação o que vimos no <a href="[02] - Acurácia e o Dilema Viés-Variância.html">tópico anterior</a> sobre erro de treino, erro de teste e flexibilidade.</p>
+
+                <h2 id="taxa-de-erro">Taxa de erro</h2>
+
+                <p>Na classificação, a resposta é uma classe, e o tamanho da diferença entre $y$ e $\hat y$ não tem significado. Contamos então os erros.</p>
+
+                <div class="definition-box" id="def-3-3-1" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 3.3.1 (Taxa de erro).</strong> A taxa de erro de um classificador em $n$ observações é a fração de previsões erradas,</p>
+                    <p>$$ \frac1n\sum_{i=1}^{n}\mathbf 1(y_i \ne \hat y_i), \tag{3.3.1} $$</p>
+                    <p>em que $\mathbf 1(y_i \ne \hat y_i)$ vale 1 se a previsão está errada e 0 se está certa. É a taxa de erro de treino se as observações foram usadas no ajuste, e de teste se não foram.</p>
+                </div>
+
+                <p>A função que cobra 1 por erro e 0 por acerto se chama <strong>perda 0-1</strong>. Ela trata todos os erros como iguais, o que nem sempre é adequado: deixar de detectar uma doença pode ser muito pior do que pedir um exame desnecessário. No <a href="../[4] - Classificação/[04] - Avaliação de Classificadores.html">tópico 5.4</a> vemos como dar pesos diferentes. A lição do tópico anterior continua valendo aqui: o que avalia o classificador é a taxa de erro de teste.</p>
+
+                <h2 id="bayes">O classificador de Bayes</h2>
+
+                <p>Suponha, por um momento, que conhecemos a probabilidade de cada classe em cada ponto, $p_k(x_0) = \Pr(Y = k \mid X = x_0)$. O <strong>classificador de Bayes</strong> atribui a cada $x_0$ a classe mais provável naquele ponto.</p>
+
+                <div class="definition-box" id="res-3-3-2">
+                    <p><strong>Resultado 3.3.2 (O classificador de Bayes é ótimo).</strong> Entre todos os classificadores, o que atribui a $x_0$ a classe $k$ com o maior valor de $\Pr(Y = k \mid X = x_0)$ tem a menor probabilidade de erro. Essa probabilidade, chamada <strong>erro de Bayes</strong>, é</p>
+                    <p>$$ 1 - \mathbb E\Big[\max_k\,\Pr(Y = k \mid X)\Big]. \tag{3.3.2} $$</p>
+                </div>
+
+                <p><em>De onde vem.</em> Tome um classificador qualquer e fixe um ponto $x_0$. Se ele prevê a classe $k$ nesse ponto, acerta quando $Y = k$, o que tem probabilidade $p_k(x_0)$. A probabilidade de erro em $x_0$ é, portanto, $1 - p_k(x_0)$. A única coisa que o classificador escolhe é $k$, e a menor probabilidade de erro vem do maior $p_k(x_0)$. É o que o classificador de Bayes faz, e o seu erro em $x_0$ é $1 - \max_k p_k(x_0)$.</p>
+
+                <p>A probabilidade total de erro é a média dos erros pontuais sobre a distribuição de $X$. Como o classificador de Bayes tem o menor erro em cada ponto, tem também a menor média. Essa média é $\mathbb E[1 - \max_k p_k(X)]$, igual à Equação (3.3.2). $\blacksquare$</p>
+
+                <p>O nome vem do <a href="../[1] - Fundamentos Matemáticos/[03] - Probabilidade e Variáveis Aleatórias.html#res-2-3-3">Resultado 2.3.3</a>, que permite calcular $\Pr(Y = k \mid X = x)$ a partir da distribuição de $X$ em cada classe e da probabilidade de cada classe. O erro de Bayes é o análogo do erro irredutível do tópico 3.1. Ele é zero quando cada ponto pertence a uma única classe com certeza, e cresce quando as classes se sobrepõem. Com esses preditores, nenhum método tem probabilidade de erro menor.</p>
+
+                <p>O conjunto dos pontos em que as classes mais prováveis empatam é a <strong>fronteira de Bayes</strong>. Quando o ponto cruza a fronteira, a previsão muda.</p>
+
+                <p id="ex-3-3-3"><strong>Exemplo 3.3.3 (Duas nuvens normais).</strong> Duas classes, 0 e 1, são igualmente prováveis. Na classe 0, os pontos têm distribuição normal em torno de $(0, 0)$, com desvio padrão 1 em cada direção. Na classe 1, em torno de $(2, 0)$, com desvio padrão 2. As densidades são</p>
+
+                <p>$$ f_0(x) = \frac{1}{2\pi}\,e^{-(x_1^2 + x_2^2)/2}, \qquad f_1(x) = \frac{1}{8\pi}\,e^{-[(x_1 - 2)^2 + x_2^2]/8}. $$</p>
+
+                <p>Como as classes são igualmente prováveis, o teorema de Bayes diz que a mais provável em $x$ é a de maior densidade. A condição $f_0(x) \gt f_1(x)$ equivale, depois de multiplicar por $8\pi$ e tomar logaritmos, a</p>
+
+                <p>$$ \ln 4 - \frac{x_1^2 + x_2^2}{2} \gt -\frac{(x_1 - 2)^2 + x_2^2}{8}. $$</p>
+
+                <p>Multiplicando por 8 e reunindo os termos, $3x_1^2 + 4x_1 + 3x_2^2 \lt 4 + 8\ln 4$. Completando o quadrado,</p>
+
+                <p>$$ \Big(x_1 + \frac23\Big)^2 + x_2^2 \lt \frac{16}{9} + \frac83\ln 4 \approx 5{,}47. $$</p>
+
+                <p>A fronteira de Bayes é um círculo de centro $(-2/3, 0)$ e raio $2{,}34$. Dentro dele, a previsão é a classe 0. A classe 1 é mais espalhada e domina longe do centro em todas as direções, até do lado esquerdo. Integrando numericamente, o erro de Bayes é $0{,}185$: mesmo com conhecimento completo das distribuições, erramos 18,5% das vezes.</p>
+
+                <h2 id="knn">K vizinhos mais próximos</h2>
+
+                <p>Com dados reais não conhecemos $\Pr(Y = k \mid X = x_0)$. O método dos $K$ vizinhos mais próximos, que usamos para regressão no tópico 3.1, estima essas probabilidades pela contagem na vizinhança. Neste tópico, $K$ é o número de vizinhos. No capítulo 5, a mesma letra será o número de classes.</p>
+
+                <div class="definition-box" id="alg-3-3-4">
+                    <p><strong>Algoritmo 3.3.4 (Classificação por $K$ vizinhos mais próximos, kNN).</strong> Dados os exemplos de treino, um inteiro $K$ e um ponto $x_0$:</p>
+                    <ol>
+                        <li>Encontre os $K$ exemplos de treino mais próximos de $x_0$. Chame de $\mathcal N_0$ o conjunto deles.</li>
+                        <li>Para cada classe $k$, estime a probabilidade pela fração dos vizinhos que pertencem a ela:</li>
+                    </ol>
+                    <p>$$ \widehat{\Pr}(Y = k \mid X = x_0) = \frac1K\sum_{i \in \mathcal N_0}\mathbf 1(y_i = k). \tag{3.3.3} $$</p>
+                    <ol start="3">
+                        <li>Atribua a $x_0$ a classe com a maior fração.</li>
+                    </ol>
+                </div>
+
+                <p>O terceiro passo é a regra de Bayes aplicada às probabilidades estimadas. Não há ajuste de parâmetros: "treinar" o kNN é guardar os dados, e o trabalho fica para a hora de prever. A distância costuma ser a euclidiana. Com duas classes, um $K$ ímpar evita empates na votação.</p>
+
+                <h2 id="escolha-de-k">A escolha de K</h2>
+
+                <p>O número $K$ controla a flexibilidade: quanto maior o $K$, menos flexível é o classificador.</p>
+
+                <ul>
+                    <li>Com $K = 1$, cada ponto recebe a classe do exemplo mais próximo. A fronteira pode formar ilhas em torno de pontos cercados por exemplos da outra classe, e o erro de treino é zero (se não houver pontos repetidos com classes diferentes), porque o vizinho mais próximo de um exemplo de treino é ele mesmo. O viés é pequeno, e a variância é grande.</li>
+                    <li>Com $K$ grande, a votação envolve pontos distantes, e a fronteira fica lisa demais. No limite $K = n$, todos os exemplos votam sempre, e a previsão é a classe mais frequente em qualquer lugar. A variância é pequena, e o viés é grande.</li>
+                </ul>
+
+                <p>A Figura 3.3.1 mostra os dados do Exemplo 3.3.3, com 200 pontos. No painel (b), a fronteira é irregular, e há uma ilha em torno de um único ponto cheio, na parte de baixo, que provavelmente não apareceria em outra amostra. No painel (c), com $K = 15$, a ilha some, e do lado direito, onde há muitos pontos, a fronteira acompanha aproximadamente o círculo. À esquerda quase não há dados, e nos dois casos a região da classe 0 se abre para fora: os vizinhos disponíveis, mesmo distantes, são quase todos dessa classe.</p>
+
+                <figure class="lecture-figure" id="fig-3-3-1" style="overflow-x: auto; overflow-y: hidden;">
+                    <svg viewBox="0 0 640 236" role="img" style="min-width: 560px;" aria-label="Figura 3.3.1">
+<rect x="6" y="6" width="200" height="200" class="fig-frame"/>
+<circle cx="72.7" cy="106" r="46.8" class="fig-band"/>
+<circle cx="72.7" cy="106" r="46.8" class="fig-shape"/>
+<circle cx="72.4" cy="162.1" r="2.2" class="fig-shape"/>
+<circle cx="146.1" cy="66.4" r="2.2" class="fig-shape"/>
+<circle cx="119.4" cy="149" r="2.2" class="fig-shape"/>
+<circle cx="103.5" cy="131.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="71.7" cy="93.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="41" cy="98.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="74.4" cy="103.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="84.5" cy="102" r="2.2" class="fig-arrowhead"/>
+<circle cx="99.9" cy="121.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="182.8" cy="77" r="2.2" class="fig-shape"/>
+<circle cx="159.7" cy="59.4" r="2.2" class="fig-shape"/>
+<circle cx="157.5" cy="72.2" r="2.2" class="fig-shape"/>
+<circle cx="129" cy="163.1" r="2.2" class="fig-shape"/>
+<circle cx="120.6" cy="136.8" r="2.2" class="fig-shape"/>
+<circle cx="69.1" cy="95.7" r="2.2" class="fig-shape"/>
+<circle cx="103.3" cy="147.2" r="2.2" class="fig-shape"/>
+<circle cx="84.3" cy="95.3" r="2.2" class="fig-shape"/>
+<circle cx="140.3" cy="53.1" r="2.2" class="fig-shape"/>
+<circle cx="125.4" cy="64.3" r="2.2" class="fig-shape"/>
+<circle cx="182.1" cy="60" r="2.2" class="fig-shape"/>
+<circle cx="38.7" cy="81.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="139.6" cy="89" r="2.2" class="fig-shape"/>
+<circle cx="140.8" cy="90.7" r="2.2" class="fig-shape"/>
+<circle cx="92.4" cy="113.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="48" cy="108.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="93.9" cy="62.8" r="2.2" class="fig-shape"/>
+<circle cx="114.4" cy="102.7" r="2.2" class="fig-shape"/>
+<circle cx="69" cy="116.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="125.5" cy="165.4" r="2.2" class="fig-shape"/>
+<circle cx="138" cy="110.2" r="2.2" class="fig-shape"/>
+<circle cx="78.6" cy="201.9" r="2.2" class="fig-shape"/>
+<circle cx="96.3" cy="112" r="2.2" class="fig-arrowhead"/>
+<circle cx="75.4" cy="110.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="198.7" cy="108" r="2.2" class="fig-shape"/>
+<circle cx="87.7" cy="135.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="191.9" cy="69.3" r="2.2" class="fig-shape"/>
+<circle cx="107.3" cy="105" r="2.2" class="fig-arrowhead"/>
+<circle cx="104.3" cy="98.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="98.3" cy="109" r="2.2" class="fig-arrowhead"/>
+<circle cx="56.5" cy="85.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="47.3" cy="110.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="81.9" cy="126.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="98.3" cy="110" r="2.2" class="fig-arrowhead"/>
+<circle cx="77.3" cy="95.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="76.5" cy="78.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="140.1" cy="125" r="2.2" class="fig-shape"/>
+<circle cx="48.2" cy="158.3" r="2.2" class="fig-shape"/>
+<circle cx="169.5" cy="108" r="2.2" class="fig-shape"/>
+<circle cx="80.3" cy="73.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="74.7" cy="129.4" r="2.2" class="fig-shape"/>
+<circle cx="107.1" cy="82.5" r="2.2" class="fig-shape"/>
+<circle cx="72.7" cy="118.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="53.9" cy="91.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="158.2" cy="125.1" r="2.2" class="fig-shape"/>
+<circle cx="132.5" cy="157.7" r="2.2" class="fig-shape"/>
+<circle cx="107.1" cy="50.9" r="2.2" class="fig-shape"/>
+<circle cx="88.7" cy="59.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="94.5" cy="82.8" r="2.2" class="fig-shape"/>
+<circle cx="118.2" cy="83.4" r="2.2" class="fig-shape"/>
+<circle cx="125.7" cy="128.4" r="2.2" class="fig-shape"/>
+<circle cx="122.9" cy="186.7" r="2.2" class="fig-shape"/>
+<circle cx="100.1" cy="78.9" r="2.2" class="fig-shape"/>
+<circle cx="76" cy="78.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="166.1" cy="112.1" r="2.2" class="fig-shape"/>
+<circle cx="76.6" cy="126.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="98" cy="164.9" r="2.2" class="fig-shape"/>
+<circle cx="174.2" cy="42.4" r="2.2" class="fig-shape"/>
+<circle cx="75.8" cy="153.3" r="2.2" class="fig-shape"/>
+<circle cx="55.3" cy="144.6" r="2.2" class="fig-shape"/>
+<circle cx="23.9" cy="128.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="111.9" cy="112.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="103.1" cy="115.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="121.2" cy="102" r="2.2" class="fig-arrowhead"/>
+<circle cx="113" cy="154.8" r="2.2" class="fig-shape"/>
+<circle cx="90" cy="106.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="168.7" cy="142.9" r="2.2" class="fig-shape"/>
+<circle cx="158.2" cy="71.9" r="2.2" class="fig-shape"/>
+<circle cx="72.6" cy="102.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="92.8" cy="12.2" r="2.2" class="fig-shape"/>
+<circle cx="97.8" cy="124.1" r="2.2" class="fig-shape"/>
+<circle cx="64.7" cy="112.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="85.9" cy="90.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="101.6" cy="113.4" r="2.2" class="fig-shape"/>
+<circle cx="69.3" cy="139.1" r="2.2" class="fig-shape"/>
+<circle cx="70.4" cy="132.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="87" cy="106.9" r="2.2" class="fig-shape"/>
+<circle cx="86.7" cy="120.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="60.3" cy="77.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="144.1" cy="121" r="2.2" class="fig-shape"/>
+<circle cx="81.6" cy="116.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="27.3" cy="103.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="83.2" cy="146.1" r="2.2" class="fig-shape"/>
+<circle cx="100.4" cy="76.7" r="2.2" class="fig-shape"/>
+<circle cx="62.6" cy="134.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="98.8" cy="90.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="66.8" cy="94.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="114.3" cy="93.9" r="2.2" class="fig-shape"/>
+<circle cx="60.8" cy="89.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="174.1" cy="80.5" r="2.2" class="fig-shape"/>
+<circle cx="97.2" cy="181.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="91.2" cy="106.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="120.1" cy="131.2" r="2.2" class="fig-shape"/>
+<circle cx="128.2" cy="89.5" r="2.2" class="fig-shape"/>
+<circle cx="80.7" cy="115.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="110.6" cy="128.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="167.2" cy="98.9" r="2.2" class="fig-shape"/>
+<circle cx="69.9" cy="111.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="89.2" cy="79" r="2.2" class="fig-shape"/>
+<circle cx="93" cy="117.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="81.9" cy="93.9" r="2.2" class="fig-shape"/>
+<circle cx="105.1" cy="108.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="142.7" cy="121" r="2.2" class="fig-shape"/>
+<circle cx="128.7" cy="117.7" r="2.2" class="fig-shape"/>
+<circle cx="137.8" cy="166.4" r="2.2" class="fig-shape"/>
+<circle cx="98.9" cy="110.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="140.3" cy="119.6" r="2.2" class="fig-shape"/>
+<circle cx="92.4" cy="127.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="173.6" cy="174.1" r="2.2" class="fig-shape"/>
+<circle cx="65.2" cy="101.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="184.5" cy="94.9" r="2.2" class="fig-shape"/>
+<circle cx="81" cy="134.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="118.3" cy="106.8" r="2.2" class="fig-shape"/>
+<circle cx="119.8" cy="93.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="64.8" cy="24.9" r="2.2" class="fig-shape"/>
+<circle cx="110.2" cy="141.2" r="2.2" class="fig-shape"/>
+<circle cx="185" cy="108" r="2.2" class="fig-shape"/>
+<circle cx="78.7" cy="101.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="159.8" cy="66.3" r="2.2" class="fig-shape"/>
+<circle cx="71" cy="26.1" r="2.2" class="fig-shape"/>
+<circle cx="163.9" cy="121.2" r="2.2" class="fig-shape"/>
+<circle cx="69.6" cy="125.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="130.9" cy="131.9" r="2.2" class="fig-shape"/>
+<circle cx="95.4" cy="73.5" r="2.2" class="fig-shape"/>
+<circle cx="93.3" cy="113.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="100.7" cy="78.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="82.2" cy="130.1" r="2.2" class="fig-shape"/>
+<circle cx="104.9" cy="91.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="135.1" cy="59.5" r="2.2" class="fig-shape"/>
+<circle cx="82.5" cy="165.2" r="2.2" class="fig-shape"/>
+<circle cx="91.3" cy="101.1" r="2.2" class="fig-shape"/>
+<circle cx="94.2" cy="125.5" r="2.2" class="fig-shape"/>
+<circle cx="66.5" cy="118.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="65.9" cy="98.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="101.9" cy="115.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="117.7" cy="129.2" r="2.2" class="fig-shape"/>
+<circle cx="96.6" cy="104.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="117.9" cy="127.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="93.3" cy="97.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="78.8" cy="94.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="68.5" cy="21.2" r="2.2" class="fig-shape"/>
+<circle cx="72.3" cy="69.2" r="2.2" class="fig-shape"/>
+<circle cx="63.6" cy="83" r="2.2" class="fig-arrowhead"/>
+<circle cx="110.6" cy="99.7" r="2.2" class="fig-shape"/>
+<circle cx="128.1" cy="62" r="2.2" class="fig-shape"/>
+<circle cx="70.8" cy="102.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="77.2" cy="90.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="166.6" cy="111.9" r="2.2" class="fig-shape"/>
+<circle cx="66.4" cy="50.6" r="2.2" class="fig-shape"/>
+<circle cx="107.7" cy="112" r="2.2" class="fig-arrowhead"/>
+<circle cx="128.2" cy="113" r="2.2" class="fig-arrowhead"/>
+<circle cx="63.3" cy="109.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="169.1" cy="143.5" r="2.2" class="fig-shape"/>
+<circle cx="125" cy="123.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="164.2" cy="84.2" r="2.2" class="fig-shape"/>
+<circle cx="82.9" cy="84.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="56" cy="78.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="84.7" cy="116.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="156" cy="63.6" r="2.2" class="fig-shape"/>
+<circle cx="156.8" cy="26" r="2.2" class="fig-shape"/>
+<circle cx="169.2" cy="54.7" r="2.2" class="fig-shape"/>
+<circle cx="104.4" cy="101.7" r="2.2" class="fig-shape"/>
+<circle cx="148.5" cy="106.7" r="2.2" class="fig-shape"/>
+<circle cx="92" cy="97.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="102.9" cy="108" r="2.2" class="fig-arrowhead"/>
+<circle cx="79" cy="122.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="90.3" cy="59.1" r="2.2" class="fig-shape"/>
+<circle cx="122.6" cy="74.5" r="2.2" class="fig-shape"/>
+<circle cx="74.1" cy="183.5" r="2.2" class="fig-shape"/>
+<circle cx="84" cy="60.1" r="2.2" class="fig-shape"/>
+<circle cx="168.7" cy="92.7" r="2.2" class="fig-shape"/>
+<circle cx="93.9" cy="111.2" r="2.2" class="fig-shape"/>
+<circle cx="80" cy="112.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="35.9" cy="123.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="118.4" cy="45.3" r="2.2" class="fig-shape"/>
+<circle cx="89.2" cy="78" r="2.2" class="fig-arrowhead"/>
+<circle cx="110.3" cy="116.1" r="2.2" class="fig-shape"/>
+<circle cx="147.9" cy="35.4" r="2.2" class="fig-shape"/>
+<circle cx="76.3" cy="104.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="71.9" cy="129.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="97.5" cy="119.8" r="2.2" class="fig-shape"/>
+<circle cx="180.2" cy="105.9" r="2.2" class="fig-shape"/>
+<circle cx="70.2" cy="103.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="134.7" cy="133" r="2.2" class="fig-shape"/>
+<circle cx="108.9" cy="143.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="117.5" cy="79.4" r="2.2" class="fig-shape"/>
+<text x="106" y="228" text-anchor="middle" class="fig-label">(a) Bayes</text>
+<rect x="220" y="6" width="200" height="200" class="fig-frame"/>
+<path d="M220,33.5 h5 v2.5 h-5 Z M220,36 h12.5 v2.5 h-12.5 Z M220,38.5 h17.5 v2.5 h-17.5 Z M220,41 h20 v2.5 h-20 Z M220,43.5 h22.5 v2.5 h-22.5 Z M220,46 h25 v2.5 h-25 Z M220,48.5 h27.5 v2.5 h-27.5 Z M220,51 h30 v2.5 h-30 Z M220,53.5 h35 v2.5 h-35 Z M300,53.5 h2.5 v2.5 h-2.5 Z M220,56 h37.5 v2.5 h-37.5 Z M300,56 h2.5 v2.5 h-2.5 Z M220,58.5 h42.5 v2.5 h-42.5 Z M300,58.5 h2.5 v2.5 h-2.5 Z M220,61 h50 v2.5 h-50 Z M300,61 h5 v2.5 h-5 Z M220,63.5 h55 v2.5 h-55 Z M300,63.5 h2.5 v2.5 h-2.5 Z M220,66 h55 v2.5 h-55 Z M292.5,66 h5 v2.5 h-5 Z M300,66 h2.5 v2.5 h-2.5 Z M220,68.5 h57.5 v2.5 h-57.5 Z M290,68.5 h12.5 v2.5 h-12.5 Z M220,71 h60 v2.5 h-60 Z M290,71 h15 v2.5 h-15 Z M220,73.5 h60 v2.5 h-60 Z M285,73.5 h20 v2.5 h-20 Z M220,76 h87.5 v2.5 h-87.5 Z M317.5,76 h2.5 v2.5 h-2.5 Z M220,78.5 h77.5 v2.5 h-77.5 Z M315,78.5 h2.5 v2.5 h-2.5 Z M220,81 h80 v2.5 h-80 Z M315,81 h2.5 v2.5 h-2.5 Z M220,83.5 h82.5 v2.5 h-82.5 Z M220,86 h85 v2.5 h-85 Z M310,86 h10 v2.5 h-10 Z M220,88.5 h105 v2.5 h-105 Z M330,88.5 h7.5 v2.5 h-7.5 Z M220,91 h75 v2.5 h-75 Z M297.5,91 h25 v2.5 h-25 Z M330,91 h7.5 v2.5 h-7.5 Z M220,93.5 h62.5 v2.5 h-62.5 Z M285,93.5 h10 v2.5 h-10 Z M302.5,93.5 h20 v2.5 h-20 Z M330,93.5 h10 v2.5 h-10 Z M220,96 h62.5 v2.5 h-62.5 Z M287.5,96 h7.5 v2.5 h-7.5 Z M302.5,96 h20 v2.5 h-20 Z M332.5,96 h10 v2.5 h-10 Z M220,98.5 h82.5 v2.5 h-82.5 Z M307.5,98.5 h15 v2.5 h-15 Z M332.5,98.5 h12.5 v2.5 h-12.5 Z M220,101 h82.5 v2.5 h-82.5 Z M307.5,101 h7.5 v2.5 h-7.5 Z M320,101 h2.5 v2.5 h-2.5 Z M332.5,101 h12.5 v2.5 h-12.5 Z M220,103.5 h80 v2.5 h-80 Z M302.5,103.5 h22.5 v2.5 h-22.5 Z M335,103.5 h10 v2.5 h-10 Z M220,106 h75 v2.5 h-75 Z M302.5,106 h22.5 v2.5 h-22.5 Z M337.5,106 h7.5 v2.5 h-7.5 Z M220,108.5 h77.5 v2.5 h-77.5 Z M302.5,108.5 h2.5 v2.5 h-2.5 Z M310,108.5 h20 v2.5 h-20 Z M337.5,108.5 h10 v2.5 h-10 Z M220,111 h87.5 v2.5 h-87.5 Z M310,111 h5 v2.5 h-5 Z M317.5,111 h15 v2.5 h-15 Z M335,111 h12.5 v2.5 h-12.5 Z M220,113.5 h92.5 v2.5 h-92.5 Z M315,113.5 h7.5 v2.5 h-7.5 Z M325,113.5 h22.5 v2.5 h-22.5 Z M220,116 h90 v2.5 h-90 Z M312.5,116 h7.5 v2.5 h-7.5 Z M330,116 h5 v2.5 h-5 Z M220,118.5 h87.5 v2.5 h-87.5 Z M312.5,118.5 h7.5 v2.5 h-7.5 Z M332.5,118.5 h7.5 v2.5 h-7.5 Z M220,121 h85 v2.5 h-85 Z M312.5,121 h30 v2.5 h-30 Z M220,123.5 h85 v2.5 h-85 Z M315,123.5 h32.5 v2.5 h-32.5 Z M220,126 h87.5 v2.5 h-87.5 Z M315,126 h20 v2.5 h-20 Z M220,128.5 h67.5 v2.5 h-67.5 Z M302.5,128.5 h7.5 v2.5 h-7.5 Z M312.5,128.5 h15 v2.5 h-15 Z M220,131 h67.5 v2.5 h-67.5 Z M292.5,131 h2.5 v2.5 h-2.5 Z M300,131 h27.5 v2.5 h-27.5 Z M220,133.5 h37.5 v2.5 h-37.5 Z M267.5,133.5 h55 v2.5 h-55 Z M220,136 h35 v2.5 h-35 Z M270,136 h10 v2.5 h-10 Z M290,136 h30 v2.5 h-30 Z M220,138.5 h32.5 v2.5 h-32.5 Z M272.5,138.5 h5 v2.5 h-5 Z M290,138.5 h20 v2.5 h-20 Z M220,141 h30 v2.5 h-30 Z M302.5,141 h7.5 v2.5 h-7.5 Z M317.5,141 h5 v2.5 h-5 Z M220,143.5 h27.5 v2.5 h-27.5 Z M320,143.5 h7.5 v2.5 h-7.5 Z M220,146 h25 v2.5 h-25 Z M320,146 h7.5 v2.5 h-7.5 Z M220,148.5 h22.5 v2.5 h-22.5 Z M322.5,148.5 h2.5 v2.5 h-2.5 Z M220,151 h20 v2.5 h-20 Z M220,153.5 h17.5 v2.5 h-17.5 Z M220,156 h12.5 v2.5 h-12.5 Z M220,158.5 h10 v2.5 h-10 Z M220,161 h7.5 v2.5 h-7.5 Z M220,163.5 h5 v2.5 h-5 Z M220,166 h2.5 v2.5 h-2.5 Z M302.5,173.5 h22.5 v2.5 h-22.5 Z M300,176 h25 v2.5 h-25 Z M300,178.5 h25 v2.5 h-25 Z M300,181 h25 v2.5 h-25 Z M300,183.5 h25 v2.5 h-25 Z M300,186 h22.5 v2.5 h-22.5 Z M300,188.5 h22.5 v2.5 h-22.5 Z M302.5,191 h20 v2.5 h-20 Z M305,193.5 h17.5 v2.5 h-17.5 Z M307.5,196 h15 v2.5 h-15 Z M310,198.5 h10 v2.5 h-10 Z M312.5,201 h7.5 v2.5 h-7.5 Z" class="fig-band"/>
+<circle cx="286.7" cy="106" r="46.8" class="fig-guide fig-dashed"/>
+<circle cx="286.4" cy="162.1" r="2.2" class="fig-shape"/>
+<circle cx="360.1" cy="66.4" r="2.2" class="fig-shape"/>
+<circle cx="333.4" cy="149" r="2.2" class="fig-shape"/>
+<circle cx="317.5" cy="131.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="285.7" cy="93.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="255" cy="98.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="288.4" cy="103.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="298.5" cy="102" r="2.2" class="fig-arrowhead"/>
+<circle cx="313.9" cy="121.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="396.8" cy="77" r="2.2" class="fig-shape"/>
+<circle cx="373.7" cy="59.4" r="2.2" class="fig-shape"/>
+<circle cx="371.5" cy="72.2" r="2.2" class="fig-shape"/>
+<circle cx="343" cy="163.1" r="2.2" class="fig-shape"/>
+<circle cx="334.6" cy="136.8" r="2.2" class="fig-shape"/>
+<circle cx="283.1" cy="95.7" r="2.2" class="fig-shape"/>
+<circle cx="317.3" cy="147.2" r="2.2" class="fig-shape"/>
+<circle cx="298.3" cy="95.3" r="2.2" class="fig-shape"/>
+<circle cx="354.3" cy="53.1" r="2.2" class="fig-shape"/>
+<circle cx="339.4" cy="64.3" r="2.2" class="fig-shape"/>
+<circle cx="396.1" cy="60" r="2.2" class="fig-shape"/>
+<circle cx="252.7" cy="81.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="353.6" cy="89" r="2.2" class="fig-shape"/>
+<circle cx="354.8" cy="90.7" r="2.2" class="fig-shape"/>
+<circle cx="306.4" cy="113.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="262" cy="108.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="307.9" cy="62.8" r="2.2" class="fig-shape"/>
+<circle cx="328.4" cy="102.7" r="2.2" class="fig-shape"/>
+<circle cx="283" cy="116.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="339.5" cy="165.4" r="2.2" class="fig-shape"/>
+<circle cx="352" cy="110.2" r="2.2" class="fig-shape"/>
+<circle cx="292.6" cy="201.9" r="2.2" class="fig-shape"/>
+<circle cx="310.3" cy="112" r="2.2" class="fig-arrowhead"/>
+<circle cx="289.4" cy="110.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="412.7" cy="108" r="2.2" class="fig-shape"/>
+<circle cx="301.7" cy="135.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="405.9" cy="69.3" r="2.2" class="fig-shape"/>
+<circle cx="321.3" cy="105" r="2.2" class="fig-arrowhead"/>
+<circle cx="318.3" cy="98.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="312.3" cy="109" r="2.2" class="fig-arrowhead"/>
+<circle cx="270.5" cy="85.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="261.3" cy="110.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="295.9" cy="126.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="312.3" cy="110" r="2.2" class="fig-arrowhead"/>
+<circle cx="291.3" cy="95.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="290.5" cy="78.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="354.1" cy="125" r="2.2" class="fig-shape"/>
+<circle cx="262.2" cy="158.3" r="2.2" class="fig-shape"/>
+<circle cx="383.5" cy="108" r="2.2" class="fig-shape"/>
+<circle cx="294.3" cy="73.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="288.7" cy="129.4" r="2.2" class="fig-shape"/>
+<circle cx="321.1" cy="82.5" r="2.2" class="fig-shape"/>
+<circle cx="286.7" cy="118.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="267.9" cy="91.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="372.2" cy="125.1" r="2.2" class="fig-shape"/>
+<circle cx="346.5" cy="157.7" r="2.2" class="fig-shape"/>
+<circle cx="321.1" cy="50.9" r="2.2" class="fig-shape"/>
+<circle cx="302.7" cy="59.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="308.5" cy="82.8" r="2.2" class="fig-shape"/>
+<circle cx="332.2" cy="83.4" r="2.2" class="fig-shape"/>
+<circle cx="339.7" cy="128.4" r="2.2" class="fig-shape"/>
+<circle cx="336.9" cy="186.7" r="2.2" class="fig-shape"/>
+<circle cx="314.1" cy="78.9" r="2.2" class="fig-shape"/>
+<circle cx="290" cy="78.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="380.1" cy="112.1" r="2.2" class="fig-shape"/>
+<circle cx="290.6" cy="126.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="312" cy="164.9" r="2.2" class="fig-shape"/>
+<circle cx="388.2" cy="42.4" r="2.2" class="fig-shape"/>
+<circle cx="289.8" cy="153.3" r="2.2" class="fig-shape"/>
+<circle cx="269.3" cy="144.6" r="2.2" class="fig-shape"/>
+<circle cx="237.9" cy="128.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="325.9" cy="112.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="317.1" cy="115.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="335.2" cy="102" r="2.2" class="fig-arrowhead"/>
+<circle cx="327" cy="154.8" r="2.2" class="fig-shape"/>
+<circle cx="304" cy="106.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="382.7" cy="142.9" r="2.2" class="fig-shape"/>
+<circle cx="372.2" cy="71.9" r="2.2" class="fig-shape"/>
+<circle cx="286.6" cy="102.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="306.8" cy="12.2" r="2.2" class="fig-shape"/>
+<circle cx="311.8" cy="124.1" r="2.2" class="fig-shape"/>
+<circle cx="278.7" cy="112.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="299.9" cy="90.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="315.6" cy="113.4" r="2.2" class="fig-shape"/>
+<circle cx="283.3" cy="139.1" r="2.2" class="fig-shape"/>
+<circle cx="284.4" cy="132.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="301" cy="106.9" r="2.2" class="fig-shape"/>
+<circle cx="300.7" cy="120.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="274.3" cy="77.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="358.1" cy="121" r="2.2" class="fig-shape"/>
+<circle cx="295.6" cy="116.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="241.3" cy="103.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="297.2" cy="146.1" r="2.2" class="fig-shape"/>
+<circle cx="314.4" cy="76.7" r="2.2" class="fig-shape"/>
+<circle cx="276.6" cy="134.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="312.8" cy="90.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="280.8" cy="94.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="328.3" cy="93.9" r="2.2" class="fig-shape"/>
+<circle cx="274.8" cy="89.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="388.1" cy="80.5" r="2.2" class="fig-shape"/>
+<circle cx="311.2" cy="181.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="305.2" cy="106.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="334.1" cy="131.2" r="2.2" class="fig-shape"/>
+<circle cx="342.2" cy="89.5" r="2.2" class="fig-shape"/>
+<circle cx="294.7" cy="115.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="324.6" cy="128.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="381.2" cy="98.9" r="2.2" class="fig-shape"/>
+<circle cx="283.9" cy="111.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="303.2" cy="79" r="2.2" class="fig-shape"/>
+<circle cx="307" cy="117.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="295.9" cy="93.9" r="2.2" class="fig-shape"/>
+<circle cx="319.1" cy="108.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="356.7" cy="121" r="2.2" class="fig-shape"/>
+<circle cx="342.7" cy="117.7" r="2.2" class="fig-shape"/>
+<circle cx="351.8" cy="166.4" r="2.2" class="fig-shape"/>
+<circle cx="312.9" cy="110.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="354.3" cy="119.6" r="2.2" class="fig-shape"/>
+<circle cx="306.4" cy="127.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="387.6" cy="174.1" r="2.2" class="fig-shape"/>
+<circle cx="279.2" cy="101.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="398.5" cy="94.9" r="2.2" class="fig-shape"/>
+<circle cx="295" cy="134.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="332.3" cy="106.8" r="2.2" class="fig-shape"/>
+<circle cx="333.8" cy="93.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="278.8" cy="24.9" r="2.2" class="fig-shape"/>
+<circle cx="324.2" cy="141.2" r="2.2" class="fig-shape"/>
+<circle cx="399" cy="108" r="2.2" class="fig-shape"/>
+<circle cx="292.7" cy="101.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="373.8" cy="66.3" r="2.2" class="fig-shape"/>
+<circle cx="285" cy="26.1" r="2.2" class="fig-shape"/>
+<circle cx="377.9" cy="121.2" r="2.2" class="fig-shape"/>
+<circle cx="283.6" cy="125.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="344.9" cy="131.9" r="2.2" class="fig-shape"/>
+<circle cx="309.4" cy="73.5" r="2.2" class="fig-shape"/>
+<circle cx="307.3" cy="113.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="314.7" cy="78.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="296.2" cy="130.1" r="2.2" class="fig-shape"/>
+<circle cx="318.9" cy="91.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="349.1" cy="59.5" r="2.2" class="fig-shape"/>
+<circle cx="296.5" cy="165.2" r="2.2" class="fig-shape"/>
+<circle cx="305.3" cy="101.1" r="2.2" class="fig-shape"/>
+<circle cx="308.2" cy="125.5" r="2.2" class="fig-shape"/>
+<circle cx="280.5" cy="118.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="279.9" cy="98.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="315.9" cy="115.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="331.7" cy="129.2" r="2.2" class="fig-shape"/>
+<circle cx="310.6" cy="104.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="331.9" cy="127.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="307.3" cy="97.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="292.8" cy="94.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="282.5" cy="21.2" r="2.2" class="fig-shape"/>
+<circle cx="286.3" cy="69.2" r="2.2" class="fig-shape"/>
+<circle cx="277.6" cy="83" r="2.2" class="fig-arrowhead"/>
+<circle cx="324.6" cy="99.7" r="2.2" class="fig-shape"/>
+<circle cx="342.1" cy="62" r="2.2" class="fig-shape"/>
+<circle cx="284.8" cy="102.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="291.2" cy="90.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="380.6" cy="111.9" r="2.2" class="fig-shape"/>
+<circle cx="280.4" cy="50.6" r="2.2" class="fig-shape"/>
+<circle cx="321.7" cy="112" r="2.2" class="fig-arrowhead"/>
+<circle cx="342.2" cy="113" r="2.2" class="fig-arrowhead"/>
+<circle cx="277.3" cy="109.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="383.1" cy="143.5" r="2.2" class="fig-shape"/>
+<circle cx="339" cy="123.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="378.2" cy="84.2" r="2.2" class="fig-shape"/>
+<circle cx="296.9" cy="84.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="270" cy="78.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="298.7" cy="116.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="370" cy="63.6" r="2.2" class="fig-shape"/>
+<circle cx="370.8" cy="26" r="2.2" class="fig-shape"/>
+<circle cx="383.2" cy="54.7" r="2.2" class="fig-shape"/>
+<circle cx="318.4" cy="101.7" r="2.2" class="fig-shape"/>
+<circle cx="362.5" cy="106.7" r="2.2" class="fig-shape"/>
+<circle cx="306" cy="97.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="316.9" cy="108" r="2.2" class="fig-arrowhead"/>
+<circle cx="293" cy="122.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="304.3" cy="59.1" r="2.2" class="fig-shape"/>
+<circle cx="336.6" cy="74.5" r="2.2" class="fig-shape"/>
+<circle cx="288.1" cy="183.5" r="2.2" class="fig-shape"/>
+<circle cx="298" cy="60.1" r="2.2" class="fig-shape"/>
+<circle cx="382.7" cy="92.7" r="2.2" class="fig-shape"/>
+<circle cx="307.9" cy="111.2" r="2.2" class="fig-shape"/>
+<circle cx="294" cy="112.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="249.9" cy="123.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="332.4" cy="45.3" r="2.2" class="fig-shape"/>
+<circle cx="303.2" cy="78" r="2.2" class="fig-arrowhead"/>
+<circle cx="324.3" cy="116.1" r="2.2" class="fig-shape"/>
+<circle cx="361.9" cy="35.4" r="2.2" class="fig-shape"/>
+<circle cx="290.3" cy="104.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="285.9" cy="129.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="311.5" cy="119.8" r="2.2" class="fig-shape"/>
+<circle cx="394.2" cy="105.9" r="2.2" class="fig-shape"/>
+<circle cx="284.2" cy="103.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="348.7" cy="133" r="2.2" class="fig-shape"/>
+<circle cx="322.9" cy="143.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="331.5" cy="79.4" r="2.2" class="fig-shape"/>
+<text x="320" y="228" text-anchor="middle" class="fig-label">(b) kNN, K = 1</text>
+<rect x="434" y="6" width="200" height="200" class="fig-frame"/>
+<path d="M434,18.5 h2.5 v2.5 h-2.5 Z M444,18.5 h2.5 v2.5 h-2.5 Z M434,21 h5 v2.5 h-5 Z M444,21 h7.5 v2.5 h-7.5 Z M434,23.5 h7.5 v2.5 h-7.5 Z M444,23.5 h10 v2.5 h-10 Z M434,26 h22.5 v2.5 h-22.5 Z M434,28.5 h25 v2.5 h-25 Z M434,31 h27.5 v2.5 h-27.5 Z M434,33.5 h37.5 v2.5 h-37.5 Z M434,36 h45 v2.5 h-45 Z M434,38.5 h50 v2.5 h-50 Z M434,41 h50 v2.5 h-50 Z M434,43.5 h52.5 v2.5 h-52.5 Z M434,46 h52.5 v2.5 h-52.5 Z M434,48.5 h55 v2.5 h-55 Z M434,51 h55 v2.5 h-55 Z M434,53.5 h67.5 v2.5 h-67.5 Z M434,56 h72.5 v2.5 h-72.5 Z M434,58.5 h72.5 v2.5 h-72.5 Z M434,61 h72.5 v2.5 h-72.5 Z M434,63.5 h72.5 v2.5 h-72.5 Z M434,66 h72.5 v2.5 h-72.5 Z M434,68.5 h75 v2.5 h-75 Z M434,71 h75 v2.5 h-75 Z M434,73.5 h77.5 v2.5 h-77.5 Z M434,76 h90 v2.5 h-90 Z M434,78.5 h92.5 v2.5 h-92.5 Z M434,81 h95 v2.5 h-95 Z M434,83.5 h95 v2.5 h-95 Z M434,86 h95 v2.5 h-95 Z M434,88.5 h90 v2.5 h-90 Z M526.5,88.5 h2.5 v2.5 h-2.5 Z M434,91 h100 v2.5 h-100 Z M434,93.5 h105 v2.5 h-105 Z M434,96 h112.5 v2.5 h-112.5 Z M434,98.5 h115 v2.5 h-115 Z M434,101 h115 v2.5 h-115 Z M434,103.5 h115 v2.5 h-115 Z M434,106 h117.5 v2.5 h-117.5 Z M434,108.5 h117.5 v2.5 h-117.5 Z M434,111 h117.5 v2.5 h-117.5 Z M434,113.5 h115 v2.5 h-115 Z M434,116 h115 v2.5 h-115 Z M434,118.5 h112.5 v2.5 h-112.5 Z M434,121 h112.5 v2.5 h-112.5 Z M434,123.5 h112.5 v2.5 h-112.5 Z M434,126 h100 v2.5 h-100 Z M536.5,126 h7.5 v2.5 h-7.5 Z M434,128.5 h100 v2.5 h-100 Z M539,128.5 h2.5 v2.5 h-2.5 Z M434,131 h97.5 v2.5 h-97.5 Z M434,133.5 h95 v2.5 h-95 Z M434,136 h92.5 v2.5 h-92.5 Z M434,138.5 h92.5 v2.5 h-92.5 Z M434,141 h50 v2.5 h-50 Z M494,141 h22.5 v2.5 h-22.5 Z M521.5,141 h5 v2.5 h-5 Z M434,143.5 h50 v2.5 h-50 Z M494,143.5 h15 v2.5 h-15 Z M434,146 h50 v2.5 h-50 Z M506.5,146 h2.5 v2.5 h-2.5 Z M434,148.5 h45 v2.5 h-45 Z M434,151 h37.5 v2.5 h-37.5 Z M434,153.5 h32.5 v2.5 h-32.5 Z M434,156 h25 v2.5 h-25 Z M434,158.5 h22.5 v2.5 h-22.5 Z M434,161 h20 v2.5 h-20 Z M434,163.5 h20 v2.5 h-20 Z M434,166 h17.5 v2.5 h-17.5 Z M434,168.5 h15 v2.5 h-15 Z" class="fig-band"/>
+<circle cx="500.7" cy="106" r="46.8" class="fig-guide fig-dashed"/>
+<circle cx="500.4" cy="162.1" r="2.2" class="fig-shape"/>
+<circle cx="574.1" cy="66.4" r="2.2" class="fig-shape"/>
+<circle cx="547.4" cy="149" r="2.2" class="fig-shape"/>
+<circle cx="531.5" cy="131.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="499.7" cy="93.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="469" cy="98.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="502.4" cy="103.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="512.5" cy="102" r="2.2" class="fig-arrowhead"/>
+<circle cx="527.9" cy="121.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="610.8" cy="77" r="2.2" class="fig-shape"/>
+<circle cx="587.7" cy="59.4" r="2.2" class="fig-shape"/>
+<circle cx="585.5" cy="72.2" r="2.2" class="fig-shape"/>
+<circle cx="557" cy="163.1" r="2.2" class="fig-shape"/>
+<circle cx="548.6" cy="136.8" r="2.2" class="fig-shape"/>
+<circle cx="497.1" cy="95.7" r="2.2" class="fig-shape"/>
+<circle cx="531.3" cy="147.2" r="2.2" class="fig-shape"/>
+<circle cx="512.3" cy="95.3" r="2.2" class="fig-shape"/>
+<circle cx="568.3" cy="53.1" r="2.2" class="fig-shape"/>
+<circle cx="553.4" cy="64.3" r="2.2" class="fig-shape"/>
+<circle cx="610.1" cy="60" r="2.2" class="fig-shape"/>
+<circle cx="466.7" cy="81.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="567.6" cy="89" r="2.2" class="fig-shape"/>
+<circle cx="568.8" cy="90.7" r="2.2" class="fig-shape"/>
+<circle cx="520.4" cy="113.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="476" cy="108.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="521.9" cy="62.8" r="2.2" class="fig-shape"/>
+<circle cx="542.4" cy="102.7" r="2.2" class="fig-shape"/>
+<circle cx="497" cy="116.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="553.5" cy="165.4" r="2.2" class="fig-shape"/>
+<circle cx="566" cy="110.2" r="2.2" class="fig-shape"/>
+<circle cx="506.6" cy="201.9" r="2.2" class="fig-shape"/>
+<circle cx="524.3" cy="112" r="2.2" class="fig-arrowhead"/>
+<circle cx="503.4" cy="110.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="626.7" cy="108" r="2.2" class="fig-shape"/>
+<circle cx="515.7" cy="135.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="619.9" cy="69.3" r="2.2" class="fig-shape"/>
+<circle cx="535.3" cy="105" r="2.2" class="fig-arrowhead"/>
+<circle cx="532.3" cy="98.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="526.3" cy="109" r="2.2" class="fig-arrowhead"/>
+<circle cx="484.5" cy="85.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="475.3" cy="110.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="509.9" cy="126.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="526.3" cy="110" r="2.2" class="fig-arrowhead"/>
+<circle cx="505.3" cy="95.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="504.5" cy="78.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="568.1" cy="125" r="2.2" class="fig-shape"/>
+<circle cx="476.2" cy="158.3" r="2.2" class="fig-shape"/>
+<circle cx="597.5" cy="108" r="2.2" class="fig-shape"/>
+<circle cx="508.3" cy="73.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="502.7" cy="129.4" r="2.2" class="fig-shape"/>
+<circle cx="535.1" cy="82.5" r="2.2" class="fig-shape"/>
+<circle cx="500.7" cy="118.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="481.9" cy="91.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="586.2" cy="125.1" r="2.2" class="fig-shape"/>
+<circle cx="560.5" cy="157.7" r="2.2" class="fig-shape"/>
+<circle cx="535.1" cy="50.9" r="2.2" class="fig-shape"/>
+<circle cx="516.7" cy="59.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="522.5" cy="82.8" r="2.2" class="fig-shape"/>
+<circle cx="546.2" cy="83.4" r="2.2" class="fig-shape"/>
+<circle cx="553.7" cy="128.4" r="2.2" class="fig-shape"/>
+<circle cx="550.9" cy="186.7" r="2.2" class="fig-shape"/>
+<circle cx="528.1" cy="78.9" r="2.2" class="fig-shape"/>
+<circle cx="504" cy="78.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="594.1" cy="112.1" r="2.2" class="fig-shape"/>
+<circle cx="504.6" cy="126.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="526" cy="164.9" r="2.2" class="fig-shape"/>
+<circle cx="602.2" cy="42.4" r="2.2" class="fig-shape"/>
+<circle cx="503.8" cy="153.3" r="2.2" class="fig-shape"/>
+<circle cx="483.3" cy="144.6" r="2.2" class="fig-shape"/>
+<circle cx="451.9" cy="128.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="539.9" cy="112.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="531.1" cy="115.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="549.2" cy="102" r="2.2" class="fig-arrowhead"/>
+<circle cx="541" cy="154.8" r="2.2" class="fig-shape"/>
+<circle cx="518" cy="106.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="596.7" cy="142.9" r="2.2" class="fig-shape"/>
+<circle cx="586.2" cy="71.9" r="2.2" class="fig-shape"/>
+<circle cx="500.6" cy="102.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="520.8" cy="12.2" r="2.2" class="fig-shape"/>
+<circle cx="525.8" cy="124.1" r="2.2" class="fig-shape"/>
+<circle cx="492.7" cy="112.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="513.9" cy="90.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="529.6" cy="113.4" r="2.2" class="fig-shape"/>
+<circle cx="497.3" cy="139.1" r="2.2" class="fig-shape"/>
+<circle cx="498.4" cy="132.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="515" cy="106.9" r="2.2" class="fig-shape"/>
+<circle cx="514.7" cy="120.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="488.3" cy="77.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="572.1" cy="121" r="2.2" class="fig-shape"/>
+<circle cx="509.6" cy="116.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="455.3" cy="103.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="511.2" cy="146.1" r="2.2" class="fig-shape"/>
+<circle cx="528.4" cy="76.7" r="2.2" class="fig-shape"/>
+<circle cx="490.6" cy="134.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="526.8" cy="90.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="494.8" cy="94.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="542.3" cy="93.9" r="2.2" class="fig-shape"/>
+<circle cx="488.8" cy="89.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="602.1" cy="80.5" r="2.2" class="fig-shape"/>
+<circle cx="525.2" cy="181.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="519.2" cy="106.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="548.1" cy="131.2" r="2.2" class="fig-shape"/>
+<circle cx="556.2" cy="89.5" r="2.2" class="fig-shape"/>
+<circle cx="508.7" cy="115.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="538.6" cy="128.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="595.2" cy="98.9" r="2.2" class="fig-shape"/>
+<circle cx="497.9" cy="111.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="517.2" cy="79" r="2.2" class="fig-shape"/>
+<circle cx="521" cy="117.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="509.9" cy="93.9" r="2.2" class="fig-shape"/>
+<circle cx="533.1" cy="108.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="570.7" cy="121" r="2.2" class="fig-shape"/>
+<circle cx="556.7" cy="117.7" r="2.2" class="fig-shape"/>
+<circle cx="565.8" cy="166.4" r="2.2" class="fig-shape"/>
+<circle cx="526.9" cy="110.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="568.3" cy="119.6" r="2.2" class="fig-shape"/>
+<circle cx="520.4" cy="127.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="601.6" cy="174.1" r="2.2" class="fig-shape"/>
+<circle cx="493.2" cy="101.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="612.5" cy="94.9" r="2.2" class="fig-shape"/>
+<circle cx="509" cy="134.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="546.3" cy="106.8" r="2.2" class="fig-shape"/>
+<circle cx="547.8" cy="93.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="492.8" cy="24.9" r="2.2" class="fig-shape"/>
+<circle cx="538.2" cy="141.2" r="2.2" class="fig-shape"/>
+<circle cx="613" cy="108" r="2.2" class="fig-shape"/>
+<circle cx="506.7" cy="101.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="587.8" cy="66.3" r="2.2" class="fig-shape"/>
+<circle cx="499" cy="26.1" r="2.2" class="fig-shape"/>
+<circle cx="591.9" cy="121.2" r="2.2" class="fig-shape"/>
+<circle cx="497.6" cy="125.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="558.9" cy="131.9" r="2.2" class="fig-shape"/>
+<circle cx="523.4" cy="73.5" r="2.2" class="fig-shape"/>
+<circle cx="521.3" cy="113.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="528.7" cy="78.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="510.2" cy="130.1" r="2.2" class="fig-shape"/>
+<circle cx="532.9" cy="91.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="563.1" cy="59.5" r="2.2" class="fig-shape"/>
+<circle cx="510.5" cy="165.2" r="2.2" class="fig-shape"/>
+<circle cx="519.3" cy="101.1" r="2.2" class="fig-shape"/>
+<circle cx="522.2" cy="125.5" r="2.2" class="fig-shape"/>
+<circle cx="494.5" cy="118.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="493.9" cy="98.7" r="2.2" class="fig-arrowhead"/>
+<circle cx="529.9" cy="115.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="545.7" cy="129.2" r="2.2" class="fig-shape"/>
+<circle cx="524.6" cy="104.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="545.9" cy="127.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="521.3" cy="97.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="506.8" cy="94.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="496.5" cy="21.2" r="2.2" class="fig-shape"/>
+<circle cx="500.3" cy="69.2" r="2.2" class="fig-shape"/>
+<circle cx="491.6" cy="83" r="2.2" class="fig-arrowhead"/>
+<circle cx="538.6" cy="99.7" r="2.2" class="fig-shape"/>
+<circle cx="556.1" cy="62" r="2.2" class="fig-shape"/>
+<circle cx="498.8" cy="102.3" r="2.2" class="fig-arrowhead"/>
+<circle cx="505.2" cy="90.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="594.6" cy="111.9" r="2.2" class="fig-shape"/>
+<circle cx="494.4" cy="50.6" r="2.2" class="fig-shape"/>
+<circle cx="535.7" cy="112" r="2.2" class="fig-arrowhead"/>
+<circle cx="556.2" cy="113" r="2.2" class="fig-arrowhead"/>
+<circle cx="491.3" cy="109.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="597.1" cy="143.5" r="2.2" class="fig-shape"/>
+<circle cx="553" cy="123.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="592.2" cy="84.2" r="2.2" class="fig-shape"/>
+<circle cx="510.9" cy="84.4" r="2.2" class="fig-arrowhead"/>
+<circle cx="484" cy="78.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="512.7" cy="116.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="584" cy="63.6" r="2.2" class="fig-shape"/>
+<circle cx="584.8" cy="26" r="2.2" class="fig-shape"/>
+<circle cx="597.2" cy="54.7" r="2.2" class="fig-shape"/>
+<circle cx="532.4" cy="101.7" r="2.2" class="fig-shape"/>
+<circle cx="576.5" cy="106.7" r="2.2" class="fig-shape"/>
+<circle cx="520" cy="97.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="530.9" cy="108" r="2.2" class="fig-arrowhead"/>
+<circle cx="507" cy="122.6" r="2.2" class="fig-arrowhead"/>
+<circle cx="518.3" cy="59.1" r="2.2" class="fig-shape"/>
+<circle cx="550.6" cy="74.5" r="2.2" class="fig-shape"/>
+<circle cx="502.1" cy="183.5" r="2.2" class="fig-shape"/>
+<circle cx="512" cy="60.1" r="2.2" class="fig-shape"/>
+<circle cx="596.7" cy="92.7" r="2.2" class="fig-shape"/>
+<circle cx="521.9" cy="111.2" r="2.2" class="fig-shape"/>
+<circle cx="508" cy="112.9" r="2.2" class="fig-arrowhead"/>
+<circle cx="463.9" cy="123.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="546.4" cy="45.3" r="2.2" class="fig-shape"/>
+<circle cx="517.2" cy="78" r="2.2" class="fig-arrowhead"/>
+<circle cx="538.3" cy="116.1" r="2.2" class="fig-shape"/>
+<circle cx="575.9" cy="35.4" r="2.2" class="fig-shape"/>
+<circle cx="504.3" cy="104.1" r="2.2" class="fig-arrowhead"/>
+<circle cx="499.9" cy="129.5" r="2.2" class="fig-arrowhead"/>
+<circle cx="525.5" cy="119.8" r="2.2" class="fig-shape"/>
+<circle cx="608.2" cy="105.9" r="2.2" class="fig-shape"/>
+<circle cx="498.2" cy="103.2" r="2.2" class="fig-arrowhead"/>
+<circle cx="562.7" cy="133" r="2.2" class="fig-shape"/>
+<circle cx="536.9" cy="143.8" r="2.2" class="fig-arrowhead"/>
+<circle cx="545.5" cy="79.4" r="2.2" class="fig-shape"/>
+<text x="534" y="228" text-anchor="middle" class="fig-label">(c) kNN, K = 15</text>
+</svg>
+                    <figcaption><strong>Figura 3.3.1.</strong> Regiões de decisão para os mesmos 200 pontos de treino. Pontos cheios são da classe 0, e vazios, da classe 1. Na região sombreada, a previsão é a classe 0. (a) O classificador de Bayes. (b) kNN com $K = 1$. (c) kNN com $K = 15$. O círculo tracejado repete a fronteira de Bayes.</figcaption>
+                </figure>
+
+                <p>Se colocarmos no eixo horizontal $1/K$, que cresce com a flexibilidade, o erro de treino tende a cair e o de teste desenha de novo uma curva em U. A escolha de $K$ é mais um caso do dilema viés-variância, e no capítulo 6 vemos como fazê-la sem usar os dados de teste.</p>
+
+                <h2 id="formalizacao">Formalização: perda e risco</h2>
+
+                <p>Medimos o erro da regressão com o MSE e o da classificação com a taxa de erro. As duas medidas são casos da mesma construção, que vamos usar no resto do curso.</p>
+
+                <div class="definition-box" id="def-3-3-5" style="border-left: 4px solid #45503B;">
+                    <p><strong>Definição 3.3.5 (Perda e risco).</strong> Uma função de perda $L(y, \hat y)$ mede o custo de prever $\hat y$ quando a resposta é $y$. O risco de $f$ é a perda esperada em uma observação nova, e o risco empírico é a média da perda em $n$ observações:</p>
+                    <p>$$ R(f) = \mathbb E\big[L(Y, f(X))\big], \qquad \hat R(f) = \frac1n\sum_{i=1}^{n}L(y_i, f(x_i)). \tag{3.3.4} $$</p>
+                </div>
+
+                <p>Nesta definição, $f$ é uma regra de previsão qualquer, e não apenas a função verdadeira do tópico 3.1. Com a perda quadrática $L(y, \hat y) = (y - \hat y)^2$, o risco empírico nos dados de treino é o MSE de treino. Com a perda 0-1, é a taxa de erro de treino, e o risco é a probabilidade de erro. O que queremos é um risco pequeno. O que conseguimos calcular é o risco empírico.</p>
+
+                <p>Para cada perda, podemos perguntar qual regra tem o menor risco possível.</p>
+
+                <ul>
+                    <li><strong>Perda 0-1:</strong> o classificador de Bayes, pelo <a href="#res-3-3-2">Resultado 3.3.2</a>.</li>
+                    <li><strong>Perda quadrática:</strong> a média condicional $\mathbb E[Y \mid X = x]$. Fixado $x$, a conta do <a href="../[1] - Fundamentos Matemáticos/[04] - Estimação e Inferência.html#res-2-4-2">Resultado 2.4.2</a> mostra que o erro quadrático esperado ao prever um número $c$ é $\operatorname{Var}(Y \mid X = x) + (\mathbb E[Y \mid X = x] - c)^2$, mínimo quando $c$ é a média. No modelo do tópico 3.1, essa média é a própria $f(x)$.</li>
+                </ul>
+
+                <p>O kNN imita as duas respostas. Na regressão, troca a média condicional pela média dos vizinhos. Na classificação, troca as probabilidades pelas frações dos vizinhos. Em que condições minimizar o risco empírico leva a um risco pequeno? Essa é a pergunta do <a href="../[6] - Teoria da Generalização/[01] - Risco, Risco Empírico e o Modelo PAC.html">capítulo 7</a>.</p>
+
+                <h2 id="na-pratica">Na prática</h2>
+
+                <p>Usamos as duas nuvens do Exemplo 3.3.3, em que a fronteira de Bayes é conhecida. O treino tem 200 pontos, e o teste, 10 mil. As duas variáveis estão na mesma escala, e não é preciso padronizá-las.</p>
+
+                <div class="code-block" id="cod-3-3-1">
+                    <div class="code-header"><span>Python</span></div>
+                    <pre><code>import numpy as np
+from sklearn.neighbors import KNeighborsClassifier
+
+rng = np.random.default_rng(0)
+
+def amostra(n):
+    y = rng.integers(0, 2, n)             # classes 0 e 1, meio a meio
+    Z = rng.normal(size=(n, 2))
+    # classe 0: centro (0, 0), desvio 1; classe 1: centro (2, 0), desvio 2
+    X = np.where(y[:, None] == 0, Z, [2, 0] + 2 * Z)
+    return X, y
+
+def bayes(X):                             # classe 0 dentro do círculo
+    r2 = (X[:, 0] + 2/3)**2 + X[:, 1]**2
+    return (r2 &gt; 16/9 + (8/3) * np.log(4)).astype(int)
+
+X, y = amostra(200)
+X_teste, y_teste = amostra(10_000)
+print("  K   treino   teste")
+for K in (1, 5, 15, 50, 100, 150):
+    knn = KNeighborsClassifier(K).fit(X, y)
+    print(f"{K:3d}   {(knn.predict(X) != y).mean():.3f}    "
+          f"{(knn.predict(X_teste) != y_teste).mean():.3f}")
+print(f"Bayes          {(bayes(X_teste) != y_teste).mean():.3f}")</code></pre>
+                </div>
+                <div class="code-block code-output">
+                    <div class="code-header"><span>Saída</span></div>
+                    <pre><code>  K   treino   teste
+  1   0.000    0.265
+  5   0.145    0.220
+ 15   0.155    0.202
+ 50   0.205    0.195
+100   0.265    0.225
+150   0.280    0.236
+Bayes          0.184</code></pre>
+                </div>
+
+                <p>A coluna do treino começa em zero, com $K = 1$, e cresce. A do teste cai de $0{,}265$ para um mínimo de $0{,}195$, em $K = 50$, e volta a subir. O melhor kNN da tabela fica a 1,1 ponto percentual do classificador de Bayes, que errou 18,4% dos pontos de teste (a pequena diferença para os 18,5% do Exemplo 3.3.3 vem do sorteio).</p>
+
+                <p>As taxas de erro de teste para $K = 15$ e $K = 50$ estão próximas, e outra amostra de treino poderia inverter a ordem. Com $K = 150$, cada votação usa três quartos dos dados. A região da classe 0 já não tem a forma certa, e os dois erros são altos.</p>
+
+                <h2 id="quando-usar">Quando usar e onde falha</h2>
+
+                <ul>
+                    <li><strong>Onde é útil.</strong> O kNN é simples, não supõe forma para a fronteira e funciona bem com poucos preditores e muitos dados. É uma boa referência para comparar com métodos mais elaborados.</li>
+                    <li><strong>Escala.</strong> A distância euclidiana é a raiz da soma dos quadrados das diferenças em todas as variáveis, qualquer que seja a unidade de cada uma. Se a renda está em reais e a idade em anos, uma diferença de mil reais pesa mais do que uma de 40 anos, e a idade é praticamente ignorada. Em geral, padronizamos as variáveis antes, com a média e o desvio padrão calculados no treino.</li>
+                    <li><strong>Muitos preditores.</strong> Em dimensão alta, os vizinhos mais próximos ficam longe. Se os dados estão espalhados uniformemente em um cubo de 10 dimensões, um cubo menor que contenha 10% deles precisa ter cerca de 79% do lado do original, e já não tem nada de local. É a maldição da dimensionalidade, que retomamos no <a href="../[3] - Regressão Linear/[04] - Problemas do Modelo Linear.html">tópico 4.4</a>.</li>
+                    <li><strong>Custo.</strong> É preciso guardar todos os dados e procurar vizinhos a cada previsão. Com milhões de exemplos, isso exige estruturas de busca próprias.</li>
+                    <li><strong>Interpretação.</strong> O método não diz quais variáveis importam nem em que direção.</li>
+                </ul>
+
+                <h2 id="exercicios">Exercícios Resolvidos</h2>
+
+                <p id="exr-3-3-1"><strong>Exercício 3.3.1.</strong> Em um problema com duas classes, $\Pr(Y = 1 \mid X = x_0) = 0{,}7$. Que classe o classificador de Bayes atribui a $x_0$, e qual é a probabilidade de erro nesse ponto? Alguém propõe sortear a previsão, dizendo classe 1 com probabilidade $0{,}7$ e classe 0 com probabilidade $0{,}3$. É melhor?</p>
+
+                <p><em>Solução.</em> O classificador de Bayes escolhe a classe 1 e erra com probabilidade $0{,}3$. A previsão sorteada acerta quando o sorteio e a resposta coincidem, com probabilidade $0{,}7 \times 0{,}7 + 0{,}3 \times 0{,}3 = 0{,}58$. O erro é $0{,}42$, maior. Quem sorteia escolhe às vezes a classe menos provável, e nesses casos a probabilidade de erro sobe de $0{,}3$ para $0{,}7$.</p>
+
+                <p id="exr-3-3-2"><strong>Exercício 3.3.2.</strong> A tabela traz cinco exemplos de treino. Classifique $x_0 = (1, 1)$ com $K = 1$, $K = 3$ e $K = 5$.</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Exemplo</th><th>Posição</th><th>Classe</th><th>Distância até $x_0$</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>A</td><td>$(1, 2)$</td><td>1</td><td>$1$</td></tr>
+                            <tr><td>B</td><td>$(2, 2)$</td><td>2</td><td>$\sqrt2 \approx 1{,}41$</td></tr>
+                            <tr><td>C</td><td>$(3, 1)$</td><td>2</td><td>$2$</td></tr>
+                            <tr><td>D</td><td>$(1, 4)$</td><td>1</td><td>$3$</td></tr>
+                            <tr><td>E</td><td>$(4, 5)$</td><td>1</td><td>$5$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><em>Solução.</em> Com $K = 1$, o vizinho é A, e a previsão é a classe 1. Com $K = 3$, os vizinhos são A, B e C: a classe 2 tem dois votos em três, e a previsão é a classe 2, com probabilidade estimada $2/3$. Com $K = 5$, todos votam, a classe 1 tem três votos em cinco, e a previsão volta a ser a classe 1, com probabilidade estimada $3/5$. Nesse último caso, qualquer ponto do plano receberia a mesma resposta, porque $K = n$.</p>
+
+                <h2 id="o-que-construimos">O que construímos</h2>
+
+                <p>Levamos para a classificação as ideias dos dois tópicos anteriores. O classificador de Bayes mostra até onde se pode chegar, o kNN se aproxima dele com uma votação local, e a escolha de $K$ repete a troca entre viés e variância. A noção de risco reúne regressão e classificação no mesmo problema: encontrar uma regra com perda esperada pequena.</p>
+
+                <p>Terminamos aqui as noções gerais. A partir do próximo capítulo estudamos os métodos um a um, e começamos pelo mais simples e mais usado, que supõe que $f$ é uma reta: <a href="../[3] - Regressão Linear/[01] - Regressão Linear Simples.html">Regressão Linear Simples</a>.</p>
+
+                <h2 id="leituras">Leituras</h2>
+
+                <ul>
+                    <li>James et al., <em>An Introduction to Statistical Learning with Applications in Python</em> (ISLP), cap. 2 (The Classification Setting).</li>
+                    <li>Hastie, Tibshirani e Friedman, <em>The Elements of Statistical Learning</em>, cap. 2 (Statistical Decision Theory e métodos de vizinhos mais próximos).</li>
+                </ul>
 
             </div>
         </main>
@@ -267,7 +1063,17 @@
             <div class="toc-container">
                 <h4>Nesta página</h4>
                 <ul>
-                    <li><a href="#bayes-e-knn">Classificador de Bayes e kNN</a></li>
+                    <li><a href="#classificador-de-bayes-e-knn">Classificador de Bayes e kNN</a></li>
+                    <li><a href="#taxa-de-erro">Taxa de erro</a></li>
+                    <li><a href="#bayes">O classificador de Bayes</a></li>
+                    <li><a href="#knn">K vizinhos mais próximos</a></li>
+                    <li><a href="#escolha-de-k">A escolha de K</a></li>
+                    <li><a href="#formalizacao">Formalização: perda e risco</a></li>
+                    <li><a href="#na-pratica">Na prática</a></li>
+                    <li><a href="#quando-usar">Quando usar e onde falha</a></li>
+                    <li><a href="#exercicios">Exercícios Resolvidos</a></li>
+                    <li><a href="#o-que-construimos">O que construímos</a></li>
+                    <li><a href="#leituras">Leituras</a></li>
                 </ul>
             </div>
         </aside>
