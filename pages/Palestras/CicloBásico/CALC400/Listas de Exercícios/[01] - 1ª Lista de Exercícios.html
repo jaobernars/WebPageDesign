@@ -201,13 +201,105 @@
             <div class="prose">
 
                 <h1 id="lista-1">1ª Lista de Exercícios</h1>
-                <p class="lead">Exercícios do Guidorizzi, resolvidos passo a passo, sobre o capítulo 1 — Sequências Numéricas.</p>
+                <p class="lead">Nove exercícios resolvidos sobre termo geral, cálculo de limites, sequências monótonas e sequências definidas por recorrência.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Os Problemas 1.1 a 1.5 usam a definição e as regras de cálculo de limites, do <a href="../Conteúdo/[0] - Sequências Numéricas/[01] - Sequência e Limite de Sequência.html">tópico 1.1</a>. Os Problemas 1.6 a 1.9 usam o teorema das sequências monótonas, do <a href="../Conteúdo/[0] - Sequências Numéricas/[02] - Sequências Crescentes e Decrescentes.html">tópico 1.2</a>. A sigla G4 indica o volume 4 do livro de Guidorizzi, de onde vêm os enunciados.</p>
 
                 <h2 id="problemas">Problemas</h2>
 
+                <p id="prb-1-1"><strong>Problema 1.1.</strong> (G4, Exercícios 1.1, n.º 1) Determine o termo geral da sequência.</p>
+                <p>(a) $0;\ 2;\ 0;\ 2;\ 0;\ 2;\ \ldots$</p>
+                <p>(b) $0, 1, 2, 0, 1, 2, 0, 1, 2, \ldots$</p>
+                <p>(c) $0, \dfrac32, \dfrac23, \dfrac54, \dfrac45, \dfrac76, \dfrac67, \ldots$</p>
+                <p><em>Solução.</em> (a) Os termos estão sempre a uma unidade de $1$, ora abaixo, ora acima. Quem alterna o sinal é $(-1)^n$. Começando em $n = 1$, $a_n = 1 + (-1)^n$: para $n$ ímpar dá $0$ e para $n$ par dá $2$.</p>
+                <p>(b) Começando em $n = 0$, o termo $a_n$ é o resto da divisão de $n$ por $3$. Se $\lfloor x \rfloor$ indica o maior inteiro menor ou igual a $x$, o quociente dessa divisão é $\lfloor n/3 \rfloor$, e</p>
+                <p>$$ a_n = n - 3\left\lfloor \frac n3 \right\rfloor, \quad n \ge 0. $$</p>
+                <p>(c) Comparamos cada termo com $1$: as diferenças são $-1, \frac12, -\frac13, \frac14, -\frac15, \ldots$, isto é, $\frac{(-1)^n}{n}$. Portanto, $a_n = 1 + \dfrac{(-1)^n}{n}$, $n \ge 1$.</p>
+                <p>Nenhuma dessas fórmulas é a única possível, porque os termos dados não determinam a sequência. Em cada caso, escolhemos uma regra simples que reproduz o padrão.</p>
+
+                <p id="prb-1-2"><strong>Problema 1.2.</strong> (G4, Exercícios 1.1, n.º 2(a), (b), (f), (n), (o) e (q)) Calcule, caso exista, $\displaystyle\lim_{n\to\infty} a_n$, sendo $a_n$ igual a</p>
+                <p>(a) $\dfrac{n^3 + 3n + 1}{4n^3 + 2}$ &emsp; (b) $\sqrt{n+1} - \sqrt{n}$ &emsp; (f) $\left(1 - \dfrac2n\right)^n$</p>
+                <p>(n) $n \operatorname{sen} \dfrac1n$ &emsp; (o) $\dfrac1n \operatorname{sen} n$ &emsp; (q) $(-1)^n + \dfrac{(-1)^n}{n}$</p>
+                <p><em>Solução.</em> (a) Dividindo o numerador e o denominador por $n^3$,</p>
+                <p>$$ a_n = \frac{1 + \frac{3}{n^2} + \frac{1}{n^3}}{4 + \frac{2}{n^3}} \to \frac14. $$</p>
+                <p>(b) Multiplicamos e dividimos pela soma das raízes:</p>
+                <p>$$ 0 \lt \sqrt{n+1} - \sqrt n = \frac{(n+1) - n}{\sqrt{n+1} + \sqrt n} = \frac{1}{\sqrt{n+1} + \sqrt n} \lt \frac{1}{\sqrt n}. $$</p>
+                <p>Como $\frac{1}{\sqrt n} \to 0$, o confronto dá $a_n \to 0$.</p>
+                <p>(f) Seja $f(x) = \left(1 - \frac2x\right)^x = e^{x \ln(1 - 2/x)}$, $x \ge 3$. Com $u = \frac1x$, o expoente é $\frac{\ln(1 - 2u)}{u}$, uma indeterminação do tipo $\frac00$ quando $u \to 0^+$. Pela regra de L'Hospital,</p>
+                <p>$$ \lim_{u\to 0^+} \frac{\ln(1 - 2u)}{u} = \lim_{u\to0^+} \frac{-2}{1 - 2u} = -2. $$</p>
+                <p>Logo, $f(x) \to e^{-2}$ quando $x \to +\infty$ e, pelo <a href="../Conteúdo/[0] - Sequências Numéricas/[01] - Sequência e Limite de Sequência.html#teo-1-1-12">Teorema 1.1.12</a>, $a_n \to e^{-2}$.</p>
+                <p>(n) Escrevendo $a_n = \dfrac{\operatorname{sen}(1/n)}{1/n}$ e usando o limite fundamental $\displaystyle\lim_{u\to0} \frac{\operatorname{sen} u}{u} = 1$ com $u = \frac1n \to 0$, obtemos $a_n \to 1$.</p>
+                <p>(o) Como $|\operatorname{sen} n| \le 1$, temos $|a_n| \le \frac1n$. Logo, $a_n \to 0$.</p>
+                <p>(q) Pondo $(-1)^n$ em evidência, $a_n = (-1)^n\left(1 + \frac1n\right)$. Os termos de índice par tendem a $1$ e os de índice ímpar tendem a $-1$. Pelo <a href="../Conteúdo/[0] - Sequências Numéricas/[01] - Sequência e Limite de Sequência.html#teo-1-1-14">Teorema 1.1.14</a>, o limite não existe.</p>
+
+                <p id="prb-1-3"><strong>Problema 1.3.</strong> (G4, Exercícios 1.1, n.º 3) Calcule $\displaystyle\lim_{n\to\infty} s_n$, onde $s_n = \displaystyle\sum_{k=1}^{n} \left(\frac1k - \frac{1}{k+1}\right)$.</p>
+                <p><em>Solução.</em> Escrevemos as parcelas uma a uma:</p>
+                <p>$$ s_n = \left(1 - \frac12\right) + \left(\frac12 - \frac13\right) + \cdots + \left(\frac1n - \frac{1}{n+1}\right). $$</p>
+                <p>O termo negativo de cada uma das $n - 1$ primeiras parcelas se cancela com o termo positivo da parcela seguinte. Sobram $1$ e $-\dfrac{1}{n+1}$. Assim, $s_n = 1 - \dfrac{1}{n+1}$ e, portanto, $s_n \to 1$.</p>
+
+                <p id="prb-1-4"><strong>Problema 1.4.</strong> (G4, Exercícios 1.1, n.º 12) Sejam $a_n$ e $b_n$ duas sequências tais que, para todo natural $n$, $|a_n - b_n| \le 5e^{-n}$. Suponha que $a_n$ converge para o número real $a$. Prove que $b_n$ converge para $a$.</p>
+                <p><em>Solução.</em> Como $0 \lt e^{-1} \lt 1$, o <a href="../Conteúdo/[0] - Sequências Numéricas/[01] - Sequência e Limite de Sequência.html#teo-1-1-10">Teorema 1.1.10</a> dá $e^{-n} = (e^{-1})^n \to 0$, e então $5e^{-n} \to 0$. Por confronto, $a_n - b_n \to 0$. Escrevendo</p>
+                <p>$$ b_n = a_n - (a_n - b_n), $$</p>
+                <p>vemos que $b_n$ é a diferença de duas sequências convergentes, e portanto $b_n \to a - 0 = a$.</p>
+
+                <p id="prb-1-5"><strong>Problema 1.5.</strong> (G4, Exercícios 1.1, n.º 10) Seja $f : A \to \mathbb{R}$, $A \subset \mathbb{R}$, uma função contínua em $a$. Seja $a_n$ uma sequência tal que, para todo $n$, $a_n \in A$. Prove que se $\displaystyle\lim_{n\to\infty} a_n = a$, então $\displaystyle\lim_{n\to\infty} f(a_n) = f(a)$.</p>
+                <p><em>Solução.</em> Seja $\varepsilon \gt 0$. Como $f$ é contínua em $a$, existe $\delta \gt 0$ tal que, para todo $x \in A$,</p>
+                <p>$$ |x - a| \lt \delta \ \Longrightarrow\ |f(x) - f(a)| \lt \varepsilon. $$</p>
+                <p>Usamos agora a definição de $a_n \to a$ com $\delta$ no papel de $\varepsilon$: existe $n_0$ tal que $|a_n - a| \lt \delta$ para $n \gt n_0$. Para esses $n$, como $a_n \in A$, temos $|f(a_n) - f(a)| \lt \varepsilon$. Logo, $f(a_n) \to f(a)$.</p>
+                <p>O resultado autoriza passar o limite para dentro de uma função contínua: de $a_n \to a$, com $a_n \ge 0$, segue, por exemplo, $\sqrt{a_n} \to \sqrt a$.</p>
+
+                <p id="prb-1-6"><strong>Problema 1.6.</strong> (G4, Exercícios 1.2, n.º 1(b), (e) e (f)) É convergente ou divergente? Justifique.</p>
+                <p>(b) $s_n = \displaystyle\sum_{k=1}^{n} \frac{1}{\sqrt k}$ &emsp; (e) $s_n = \displaystyle\sum_{k=1}^{n} \frac{1}{k^2 + 1}$ &emsp; (f) $s_n = \displaystyle\sum_{k=1}^{n} e^{-k}$</p>
+                <p><em>Solução.</em> Nos três casos as parcelas são positivas e $(s_n)$ é crescente. Pelo <a href="../Conteúdo/[0] - Sequências Numéricas/[02] - Sequências Crescentes e Decrescentes.html#teo-1-2-4">Teorema 1.2.4</a>, ou a sequência é limitada superiormente e converge, ou tende a $+\infty$.</p>
+                <p>(b) A soma $s_n$ tem $n$ parcelas, e a menor delas é a última, $\frac{1}{\sqrt n}$. Logo,</p>
+                <p>$$ s_n \ge n \cdot \frac{1}{\sqrt n} = \sqrt n. $$</p>
+                <p>Como $\sqrt n \to +\infty$, a sequência não é limitada superiormente e diverge para $+\infty$.</p>
+                <p>(e) Procuramos uma parcela maior cuja soma saibamos calcular. Para $k \ge 1$, $k^2 + 1 \ge \frac{k(k+1)}{2}$, porque a diferença entre os dois membros é $\frac{k^2 - k + 2}{2} \gt 0$. Assim, $\frac{1}{k^2+1} \le \frac{2}{k(k+1)} = 2\left(\frac1k - \frac{1}{k+1}\right)$ e, pelo Problema 1.3,</p>
+                <p>$$ s_n \le 2\sum_{k=1}^{n}\left(\frac1k - \frac{1}{k+1}\right) = 2\left(1 - \frac{1}{n+1}\right) \lt 2. $$</p>
+                <p>A sequência é crescente e limitada superiormente; logo, é convergente.</p>
+                <p>(f) É a soma de uma progressão geométrica de razão $e^{-1}$. Pela fórmula (1.1.1) do tópico 1.1,</p>
+                <p>$$ s_n = e^{-1} \sum_{k=0}^{n-1} e^{-k} = e^{-1}\,\frac{1 - e^{-n}}{1 - e^{-1}} = \frac{1 - e^{-n}}{e - 1}. $$</p>
+                <p>Como $e^{-n} \to 0$, a sequência converge para $\dfrac{1}{e - 1} \approx 0{,}582$.</p>
+
+                <p id="prb-1-7"><strong>Problema 1.7.</strong> (G4, Exercícios 1.2, n.º 2) Considere a sequência $a_1 = \sqrt2$, $a_2 = \sqrt{2\sqrt2}$, $a_3 = \sqrt{2\sqrt{2\sqrt2}}$, …</p>
+                <p>(a) Verifique que a sequência é crescente e limitada superiormente por 2.</p>
+                <p>(b) Calcule $\displaystyle\lim_{n\to\infty} a_n$.</p>
+                <p><em>Solução.</em> Cada termo é a raiz quadrada do dobro do anterior: $a_{n+1} = \sqrt{2a_n}$, com $a_1 = \sqrt2$.</p>
+                <p>(a) Mostramos por indução que $0 \lt a_n \lt 2$. Vale para $a_1 = \sqrt2$. Se $0 \lt a_n \lt 2$, então $0 \lt 2a_n \lt 4$, e $0 \lt a_{n+1} \lt 2$. Quanto ao crescimento, $a_{n+1}^2 - a_n^2 = 2a_n - a_n^2 = a_n(2 - a_n) \gt 0$. Como os termos são positivos, $a_{n+1} \gt a_n$.</p>
+                <p>(b) Pelo Teorema 1.2.4, $a_n \to L$, com $\sqrt2 \le L \le 2$. A sequência $(a_{n+1})$ é a mesma sem o primeiro termo, e também tende a $L$. Passando ao limite em $a_{n+1}^2 = 2a_n$, obtemos $L^2 = 2L$. Como $L \ne 0$, $L = 2$.</p>
+                <p>Podemos conferir com a fórmula $a_n = 2^{1 - 1/2^n}$. Para $n = 1$, ela dá $2^{1/2} = \sqrt2$. Se vale para $n$, então</p>
+                <p>$$ a_{n+1} = \sqrt{2 \cdot 2^{1 - 1/2^n}} = 2^{(2 - 1/2^n)/2} = 2^{1 - 1/2^{n+1}}, $$</p>
+                <p>e vale para $n + 1$. O expoente tende a $1$, e $a_n \to 2$.</p>
+
+                <p id="prb-1-8"><strong>Problema 1.8.</strong> (G4, Exercícios 1.2, n.º 3) Sejam $a_n$ e $b_n$ duas sequências, com $a_n$ crescente e $b_n$ decrescente, e tais que, para todo natural $n$, $b_n - a_n \ge 0$. Suponha, ainda, que $\displaystyle\lim_{n\to\infty} (b_n - a_n) = 0$. Prove que as sequências são convergentes e que $\displaystyle\lim_{n\to\infty} a_n = \lim_{n\to\infty} b_n$.</p>
+                <p><em>Solução.</em> Para todo $n \ge 0$, como $(b_n)$ é decrescente, $a_n \le b_n \le b_0$: a sequência $(a_n)$ é crescente e limitada superiormente por $b_0$. Do mesmo modo, $b_n \ge a_n \ge a_0$, e $(b_n)$ é decrescente e limitada inferiormente por $a_0$. Pelo Teorema 1.2.4 e pelo <a href="../Conteúdo/[0] - Sequências Numéricas/[02] - Sequências Crescentes e Decrescentes.html#cor-1-2-5">Corolário 1.2.5</a>, existem reais $a$ e $b$ com $a_n \to a$ e $b_n \to b$.</p>
+                <p>Pela propriedade da diferença, $b_n - a_n \to b - a$. Por hipótese, $b_n - a_n \to 0$. Como o limite é único, $b - a = 0$, isto é, $a = b$.</p>
+                <p>Em termos geométricos, cada intervalo $[a_n, b_n]$ contém o seguinte, e os comprimentos tendem a zero. O limite comum $a$ pertence a todos eles, pois $a_n \le a \le b_n$. Nenhum outro ponto $x$ pertence a todos: teríamos $|x - a| \le b_n - a_n$ para todo $n$ e, como $b_n - a_n \to 0$, $x = a$.</p>
+
+                <p id="prb-1-9"><strong>Problema 1.9.</strong> (G4, Exercícios 1.1, n.º 19) (<em>Método dos babilônios para cálculo de raiz quadrada.</em>) Considere a sequência $a_n$, $n \ge 0$, dada por</p>
+                <p>$$ a_{n+1} = \frac12\left(a_n + \frac{\alpha}{a_n}\right) $$</p>
+                <p>onde $a_0$ e $\alpha$ são reais positivos dados. (Observe que $a_{n+1}$ é a média aritmética entre $a_n$ e $\frac{\alpha}{a_n}$. Observe, ainda, que se $a_n$ for uma aproximação por falta de $\sqrt\alpha$, então $\frac{\alpha}{a_n}$ será uma aproximação por excesso e vice-versa.) Mostre que, para todo $n \ge 1$, tem-se</p>
+                <p>(a) $a_n^2 \ge \alpha$;</p>
+                <p>(b) $a_{n+1} \le a_n$;</p>
+                <p>(c) $0 \le a_{n+1} - \dfrac{\alpha}{a_{n+1}} \le \dfrac{1}{2^n}\left(a_1 - \dfrac{\alpha}{a_1}\right)$.</p>
+                <p>Conclua que (d) $\displaystyle\lim_{n\to\infty} a_n$ existe e calcule-o.</p>
+                <p><em>Solução.</em> Como $a_0 \gt 0$ e $\alpha \gt 0$, a recorrência dá, por indução, $a_n \gt 0$ para todo $n$.</p>
+                <p>(a) Para todo $n \ge 0$,</p>
+                <p>$$ a_{n+1}^2 - \alpha = \frac14\left(a_n + \frac{\alpha}{a_n}\right)^2 - \alpha = \frac14\left(a_n - \frac{\alpha}{a_n}\right)^2 \ge 0. $$</p>
+                <p>A segunda igualdade vem de desenvolver o quadrado: o produto cruzado vale $2\alpha$, e $\frac{2\alpha}{4} - \alpha = -\frac{2\alpha}{4}$. Logo, $a_n^2 \ge \alpha$ para todo $n \ge 1$. O termo $a_0$ fica de fora, pois pode ser menor do que $\sqrt\alpha$.</p>
+                <p>(b) Seja $n \ge 1$. De $a_n^2 \ge \alpha$ vem $\frac{\alpha}{a_n} \le a_n$. Trocando $\frac{\alpha}{a_n}$ por $a_n$ na recorrência, obtemos $a_{n+1} \le \frac12(a_n + a_n) = a_n$.</p>
+                <p>(c) Seja $d_n = a_n - \frac{\alpha}{a_n}$. Pelo item (a), $d_n \ge 0$ para $n \ge 1$, o que dá a primeira desigualdade. Pelo item (b), $\frac{\alpha}{a_{n+1}} \ge \frac{\alpha}{a_n}$, e então</p>
+                <p>$$ d_{n+1} = a_{n+1} - \frac{\alpha}{a_{n+1}} \le a_{n+1} - \frac{\alpha}{a_n} = \frac12\left(a_n - \frac{\alpha}{a_n}\right) = \frac{d_n}{2}. $$</p>
+                <p>A cada passo, $d_n$ cai pelo menos à metade. Aplicando a desigualdade $n$ vezes, de $d_{n+1}$ até $d_1$, obtemos $d_{n+1} \le \frac{d_1}{2^n}$.</p>
+                <p>(d) Por (a) e (b), $(a_n)$ é decrescente a partir de $n = 1$ e limitada inferiormente por $\sqrt\alpha$. Logo, converge para um número $L \ge \sqrt\alpha \gt 0$. Por (c) e pelo confronto, $d_n \to 0$; por outro lado, $d_n \to L - \frac{\alpha}{L}$. Então $L^2 = \alpha$, e</p>
+                <p>$$ \lim_{n\to\infty} a_n = \sqrt\alpha. $$</p>
+                <p>Para $n \ge 1$, $\frac{\alpha}{a_n} \le \sqrt\alpha \le a_n$, e então $0 \le a_n - \sqrt\alpha \le d_n$. Pelo item (c), o erro da aproximação satisfaz $0 \le a_{n+1} - \sqrt\alpha \le \frac{d_1}{2^n}$. O <a href="../Conteúdo/[0] - Sequências Numéricas/[02] - Sequências Crescentes e Decrescentes.html#ex-1-2-9">Exemplo 1.2.9</a>, com $\alpha = 3$, mostra que, perto da raiz, ele diminui muito mais depressa do que isso.</p>
+
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 4. Exercícios 1.1 e 1.2.</li>
+                </ol>
+                <p>Próximo tópico: <a href="../Conteúdo/[1] - Séries Numéricas/[01] - Série Numérica, Série Geométrica e Série Harmônica.html">2.1 Série Numérica, Série Geométrica e Série Harmônica</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../Conteúdo/[0] - Sequências Numéricas/[02] - Sequências Crescentes e Decrescentes.html" class="page-nav__btn page-nav__btn--prev" title="1.2 Sequências Crescentes e Decrescentes">

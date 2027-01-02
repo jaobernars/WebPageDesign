@@ -201,11 +201,143 @@
             <div class="prose">
 
                 <h1 id="sequencias-monotonas">1.2 Sequências Crescentes e Decrescentes</h1>
-                <p class="lead">Toda sequência monótona e limitada converge: o teorema, suas consequências e os limites de sequências definidas por recorrência.</p>
+                <p class="lead">Toda sequência monótona e limitada converge. Com esse teorema provamos que um limite existe antes de saber o seu valor, e estudamos sequências definidas por recorrência.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No <a href="[01] - Sequência e Limite de Sequência.html">tópico 1.1</a>, para provar que uma sequência converge, era preciso conhecer o limite de antemão ou chegar a ele pelas regras de cálculo. Isso nem sempre é possível. As regras do tópico anterior não bastam, por exemplo, para achar o limite da soma $1 + \frac{1}{1!} + \frac{1}{2!} + \cdots + \frac{1}{n!}$.</p>
+                <p>Este tópico traz um teorema que garante a convergência a partir de duas informações sobre os termos: eles nunca diminuem e não passam de um certo valor. Ele se apoia na propriedade do supremo dos números reais e será usado em todo o capítulo de séries de termos positivos.</p>
+
+                <h2 id="monotonas-e-limitadas">Sequências monótonas e limitadas</h2>
+
+                <div class="definition-box" id="def-1-2-1">
+                    <p><strong>Definição 1.2.1 (Sequência monótona).</strong> Uma sequência $(a_n)$ é <em>crescente</em> se $a_n \le a_{n+1}$ para todo $n$ e <em>decrescente</em> se $a_n \ge a_{n+1}$ para todo $n$. Uma sequência crescente ou decrescente é <em>monótona</em>.</p>
+                </div>
+
+                <p>Encadeando as desigualdades, $a_m \le a_{m+1} \le \cdots \le a_n$: numa sequência crescente, $m \lt n$ implica $a_m \le a_n$. Seguindo Guidorizzi, admitimos a igualdade na definição; uma sequência constante é crescente e decrescente ao mesmo tempo. Se $a_n \lt a_{n+1}$ para todo $n$, dizemos que a sequência é <em>estritamente</em> crescente.</p>
+                <p>Para decidir se uma sequência é monótona, estudamos o sinal da diferença $a_{n+1} - a_n$. Se todos os termos são positivos, podemos também comparar o quociente $\frac{a_{n+1}}{a_n}$ com $1$.</p>
+
+                <div class="definition-box" id="def-1-2-2">
+                    <p><strong>Definição 1.2.2 (Sequência limitada).</strong> Uma sequência $(a_n)$ é <em>limitada superiormente</em> se existir um real $\beta$ tal que $a_n \le \beta$ para todo $n$, e <em>limitada inferiormente</em> se existir um real $\alpha$ tal que $a_n \ge \alpha$ para todo $n$. É <em>limitada</em> se for limitada superiormente e inferiormente.</p>
+                </div>
+
+                <p>Essa definição de sequência limitada coincide com a do tópico 1.1. Se $\alpha \le a_n \le \beta$ para todo $n$, o maior dos números $|\alpha|$ e $|\beta|$, somado a $1$, serve como $M$; reciprocamente, $|a_n| \le M$ significa $-M \le a_n \le M$. Uma sequência crescente é sempre limitada inferiormente, pelo seu primeiro termo. Para ela, só interessa saber se há limitação superior.</p>
+
+                <div class="definition-box exemplo" id="ex-1-2-3">
+                    <p><strong>Exemplo 1.2.3 (Uma sequência crescente e limitada).</strong> Mostre que $a_n = \dfrac{n}{n+1}$, $n \ge 0$, é crescente e limitada. Qual é o menor $\beta$ tal que $a_n \le \beta$ para todo $n$?</p>
+                    <p><em>Solução.</em> A diferença entre termos consecutivos é</p>
+                    <p>$$ \begin{aligned} a_{n+1} - a_n &= \frac{n+1}{n+2} - \frac{n}{n+1} = \frac{(n+1)^2 - n(n+2)}{(n+1)(n+2)} \\ &= \frac{1}{(n+1)(n+2)} \gt 0, \end{aligned} $$</p>
+                    <p>e a sequência é estritamente crescente. Como $0 \le n \lt n + 1$, temos $0 \le a_n \lt 1$, e ela é limitada.</p>
+                    <p>O número $1$ serve como $\beta$. Nenhum número menor serve: se $\beta \lt 1$, então $1 - a_n = \frac{1}{n+1}$ fica menor do que $1 - \beta$ quando $n$ é grande, e nesse caso $a_n \gt \beta$. O menor $\beta$ é $1$, que é também o limite da sequência, pois $a_n = 1 - \frac{1}{n+1} \to 1$.</p>
+                </div>
+
+                <h2 id="teorema">O teorema das sequências monótonas</h2>
+                <p>No exemplo, o limite é o menor dos números $\beta$. Isso acontece em toda sequência crescente e limitada superiormente. Recordemos algumas definições do Cálculo I: uma <em>cota superior</em> de um conjunto $A \subset \mathbb{R}$ é um número maior ou igual a todos os elementos de $A$, e o <em>supremo</em> de $A$, indicado por $\sup A$, é a menor das cotas superiores. A <em>propriedade do supremo</em> diz que todo conjunto não vazio de números reais limitado superiormente tem supremo em $\mathbb{R}$. Ela é tomada como axioma e distingue os reais dos racionais: o conjunto dos racionais com quadrado menor do que $2$ é limitado, mas seu supremo, $\sqrt{2}$, não é racional.</p>
+
+                <div class="definition-box teorema" id="teo-1-2-4">
+                    <p><strong>Teorema 1.2.4 (Sequências monótonas).</strong> Seja $(a_n)$ uma sequência crescente.</p>
+                    <ol>
+                        <li>Se $(a_n)$ for limitada superiormente, então $(a_n)$ converge para o supremo do conjunto dos seus termos.</li>
+                        <li>Se $(a_n)$ não for limitada superiormente, então $\displaystyle\lim_{n\to\infty} a_n = +\infty$.</li>
+                    </ol>
+                </div>
+                <p><em>Demonstração.</em> (1) O conjunto dos termos é não vazio e limitado superiormente. Seja $a$ o seu supremo. Dado $\varepsilon \gt 0$, o número $a - \varepsilon$ é menor do que $a$ e, como $a$ é a menor cota superior, $a - \varepsilon$ não é cota superior. Existe então um índice $n_0$ com $a_{n_0} \gt a - \varepsilon$. Se $n \gt n_0$, temos $a_n \ge a_{n_0}$, porque a sequência é crescente, e $a_n \le a$, porque $a$ é cota superior. Logo,</p>
+                <p>$$ a - \varepsilon \lt a_{n_0} \le a_n \le a \lt a + \varepsilon \quad \text{para todo } n \gt n_0, $$</p>
+                <p>isto é, $a_n \to a$.</p>
+                <p>(2) Dado $K \gt 0$, o número $K$ não é cota superior dos termos, e existe $n_0$ com $a_{n_0} \gt K$. Para $n \gt n_0$, $a_n \ge a_{n_0} \gt K$. Logo, $a_n \to +\infty$. $\blacksquare$</p>
+
+                <div class="definition-box teorema" id="cor-1-2-5">
+                    <p><strong>Corolário 1.2.5.</strong> Uma sequência decrescente e limitada inferiormente converge para o ínfimo do conjunto dos seus termos, isto é, para a maior das suas cotas inferiores. Uma sequência decrescente e não limitada inferiormente diverge para $-\infty$.</p>
+                </div>
+                <p><em>Demonstração.</em> Se $(a_n)$ é decrescente, $(-a_n)$ é crescente, e uma cota inferior $\alpha$ de $(a_n)$ corresponde à cota superior $-\alpha$ de $(-a_n)$. Basta aplicar o <a href="#teo-1-2-4">Teorema 1.2.4</a> a $(-a_n)$ e trocar os sinais. $\blacksquare$</p>
+
+                <p>Uma sequência monótona tem, portanto, só dois comportamentos possíveis: ou converge, ou tem limite infinito. Não pode oscilar como $(-1)^n$.</p>
+
+                <div class="definition-box observacao" id="obs-1-2-6">
+                    <p><strong>Observação 1.2.6.</strong> Como os primeiros termos não influem no limite, basta que a sequência seja monótona a partir de um certo índice $N$; se for também limitada, o seu limite será o supremo (no caso crescente) ou o ínfimo (no decrescente) dos termos com $n \ge N$. O teorema também dá uma estimativa: se $(a_n)$ é crescente e $a_n \le \beta$ para todo $n$, então o limite $a$ satisfaz $a_n \le a \le \beta$ para todo $n$, pois $a$ é a menor das cotas superiores.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-1-2-7">
+                    <p><strong>Exemplo 1.2.7 (Soma dos inversos dos fatoriais).</strong> Mostre que converge a sequência $s_n = 1 + \dfrac{1}{1!} + \dfrac{1}{2!} + \cdots + \dfrac{1}{n!}$.</p>
+                    <p><em>Solução.</em> A sequência é crescente, pois $s_{n+1} - s_n = \frac{1}{(n+1)!} \gt 0$. Falta uma cota superior.</p>
+                    <p>Para $k \ge 1$, $k! = 1 \cdot 2 \cdot 3 \cdots k$ tem $k - 1$ fatores maiores ou iguais a $2$, e por isso $k! \ge 2^{k-1}$, ou seja, $\frac{1}{k!} \le \frac{1}{2^{k-1}}$. Somando essas desigualdades e usando a fórmula <a href="[01] - Sequência e Limite de Sequência.html#sequencias">(1.1.1)</a> da soma geométrica com $t = \frac12$, obtemos, para $n \ge 1$,</p>
+                    <p>$$ s_n \le 1 + \left(1 + \frac12 + \frac{1}{2^2} + \cdots + \frac{1}{2^{n-1}}\right) = 1 + \frac{1 - \frac{1}{2^n}}{1 - \frac12} = 3 - \frac{1}{2^{n-1}} \lt 3. $$</p>
+                    <p>A sequência é crescente e limitada superiormente por $3$; logo, converge, e o limite está entre $s_2 = 2{,}5$ e $3$. O teorema não diz quanto ele vale. Os cálculos dão $s_5 \approx 2{,}7167$ e $s_{10} \approx 2{,}7182818$, e de fato o limite é o número $e$, como mostraremos com a série de Taylor, no <a href="../[7] - Séries de Potências/[03] - Série de Taylor, Soluções em Série e Somas.html">tópico 8.3</a>.</p>
+                </div>
+
+                <h2 id="recorrencia">Sequências definidas por recorrência</h2>
+                <p>Quando a sequência é dada por $a_{n+1} = f(a_n)$, o estudo costuma ter duas partes. Primeiro provamos que ela converge, em geral mostrando por indução que é monótona e limitada. Depois passamos ao limite nos dois membros da recorrência. Se $a_n \to L$, então $a_{n+1} \to L$ também, porque $(a_{n+1})$ é a mesma sequência sem o primeiro termo. Se $f$ é contínua em $L$, temos ainda $f(a_n) \to f(L)$ (<a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html#prb-1-5">Problema 1.5</a>), e obtemos uma equação para o limite: $L = f(L)$.</p>
+                <p>A primeira parte não pode ser omitida. Com $a_1 = 1$ e $a_{n+1} = 2a_n + 1$, a equação $L = 2L + 1$ daria $L = -1$. Mas os termos são $1, 3, 7, 15, \ldots$; por indução, $a_n = 2^n - 1$, e a sequência tende a $+\infty$. A equação $L = f(L)$ só dá os valores possíveis do limite, caso ele exista.</p>
+
+                <div class="definition-box exemplo" id="ex-1-2-8">
+                    <p><strong>Exemplo 1.2.8 (Raízes encaixadas).</strong> Seja $a_1 = 1$ e $a_{n+1} = \sqrt{2 + a_n}$ para $n \ge 1$. Mostre que $(a_n)$ converge e calcule o limite.</p>
+                    <p><em>Solução.</em> Os primeiros termos são aproximadamente $1$; $1{,}7321$; $1{,}9319$; $1{,}9829$; $1{,}9957$. Parecem crescer sem passar de $2$.</p>
+                    <p><strong>Cotas.</strong> Mostramos por indução que $0 \lt a_n \lt 2$. Vale para $a_1 = 1$. Se $0 \lt a_n \lt 2$, então $2 \lt 2 + a_n \lt 4$ e, extraindo a raiz, $0 \lt \sqrt2 \lt a_{n+1} \lt 2$.</p>
+                    <p><strong>Crescimento.</strong> Como os termos são positivos, $a_{n+1} \gt a_n$ equivale a $a_{n+1}^2 \gt a_n^2$. Ora,</p>
+                    <p>$$ a_{n+1}^2 - a_n^2 = 2 + a_n - a_n^2 = (2 - a_n)(1 + a_n) \gt 0, $$</p>
+                    <p>porque $0 \lt a_n \lt 2$. A sequência é crescente.</p>
+                    <p><strong>Limite.</strong> Pelo <a href="#teo-1-2-4">Teorema 1.2.4</a>, $a_n \to L$, com $1 \le L \le 2$. Passando ao limite em $a_{n+1}^2 = 2 + a_n$, obtemos $L^2 = 2 + L$, cujas raízes são $-1$ e $2$. Como $L \ge 1$, temos $L = 2$.</p>
+                </div>
+
+                <p>A <a href="#fig-1-2-1">Figura 1.2.1</a> mostra a mesma sequência num <em>diagrama de teia</em>. Partindo de $a_1$ no eixo $x$, subimos até a curva $y = \sqrt{2 + x}$, o que dá a altura $a_2$. Andando na horizontal até a reta $y = x$, essa altura passa a ser uma abscissa, e o processo recomeça. O limite é a abscissa do ponto em que a curva e a reta se cruzam.</p>
+
+                <figure class="lecture-figure" id="fig-1-2-1">
+                    <svg viewBox="0 0 640 314" role="img" aria-label="Figura 1.2.1: diagrama de teia entre a curva y = √(2 + x) e a reta y = x; a poligonal parte de a₁ = 1 e sobe em degraus até o ponto (2, 2)">
+<defs><marker id="seta-1-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="70" y1="285" x2="610" y2="285" class="fig-axis" marker-end="url(#seta-1-2-1)"/>
+<line x1="70" y1="285" x2="70" y2="14" class="fig-axis" marker-end="url(#seta-1-2-1)"/>
+<text x="606" y="305" text-anchor="middle" class="fig-label fig-it">x</text>
+<text x="60" y="22" text-anchor="end" class="fig-label fig-it">y</text>
+<path d="M70,126.6 L74.3,125.8 L78.6,125 L82.9,124.2 L87.2,123.5 L91.5,122.7 L95.8,121.9 L100.1,121.2 L104.4,120.4 L108.7,119.6 L113,118.9 L117.3,118.1 L121.6,117.4 L125.9,116.6 L130.2,115.9 L134.5,115.1 L138.8,114.4 L143.1,113.7 L147.4,112.9 L151.7,112.2 L156,111.5 L160.3,110.8 L164.6,110.1 L168.9,109.3 L173.2,108.6 L177.5,107.9 L181.8,107.2 L186.1,106.5 L190.4,105.8 L194.7,105.1 L199,104.4 L203.3,103.7 L207.6,103 L211.9,102.3 L216.2,101.6 L220.5,101 L224.8,100.3 L229.1,99.6 L233.4,98.9 L237.7,98.3 L242,97.6 L246.3,96.9 L250.6,96.3 L254.9,95.6 L259.2,94.9 L263.5,94.3 L267.8,93.6 L272.1,93 L276.4,92.3 L280.7,91.7 L285,91 L289.3,90.4 L293.6,89.7 L297.9,89.1 L302.2,88.4 L306.5,87.8 L310.8,87.2 L315.1,86.5 L319.4,85.9 L323.7,85.3 L328,84.6 L332.3,84 L336.6,83.4 L340.9,82.8 L345.2,82.2 L349.5,81.5 L353.8,80.9 L358.1,80.3 L362.4,79.7 L366.7,79.1 L371,78.5 L375.3,77.9 L379.6,77.3 L383.9,76.7 L388.2,76.1 L392.5,75.5 L396.8,74.9 L401.1,74.3 L405.4,73.7 L409.7,73.1 L414,72.5 L418.3,71.9 L422.6,71.3 L426.9,70.7 L431.2,70.1 L435.5,69.6 L439.8,69 L444.1,68.4 L448.4,67.8 L452.7,67.2 L457,66.7 L461.3,66.1 L465.6,65.5 L469.9,65 L474.2,64.4 L478.5,63.8 L482.8,63.3 L487.1,62.7 L491.4,62.1 L495.7,61.6 L500,61 L504.3,60.4 L508.6,59.9 L512.9,59.3 L517.2,58.8 L521.5,58.2 L525.8,57.7 L530.1,57.1 L534.4,56.6 L538.7,56 L543,55.5 L547.3,54.9 L551.6,54.4 L555.9,53.8 L560.2,53.3 L564.5,52.8 L568.8,52.2 L573.1,51.7 L577.4,51.1" class="fig-curve"/>
+<line x1="70" y1="285" x2="564.5" y2="27.4" class="fig-axis"/>
+<path d="M285,285 L285,91 L442.4,91 L442.4,68.6 L485.3,68.6 L485.3,62.9 L496.3,62.9 L496.3,61.5 L499.1,61.5 L499.1,61.1 L499.8,61.1" class="fig-curve fig-dashed"/>
+<line x1="442.4" y1="91" x2="442.4" y2="285" class="fig-guide"/>
+<line x1="485.3" y1="68.6" x2="485.3" y2="285" class="fig-guide"/>
+<circle cx="500" cy="61" r="4" class="fig-arrowhead"/>
+<text x="285" y="304" text-anchor="middle" class="fig-label fig-it">a₁</text>
+<text x="442.4" y="304" text-anchor="middle" class="fig-label fig-it">a₂</text>
+<text x="487.3" y="304" text-anchor="middle" class="fig-label fig-it">a₃</text>
+<text x="512" y="77" class="fig-label">(2, 2)</text>
+<text x="91.5" y="103.6" class="fig-label fig-it">y = √(2 + x)</text>
+<text x="203.3" y="234.6" class="fig-label fig-it">y = x</text>
+</svg>
+                    <figcaption><strong>Figura 1.2.1.</strong> Diagrama de teia de $a_{n+1} = \sqrt{2 + a_n}$, com $a_1 = 1$. A linha tracejada sobe em degraus entre a curva $y = \sqrt{2 + x}$ e a reta $y = x$ e se aproxima do ponto $(2, 2)$.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-1-2-9">
+                    <p><strong>Exemplo 1.2.9 (Método de Heron para $\sqrt3$).</strong> Seja $a_1 = 2$ e $a_{n+1} = \dfrac12\left(a_n + \dfrac{3}{a_n}\right)$. Mostre que $a_n \to \sqrt3$ e avalie o erro de $a_5$.</p>
+                    <p><em>Solução.</em> Se $a_n \gt \sqrt3$, então $\frac{3}{a_n} \lt \sqrt3$: os dois números estão em lados opostos de $\sqrt3$. O método toma a média deles como a próxima aproximação. Vamos verificar que ela fica entre $\sqrt3$ e $a_n$.</p>
+                    <p><strong>Cota inferior.</strong> Todos os termos são positivos, e</p>
+                    <p>$$ a_{n+1} - \sqrt3 = \frac{a_n^2 - 2\sqrt3\,a_n + 3}{2a_n} = \frac{(a_n - \sqrt3)^2}{2a_n} \ge 0. \tag{1.2.1} $$</p>
+                    <p>Se $a_n \gt \sqrt3$, o segundo membro é positivo e $a_{n+1} \gt \sqrt3$. Como $a_1 = 2 \gt \sqrt3$, temos $a_n \gt \sqrt3$ para todo $n$, por indução.</p>
+                    <p><strong>Decrescimento.</strong> Pela cota inferior, $a_n^2 \gt 3$, e portanto</p>
+                    <p>$$ a_{n+1} - a_n = \frac{3 - a_n^2}{2a_n} \lt 0. $$</p>
+                    <p><strong>Limite.</strong> Pelo <a href="#cor-1-2-5">Corolário 1.2.5</a>, $a_n \to L$, com $L \ge \sqrt3$. Passando ao limite em $2a_n a_{n+1} = a_n^2 + 3$, obtemos $2L^2 = L^2 + 3$, e então $L = \sqrt3$.</p>
+                    <p><strong>Erro.</strong> De $a_n \gt \sqrt3$ vem $\frac{3}{a_n} \lt \sqrt3 \lt a_n$. Assim, $0 \lt a_n - \sqrt3 \lt a_n - \frac{3}{a_n}$, uma cota que se calcula sem conhecer $\sqrt3$. A recorrência dá $a_5 = \frac{708158977}{408855776}$, e</p>
+                    <p>$$ 0 \lt a_5 - \sqrt3 \lt a_5 - \frac{3}{a_5} = \frac{1}{708158977 \cdot 408855776} \lt 3{,}5 \cdot 10^{-18}. $$</p>
+                    <p>A tabela mostra os termos e, na última coluna, os erros efetivos, arredondados para dois algarismos significativos:</p>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr><th>$n$</th><th>$a_n$</th><th>$a_n$ (decimal)</th><th>$a_n - \sqrt3$</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>$1$</td><td>$2$</td><td>$2$</td><td>$2{,}7 \cdot 10^{-1}$</td></tr>
+                                <tr><td>$2$</td><td>$7/4$</td><td>$1{,}75$</td><td>$1{,}8 \cdot 10^{-2}$</td></tr>
+                                <tr><td>$3$</td><td>$97/56$</td><td>$1{,}732142857\ldots$</td><td>$9{,}2 \cdot 10^{-5}$</td></tr>
+                                <tr><td>$4$</td><td>$18817/10864$</td><td>$1{,}732050810\ldots$</td><td>$2{,}4 \cdot 10^{-9}$</td></tr>
+                                <tr><td>$5$</td><td>$708158977/408855776$</td><td>$1{,}732050807\ldots$</td><td>$1{,}7 \cdot 10^{-18}$</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>A equação (1.2.1) explica a rapidez: como $2a_n \ge 2\sqrt3 \gt 3$, cada erro é menor do que um terço do quadrado do anterior, e o número de casas corretas praticamente dobra a cada passo.</p>
+                </div>
+
+                <p>O caso geral desse método, para $\sqrt{\alpha}$, está na <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html">1ª Lista de Exercícios</a>. No próximo capítulo, o <a href="#teo-1-2-4">Teorema 1.2.4</a> será aplicado às somas $s_n = a_1 + a_2 + \cdots + a_n$: se as parcelas não são negativas, $(s_n)$ é crescente, e para provar a convergência basta achar uma cota superior.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 4. Seção 1.2.</li>
+                </ol>
+                <p>A seguir: <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html">1ª Lista de Exercícios</a>. Próximo tópico: <a href="../[1] - Séries Numéricas/[01] - Série Numérica, Série Geométrica e Série Harmônica.html">2.1 Série Numérica, Série Geométrica e Série Harmônica</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Sequência e Limite de Sequência.html" class="page-nav__btn page-nav__btn--prev" title="1.1 Sequência e Limite de Sequência">
@@ -223,6 +355,9 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#sequencias-monotonas">Sequências Crescentes e Decrescentes</a></li>
+                    <li><a href="#monotonas-e-limitadas">Sequências monótonas e limitadas</a></li>
+                    <li><a href="#teorema">O teorema das sequências monótonas</a></li>
+                    <li><a href="#recorrencia">Sequências definidas por recorrência</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

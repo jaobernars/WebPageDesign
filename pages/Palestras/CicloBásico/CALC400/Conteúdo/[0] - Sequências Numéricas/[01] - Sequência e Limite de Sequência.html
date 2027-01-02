@@ -203,9 +203,220 @@
                 <h1 id="limite-de-sequencia">1.1 Sequência e Limite de Sequência</h1>
                 <p class="lead">O que significa uma sequência de números convergir, como calcular limites de sequências e como eles se relacionam com os limites de funções.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Ao calcular $\sqrt{2}$ com uma casa decimal, depois com duas, depois com três, obtemos uma lista de números, $1{,}4$; $1{,}41$; $1{,}414$; …, que se aproxima de $\sqrt{2}$ sem nunca terminar. Uma lista infinita e ordenada como essa é uma <em>sequência</em>, e o número de que ela se aproxima é o seu <em>limite</em>. Este tópico dá um sentido preciso às duas palavras.</p>
+                <p>A definição de limite é a mesma que usamos no <a href="../../../CALC100/index.html">Cálculo I</a> para $\lim_{x\to+\infty} f(x)$, com uma diferença: a variável $n$ percorre só os números naturais. Por isso quase todas as regras de cálculo continuam valendo. Nos tópicos seguintes, as sequências servem para definir a soma de infinitas parcelas, que é o assunto central do curso.</p>
+
+                <h2 id="sequencias">Sequências</h2>
+
+                <div class="definition-box" id="def-1-1-1">
+                    <p><strong>Definição 1.1.1 (Sequência).</strong> Uma <em>sequência</em> de números reais é uma função que associa a cada natural $n \ge q$, em que $q$ é um natural fixo, um número real $a_n$. O número $a_n$ é o <em>termo geral</em> da sequência, e a sequência é indicada por $(a_n)$.</p>
+                </div>
+
+                <p>Na maioria dos casos, $q = 0$ ou $q = 1$. Uma sequência pode ser dada por uma fórmula, como $a_n = 1/n$, $n \ge 1$, cujos termos são $1, \frac12, \frac13, \ldots$, ou $a_n = (-1)^n$, $n \ge 0$, cujos termos são $1, -1, 1, -1, \ldots$ Pode também ser dada pelo primeiro termo e por uma <em>recorrência</em>, a regra que calcula cada termo a partir dos anteriores. Com $a_1 = 1$ e $a_{n+1} = 2a_n$, por exemplo, obtemos $1, 2, 4, 8, \ldots$, isto é, $a_n = 2^{n-1}$.</p>
+                <p>Um terceiro modo, o mais importante neste curso, é somar os termos de outra sequência. Seja $t \ne 1$ um número real, com a convenção $t^0 = 1$ também para $t = 0$, e seja</p>
+                <p>$$ s_n = \sum_{k=0}^{n} t^k = 1 + t + t^2 + \cdots + t^n. $$</p>
+                <p>Para achar uma fórmula sem reticências, multiplicamos por $t$, o que dá $t s_n = t + t^2 + \cdots + t^{n+1}$, e subtraímos. Todas as parcelas se cancelam, menos a primeira de $s_n$ e a última de $t s_n$, e fica $(1 - t)s_n = 1 - t^{n+1}$. Como $t \ne 1$,</p>
+                <p>$$ \sum_{k=0}^{n} t^k = \frac{1 - t^{n+1}}{1 - t}. \tag{1.1.1} $$</p>
+                <p>É a soma dos termos de uma progressão geométrica, que usaremos várias vezes.</p>
+
+                <h2 id="limite">Limite de uma sequência</h2>
+                <p>Considere a sequência $a_n = 1 + (-1)^n\,\dfrac{2}{n+1}$, $n \ge 1$, cujos primeiros termos são $0, \frac53, \frac12, \frac75$. Os termos ficam ora abaixo, ora acima de $1$, e a distância até $1$ é $|a_n - 1| = \frac{2}{n+1}$, que diminui. Se quisermos que essa distância seja menor do que $0{,}2$, precisamos de $n + 1 \gt 10$, isto é, $n \gt 9$. A <a href="#fig-1-1-1">Figura 1.1.1</a> mostra a faixa de raio $0{,}2$ em torno de $1$: do décimo termo em diante, todos os pontos estão dentro dela. Com uma faixa mais estreita, pode ser preciso esperar mais, mas a situação se repete. A definição de limite exige isso para toda faixa, por mais estreita que seja.</p>
+
+                <figure class="lecture-figure" id="fig-1-1-1">
+                    <svg viewBox="0 0 640 284" role="img" aria-label="Figura 1.1.1: pontos (n, aₙ) que oscilam em torno da reta y = a e, a partir de n = 10, ficam todos dentro da faixa entre a − ε e a + ε">
+<rect x="60" y="100" width="545" height="50" class="fig-band"/>
+<defs><marker id="seta-1-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="60" y1="250" x2="615" y2="250" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<line x1="60" y1="250" x2="60" y2="22" class="fig-axis" marker-end="url(#seta-1-1-1)"/>
+<text x="611" y="270" text-anchor="middle" class="fig-label fig-it">n</text>
+<text x="50" y="30" text-anchor="end" class="fig-label fig-it">aₙ</text>
+<line x1="60" y1="125" x2="605" y2="125" class="fig-guide"/>
+<line x1="307" y1="250" x2="307" y2="34" class="fig-guide"/>
+<text x="50" y="130" text-anchor="end" class="fig-label fig-it">a</text>
+<text x="50" y="103" text-anchor="end" class="fig-label fig-it">a + ε</text>
+<text x="50" y="159" text-anchor="end" class="fig-label fig-it">a − ε</text>
+<circle cx="86" cy="250" r="4" class="fig-shape"/>
+<circle cx="112" cy="41.7" r="4" class="fig-shape"/>
+<circle cx="138" cy="187.5" r="4" class="fig-shape"/>
+<circle cx="164" cy="75" r="4" class="fig-shape"/>
+<circle cx="190" cy="166.7" r="4" class="fig-shape"/>
+<circle cx="216" cy="89.3" r="4" class="fig-shape"/>
+<circle cx="242" cy="156.2" r="4" class="fig-shape"/>
+<circle cx="268" cy="97.2" r="4" class="fig-shape"/>
+<circle cx="294" cy="150" r="4" class="fig-shape"/>
+<circle cx="320" cy="102.3" r="4" class="fig-arrowhead"/>
+<circle cx="346" cy="145.8" r="4" class="fig-arrowhead"/>
+<circle cx="372" cy="105.8" r="4" class="fig-arrowhead"/>
+<circle cx="398" cy="142.9" r="4" class="fig-arrowhead"/>
+<circle cx="424" cy="108.3" r="4" class="fig-arrowhead"/>
+<circle cx="450" cy="140.6" r="4" class="fig-arrowhead"/>
+<circle cx="476" cy="110.3" r="4" class="fig-arrowhead"/>
+<circle cx="502" cy="138.9" r="4" class="fig-arrowhead"/>
+<circle cx="528" cy="111.8" r="4" class="fig-arrowhead"/>
+<circle cx="554" cy="137.5" r="4" class="fig-arrowhead"/>
+<circle cx="580" cy="113.1" r="4" class="fig-arrowhead"/>
+<line x1="86" y1="247" x2="86" y2="253" class="fig-axis"/>
+<line x1="112" y1="247" x2="112" y2="253" class="fig-axis"/>
+<line x1="138" y1="247" x2="138" y2="253" class="fig-axis"/>
+<line x1="164" y1="247" x2="164" y2="253" class="fig-axis"/>
+<line x1="190" y1="247" x2="190" y2="253" class="fig-axis"/>
+<line x1="216" y1="247" x2="216" y2="253" class="fig-axis"/>
+<line x1="242" y1="247" x2="242" y2="253" class="fig-axis"/>
+<line x1="268" y1="247" x2="268" y2="253" class="fig-axis"/>
+<line x1="294" y1="247" x2="294" y2="253" class="fig-axis"/>
+<line x1="320" y1="247" x2="320" y2="253" class="fig-axis"/>
+<line x1="346" y1="247" x2="346" y2="253" class="fig-axis"/>
+<line x1="372" y1="247" x2="372" y2="253" class="fig-axis"/>
+<line x1="398" y1="247" x2="398" y2="253" class="fig-axis"/>
+<line x1="424" y1="247" x2="424" y2="253" class="fig-axis"/>
+<line x1="450" y1="247" x2="450" y2="253" class="fig-axis"/>
+<line x1="476" y1="247" x2="476" y2="253" class="fig-axis"/>
+<line x1="502" y1="247" x2="502" y2="253" class="fig-axis"/>
+<line x1="528" y1="247" x2="528" y2="253" class="fig-axis"/>
+<line x1="554" y1="247" x2="554" y2="253" class="fig-axis"/>
+<line x1="580" y1="247" x2="580" y2="253" class="fig-axis"/>
+<text x="86" y="270" text-anchor="middle" class="fig-label">1</text>
+<text x="294" y="270" text-anchor="middle" class="fig-label">n₀ = 9</text>
+<text x="580" y="270" text-anchor="middle" class="fig-label">20</text>
+</svg>
+                    <figcaption><strong>Figura 1.1.1.</strong> Os pontos $(n, a_n)$ da sequência $a_n = 1 + (-1)^n\,2/(n+1)$, para $\varepsilon = 0{,}2$ e $a = 1$. Os nove primeiros pontos (vazados) estão fora da faixa aberta $a - \varepsilon \lt y \lt a + \varepsilon$; o nono está na borda. Para $n \gt n_0 = 9$, todos estão dentro.</figcaption>
+                </figure>
+
+                <div class="definition-box" id="def-1-1-2">
+                    <p><strong>Definição 1.1.2 (Limite de sequência).</strong> Dizemos que $(a_n)$ tem limite $a$, com $a$ real, e escrevemos $\displaystyle\lim_{n\to\infty} a_n = a$ ou $a_n \to a$, se para todo $\varepsilon \gt 0$ existir um natural $n_0$ tal que</p>
+                    <p>$$ n \gt n_0 \ \Longrightarrow\ |a_n - a| \lt \varepsilon. $$</p>
+                    <p>Nesse caso, a sequência é <em>convergente</em> e converge para $a$. Uma sequência que não converge é <em>divergente</em>.</p>
+                </div>
+
+                <p>A desigualdade $|a_n - a| \lt \varepsilon$ equivale a $a - \varepsilon \lt a_n \lt a + \varepsilon$. O natural $n_0$ depende de $\varepsilon$ e não precisa ser o menor possível. A definição também mostra que os primeiros termos não têm influência: se mudarmos ou retirarmos um número finito de termos, a convergência e o limite continuam os mesmos.</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-3">
+                    <p><strong>Exemplo 1.1.3 (Limite pela definição).</strong> Mostre, pela definição, que $\displaystyle\lim_{n\to\infty} \frac{3n+1}{2n-5} = \frac32$. Para $\varepsilon = 0{,}01$, a partir de que termo a distância ao limite é menor do que $\varepsilon$?</p>
+                    <p><em>Solução.</em> Primeiro calculamos a diferença entre o termo geral e o limite:</p>
+                    <p>$$ \frac{3n+1}{2n-5} - \frac32 = \frac{(6n + 2) - (6n - 15)}{2(2n-5)} = \frac{17}{2(2n-5)}. $$</p>
+                    <p>Para $n \ge 3$, o denominador é positivo e a distância é o próprio quociente. Dado $\varepsilon \gt 0$, resolvemos a desigualdade em $n$:</p>
+                    <p>$$ \frac{17}{2(2n-5)} \lt \varepsilon \iff 2n - 5 \gt \frac{17}{2\varepsilon} \iff n \gt \frac52 + \frac{17}{4\varepsilon}. $$</p>
+                    <p>Basta então escolher um natural $n_0 \ge \frac52 + \frac{17}{4\varepsilon}$. Ele é pelo menos $3$, e $n \gt n_0$ implica $|a_n - \frac32| \lt \varepsilon$, o que prova o limite.</p>
+                    <p>Com $\varepsilon = 0{,}01$, a condição é $n \gt 2{,}5 + 425 = 427{,}5$. A distância já é menor do que $0{,}01$ no termo de índice $428$ e continua assim em todos os seguintes.</p>
+                </div>
+
+                <p>Uma sequência poderia convergir para dois números diferentes? O próximo teorema mostra que não.</p>
+
+                <div class="definition-box teorema" id="teo-1-1-4">
+                    <p><strong>Teorema 1.1.4 (Unicidade do limite).</strong> Se $a_n \to a$ e $a_n \to b$, então $a = b$.</p>
+                </div>
+                <p><em>Demonstração.</em> Suponha $a \ne b$ e tome $\varepsilon = \frac{|a - b|}{2} \gt 0$. Existem $n_1$ e $n_2$ tais que $|a_n - a| \lt \varepsilon$ para $n \gt n_1$ e $|a_n - b| \lt \varepsilon$ para $n \gt n_2$. Se $n$ for maior do que os dois, a desigualdade triangular dá</p>
+                <p>$$ |a - b| \le |a - a_n| + |a_n - b| \lt 2\varepsilon = |a - b|, $$</p>
+                <p>o que é impossível. Logo, $a = b$. $\blacksquare$</p>
+
+                <p>Uma sequência pode divergir por motivos diferentes. Os termos de $a_n = n^2$ crescem além de qualquer valor; os de $a_n = (-1)^n$ ficam alternando entre $1$ e $-1$. O primeiro caso tem notação própria.</p>
+
+                <div class="definition-box" id="def-1-1-5">
+                    <p><strong>Definição 1.1.5 (Limites infinitos).</strong> Escrevemos $\displaystyle\lim_{n\to\infty} a_n = +\infty$ se para todo $K \gt 0$ existir um natural $n_0$ tal que $n \gt n_0 \Rightarrow a_n \gt K$. Escrevemos $\displaystyle\lim_{n\to\infty} a_n = -\infty$ se para todo $K \gt 0$ existir $n_0$ tal que $n \gt n_0 \Rightarrow a_n \lt -K$.</p>
+                </div>
+
+                <p>Como $+\infty$ e $-\infty$ não são números, uma sequência com limite infinito é divergente. Dizemos que ela diverge para $+\infty$ ou para $-\infty$.</p>
+                <p>Uma sequência $(a_n)$ é <em>limitada</em> se existir $M \gt 0$ tal que $|a_n| \le M$ para todo $n$. A convergência obriga a sequência a ser limitada.</p>
+
+                <div class="definition-box teorema" id="teo-1-1-6">
+                    <p><strong>Teorema 1.1.6.</strong> Toda sequência convergente é limitada.</p>
+                </div>
+                <p><em>Demonstração.</em> Seja $a_n \to a$, com $n \ge q$. Pela definição com $\varepsilon = 1$, existe $n_0 \ge q$ tal que $|a_n - a| \lt 1$ para $n \gt n_0$. Para esses $n$, $|a_n| \le |a_n - a| + |a| \lt 1 + |a|$. Os termos restantes, $a_q, \ldots, a_{n_0}$, são em número finito. Assim, o maior dos números $|a_q|, \ldots, |a_{n_0}|, 1 + |a|$ serve como $M$. $\blacksquare$</p>
+
+                <p>O teorema dá um teste de divergência: uma sequência ilimitada não converge. A recíproca é falsa. A sequência $(-1)^n$ é limitada e, como veremos adiante, não converge.</p>
+
+                <h2 id="calculo-de-limites">Cálculo de limites</h2>
+                <p>Recorrer à definição a cada limite seria trabalhoso. Como nas funções, usamos regras.</p>
+
+                <div class="definition-box teorema" id="teo-1-1-7">
+                    <p><strong>Teorema 1.1.7 (Propriedades operatórias).</strong> Sejam $a_n \to a$ e $b_n \to b$, com $a$ e $b$ reais, e seja $\lambda$ um número real. Então:</p>
+                    <ol>
+                        <li>$a_n + b_n \to a + b$ e $\lambda a_n \to \lambda a$;</li>
+                        <li>$a_n b_n \to ab$;</li>
+                        <li>se $b \ne 0$, então $b_n \ne 0$ a partir de certo índice e $\dfrac{a_n}{b_n} \to \dfrac{a}{b}$.</li>
+                    </ol>
+                </div>
+                <p><em>Ideia.</em> As demonstrações são as mesmas dos limites de funções quando $x \to +\infty$. Para a soma, por exemplo, $|(a_n + b_n) - (a + b)| \le |a_n - a| + |b_n - b|$: se cada parcela da direita for menor do que $\varepsilon/2$, a soma será menor do que $\varepsilon$. Guidorizzi (v. 4, seção 1.1) as considera conhecidas do volume 1.</p>
+
+                <p>Usaremos várias vezes o limite $\frac1n \to 0$. Ele sai da definição: dado $\varepsilon \gt 0$, basta escolher um natural $n_0 \ge \frac1\varepsilon$, pois $n \gt n_0$ implica $0 \lt \frac1n \lt \varepsilon$. Num quociente de polinômios em $n$, dividimos o numerador e o denominador pela maior potência de $n$ que aparece no denominador:</p>
+                <p>$$ \lim_{n\to\infty} \frac{4n^2 - 3n}{2n^2 + 7} = \lim_{n\to\infty} \frac{4 - \frac3n}{2 + \frac{7}{n^2}} = \frac{4 - 0}{2 + 0} = 2. $$</p>
+
+                <div class="definition-box teorema" id="teo-1-1-8">
+                    <p><strong>Teorema 1.1.8 (Confronto).</strong> Suponha que $a_n \le b_n \le c_n$ para todo $n$ a partir de um certo $n_1$. Se $a_n \to L$ e $c_n \to L$, com $L$ real, então $b_n \to L$.</p>
+                </div>
+                <p><em>Demonstração.</em> Seja $\varepsilon \gt 0$. Existem $n_2$ e $n_3$ tais que $L - \varepsilon \lt a_n$ para $n \gt n_2$ e $c_n \lt L + \varepsilon$ para $n \gt n_3$. Seja $n_0$ o maior dos números $n_1$, $n_2$ e $n_3$. Para $n \gt n_0$,</p>
+                <p>$$ L - \varepsilon \lt a_n \le b_n \le c_n \lt L + \varepsilon, $$</p>
+                <p>ou seja, $|b_n - L| \lt \varepsilon$. $\blacksquare$</p>
+
+                <p>Um caso muito usado: se $|b_n| \le c_n$ e $c_n \to 0$, então $b_n \to 0$, porque $-c_n \le b_n \le c_n$. Assim, $\frac{\cos n}{n} \to 0$, já que $\left|\frac{\cos n}{n}\right| \le \frac1n$.</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-9">
+                    <p><strong>Exemplo 1.1.9 (Racionalização).</strong> Calcule $\displaystyle\lim_{n\to\infty} \left(\sqrt{n^2 + n} - n\right)$.</p>
+                    <p><em>Solução.</em> Como $\sqrt{n^2 + n}$ e $n$ tendem a $+\infty$, o limite tem a forma indeterminada $\infty - \infty$. Para $n \ge 1$, multiplicamos e dividimos pela soma $\sqrt{n^2 + n} + n$:</p>
+                    <p>$$ \sqrt{n^2 + n} - n = \frac{(n^2 + n) - n^2}{\sqrt{n^2 + n} + n} = \frac{n}{\sqrt{n^2 + n} + n} = \frac{1}{\sqrt{1 + \frac1n} + 1}. $$</p>
+                    <p>Na última passagem, dividimos o numerador e o denominador por $n$. Como $1 \le \sqrt{1 + \frac1n} \le 1 + \frac1n$, o teorema do confronto dá $\sqrt{1 + \frac1n} \to 1$. Portanto, o limite é $\frac{1}{1 + 1} = \frac12$.</p>
+                    <p>A conta com $n = 100$ dá $\sqrt{10\,100} - 100 \approx 0{,}49876$, já próximo de $0{,}5$.</p>
+                </div>
+
+                <p>O próximo limite será a base do estudo da série geométrica.</p>
+
+                <div class="definition-box teorema" id="teo-1-1-10">
+                    <p><strong>Teorema 1.1.10.</strong> Se $|t| \lt 1$, então $\displaystyle\lim_{n\to\infty} t^n = 0$.</p>
+                </div>
+                <p><em>Demonstração.</em> Se $t = 0$, não há o que provar. Seja $0 \lt |t| \lt 1$.</p>
+                <p><strong>Passo 1 (desigualdade de Bernoulli).</strong> Se $h \gt 0$, então $(1 + h)^n \ge 1 + nh$ para todo natural $n$. Para $n = 0$, vale a igualdade. Se a desigualdade vale para $n$, multiplicamos os dois membros por $1 + h \gt 0$:</p>
+                <p>$$ (1 + h)^{n+1} \ge (1 + nh)(1 + h) = 1 + (n + 1)h + nh^2 \ge 1 + (n+1)h. $$</p>
+                <p>Por indução, vale para todo $n$.</p>
+                <p><strong>Passo 2.</strong> Como $\frac{1}{|t|} \gt 1$, podemos escrever $\frac{1}{|t|} = 1 + h$, com $h \gt 0$. Para $n \ge 1$,</p>
+                <p>$$ 0 \lt |t|^n = \frac{1}{(1 + h)^n} \le \frac{1}{1 + nh} \lt \frac{1}{nh}. $$</p>
+                <p>Como $\frac{1}{nh} \to 0$, o confronto dá $|t^n| = |t|^n \to 0$, e portanto $t^n \to 0$. $\blacksquare$</p>
+
+                <div class="definition-box observacao" id="obs-1-1-11">
+                    <p><strong>Observação 1.1.11.</strong> Para os outros valores de $t$: se $t = 1$, a sequência é constante e $t^n \to 1$; se $t \gt 1$, a desigualdade de Bernoulli com $t = 1 + h$ dá $t^n \ge 1 + nh$, e então $t^n \to +\infty$; se $t = -1$, os termos alternam entre $1$ e $-1$; se $t \lt -1$, a sequência é ilimitada, com sinais alternados. Logo, $(t^n)$ converge se, e somente se, $-1 \lt t \le 1$.</p>
+                </div>
+
+                <h2 id="limites-de-funcoes">Limites de funções e de sequências</h2>
+                <p>Muitas sequências são os valores de uma função conhecida nos naturais: $a_n = f(n)$. Se o gráfico de $f$ se aproxima da reta $y = a$ quando $x \to +\infty$, os pontos $(n, f(n))$, que estão no gráfico, também se aproximam.</p>
+
+                <div class="definition-box teorema" id="teo-1-1-12">
+                    <p><strong>Teorema 1.1.12.</strong> Seja $f$ uma função definida em $[q, +\infty[$, com $q$ natural. Se $\displaystyle\lim_{x\to+\infty} f(x) = a$, com $a$ real, $a = +\infty$ ou $a = -\infty$, então $\displaystyle\lim_{n\to\infty} f(n) = a$.</p>
+                </div>
+                <p><em>Ideia.</em> Se a desigualdade da definição vale para todo real $x$ maior do que um certo número, vale em particular para os naturais maiores do que ele (Guidorizzi, v. 4, seção 1.1). A recíproca é falsa: com $f(x) = \operatorname{sen} \pi x$, temos $f(n) = 0$ para todo $n$, e a sequência tende a $0$, mas $f(x)$ oscila entre $-1$ e $1$ e não tem limite quando $x \to +\infty$.</p>
+
+                <p>O teorema permite usar a regra de L'Hospital. Ela não se aplica diretamente a uma sequência, porque não há derivada em relação a $n$; aplica-se à função $f$.</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-13">
+                    <p><strong>Exemplo 1.1.13 (Raiz $n$-ésima de $n$).</strong> Calcule $\displaystyle\lim_{n\to\infty} \sqrt[n]{n}$.</p>
+                    <p><em>Solução.</em> Com o índice fixo, aumentar o radicando aumenta a raiz; com o radicando fixo e maior do que $1$, aumentar o índice a diminui. Aqui os dois aumentam ao mesmo tempo, e é preciso fazer a conta. Seja $f(x) = x^{1/x}$, $x \ge 1$. Como $x = e^{\ln x}$, temos $f(x) = e^{\frac{\ln x}{x}}$. O limite do expoente tem a forma indeterminada $\frac{\infty}{\infty}$, e a regra de L'Hospital dá</p>
+                    <p>$$ \lim_{x\to+\infty} \frac{\ln x}{x} = \lim_{x\to+\infty} \frac{1/x}{1} = 0. $$</p>
+                    <p>A exponencial é contínua, e então $f(x) \to e^0 = 1$. Pelo <a href="#teo-1-1-12">Teorema 1.1.12</a>, $\sqrt[n]{n} \to 1$.</p>
+                    <p>A convergência é lenta: $\sqrt[100]{100} \approx 1{,}0471$ e $\sqrt[10\,000]{10\,000} \approx 1{,}00092$.</p>
+                </div>
+
+                <h2 id="subsequencias">Subsequências</h2>
+                <p>Se escolhemos infinitos termos de $(a_n)$, com índices $n_1 \lt n_2 \lt n_3 \lt \cdots$, obtemos uma <em>subsequência</em> $(a_{n_k})$. Numa sequência que começa em $n = 1$, os exemplos mais comuns são a dos termos de índice par, $a_2, a_4, a_6, \ldots$, e a dos termos de índice ímpar, $a_1, a_3, a_5, \ldots$</p>
+
+                <div class="definition-box teorema" id="teo-1-1-14">
+                    <p><strong>Teorema 1.1.14.</strong> Se $a_n \to a$, então toda subsequência de $(a_n)$ converge para $a$.</p>
+                </div>
+                <p><em>Demonstração.</em> Dado $\varepsilon \gt 0$, seja $n_0$ tal que $|a_n - a| \lt \varepsilon$ para $n \gt n_0$. Os índices são naturais e cada um é maior do que o anterior; logo, $n_1 \ge 0$, $n_2 \ge 1$ e, em geral, $n_k \ge k - 1$. Se $k \gt n_0 + 1$, então $n_k \gt n_0$ e $|a_{n_k} - a| \lt \varepsilon$. $\blacksquare$</p>
+
+                <p>Em consequência, se duas subsequências têm limites diferentes, a sequência não converge. Para $(-1)^n$, os termos de índice par valem $1$ e os de índice ímpar valem $-1$; a sequência diverge.</p>
+
+                <div class="definition-box exemplo" id="ex-1-1-15">
+                    <p><strong>Exemplo 1.1.15 (Uma sequência que oscila).</strong> A sequência $a_n = (-1)^n\,\dfrac{n}{n+1}$ converge?</p>
+                    <p><em>Solução.</em> Separamos os índices pares e os ímpares. Para $n = 2k$ e para $n = 2k - 1$, com $k \ge 1$,</p>
+                    <p>$$ \begin{aligned} a_{2k} &= \frac{2k}{2k+1} = \frac{1}{1 + \frac{1}{2k}} \to 1, \\ a_{2k-1} &= -\frac{2k-1}{2k} = -1 + \frac{1}{2k} \to -1. \end{aligned} $$</p>
+                    <p>As duas subsequências têm limites diferentes, e a sequência diverge. Ela é limitada, pois $|a_n| \lt 1$: é mais um exemplo de que ser limitada não basta para convergir.</p>
+                </div>
+
+                <p>Em que condições uma sequência limitada converge? No próximo tópico veremos que basta que ela seja crescente ou decrescente.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 4. Seção 1.1.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Sequências Crescentes e Decrescentes.html">1.2 Sequências Crescentes e Decrescentes</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../index.html" class="page-nav__btn page-nav__btn--prev" title="Overview">
@@ -223,6 +434,11 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#limite-de-sequencia">Sequência e Limite de Sequência</a></li>
+                    <li><a href="#sequencias">Sequências</a></li>
+                    <li><a href="#limite">Limite de uma sequência</a></li>
+                    <li><a href="#calculo-de-limites">Cálculo de limites</a></li>
+                    <li><a href="#limites-de-funcoes">Limites de funções e de sequências</a></li>
+                    <li><a href="#subsequencias">Subsequências</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
