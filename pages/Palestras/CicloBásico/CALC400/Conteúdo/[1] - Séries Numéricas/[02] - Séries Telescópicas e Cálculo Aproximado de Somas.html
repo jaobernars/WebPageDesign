@@ -201,11 +201,192 @@
             <div class="prose">
 
                 <h1 id="series-telescopicas">2.2 Séries Telescópicas e Cálculo Aproximado de Somas</h1>
-                <p class="lead">Somar exatamente uma série telescópica e estimar o erro de trocar a soma de uma série por uma soma parcial, até o cálculo aproximado de π.</p>
+                <p class="lead">Séries cujas parcelas se cancelam, a estimativa do erro de uma soma parcial e o cálculo de π pela série do arco tangente.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>No <a href="[01] - Série Numérica, Série Geométrica e Série Harmônica.html">tópico 2.1</a>, calculamos a soma da série geométrica porque havia uma fórmula para $s_n$. Nas séries telescópicas, que vemos agora, também há uma fórmula para $s_n$. Nas demais séries, em geral, o que podemos fazer é somar um número finito de parcelas e tomar $s_n$ como aproximação da soma. Um valor aproximado só é útil quando sabemos o tamanho do erro, e por isso a maior parte do tópico trata de estimá-lo.</p>
+                <p>No fim, juntamos as duas ideias num problema concreto: calcular $\pi$ com seis casas decimais usando poucas parcelas.</p>
+
+                <h2 id="telescopicas">Séries telescópicas</h2>
+                <p>No <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html#prb-1-3">Problema 1.3</a>, o termo $-\frac{1}{k+1}$ de cada parcela se cancelava com o termo $\frac{1}{k+1}$ da parcela seguinte. O mesmo acontece sempre que cada parcela é a diferença entre dois termos consecutivos de uma sequência. A série se chama <em>telescópica</em> porque a soma encolhe, como as peças de uma luneta.</p>
+
+                <div class="definition-box teorema" id="teo-2-2-1">
+                    <p><strong>Teorema 2.2.1 (Série telescópica).</strong> Seja $(b_k)$, $k \ge 1$, uma sequência de números reais. A série $\sum_{k=1}^{\infty} (b_k - b_{k+1})$ converge se, e somente se, a sequência $(b_k)$ converge. Nesse caso,</p>
+                    <p>$$ \sum_{k=1}^{\infty} (b_k - b_{k+1}) = b_1 - \lim_{n\to\infty} b_n. \tag{2.2.1} $$</p>
+                </div>
+                <p><em>Demonstração.</em> Na soma parcial, para $1 \le k \lt n$, o termo $-b_{k+1}$ se cancela com o $b_{k+1}$ da parcela seguinte:</p>
+                <p>$$ s_n = (b_1 - b_2) + (b_2 - b_3) + \cdots + (b_n - b_{n+1}) = b_1 - b_{n+1}. $$</p>
+                <p>Como $b_1$ é constante, $(s_n)$ converge se, e somente se, $(b_{n+1})$ converge, o que equivale à convergência de $(b_n)$. O limite de $s_n$ é então $b_1 - \lim b_n$. $\blacksquare$</p>
+
+                <p>Para usar o teorema, é preciso escrever a parcela como uma diferença. Se ela é uma função racional de $k$, tentamos as frações parciais.</p>
+
+                <div class="definition-box exemplo" id="ex-2-2-2">
+                    <p><strong>Exemplo 2.2.2 (Frações parciais).</strong> Calcule $\displaystyle\sum_{k=1}^{\infty} \frac{1}{k(k+2)}$.</p>
+                    <p><em>Solução.</em> Em frações parciais, $\frac{1}{k(k+2)} = \frac12\left(\frac1k - \frac{1}{k+2}\right)$. Os denominadores $k$ e $k + 2$ não são consecutivos. Para passar por $k + 1$, somamos e subtraímos $\frac{1}{k+1}$ dentro dos parênteses:</p>
+                    <p>$$ \frac{1}{k(k+2)} = \frac12\left(\frac1k + \frac{1}{k+1}\right) - \frac12\left(\frac{1}{k+1} + \frac{1}{k+2}\right). $$</p>
+                    <p>Com $b_k = \frac12\left(\frac1k + \frac{1}{k+1}\right)$, o segundo membro é $b_k - b_{k+1}$. Como $b_1 = \frac12\left(1 + \frac12\right) = \frac34$ e $b_n \to 0$, a soma da série é $\frac34$.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-2-2-3">
+                    <p><strong>Exemplo 2.2.3 (Uma telescópica divergente).</strong> A série $\displaystyle\sum_{k=1}^{\infty} \ln\left(1 + \frac1k\right)$ converge?</p>
+                    <p><em>Solução.</em> Como $1 + \frac1k = \frac{k+1}{k}$, a parcela é $\ln(k+1) - \ln k = b_k - b_{k+1}$, com $b_k = -\ln k$. A sequência $(b_k)$ tende a $-\infty$; não converge, e a série diverge. Mais precisamente, $s_n = \ln(n+1) \to +\infty$.</p>
+                    <p>As parcelas tendem a zero, pois $\ln\left(1 + \frac1k\right) \to \ln 1 = 0$. Como na série harmônica, isso não bastou para a convergência.</p>
+                </div>
+
+                <h2 id="erro">O erro de uma soma parcial</h2>
+                <p>Seja $\sum_{k=1}^{\infty} a_k$ uma série convergente de soma $s$. Se trocamos $s$ por $s_n$, deixamos de somar as parcelas de índice maior do que $n$. Por (2.1.1), o erro cometido é o <em>resto</em></p>
+                <p>$$ r_n = s - s_n = \sum_{k=n+1}^{\infty} a_k. \tag{2.2.2} $$</p>
+                <p>Em geral não sabemos calcular $r_n$, pois isso equivaleria a conhecer $s$. Procuramos então uma cota para o erro: um número, fácil de calcular, que $|r_n|$ não ultrapassa. Um modo de obtê-la é comparar as parcelas desprezadas com as de uma série de soma conhecida. Se $\sum c_k$ converge e $0 \le a_k \le c_k$ para $k \gt n$, então $\sum_{k=n+1}^{m} a_k \le \sum_{k=n+1}^{m} c_k$ para todo $m \gt n$ e, fazendo $m \to \infty$, $0 \le r_n \le \sum_{k=n+1}^{\infty} c_k$.</p>
+                <p>Uma série útil para isso é a telescópica de parcela $\frac{1}{k(k+1)} = \frac1k - \frac{1}{k+1}$. Começando em $k = n + 1$, a sua soma é</p>
+                <p>$$ \sum_{k=n+1}^{\infty} \frac{1}{k(k+1)} = \frac{1}{n+1}. \tag{2.2.3} $$</p>
+
+                <div class="definition-box exemplo" id="ex-2-2-4">
+                    <p><strong>Exemplo 2.2.4 (Cota do erro).</strong> Mostre que $\displaystyle\sum_{k=1}^{\infty} \frac{1}{k^2(k+1)}$ converge e que $0 \lt r_n \le \dfrac{1}{(n+1)^2}$. Quantas parcelas bastam para garantir um erro menor do que $10^{-3}$?</p>
+                    <p><em>Solução.</em> As parcelas são positivas e $\frac{1}{k^2(k+1)} \le \frac{1}{k(k+1)}$. As somas parciais são, então, menores do que $\sum_{k=1}^{\infty} \frac{1}{k(k+1)} = 1$. Pelo <a href="[01] - Série Numérica, Série Geométrica e Série Harmônica.html#teo-2-1-9">Teorema 2.1.9</a>, a série converge.</p>
+                    <p>Para $k \ge n + 1$, um dos fatores $\frac1k$ é no máximo $\frac{1}{n+1}$. Assim, por (2.2.3),</p>
+                    <p>$$ \begin{aligned} 0 \lt r_n &= \sum_{k=n+1}^{\infty} \frac1k \cdot \frac{1}{k(k+1)} \\ &\le \frac{1}{n+1} \sum_{k=n+1}^{\infty} \frac{1}{k(k+1)} = \frac{1}{(n+1)^2}. \end{aligned} $$</p>
+                    <p>A cota é menor do que $10^{-3}$ quando $(n+1)^2 \gt 1000$. Como $31^2 = 961$ e $32^2 = 1024$, basta $n = 31$. O cálculo dá $0{,}644440 \lt s_{31} \lt 0{,}644441$ e, como $r_{31} \le \frac{1}{1024} \lt 0{,}000977$, a soma $s$ da série satisfaz $0{,}64444 \lt s \lt 0{,}64542$.</p>
+                </div>
+
+                <h3 id="acelerar">Acelerar a convergência</h3>
+                <p>A série do exemplo serve para calcular outra, mais lenta. A série $\sum_{k=1}^{\infty} \frac{1}{k^2}$ também converge, pois $\frac{1}{k^2} \le \frac{2}{k(k+1)}$, e o seu resto está entre duas somas telescópicas. De $\frac{1}{k(k+1)} \lt \frac{1}{k^2} \lt \frac{1}{(k-1)k}$, para $k \ge n + 1 \ge 2$, vem</p>
+                <p>$$ \frac{1}{n+1} \lt \sum_{k=n+1}^{\infty} \frac{1}{k^2} \lt \frac1n. $$</p>
+                <p>As desigualdades continuam estritas depois da soma, porque a diferença entre duas das séries é uma série de parcelas positivas. Com $n = 999$, a cota inferior dá um erro maior do que $10^{-3}$; com $n = 1000$, a cota superior dá um erro menor. Como o resto diminui quando $n$ cresce, são necessárias exatamente $1000$ parcelas. Podemos fazer melhor. Temos</p>
+                <p>$$ \frac{1}{k^2} - \frac{1}{k(k+1)} = \frac{(k + 1) - k}{k^2(k+1)} = \frac{1}{k^2(k+1)}, $$</p>
+                <p>e, somando em $k$, com $\sum \frac{1}{k(k+1)} = 1$,</p>
+                <p>$$ \sum_{k=1}^{\infty} \frac{1}{k^2} = 1 + \sum_{k=1}^{\infty} \frac{1}{k^2(k+1)}. \tag{2.2.4} $$</p>
+                <p>Retiramos da série uma parte cuja soma conhecemos exatamente. O que sobra converge mais depressa: pelo <a href="#ex-2-2-4">Exemplo 2.2.4</a>, o erro é no máximo $\frac{1}{(n+1)^2}$, e para a mesma precisão de $10^{-3}$ bastam $31$ parcelas.</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>$n$</th><th>Erro somando $\sum 1/k^2$ diretamente</th><th>Erro usando (2.2.4)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>$10$</td><td>$9{,}5 \cdot 10^{-2}$</td><td>$4{,}3 \cdot 10^{-3}$</td></tr>
+                            <tr><td>$100$</td><td>$1{,}0 \cdot 10^{-2}$</td><td>$4{,}9 \cdot 10^{-5}$</td></tr>
+                            <tr><td>$1000$</td><td>$1{,}0 \cdot 10^{-3}$</td><td>$5{,}0 \cdot 10^{-7}$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Os erros da tabela estão arredondados para dois algarismos significativos. Foram calculados com o valor exato da soma, $\frac{\pi^2}{6}$, que obteremos com as séries de Fourier, no <a href="../[8] - Séries de Fourier/[03] - Convergência para a Própria Função.html">tópico 9.3</a>.</p>
+
+                <h2 id="arco-tangente">A série do arco tangente</h2>
+                <p>A soma geométrica finita também leva a uma série para $\operatorname{arctg} x$. Partimos da derivada do arco tangente, $\frac{1}{1+t^2}$, que tem a forma $\frac{1}{1-r}$ com $r = -t^2$.</p>
+
+                <div class="definition-box teorema" id="teo-2-2-5">
+                    <p><strong>Teorema 2.2.5 (Série do arco tangente).</strong> Para $|x| \le 1$,</p>
+                    <p>$$ \operatorname{arctg} x = \sum_{k=0}^{\infty} (-1)^k\, \frac{x^{2k+1}}{2k+1} = x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots \tag{2.2.5} $$</p>
+                    <p>Além disso, para todo $n \ge 0$,</p>
+                    <p>$$ \left|\operatorname{arctg} x - \sum_{k=0}^{n} (-1)^k\, \frac{x^{2k+1}}{2k+1}\right| \le \frac{|x|^{2n+3}}{2n+3}. \tag{2.2.6} $$</p>
+                </div>
+                <p><em>Demonstração.</em> <strong>Passo 1 (soma finita com resto).</strong> A fórmula (1.1.1) pode ser escrita como</p>
+                <p>$$ \frac{1}{1 - r} = 1 + r + r^2 + \cdots + r^n + \frac{r^{n+1}}{1 - r}. $$</p>
+                <p>Com $r = -t^2$, que é diferente de $1$ para todo $t$ real,</p>
+                <p>$$ \frac{1}{1 + t^2} = \sum_{k=0}^{n} (-1)^k t^{2k} + (-1)^{n+1}\, \frac{t^{2n+2}}{1 + t^2}. $$</p>
+                <p><strong>Passo 2 (integração).</strong> Integramos de $0$ a $x$. A soma é finita, e a integral da soma é a soma das integrais:</p>
+                <p>$$ \begin{aligned} \operatorname{arctg} x &= \sum_{k=0}^{n} (-1)^k\, \frac{x^{2k+1}}{2k+1} + R_n(x), \\ R_n(x) &= (-1)^{n+1} \int_0^x \frac{t^{2n+2}}{1+t^2}\,dt. \end{aligned} $$</p>
+                <p><strong>Passo 3 (o resto).</strong> Seja $0 \le x \le 1$. Como $1 + t^2 \ge 1$,</p>
+                <p>$$ |R_n(x)| = \int_0^x \frac{t^{2n+2}}{1+t^2}\,dt \le \int_0^x t^{2n+2}\,dt = \frac{x^{2n+3}}{2n+3}. $$</p>
+                <p>Se $-1 \le x \lt 0$, o arco tangente e todas as parcelas apenas trocam de sinal quando trocamos $x$ por $-x$, e a mesma cota vale com $|x|$ no lugar de $x$. Isso prova (2.2.6). Como $|x| \le 1$, a cota é no máximo $\frac{1}{2n+3}$, que tende a zero, e (2.2.5) segue. $\blacksquare$</p>
+
+                <p>Com o resto $R_n(x)$, trabalhamos só com somas finitas, inclusive para $x = \pm 1$. No <a href="../[7] - Séries de Potências/[02] - Continuidade, Integração e Derivação de Séries de Potências.html">tópico 8.2</a> veremos em que condições uma série pode ser integrada termo a termo.</p>
+                <p>Com $x = 1$, obtemos a <em>série de Leibniz</em>:</p>
+                <p>$$ \frac{\pi}{4} = 1 - \frac13 + \frac15 - \frac17 + \cdots \tag{2.2.7} $$</p>
+
+                <div class="definition-box observacao" id="obs-2-2-6">
+                    <p><strong>Observação 2.2.6.</strong> A série (2.2.7) não é prática para calcular $\pi$. Com $x = 1$, temos $1 + t^2 \le 2$ no intervalo de integração, e por isso $|R_n(1)| \ge \frac12 \cdot \frac{1}{2n+3}$. Ao multiplicar por $4$, o erro na aproximação de $\pi$ é pelo menos $\frac{2}{2n+3}$. Para que ele seja menor do que $5 \cdot 10^{-7}$, é preciso que $2n + 3 \gt 4 \cdot 10^6$, o que exige cerca de dois milhões de parcelas.</p>
+                </div>
+
+                <h2 id="machin">A fórmula de Machin</h2>
+                <p>A cota (2.2.6) indica a saída: se $|x|$ é pequeno, $|x|^{2n+3}$ diminui muito depressa. Convém então escrever $\frac{\pi}{4}$ com arcos tangentes de números pequenos. John Machin fez isso em 1706 e calculou cem casas decimais de $\pi$.</p>
+
+                <div class="definition-box teorema" id="teo-2-2-7">
+                    <p><strong>Teorema 2.2.7 (Fórmula de Machin).</strong></p>
+                    <p>$$ \frac{\pi}{4} = 4\operatorname{arctg}\frac15 - \operatorname{arctg}\frac{1}{239}. \tag{2.2.8} $$</p>
+                </div>
+                <p><em>Demonstração.</em> Seja $\theta = \operatorname{arctg}\frac15$. Usamos duas vezes a fórmula $\operatorname{tg} 2u = \dfrac{2\operatorname{tg} u}{1 - \operatorname{tg}^2 u}$:</p>
+                <p>$$ \operatorname{tg} 2\theta = \frac{\frac25}{1 - \frac{1}{25}} = \frac{5}{12}, \qquad \operatorname{tg} 4\theta = \frac{\frac{5}{6}}{1 - \frac{25}{144}} = \frac{120}{119}. $$</p>
+                <p>Como $\frac{120}{119}$ é próximo de $1 = \operatorname{tg}\frac{\pi}{4}$, calculamos a tangente da diferença $4\theta - \frac{\pi}{4}$:</p>
+                <p>$$ \operatorname{tg}\left(4\theta - \frac{\pi}{4}\right) = \frac{\operatorname{tg} 4\theta - 1}{1 + \operatorname{tg} 4\theta} = \frac{\frac{1}{119}}{\frac{239}{119}} = \frac{1}{239}. $$</p>
+                <p>Falta ver que o ângulo $4\theta - \frac{\pi}{4}$ está em $\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$, onde o arco tangente desfaz a tangente. Como $0 \lt \theta = \int_0^{1/5} \frac{dt}{1+t^2} \lt \frac15$, temos $0 \lt 4\theta \lt 0{,}8$, e o ângulo está entre $-\frac{\pi}{4}$ e $0{,}8 - \frac{\pi}{4}$. Portanto, $4\theta - \frac{\pi}{4} = \operatorname{arctg}\frac{1}{239}$. $\blacksquare$</p>
+
+                <div class="definition-box exemplo" id="ex-2-2-8">
+                    <p><strong>Exemplo 2.2.8 (Cálculo de $\pi$).</strong> Quantas parcelas da série do arco tangente, em cada termo da fórmula de Machin, garantem $\pi$ com erro menor do que $5 \cdot 10^{-7}$? Calcule a aproximação.</p>
+                    <p><em>Solução.</em> Multiplicando (2.2.8) por $4$, obtemos $\pi = 16\operatorname{arctg}\frac15 - 4\operatorname{arctg}\frac{1}{239}$. Se usamos as parcelas de $k = 0$ a $k = n$ na primeira série e de $k = 0$ a $k = m$ na segunda, a cota (2.2.6) dá</p>
+                    <p>$$ |\text{erro}| \le \frac{16}{(2n+3)\,5^{2n+3}} + \frac{4}{(2m+3)\,239^{2m+3}}. $$</p>
+                    <p>Para $m = 0$, a segunda fração já é menor do que $9{,}8 \cdot 10^{-8}$. A primeira vale aproximadamente $9{,}1 \cdot 10^{-7}$ para $n = 3$, e a cota ainda não garante a precisão pedida; para $n = 4$, cai para cerca de $3{,}0 \cdot 10^{-8}$. Com $n = 4$ e $m = 0$, o erro é menor do que $1{,}3 \cdot 10^{-7}$. Bastam cinco parcelas da primeira série e uma da segunda. A aproximação é</p>
+                    <p>$$ A = 16\left(\frac15 - \frac{1}{3 \cdot 5^3} + \frac{1}{5 \cdot 5^5} - \frac{1}{7 \cdot 5^7} + \frac{1}{9 \cdot 5^9}\right) - \frac{4}{239}, $$</p>
+                    <p>e o cálculo dá $3{,}14159258 \lt A \lt 3{,}14159259$.</p>
+                    <p>O sinal dos restos permite afirmar mais. Temos $\pi - A = 16R_4\left(\frac15\right) - 4R_0\left(\frac{1}{239}\right)$ e, pela expressão de $R_n$ na demonstração do <a href="#teo-2-2-5">Teorema 2.2.5</a>, os dois restos são negativos. Logo,</p>
+                    <p>$$ -3{,}0 \cdot 10^{-8} \lt \pi - A \lt 9{,}8 \cdot 10^{-8}, $$</p>
+                    <p>e portanto $3{,}14159255 \lt \pi \lt 3{,}14159269$. Todo número desse intervalo, arredondado para seis casas, dá $3{,}141593$. O valor de $\pi$ é $3{,}14159265\ldots$, e o erro cometido foi de cerca de $7 \cdot 10^{-8}$.</p>
+                </div>
+
+                <p>A <a href="#fig-2-2-1">Figura 2.2.1</a> compara as duas séries. Na escala logarítmica, os pontos da fórmula de Machin ficam quase sobre uma reta: quando $n$ aumenta de uma unidade, o erro é dividido por um fator que se aproxima de $25$, o quadrado de $5$. Os da série de Leibniz quase não descem.</p>
+
+                <figure class="lecture-figure" id="fig-2-2-1">
+                    <svg viewBox="0 0 640 292" role="img" aria-label="Figura 2.2.1: erro no cálculo de π em escala logarítmica, para n de 0 a 10: a série de Leibniz fica perto de 0,1 e a fórmula de Machin chega a menos de 10⁻¹⁵">
+<defs><marker id="seta-2-2-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="84" y1="262" x2="610" y2="262" class="fig-axis" marker-end="url(#seta-2-2-1)"/>
+<line x1="84" y1="262" x2="84" y2="22" class="fig-axis"/>
+<text x="606" y="282" text-anchor="middle" class="fig-label fig-it">n</text>
+<text x="92" y="20" class="fig-label">erro</text>
+<line x1="84" y1="30" x2="600" y2="30" class="fig-guide"/>
+<text x="76" y="35" text-anchor="end" class="fig-label">1</text>
+<line x1="84" y1="71.4" x2="600" y2="71.4" class="fig-guide"/>
+<text x="76" y="76.4" text-anchor="end" class="fig-label">10⁻³</text>
+<line x1="84" y1="112.8" x2="600" y2="112.8" class="fig-guide"/>
+<text x="76" y="117.8" text-anchor="end" class="fig-label">10⁻⁶</text>
+<line x1="84" y1="154.2" x2="600" y2="154.2" class="fig-guide"/>
+<text x="76" y="159.2" text-anchor="end" class="fig-label">10⁻⁹</text>
+<line x1="84" y1="195.6" x2="600" y2="195.6" class="fig-guide"/>
+<text x="76" y="200.6" text-anchor="end" class="fig-label">10⁻¹²</text>
+<line x1="84" y1="237" x2="600" y2="237" class="fig-guide"/>
+<text x="76" y="242" text-anchor="end" class="fig-label">10⁻¹⁵</text>
+<path d="M84,30.9 L134,34.5 L184,36.7 L234,38.4 L284,39.7 L334,40.8 L384,41.7 L434,42.5 L484,43.2 L534,43.8 L584,44.4" class="fig-axis"/>
+<path d="M84,49 L134,71.4 L184,92.7 L234,113.6 L284,134.1 L334,154.4 L384,174.5 L434,194.6 L484,214.5 L534,234.4 L584,254.2" class="fig-axis"/>
+<circle cx="84" cy="30.9" r="4" class="fig-shape"/>
+<circle cx="134" cy="34.5" r="4" class="fig-shape"/>
+<circle cx="184" cy="36.7" r="4" class="fig-shape"/>
+<circle cx="234" cy="38.4" r="4" class="fig-shape"/>
+<circle cx="284" cy="39.7" r="4" class="fig-shape"/>
+<circle cx="334" cy="40.8" r="4" class="fig-shape"/>
+<circle cx="384" cy="41.7" r="4" class="fig-shape"/>
+<circle cx="434" cy="42.5" r="4" class="fig-shape"/>
+<circle cx="484" cy="43.2" r="4" class="fig-shape"/>
+<circle cx="534" cy="43.8" r="4" class="fig-shape"/>
+<circle cx="584" cy="44.4" r="4" class="fig-shape"/>
+<circle cx="84" cy="49" r="4" class="fig-arrowhead"/>
+<circle cx="134" cy="71.4" r="4" class="fig-arrowhead"/>
+<circle cx="184" cy="92.7" r="4" class="fig-arrowhead"/>
+<circle cx="234" cy="113.6" r="4" class="fig-arrowhead"/>
+<circle cx="284" cy="134.1" r="4" class="fig-arrowhead"/>
+<circle cx="334" cy="154.4" r="4" class="fig-arrowhead"/>
+<circle cx="384" cy="174.5" r="4" class="fig-arrowhead"/>
+<circle cx="434" cy="194.6" r="4" class="fig-arrowhead"/>
+<circle cx="484" cy="214.5" r="4" class="fig-arrowhead"/>
+<circle cx="534" cy="234.4" r="4" class="fig-arrowhead"/>
+<circle cx="584" cy="254.2" r="4" class="fig-arrowhead"/>
+<text x="84" y="282" text-anchor="middle" class="fig-label">0</text>
+<text x="184" y="282" text-anchor="middle" class="fig-label">2</text>
+<text x="284" y="282" text-anchor="middle" class="fig-label">4</text>
+<text x="384" y="282" text-anchor="middle" class="fig-label">6</text>
+<text x="484" y="282" text-anchor="middle" class="fig-label">8</text>
+<text x="584" y="282" text-anchor="middle" class="fig-label">10</text>
+<text x="434" y="64.5" class="fig-label">série de Leibniz</text>
+<text x="346" y="136.3" class="fig-label">fórmula de Machin</text>
+</svg>
+                    <figcaption><strong>Figura 2.2.1.</strong> Erro no cálculo de $\pi$, em escala logarítmica, quando cada série é somada de $k = 0$ a $k = n$: série de Leibniz (pontos vazados) e fórmula de Machin (pontos cheios). Com $n = 10$, o primeiro erro é de cerca de $0{,}09$ e o segundo é menor do que $10^{-16}$.</figcaption>
+                </figure>
+
+                <p>Para $0 \lt |x| \le 1$, as parcelas da série do arco tangente alternam de sinal, e por (2.2.6) o erro não ultrapassa o módulo da primeira parcela desprezada. No <a href="[03] - Critério para Série Alternada.html">próximo tópico</a> veremos sob que hipóteses essa estimativa vale para outras séries alternadas.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 4. Seção 2.1.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[03] - Critério para Série Alternada.html">2.3 Critério para Série Alternada</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="[01] - Série Numérica, Série Geométrica e Série Harmônica.html" class="page-nav__btn page-nav__btn--prev" title="2.1 Série Numérica, Série Geométrica e Série Harmônica">
@@ -223,6 +404,14 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#series-telescopicas">Séries Telescópicas e Cálculo Aproximado de Somas</a></li>
+                    <li><a href="#telescopicas">Séries telescópicas</a></li>
+                    <li><a href="#erro">O erro de uma soma parcial</a>
+                        <ul>
+                            <li><a href="#acelerar">Acelerar a convergência</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#arco-tangente">A série do arco tangente</a></li>
+                    <li><a href="#machin">A fórmula de Machin</a></li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>

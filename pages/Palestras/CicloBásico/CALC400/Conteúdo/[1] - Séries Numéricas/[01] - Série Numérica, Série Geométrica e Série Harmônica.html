@@ -201,11 +201,227 @@
             <div class="prose">
 
                 <h1 id="serie-numerica">2.1 Série Numérica, Série Geométrica e Série Harmônica</h1>
-                <p class="lead">O que é a soma de infinitas parcelas: a sequência das somas parciais, a série geométrica e a divergência da série harmônica.</p>
+                <p class="lead">O que significa somar infinitas parcelas: somas parciais, séries convergentes e divergentes, a série geométrica e a série harmônica.</p>
 
-                <p style="color: red">Texto que precisa ser desenvolvido.</p>
+                <p>Ande metade de um caminho de 1 km, depois metade do que falta, depois metade do que ainda falta, e assim por diante. As distâncias percorridas são $\frac12, \frac14, \frac18, \ldots$ quilômetros, e é natural dizer que, juntas, elas dão $1$ km. Mas a adição está definida para um número finito de parcelas. Que sentido tem a igualdade $\frac12 + \frac14 + \frac18 + \cdots = 1$?</p>
+                <p>A resposta usa o limite de sequências do <a href="../[0] - Sequências Numéricas/[01] - Sequência e Limite de Sequência.html">tópico 1.1</a>: somamos as $n$ primeiras parcelas e fazemos $n \to \infty$. Com essa definição estudamos duas séries que usaremos com frequência. Veremos quando a série geométrica converge e quanto vale a sua soma, e que a série harmônica diverge, embora as suas parcelas tendam a zero.</p>
+
+                <h2 id="serie-e-somas-parciais">Série e somas parciais</h2>
+
+                <div class="definition-box" id="def-2-1-1">
+                    <p><strong>Definição 2.1.1 (Série numérica).</strong> Seja $(a_k)$, $k \ge q$, uma sequência de números reais. A <em>série</em> de termo geral $a_k$, indicada por $\displaystyle\sum_{k=q}^{\infty} a_k$, é a sequência $(s_n)$ das <em>somas parciais</em></p>
+                    <p>$$ s_n = \sum_{k=q}^{n} a_k = a_q + a_{q+1} + \cdots + a_n, \quad n \ge q. $$</p>
+                    <p>Se $s_n \to s$, com $s$ real, a série é <em>convergente</em>, o número $s$ é a sua <em>soma</em>, e escrevemos $\displaystyle\sum_{k=q}^{\infty} a_k = s$. Caso contrário, a série é <em>divergente</em>. Se $s_n \to +\infty$ ou $s_n \to -\infty$, escrevemos $\displaystyle\sum_{k=q}^{\infty} a_k = +\infty$ ou $-\infty$.</p>
+                </div>
+
+                <p>O mesmo símbolo indica, portanto, a série e a sua soma; o contexto diz qual dos dois é. Há duas sequências envolvidas, e convém não confundi-las: a das parcelas, $(a_k)$, e a das somas parciais, $(s_n)$. A convergência da série é a convergência da segunda.</p>
+                <p>No exemplo do caminho, $a_k = \frac{1}{2^k}$, $k \ge 1$. As somas parciais são $s_1 = \frac12$, $s_2 = \frac34$, $s_3 = \frac78$, e a fórmula <a href="../[0] - Sequências Numéricas/[01] - Sequência e Limite de Sequência.html#sequencias">(1.1.1)</a> dá</p>
+                <p>$$ s_n = \frac12 \sum_{k=0}^{n-1} \frac{1}{2^k} = \frac12 \cdot \frac{1 - \frac{1}{2^n}}{1 - \frac12} = 1 - \frac{1}{2^n} \to 1. $$</p>
+                <p>A série converge e a sua soma é $1$. Nenhuma soma parcial vale $1$: a cada passo falta exatamente $\frac{1}{2^n}$, como mostra a <a href="#fig-2-1-1">Figura 2.1.1</a>.</p>
+
+                <figure class="lecture-figure" id="fig-2-1-1">
+                    <svg viewBox="0 0 640 284" role="img" aria-label="Figura 2.1.1: gráfico em degraus das somas parciais 1/2, 3/4, 7/8, …, que sobem e se aproximam da reta horizontal de altura 1">
+<defs><marker id="seta-2-1-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="60" y1="250" x2="615" y2="250" class="fig-axis" marker-end="url(#seta-2-1-1)"/>
+<line x1="60" y1="250" x2="60" y2="18" class="fig-axis" marker-end="url(#seta-2-1-1)"/>
+<text x="611" y="270" text-anchor="middle" class="fig-label fig-it">n</text>
+<text x="50" y="26" text-anchor="end" class="fig-label fig-it">sₙ</text>
+<line x1="60" y1="45" x2="605" y2="45" class="fig-guide"/>
+<text x="50" y="50" text-anchor="end" class="fig-label">1</text>
+<line x1="122" y1="250" x2="122" y2="147.5" class="fig-guide"/>
+<line x1="122" y1="147.5" x2="184" y2="147.5" class="fig-curve"/>
+<circle cx="122" cy="147.5" r="3.5" class="fig-arrowhead"/>
+<text x="122" y="270" text-anchor="middle" class="fig-label">1</text>
+<line x1="184" y1="147.5" x2="184" y2="96.2" class="fig-guide"/>
+<line x1="184" y1="96.2" x2="246" y2="96.2" class="fig-curve"/>
+<circle cx="184" cy="96.2" r="3.5" class="fig-arrowhead"/>
+<text x="184" y="270" text-anchor="middle" class="fig-label">2</text>
+<line x1="246" y1="96.2" x2="246" y2="70.6" class="fig-guide"/>
+<line x1="246" y1="70.6" x2="308" y2="70.6" class="fig-curve"/>
+<circle cx="246" cy="70.6" r="3.5" class="fig-arrowhead"/>
+<text x="246" y="270" text-anchor="middle" class="fig-label">3</text>
+<line x1="308" y1="70.6" x2="308" y2="57.8" class="fig-guide"/>
+<line x1="308" y1="57.8" x2="370" y2="57.8" class="fig-curve"/>
+<circle cx="308" cy="57.8" r="3.5" class="fig-arrowhead"/>
+<text x="308" y="270" text-anchor="middle" class="fig-label">4</text>
+<line x1="370" y1="57.8" x2="370" y2="51.4" class="fig-guide"/>
+<line x1="370" y1="51.4" x2="432" y2="51.4" class="fig-curve"/>
+<circle cx="370" cy="51.4" r="3.5" class="fig-arrowhead"/>
+<text x="370" y="270" text-anchor="middle" class="fig-label">5</text>
+<line x1="432" y1="51.4" x2="432" y2="48.2" class="fig-guide"/>
+<line x1="432" y1="48.2" x2="494" y2="48.2" class="fig-curve"/>
+<circle cx="432" cy="48.2" r="3.5" class="fig-arrowhead"/>
+<text x="432" y="270" text-anchor="middle" class="fig-label">6</text>
+<line x1="494" y1="48.2" x2="494" y2="46.6" class="fig-guide"/>
+<line x1="494" y1="46.6" x2="556" y2="46.6" class="fig-curve"/>
+<circle cx="494" cy="46.6" r="3.5" class="fig-arrowhead"/>
+<text x="494" y="270" text-anchor="middle" class="fig-label">7</text>
+<line x1="556" y1="46.6" x2="556" y2="45.8" class="fig-guide"/>
+<line x1="556" y1="45.8" x2="600" y2="45.8" class="fig-curve"/>
+<circle cx="556" cy="45.8" r="3.5" class="fig-arrowhead"/>
+<text x="556" y="270" text-anchor="middle" class="fig-label">8</text>
+<text x="50" y="152.5" text-anchor="end" class="fig-label">1/2</text>
+<text x="50" y="101.2" text-anchor="end" class="fig-label">3/4</text>
+<text x="130" y="203.8" class="fig-label">+ 1/2</text>
+<text x="192" y="126.9" class="fig-label">+ 1/4</text>
+<text x="254" y="88.4" class="fig-label">+ 1/8</text>
+</svg>
+                    <figcaption><strong>Figura 2.1.1.</strong> Somas parciais da série $\sum_{k=1}^{\infty} 1/2^k$. Cada degrau tem metade da altura do anterior e cobre metade da distância que falta até a reta $y = 1$.</figcaption>
+                </figure>
+
+                <h3 id="propriedades">Propriedades</h3>
+
+                <div class="definition-box teorema" id="teo-2-1-2">
+                    <p><strong>Teorema 2.1.2 (Linearidade).</strong> Se $\sum_{k=0}^{\infty} a_k$ e $\sum_{k=0}^{\infty} b_k$ são convergentes e $\lambda$ é um número real, então também convergem as séries de termos gerais $a_k + b_k$ e $\lambda a_k$, e</p>
+                    <p>$$ \sum_{k=0}^{\infty} (a_k + b_k) = \sum_{k=0}^{\infty} a_k + \sum_{k=0}^{\infty} b_k, \qquad \sum_{k=0}^{\infty} \lambda a_k = \lambda \sum_{k=0}^{\infty} a_k. $$</p>
+                </div>
+                <p><em>Demonstração.</em> Sejam $s_n$ e $t_n$ as somas parciais das duas séries, com $s_n \to s$ e $t_n \to t$. Numa soma finita podemos reagrupar as parcelas e pôr $\lambda$ em evidência:</p>
+                <p>$$ \sum_{k=0}^{n} (a_k + b_k) = s_n + t_n, \qquad \sum_{k=0}^{n} \lambda a_k = \lambda s_n. $$</p>
+                <p>Pelas <a href="../[0] - Sequências Numéricas/[01] - Sequência e Limite de Sequência.html#teo-1-1-7">propriedades operatórias</a> do limite, os segundos membros tendem a $s + t$ e a $\lambda s$. $\blacksquare$</p>
+
+                <p>Uma consequência: se $\sum a_k$ converge e $\sum b_k$ diverge, então $\sum (a_k + b_k)$ diverge. De fato, se convergisse, a linearidade faria convergir também a série de termo geral $(a_k + b_k) - a_k = b_k$, contra a hipótese.</p>
+
+                <div class="definition-box teorema" id="teo-2-1-3">
+                    <p><strong>Teorema 2.1.3 (Termos iniciais).</strong> Seja $p \ge 1$ um natural. A série $\sum_{k=0}^{\infty} a_k$ converge se, e somente se, $\sum_{k=p}^{\infty} a_k$ converge. Nesse caso,</p>
+                    <p>$$ \sum_{k=0}^{\infty} a_k = \sum_{k=0}^{p-1} a_k + \sum_{k=p}^{\infty} a_k. \tag{2.1.1} $$</p>
+                </div>
+                <p><em>Ideia.</em> Para $n \ge p$, as somas parciais das duas séries diferem pela constante $a_0 + \cdots + a_{p-1}$. Se uma tem limite, a outra também tem, e os limites diferem por essa constante (Guidorizzi, v. 4, seção 2.1). Pela mesma razão, mudar ou retirar um número finito de parcelas não altera a convergência, mas em geral altera a soma.</p>
+
+                <h2 id="serie-geometrica">Série geométrica</h2>
+                <p>Na série do caminho, cada parcela é a metade da anterior. Uma <em>série geométrica</em> de razão $r$ é aquela em que cada parcela é a anterior multiplicada por $r$. Começamos com o caso em que a primeira parcela é $1$:</p>
+                <p>$$ \sum_{k=0}^{\infty} r^k = 1 + r + r^2 + r^3 + \cdots $$</p>
+                <p>Como antes, $r^0 = 1$ também para $r = 0$.</p>
+
+                <div class="definition-box teorema" id="teo-2-1-4">
+                    <p><strong>Teorema 2.1.4 (Série geométrica).</strong> A série $\sum_{k=0}^{\infty} r^k$ converge se, e somente se, $|r| \lt 1$. Nesse caso,</p>
+                    <p>$$ \sum_{k=0}^{\infty} r^k = \frac{1}{1 - r}. \tag{2.1.2} $$</p>
+                </div>
+                <p><em>Demonstração.</em> Se $r = 1$, todas as parcelas valem $1$ e $s_n = n + 1 \to +\infty$. Se $r \ne 1$, a fórmula (1.1.1) dá</p>
+                <p>$$ s_n = \frac{1 - r^{n+1}}{1 - r}. $$</p>
+                <p>Se $|r| \lt 1$, então $r^{n+1} \to 0$, pelo <a href="../[0] - Sequências Numéricas/[01] - Sequência e Limite de Sequência.html#teo-1-1-10">Teorema 1.1.10</a>, e $s_n \to \frac{1}{1-r}$.</p>
+                <p>Se $r = -1$ ou $|r| \gt 1$, a sequência $(r^{n+1})$ não converge (<a href="../[0] - Sequências Numéricas/[01] - Sequência e Limite de Sequência.html#obs-1-1-11">Observação 1.1.11</a>). Como $r^{n+1} = 1 - (1 - r)s_n$, a convergência de $(s_n)$ obrigaria $(r^{n+1})$ a convergir. Logo, $(s_n)$ diverge. $\blacksquare$</p>
+
+                <p>Se a série começa em outro índice, pomos a primeira parcela em evidência. Para $|r| \lt 1$,</p>
+                <p>$$ \sum_{k=m}^{\infty} r^k = r^m\left(1 + r + r^2 + \cdots\right) = \frac{r^m}{1 - r}. \tag{2.1.3} $$</p>
+                <p>Em palavras, se $|r| \lt 1$, a soma de uma série geométrica é a primeira parcela dividida por $1 - r$.</p>
+
+                <div class="definition-box exemplo" id="ex-2-1-5">
+                    <p><strong>Exemplo 2.1.5 (Uma soma direta).</strong> Calcule $\displaystyle\sum_{k=1}^{\infty} \frac{2}{3^k}$.</p>
+                    <p><em>Solução.</em> Pela linearidade e por (2.1.3), com $r = \frac13$ e $m = 1$,</p>
+                    <p>$$ \sum_{k=1}^{\infty} \frac{2}{3^k} = 2 \sum_{k=1}^{\infty} \left(\frac13\right)^k = 2 \cdot \frac{1/3}{1 - 1/3} = 2 \cdot \frac12 = 1. $$</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-2-1-6">
+                    <p><strong>Exemplo 2.1.6 (Dízima periódica).</strong> Escreva $0{,}272727\ldots$ como fração.</p>
+                    <p><em>Solução.</em> Separamos os algarismos em blocos de dois. O primeiro bloco vale $\frac{27}{100}$, o segundo vale $\frac{27}{100^2}$, e assim por diante:</p>
+                    <p>$$ 0{,}272727\ldots = \sum_{k=1}^{\infty} \frac{27}{100^k} = \frac{27/100}{1 - 1/100} = \frac{27}{99} = \frac{3}{11}. $$</p>
+                    <p>O mesmo cálculo mostra que toda dízima periódica é um número racional: um período de $p$ algarismos dá uma série geométrica de razão $10^{-p}$, e a parte que não se repete é uma soma finita de frações.</p>
+                </div>
+
+                <div class="definition-box exemplo" id="ex-2-1-7">
+                    <p><strong>Exemplo 2.1.7 (Linearidade).</strong> Calcule $\displaystyle\sum_{k=0}^{\infty} \frac{2^k + 3^k}{6^k}$.</p>
+                    <p><em>Solução.</em> Separamos a fração: $\frac{2^k + 3^k}{6^k} = \left(\frac13\right)^k + \left(\frac12\right)^k$. São duas séries geométricas convergentes, e pelo <a href="#teo-2-1-2">Teorema 2.1.2</a></p>
+                    <p>$$ \sum_{k=0}^{\infty} \frac{2^k + 3^k}{6^k} = \frac{1}{1 - \frac13} + \frac{1}{1 - \frac12} = \frac32 + 2 = \frac72. $$</p>
+                    <p>Pudemos escrever a soma como soma de duas séries porque ambas convergem.</p>
+                </div>
+
+                <div class="definition-box aplicacao" id="apl-2-1-8">
+                    <p><strong>Aplicação 2.1.8 (Bola que quica).</strong> Uma bola é solta, em repouso, da altura $h_0 = 2\ \text{m}$. Depois de cada choque com o chão, sobe até $64\%$ da altura anterior. Que distância ela percorre até parar? Quanto tempo leva? Os dados são ilustrativos, a bola é tratada como um ponto, e desprezamos a resistência do ar e a duração dos choques; $g = 9{,}8\ \text{m/s}^2$.</p>
+                    <p><strong>Distância.</strong> Depois do $k$-ésimo choque, a altura máxima é $h_k = h_0\rho^k$, com $\rho = 0{,}64$. A bola desce $h_0$ e, depois de cada choque, sobe e desce $h_k$:</p>
+                    <p>$$ \begin{aligned} d &= h_0 + 2\sum_{k=1}^{\infty} h_0 \rho^k = h_0\left(1 + \frac{2\rho}{1 - \rho}\right) \\ &= h_0\,\frac{1 + \rho}{1 - \rho} = 2 \cdot \frac{1{,}64}{0{,}36} \approx 9{,}11\ \text{m}. \end{aligned} $$</p>
+                    <p><strong>Tempo.</strong> A queda de uma altura $h$ dura $\sqrt{2h/g}$, e a subida até $h$ dura o mesmo. Com $t_0 = \sqrt{2h_0/g} \approx 0{,}639\ \text{s}$, o intervalo entre o $k$-ésimo choque e o seguinte é $2\sqrt{2h_k/g} = 2t_0(\sqrt\rho)^k$, com $\sqrt\rho = 0{,}8$. Logo,</p>
+                    <p>$$ T = t_0 + 2t_0\sum_{k=1}^{\infty} (0{,}8)^k = t_0\left(1 + 2 \cdot \frac{0{,}8}{0{,}2}\right) = 9t_0 \approx 5{,}75\ \text{s}. $$</p>
+                    <p>No modelo, a bola quica infinitas vezes em menos de seis segundos. Não há contradição: os intervalos entre os choques formam uma progressão geométrica de razão menor do que $1$, e a soma deles é finita.</p>
+                </div>
+
+                <h2 id="serie-harmonica">Série harmônica</h2>
+                <p>Para a série geométrica, obtivemos uma expressão de $s_n$ sem somatório. Nem sempre isso é possível. Quando as parcelas não são negativas, porém, as somas parciais formam uma sequência crescente, e o <a href="../[0] - Sequências Numéricas/[02] - Sequências Crescentes e Decrescentes.html#teo-1-2-4">Teorema 1.2.4</a> permite decidir a convergência com uma cota superior.</p>
+
+                <div class="definition-box teorema" id="teo-2-1-9">
+                    <p><strong>Teorema 2.1.9 (Séries de termos não negativos).</strong> Seja $a_k \ge 0$ para todo $k$. A série $\sum_{k=0}^{\infty} a_k$ converge se, e somente se, a sequência das somas parciais é limitada superiormente. Caso contrário, $\sum_{k=0}^{\infty} a_k = +\infty$.</p>
+                </div>
+                <p><em>Demonstração.</em> Como $s_{n+1} - s_n = a_{n+1} \ge 0$, a sequência $(s_n)$ é crescente. Pelos dois itens do Teorema 1.2.4, ou ela é limitada superiormente e converge, ou não é e tende a $+\infty$. $\blacksquare$</p>
+
+                <p>A <em>série harmônica</em> é a série $\sum_{k=1}^{\infty} \frac1k = 1 + \frac12 + \frac13 + \frac14 + \cdots$. As suas parcelas tendem a zero, e as somas parciais crescem cada vez mais devagar: $s_{10} \approx 2{,}93$ e $s_{100} \approx 5{,}19$. Esse crescimento cada vez mais lento garante que as somas parciais tenham limite finito? A resposta é não.</p>
+
+                <div class="definition-box teorema" id="teo-2-1-10">
+                    <p><strong>Teorema 2.1.10 (Série harmônica).</strong> A série harmônica diverge: $\displaystyle\sum_{k=1}^{\infty} \frac1k = +\infty$.</p>
+                </div>
+                <p><em>Demonstração.</em> Depois da primeira parcela, agrupamos as seguintes em blocos, com $1, 2, 4, 8, \ldots$ parcelas, de modo que o último denominador de cada bloco seja uma potência de $2$:</p>
+                <p>$$ 1 + \underbrace{\frac12}_{} + \underbrace{\frac13 + \frac14}_{} + \underbrace{\frac15 + \frac16 + \frac17 + \frac18}_{} + \cdots $$</p>
+                <p>Para cada $m \ge 0$, o bloco que vai de $k = 2^m + 1$ a $k = 2^{m+1}$ tem $2^{m+1} - 2^m = 2^m$ parcelas, e a menor delas é a última, $\frac{1}{2^{m+1}}$. A soma do bloco é, portanto, pelo menos</p>
+                <p>$$ 2^m \cdot \frac{1}{2^{m+1}} = \frac12. $$</p>
+                <p>Até a parcela $k = 2^m$ há $m$ blocos completos, e então</p>
+                <p>$$ s_{2^m} \ge 1 + \frac m2. \tag{2.1.4} $$</p>
+                <p>O segundo membro tende a $+\infty$ com $m$; as somas parciais não são limitadas superiormente. Pelo <a href="#teo-2-1-9">Teorema 2.1.9</a>, a série diverge para $+\infty$. $\blacksquare$</p>
+
+                <p>O argumento dos blocos é atribuído a Nicole Oresme, no século XIV. A <a href="#fig-2-1-2">Figura 2.1.2</a> mostra os quatro primeiros blocos.</p>
+
+                <figure class="lecture-figure" id="fig-2-1-2">
+                    <svg viewBox="0 0 640 268" role="img" aria-label="Figura 2.1.2: retângulos de base 1 e altura 1/k, para k de 1 a 16, separados nos blocos 2, 3 a 4, 5 a 8 e 9 a 16, cujas somas são 1/2, 7/12, 0,63 e 0,66">
+<defs><marker id="seta-2-1-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fig-arrowhead"/></marker></defs>
+<line x1="56" y1="240" x2="615" y2="240" class="fig-axis" marker-end="url(#seta-2-1-2)"/>
+<line x1="56" y1="240" x2="56" y2="18" class="fig-axis" marker-end="url(#seta-2-1-2)"/>
+<text x="611" y="260" text-anchor="middle" class="fig-label fig-it">k</text>
+<text x="46" y="26" text-anchor="end" class="fig-label fig-it">1/k</text>
+<rect x="56" y="40" width="33" height="200" class="fig-shape"/>
+<rect x="89" y="140" width="33" height="100" class="fig-band"/>
+<rect x="89" y="140" width="33" height="100" class="fig-shape"/>
+<line x1="122" y1="240" x2="122" y2="254" class="fig-axis"/>
+<text x="105.5" y="131" text-anchor="middle" class="fig-label">1/2</text>
+<rect x="122" y="190" width="66" height="50" class="fig-band"/>
+<rect x="122" y="173.3" width="33" height="66.7" class="fig-shape"/>
+<rect x="155" y="190" width="33" height="50" class="fig-shape"/>
+<line x1="188" y1="240" x2="188" y2="254" class="fig-axis"/>
+<text x="155" y="164.3" text-anchor="middle" class="fig-label">7/12</text>
+<rect x="188" y="215" width="132" height="25" class="fig-band"/>
+<rect x="188" y="200" width="33" height="40" class="fig-shape"/>
+<rect x="221" y="206.7" width="33" height="33.3" class="fig-shape"/>
+<rect x="254" y="211.4" width="33" height="28.6" class="fig-shape"/>
+<rect x="287" y="215" width="33" height="25" class="fig-shape"/>
+<line x1="320" y1="240" x2="320" y2="254" class="fig-axis"/>
+<text x="254" y="191" text-anchor="middle" class="fig-label">≈ 0,63</text>
+<rect x="320" y="227.5" width="264" height="12.5" class="fig-band"/>
+<rect x="320" y="217.8" width="33" height="22.2" class="fig-shape"/>
+<rect x="353" y="220" width="33" height="20" class="fig-shape"/>
+<rect x="386" y="221.8" width="33" height="18.2" class="fig-shape"/>
+<rect x="419" y="223.3" width="33" height="16.7" class="fig-shape"/>
+<rect x="452" y="224.6" width="33" height="15.4" class="fig-shape"/>
+<rect x="485" y="225.7" width="33" height="14.3" class="fig-shape"/>
+<rect x="518" y="226.7" width="33" height="13.3" class="fig-shape"/>
+<rect x="551" y="227.5" width="33" height="12.5" class="fig-shape"/>
+<line x1="584" y1="240" x2="584" y2="254" class="fig-axis"/>
+<text x="452" y="208.8" text-anchor="middle" class="fig-label">≈ 0,66</text>
+<text x="72.5" y="257" text-anchor="middle" class="fig-label fig-small">1</text>
+<text x="105.5" y="257" text-anchor="middle" class="fig-label fig-small">2</text>
+<text x="138.5" y="257" text-anchor="middle" class="fig-label fig-small">3</text>
+<text x="171.5" y="257" text-anchor="middle" class="fig-label fig-small">4</text>
+<text x="204.5" y="257" text-anchor="middle" class="fig-label fig-small">5</text>
+<text x="303.5" y="257" text-anchor="middle" class="fig-label fig-small">8</text>
+<text x="336.5" y="257" text-anchor="middle" class="fig-label fig-small">9</text>
+<text x="567.5" y="257" text-anchor="middle" class="fig-label fig-small">16</text>
+</svg>
+                    <figcaption><strong>Figura 2.1.2.</strong> Parcelas da série harmônica como retângulos de base $1$ e altura $1/k$. Em cada bloco, a parte sombreada tem a altura da última parcela e área $1/2$. A soma do bloco, escrita acima dele, nunca é menor do que isso.</figcaption>
+                </figure>
+
+                <div class="definition-box exemplo" id="ex-2-1-11">
+                    <p><strong>Exemplo 2.1.11 (Uma divergência lenta).</strong> Mostre que as somas parciais da série harmônica satisfazem $\ln(n+1) \le s_n \le 1 + \ln n$ para $n \ge 1$. Quantas parcelas são necessárias para a soma passar de $5$? Mostre também que, para passar de $20$, são necessárias mais de $178$ milhões.</p>
+                    <p><em>Solução.</em> A função $\frac1x$ é decrescente em $x \gt 0$. No intervalo $[k, k+1]$, o seu maior valor é $\frac1k$ e o menor é $\frac{1}{k+1}$; integrando nesse intervalo, de comprimento $1$,</p>
+                    <p>$$ \frac{1}{k+1} \le \int_k^{k+1} \frac{dx}{x} \le \frac1k. $$</p>
+                    <p>Somando a segunda desigualdade para $k = 1, \ldots, n$, obtemos $\ln(n+1) \le s_n$. Para $n \ge 2$, somando a primeira para $k = 1, \ldots, n - 1$, obtemos $\frac12 + \cdots + \frac1n \le \ln n$, isto é, $s_n \le 1 + \ln n$; para $n = 1$, vale a igualdade.</p>
+                    <p>Para $s_n \gt 5$, é necessário que $1 + \ln n \gt 5$, ou seja, $n \gt e^4 \approx 54{,}6$. E basta que $\ln(n+1) \gt 5$, ou seja, $n + 1 \gt e^5 \approx 148{,}4$. O primeiro $n$ está entre $55$ e $148$. Somando no computador, $s_{82} \approx 4{,}990$ e $s_{83} \approx 5{,}002$: são necessárias $83$ parcelas.</p>
+                    <p>Para $s_n \gt 20$, a mesma conta exige $n \gt e^{19} \approx 1{,}785 \cdot 10^8$. São mais de $178$ milhões de parcelas. Somar muitas parcelas no computador, portanto, não basta para decidir se uma série converge.</p>
+                </div>
+
+                <h3 id="ordem-alfa">Séries harmônicas de ordem α</h3>
+                <p>Dado um real $\alpha$, a série $\sum_{k=1}^{\infty} \frac{1}{k^\alpha}$ é a <em>série harmônica de ordem $\alpha$</em>. Para $\alpha = 1$, é a série harmônica. Se $\alpha \lt 1$, então $k^\alpha \le k$ e $\frac{1}{k^\alpha} \ge \frac1k$ para todo $k \ge 1$; as somas parciais são maiores ou iguais às da série harmônica, e a série também diverge para $+\infty$.</p>
+                <p>Se $\alpha \gt 1$, as parcelas diminuem mais depressa e a série converge. Provaremos isso no <a href="../[2] - Séries de Termos Positivos/[01] - Critério da Integral.html">tópico 3.1</a>, comparando as somas com uma integral, como no exemplo anterior. O caso $\alpha = 2$ aparece já no <a href="[02] - Séries Telescópicas e Cálculo Aproximado de Somas.html">próximo tópico</a>.</p>
 
                 <h2 id="referencias">Referências</h2>
+                <ol>
+                    <li>GUIDORIZZI, H. L. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2013. v. 4. Seção 2.1.</li>
+                </ol>
+                <p>Próximo tópico: <a href="[02] - Séries Telescópicas e Cálculo Aproximado de Somas.html">2.2 Séries Telescópicas e Cálculo Aproximado de Somas</a>.</p>
 
                 <nav class="page-nav" aria-label="Navegação entre os conteúdos">
                     <a href="../../Listas de Exercícios/[01] - 1ª Lista de Exercícios.html" class="page-nav__btn page-nav__btn--prev" title="1ª Lista de Exercícios">
@@ -223,6 +439,17 @@
                 <h4>Nesta página</h4>
                 <ul>
                     <li><a href="#serie-numerica">Série Numérica, Série Geométrica e Série Harmônica</a></li>
+                    <li><a href="#serie-e-somas-parciais">Série e somas parciais</a>
+                        <ul>
+                            <li><a href="#propriedades">Propriedades</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#serie-geometrica">Série geométrica</a></li>
+                    <li><a href="#serie-harmonica">Série harmônica</a>
+                        <ul>
+                            <li><a href="#ordem-alfa">Séries harmônicas de ordem α</a></li>
+                        </ul>
+                    </li>
                     <li><a href="#referencias">Referências</a></li>
                 </ul>
             </div>
